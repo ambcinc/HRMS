@@ -38,5 +38,6 @@ namespace HRMS
         public Nullable<long> ResponseTime { get; set; }
         public string ClosedByName { get; set; }
         public string ResolvedByName { get; set; }
+        public string Comments { get; set; }
     }
 }

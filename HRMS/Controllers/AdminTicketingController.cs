@@ -214,6 +214,7 @@ namespace HRMS.Controllers
                 if (ticket != null)
                 {
                     ticket.Status = ticketModel.Status;
+                    ticket.Comments = ticketModel.Comments;
 
                     if (ticket.Status == "Resolved")
                     {
