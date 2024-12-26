@@ -146,6 +146,157 @@ div.main-content {
     /*display: none;*/
 }
 
+/* hover tooltip start */
+
+[data-tooltip] {
+    --arrow-size: 5px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Positioning and visibility settings of the tooltip */
+[data-tooltip]:before,
+[data-tooltip]:after {
+    position: absolute;
+    visibility: hidden;
+    opacity: 0;
+    left: 50%;
+    bottom: calc(100% + var(--arrow-size));
+    pointer-events: none;
+    transition: 0.2s;
+    will-change: transform;
+}
+
+/* The actual tooltip with a dynamic width */
+[data-tooltip]:before {
+    content: attr(data-tooltip);
+    padding: 10px 18px;
+    min-width: 50px;
+    max-width: 300px;
+    width: max-content;
+    width: -moz-max-content;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: rgba(59, 72, 80, 0.9);
+    background-image: linear-gradient(30deg, rgba(59, 72, 80, 0.44), rgba(59, 68, 75, 0.44), rgba(60, 82, 88, 0.44));
+    box-shadow: 0px 0px 24px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    text-align: center;
+    white-space: pre-wrap;
+    transform: translate(-50%, calc(0px - var(--arrow-size))) scale(0.5);
+}
+
+/* Tooltip arrow */
+[data-tooltip]:after {
+    content: '';
+    border-style: solid;
+    border-width: var(--arrow-size) var(--arrow-size) 0px var(--arrow-size); /* CSS triangle */
+    border-color: rgba(55, 64, 70, 0.9) transparent transparent transparent;
+    transition-duration: 0s; /* If the mouse leaves the element, 
+                            the transition effects for the 
+                            tooltip arrow are "turned off" */
+    transform-origin: top; /* Orientation setting for the
+                            slide-down effect */
+    transform: translateX(-50%) scaleY(0);
+}
+
+/* Tooltip becomes visible at hover */
+[data-tooltip]:hover:before,
+[data-tooltip]:hover:after {
+    visibility: visible;
+    opacity: 1;
+}
+/* Scales from 0.5 to 1 -> grow effect */
+[data-tooltip]:hover:before {
+    transition-delay: 0.3s;
+    transform: translate(-50%, calc(0px - var(--arrow-size))) scale(1);
+}
+
+[data-tooltip]:hover:after {
+    transition-delay: 0.5s; /* Starting after the grow effect */
+    transition-duration: 0.2s;
+    transform: translateX(-50%) scaleY(1);
+}
+
+/* LEFT */
+/* Tooltip + arrow */
+[data-tooltip-location="left"]:before,
+[data-tooltip-location="left"]:after {
+    left: auto;
+    right: calc(100% + var(--arrow-size));
+    bottom: 50%;
+}
+
+/* Tooltip */
+[data-tooltip-location="left"]:before {
+    transform: translate(calc(0px - var(--arrow-size)), 50%) scale(0.5);
+}
+
+[data-tooltip-location="left"]:hover:before {
+    transform: translate(calc(0px - var(--arrow-size)), 50%) scale(1);
+}
+
+/* Arrow */
+[data-tooltip-location="left"]:after {
+    border-width: var(--arrow-size) 0px var(--arrow-size) var(--arrow-size);
+    border-color: transparent transparent transparent rgba(55, 64, 70, 0.9);
+    transform-origin: left;
+    transform: translateY(50%) scaleX(0);
+}
+
+[data-tooltip-location="left"]:hover:after {
+    transform: translateY(50%) scaleX(1);
+}
+
+/* RIGHT */
+[data-tooltip-location="right"]:before,
+[data-tooltip-location="right"]:after {
+    left: calc(100% + var(--arrow-size));
+    bottom: 50%;
+}
+
+[data-tooltip-location="right"]:before {
+    transform: translate(var(--arrow-size), 50%) scale(0.5);
+}
+
+[data-tooltip-location="right"]:hover:before {
+    transform: translate(var(--arrow-size), 50%) scale(1);
+}
+
+[data-tooltip-location="right"]:after {
+    border-width: var(--arrow-size) var(--arrow-size) var(--arrow-size) 0px;
+    border-color: transparent rgba(55, 64, 70, 0.9) transparent transparent;
+    transform-origin: right;
+    transform: translateY(50%) scaleX(0);
+}
+
+[data-tooltip-location="right"]:hover:after {
+    transform: translateY(50%) scaleX(1);
+}
+
+/* BOTTOM */
+[data-tooltip-location="bottom"]:before,
+[data-tooltip-location="bottom"]:after {
+    top: calc(100% + var(--arrow-size));
+    bottom: auto;
+}
+
+[data-tooltip-location="bottom"]:before {
+    transform: translate(-50%, var(--arrow-size)) scale(0.5);
+}
+
+[data-tooltip-location="bottom"]:hover:before {
+    transform: translate(-50%, var(--arrow-size)) scale(1);
+}
+
+[data-tooltip-location="bottom"]:after {
+    border-width: 0px var(--arrow-size) var(--arrow-size) var(--arrow-size);
+    border-color: transparent transparent rgba(55, 64, 70, 0.9) transparent;
+    transform-origin: bottom;
+}
+
+/* hover tooltip end */
+
 
 /* sidebar menu start */
 
@@ -684,9 +835,19 @@ div.main-content {
     color: #fff;
 }
 
-    .admin-empmanagement-view .admin-empadd-view .nav-tabs .nav-link.active {
-        color: dodgerblue;
-    }
+.admin-empmanagement-view .admin-empadd-view .nav-tabs .nav-link.active {
+    color: dodgerblue;
+}
+
+.res-admin-emp-table #adminempmanagementtable tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+.res-admin-emp-table #adminempmanagementtable tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
+}
 
 /* admin employee management end */
 
@@ -829,13 +990,13 @@ div.main-content {
         border-radius: 20px;
     }
 
-.admin-selfservice-list-horizon .admin-selfservice-details-all {
-    margin: 15px 0;
-    background: #fff;
-    padding: 10px 10px;
-    display: inline-block;
-    width: 100%;
-}
+    .admin-selfservice-list-horizon .admin-selfservice-details-all {
+        margin: 15px 0;
+        background: #fff;
+        padding: 10px 10px;
+        display: inline-block;
+        width: 100%;
+    }
 
     .admin-selfservice-list-horizon .admin-selfservice-details-all .admin-ss-details-all-block1,
     .admin-selfservice-list-horizon .admin-selfservice-details-all .admin-ss-details-all-block2,
@@ -1138,7 +1299,6 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
 
 /* admin maintenance acknowledge end */
 
-
 /*admin attendance start*/
 
 .admin-attendancemgmt-view .b-from label,
@@ -1387,6 +1547,26 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     text-align: center;
 }
 
+.res-admin-attendance-main tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+.res-admin-attendance-main tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
+}
+
+#adminaddendancetable tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+#adminaddendancetable tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
+}
+
 /*admin attendance end*/
 
 /* admin leave start*/
@@ -1628,6 +1808,10 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
 
 .admin-leaveHistory-view #adminleaveHistoryTable thead th {
     color: #fff;
+}
+
+.res-adminleaveTable-mgmt #adminleaveTable-mgmt tbody tr:nth-child(even) {
+    background-color: #EBFAFF !important;
 }
 
 /* admin leave end*/
@@ -2042,6 +2226,16 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     height: 22px !important;
 }
 
+.admin-leaveHistory-view #adminleaveHistoryTable tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+.admin-leaveHistory-view #adminleaveHistoryTable tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
+}
+
 /* admin leave history end*/
 
 /* admin leave import start*/
@@ -2087,6 +2281,7 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
 /* admin leave import end*/
 
 /* admin leave compoff start*/
+
 .res-admin-leavecompoff-view .dropdowns-leave-compoff-container {
     display: flex;
     align-items: center;
@@ -2269,6 +2464,16 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
 
 #adminleavecompoffTable_wrapper {
     padding: 0px 20px 20px 20px;
+}
+
+.admin-leaveBalance-view #leaveBalanceTable tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+.admin-leaveBalance-view #leaveBalanceTable tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
 }
 
 /* admin leave compoff end*/
@@ -3189,6 +3394,12 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     margin-left: 5px;
 }
 
+#empAttendance #attendanceTable tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+}
+
 /* employee attendance end */
 
 /* emp leave start */
@@ -3720,7 +3931,7 @@ input[type=checkbox], input[type=radio] {
 /* vendor view start */
 
 #adminvendortable tbody tr:nth-child(odd) {
-    background-color: #f9f9f9 !important;
+    /*background-color: #f9f9f9 !important;*/
 }
 
 #adminvendortable {
@@ -3787,6 +3998,16 @@ input[type=checkbox], input[type=radio] {
 
 #hr-vendorlisting-status-dropdown {
     width: 108px;
+}
+
+#adminvendortable tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+#adminvendortable tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
 }
 
 /* vendor view end */
@@ -4057,6 +4278,7 @@ input[type=checkbox], input[type=radio] {
 /* Purchase end */
 
 /* Purchase add start */
+
 .admin-purchase-add .purchaseadd-tabs label {
     font-size: 13px;
     margin-bottom: 0px;
@@ -4502,7 +4724,17 @@ input[type=checkbox], input[type=radio] {
 }
 
 #adminpurchasetable tbody tr:nth-child(odd) {
-    background-color: #f9f9f9 !important;
+    /*background-color: #f9f9f9 !important;*/
+}
+
+#adminpurchasetable tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+#adminpurchasetable tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
 }
 
 /* purchase super approval end */
@@ -4939,7 +5171,7 @@ input[type=checkbox], input[type=radio] {
 }
 
 #adminassetinfotable tbody tr:nth-child(odd) {
-    background-color: #f9f9f9 !important;
+    /*background-color: #f9f9f9 !important;*/
 }
 
 .asset-list-header .assetlist_cardset {
@@ -5011,6 +5243,16 @@ input[type=checkbox], input[type=radio] {
 .admin-assetinfo-container .icon_assetlist img {
     width: 50px;
     height: 50px;
+}
+
+#adminassetinfotable tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+#adminassetinfotable tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
 }
 
 /* asset list end*/
@@ -5658,6 +5900,16 @@ input[type=checkbox], input[type=radio] {
     /*padding-right: 0;*/
 }
 
+#adminmaintenanceinfotable tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+#adminmaintenanceinfotable tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
+}
+
 /* monthly maintenance end */
 
 /* maintenance approve start */
@@ -5764,7 +6016,7 @@ input[type=checkbox], input[type=radio] {
 }
 
 #maintenancehistorytable thead {
-    background-color: #D8E6FB !important;
+    background-color: #3E78CF !important;
     border-radius: 10px;
     /*color: #fff;*/
     font-weight: normal;
@@ -5844,6 +6096,16 @@ input[type=checkbox], input[type=radio] {
 
 #maintenancehistorytable thead th:nth-child(6) {
     width: 200px;
+}
+
+#maintenancehistorytable tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+#maintenancehistorytable tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
 }
 
 /* maintenance history end */
@@ -5944,7 +6206,7 @@ input[type=checkbox], input[type=radio] {
 }
 
 .admin-timesheet-header-block .admin-timesheet-weekno {
-    padding: 5px 20px;
+    padding: 5px 10px;
     border-right: 1px solid #ccc;
     display: inline-block;
 }
@@ -6199,6 +6461,34 @@ input[type=checkbox], input[type=radio] {
 
 .admin-timesheet-list #admintimesheetlistingTable thead th:nth-child(8) {
     width: 100px;
+}
+
+.admin-timesheet-list #admintimesheetlistingTable tbody tr td.admin-timesheet-tbl-category {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 90px;
+}
+
+.admin-timesheet-list #admintimesheetlistingTable tbody tr td.admin-timesheet-tbl-taskname {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 200px;
+}
+
+.admin-timesheet-list #admintimesheetlistingTable tbody tr td.admin-timesheet-tbl-taskdesc {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 240px;
+}
+
+.admin-timesheet-list #admintimesheetlistingTable tbody tr td.admin-timesheet-tbl-requester {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 150px;
 }
 
 /* admin timesheet end */
@@ -6826,7 +7116,7 @@ width: 100%;*/
 }
 #admin_candidatelist_jobreferal .canjref_thead
 {
-    background-color:
+    /*background-color:*/
 }
 #admin_candidatelist_jobreferal .canjref_thead {
     background-color: #267EC4;
@@ -6920,7 +7210,7 @@ width: 100%;*/
 }
 
 #adminJobReferralProcessModal .modal-body {
-    padding: 10px 0;
+    padding: 10px 15px;
 }
 
 #adminJobReferralProcessModal #admin_candidatelist_jobreferal_wrapper {
@@ -7040,7 +7330,18 @@ width: 100%;*/
     align-content: center;
 }
 
+#adminJobReferralProcessModal tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+#adminJobReferralProcessModal tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
+}
+
 /* Admin job referal detailed end */
+
 .pointer{
     cursor:pointer;
 }

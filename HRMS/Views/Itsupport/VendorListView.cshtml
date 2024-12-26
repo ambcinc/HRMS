@@ -102,11 +102,11 @@
 
                                 <td>@vendor.CreatedBy</td>
                                 <td>
-                                    <span class="sadmin-vendorapproved-btn">
+                                    <span class="sadmin-vendorapproved-btn" data-tooltip="@(vendor.Status == "Approved" ? "Approved by " + vendor.ApprovedBy : vendor.Status == "Rejected" ? "Rejected by " + vendor.RejectedBy : "Pending")" data-tooltip-location="left">
                                         <img src="/assets/@(vendor.Status == "Approved" ? "Approve.png" : vendor.Status == "Rejected" ? "Reject.png" : "Pending.png")"
                                              alt="@vendor.Status"
                                              style="width:25px"
-                                             title="@(vendor.Status == "Approved" ? "Approved by " + vendor.ApprovedBy : vendor.Status == "Rejected" ? "Rejected by " + vendor.RejectedBy : "Pending")">
+                                             title="">
                                         <div style="display:none">@vendor.Status</div>
                                     </span>
                                 </td>

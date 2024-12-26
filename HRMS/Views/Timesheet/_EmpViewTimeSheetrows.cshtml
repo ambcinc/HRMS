@@ -86,15 +86,15 @@
                 foreach (var timeSheet in weekinfo.TimeSheets.Where(x => x.HoursSpent > 0))
                 {
                     <tr>
-                        <td>@(timeSheet.Date.HasValue ? timeSheet.Date.Value.ToString("dd-MM-yyyy") : "N/A")</td>
-                        <td>@timeSheet.Category</td>
-                        <td>@timeSheet.IncidentTaskName</td>
-                        <td>@timeSheet.IncidentTaskDescription</td>
-                        <td>@timeSheet.Priority</td>
-                        <td>@timeSheet.Requester</td>
-                        <td>@timeSheet.Status</td>
-                        <td>@timeSheet.HoursSpent</td>
-                        <td>
+                        <td class="emp-timesheet-tbl-date">@(timeSheet.Date.HasValue ? timeSheet.Date.Value.ToString("dd-MM-yyyy") : "N/A")</td>
+                        <td class="emp-timesheet-tbl-category" title="@timeSheet.Category">@timeSheet.Category</td>
+                        <td class="emp-timesheet-tbl-taskname" title="@timeSheet.IncidentTaskName">@timeSheet.IncidentTaskName</td>
+                        <td class="emp-timesheet-tbl-taskdesc" title="@timeSheet.IncidentTaskDescription">@timeSheet.IncidentTaskDescription</td>
+                        <td class="emp-timesheet-tbl-priority" title="@timeSheet.Priority">@timeSheet.Priority</td>
+                        <td class="emp-timesheet-tbl-requester" title="@timeSheet.Requester">@timeSheet.Requester</td>
+                        <td class="emp-timesheet-tbl-status">@timeSheet.Status</td>
+                        <td class="emp-timesheet-tbl-totalhours">@timeSheet.HoursSpent</td>
+                        <td class="emp-timesheet-tbl-action">
                             <i class="fas fa-ellipsis-v emp-timesheet-edit" onclick="toggleEmpTimesheetActionOptions(this)"></i>
                             @if (timeSheet.submissionstatus != "Submitted")
                             {

@@ -34,22 +34,22 @@
                     <td class="compoff-status">
                         @if (compoff.addStatus.ToLowerInvariant() == "pending")
                         {
-                            <span class="fontWtMedium @statusClass" title="@compoff.addStatus"><img src="/Assets/Pending.png"></span>
+                            <span class="fontWtMedium @statusClass" data-tooltip="@compoff.addStatus" data-tooltip-location="right"><img src="/Assets/Pending.png"></span>
                         }
 
                         @if (compoff.addStatus.ToLowerInvariant() == "approved")
                         {
-                            <span class="fontWtMedium @statusClass" title="@compoff.addStatus"><img src="/Assets/Approve.png"></span>
+                            <span class="fontWtMedium @statusClass" data-tooltip="@compoff.addStatus" data-tooltip-location="right"><img src="/Assets/Approve.png"></span>
                         }
 
                         @if (compoff.addStatus.ToLowerInvariant() == "rejected")
                         {
-                            <span class="fontWtMedium @statusClass" title="@compoff.addStatus"><img src="/Assets/reject.png"></span>
+                            <span class="fontWtMedium @statusClass" data-tooltip="@compoff.addStatus" data-tooltip-location="right"><img src="/Assets/reject.png"></span>
                         }
 
                         @if (compoff.addStatus.ToLowerInvariant() == "cancelled")
                         {
-                            <span class="fontWtMedium @statusClass" title="@compoff.addStatus"><img src="~/Assets/Cancelled.png"></span>
+                            <span class="fontWtMedium @statusClass" data-tooltip="@compoff.addStatus" data-tooltip-location="right"><img src="~/Assets/Cancelled.png"></span>
                         }
                     </td>
                     <td>

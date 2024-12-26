@@ -22,23 +22,23 @@
 
                     @if (leave.LatestLeave.LeaveStatus.ToLowerInvariant() == "pending")
                     {
-                        <span class="fontWtMedium " title="Pending"><img src="/Assets/Pending.png"></span>
+                        <span class="fontWtMedium " data-tooltip="Pending" data-tooltip-location="right"><img src="/Assets/Pending.png"></span>
                     }
 
 
                     @if (leave.LatestLeave.LeaveStatus.ToLowerInvariant() == "approved")
                     {
-                        <span class="fontWtMedium " title="Approved"><img src="/Assets/Approve.png"></span>
+                        <span class="fontWtMedium " data-tooltip="Approved" data-tooltip-location="right"><img src="/Assets/Approve.png"></span>
                     }
 
                     @if (leave.LatestLeave.LeaveStatus.ToLowerInvariant() == "rejected")
                     {
-                        <span class="fontWtMedium " title="Rejected"><img src="/Assets/reject.png"></span>
+                        <span class="fontWtMedium " data-tooltip="Rejected" data-tooltip-location="right"><img src="/Assets/reject.png"></span>
                     }
 
                     @if (leave.LatestLeave.LeaveStatus.ToLowerInvariant() == "cancelled")
                     {
-                        <span class="fontWtMedium " title="Cancelled"><img src="~/Assets/Cancelled.png"></span>
+                        <span class="fontWtMedium " data-tooltip="Cancelled" data-tooltip-location="right"><img src="~/Assets/Cancelled.png"></span>
                     }
 
                 </td>
