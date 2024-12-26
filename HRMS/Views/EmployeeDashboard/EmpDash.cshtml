@@ -188,7 +188,13 @@
 
                 <div class="dh-left">
                     <div class="dh-date" id="dh-dashcurrentDate">@DateTime.Now.ToString("dddd, MMM dd yyyy")</div>
-                    <div class="@buttonDeafultbgcolor btn-checkin" data-checkinid="@loginID" @ButtonDisabled>@buttonText</div>
+                    <button class="@buttonDeafultbgcolor btn-checkin" data-checkinid="@loginID" @ButtonDisabled>
+                        <svg width="148px" height="35px" viewBox="0 0 148 35" >
+                            <polyline points="146,1 146,34 1,34 1,1 146,1" class="bg-line"></polyline>
+                            <polyline points="146,1 146,34 1,34 1,1 146,1" class="hl-line"></polyline>
+                        </svg>
+                    <span>@buttonText</span>
+                    </button>
                     <div class="dh-time" id="dh-checkinhoursminutes" data-signedindatetime="@formattedCheckInTime">@totalCheckInhours</div>
                 </div>
 
@@ -379,9 +385,9 @@
 
                 <div class="col-lg-4 col-md-6 col-sm-12 emp-dash-basic-info emp-dash-right-block emp-dash-management">
                     <div class="ed-blocks ed-learning-management pointer">
-                        <div class="ed-block-left ed-b-left"><img src="~/Assets/dashboard/circum_laptop.png"></div>
+                        <div class="ed-block-left ed-b-left"><img src="~/Assets/dashboard/hugeicons_job-share.png"></div>
                         <div class="ed-block-right ed-b-right">
-                            <div class="ed-block-1 ed-b-learning-management" style="cursor:pointer">Learning Management System</div>
+                            <div class="ed-block-1 ed-b-job-referal" style="cursor:pointer">Job Referral</div>
                         </div>
                     </div>
                     <div class="ed-blocks ed-policies pointer">
@@ -393,9 +399,9 @@
                         </div>
                     </div>
                     <div class="ed-blocks ed-job-referal pointer">
-                        <div class="ed-block-left ed-b-left"><img src="~/Assets/dashboard/hugeicons_job-share.png"></div>
+                        <div class="ed-block-left ed-b-left"><img src="~/Assets/dashboard/circum_laptop.png"></div>
                         <div class="ed-block-right ed-b-right">
-                            <div class="ed-block-1 ed-b-job-referal" style="cursor:pointer">Job Referral</div>
+                            <div class="ed-block-1 ed-b-learning-management" style="cursor:pointer">Learning Management System</div>
                         </div>
                     </div>
                 </div>

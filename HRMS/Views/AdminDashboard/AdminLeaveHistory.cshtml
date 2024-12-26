@@ -226,25 +226,29 @@
                                         @{
                                             string imagePath = "/Assets/Pending.png";
                                             string status = leaveInfo.LatestLeave.LeaveStatus.ToLower();
-
+                                            string statusName = "";
 
                                             switch (status)
                                             {
                                                 case "pending":
                                                     imagePath = "/Assets/Pending.png";
+                                                    statusName = "Pending";
                                                     break;
                                                 case "rejected":
                                                     imagePath = "/Assets/Reject.png";
+                                                    statusName = "Rejected";
                                                     break;
                                                 case "approved":
                                                     imagePath = "/Assets/Approve.png";
+                                                    statusName = "Approved";
                                                     break;
                                                 case "cancelled":
                                                     imagePath = "/Assets/Cancelled.png";
+                                                    statusName = "Cancelled";
                                                     break;
                                             }
                                         }
-                                        <img src="@imagePath" alt="status" class="leavehistory_status" style="width:28px;height:28px;margin-left:10%" />
+                                        <span data-tooltip="@statusName" data-tooltip-location="right"><img src="@imagePath" alt="status" class="leavehistory_status" style="width:28px;height:28px;margin-left:10%" /></span>
 
                                     </td>
                                     @{

@@ -161,7 +161,7 @@
                                             <div class="res-empticketlisting-status-level @HRMS.Helpers.TicketingHelper.GetTicketStatusEmpClass(ticket.Status)">
                                                 @if (ticket.isacknowledge == "true" && ticket.Status == "Closed")
                                                 {
-                                                    <img src="~/Assets/resolved.png" alt="Resolved" title="Acknowledged">
+                                                    <span data-tooltip="Acknowledged" data-tooltip-location="left"><img src="~/Assets/resolved.png" alt="Resolved" ></span>
                                                 }
                                                 <span class="empticketing-satus">@ticket.Status</span>
                                             </div>

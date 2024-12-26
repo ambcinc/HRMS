@@ -113,7 +113,7 @@
 
     /*Right*/
     .modal.right.fade .modal-dialog {
-        right: 0px;
+        right: -320px;
         -webkit-transition: opacity 0.3s linear, right 0.3s ease-out;
         -moz-transition: opacity 0.3s linear, right 0.3s ease-out;
         -o-transition: opacity 0.3s linear, right 0.3s ease-out;
@@ -326,6 +326,24 @@
         $('.profile-image-container').on('click', function () {
             toggleDropdown1();
         });
+
+        $(".horizon-design #navbarNav .header-notification .nav-notification").click(function () {
+            $("#NotificationPopup.right .modal-dialog").css({
+                right: '-320px'
+            });
+            $("#NotificationPopup.right .modal-dialog").animate({
+                right: '0px',
+            }, 300); // Animation duration in milliseconds
+        });
+
+        $("#NotificationPopup.right .modal-header .close").click(function () {
+            $("#NotificationPopup.right .modal-dialog").animate({
+                right: '-320px',
+                opacity: 1,
+                display: 'none'
+            }, 300);
+        });
+
     });
 </script>
 

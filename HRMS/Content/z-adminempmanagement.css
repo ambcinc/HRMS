@@ -283,7 +283,8 @@ table.dataTable {
 }
 
 table.dataTable.display tbody tr.odd {
-    background-color: #f9f9f9 !important;
+    /*background-color: #f9f9f9 !important;*/
+    background-color: #FFFFFF !important;
 }
 
 table.dataTable.display tbody tr.even {

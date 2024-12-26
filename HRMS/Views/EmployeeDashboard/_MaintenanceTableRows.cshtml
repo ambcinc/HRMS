@@ -23,10 +23,10 @@
                             <span class="emp-maintenanceapproved-btn">
                                 @if (string.IsNullOrEmpty(maintenance.Acknowledge) || maintenance.Acknowledge == "No" || maintenance.Acknowledge == "null")
                                 {
-                                    <img src="/assets/Pending.png" alt="Pending" style="width:25px" title="Pending"> }
+                                    <span data-tooltip="Pending" data-tooltip-location="right"><img src="/assets/Pending.png" alt="Pending" style="width:25px"></span> }
                                 else if (maintenance.Acknowledge == "Yes")
                                 {
-                                    <img src="/assets/Approve.png" alt="Approved" style="width:25px" title="Approved">}
+                                    <span data-tooltip="Approved" data-tooltip-location="right"><img src="/assets/Approve.png" alt="Approved" style="width:25px" ></span> }
                             </span>
                         </td>
                         <td>
