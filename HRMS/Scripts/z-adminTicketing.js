@@ -26,6 +26,7 @@ $(document).on('click', '.btn-apply-admin-hrticketing-submit', function (event) 
     var resolvedBy = $('#hrticketing-closedby').val();
     var status = $('#admin-hrticketing-status').val();
     var date = $('#hrticketing-closeddate').val();
+    var comments = $('#admin-itticket-comments').val();
     var isValid = true;
 
     
@@ -48,6 +49,12 @@ $(document).on('click', '.btn-apply-admin-hrticketing-submit', function (event) 
         isValid = false;
     }
 
+    if (!comments) {
+        $('#admin-itticket-comments').addClass('is-invalid');
+        $('#admin-itticket-comments-error').text('Comments are required.');
+        isValid = false;
+    }
+
     if (isValid) {
         var ticketModel = {
             TicketNo: $(this).data('ticketnum'),
@@ -57,7 +64,8 @@ $(document).on('click', '.btn-apply-admin-hrticketing-submit', function (event) 
             isacknowledge: "",
             ReopenedComments: "",
             AcknowledgeComments: "",
-            Closedby: resolvedBy
+            Closedby: resolvedBy,
+            Comments: comments
         };
 
         $.ajax({
@@ -152,6 +160,8 @@ function AdminHRTicketingHistory(fromDate, toDate, status, location, closedBy) {
             $.each(response, function (index, ticket) {
                 var responseTimeHtml = '';
                 var responseTimeVisibility = "";
+                var commentsHtml = ticket.Comments ? '<div class="ticket-comments">' + ticket.Comments + '</div>' : '<div class="ticket-comments">No comments</div>';
+
                 if (ticket.ResponseTime != null) {
                     // Convert the response time from seconds to hours, minutes, and seconds
                     var totalSeconds = ticket.ResponseTime;
@@ -167,6 +177,7 @@ function AdminHRTicketingHistory(fromDate, toDate, status, location, closedBy) {
 
                 var statusColorClass = getStatusClass(ticket.Status);
                 var priorityColorClass = getPriorityColor(ticket.Priority);
+
 
 
                 html += '<tr>';
@@ -207,6 +218,10 @@ function AdminHRTicketingHistory(fromDate, toDate, status, location, closedBy) {
                 html += '<td class="res-admin-ticketlisting-status">';
                 html += '<div class="hr-ticketing-empty-block"></div>';
                 html += '<div class="res-ticketlisting-status-level ' + statusColorClass + ' ticket-status-' + ticket.Status + '">' + ticket.Status + '</div>';
+                html += '</td>';
+                html += '<td class="res-admin-ticketlisting-comments">';
+                html += '<div class="hr-ticketing-empty-block"></div>';
+                html += '<td class="ticket-comments-column">' + commentsHtml + '</td>';
                 html += '</td>';
                 html += '</tr>';
             });
