@@ -376,6 +376,7 @@
     /* emp attendence end*/
 
     /* emp leave start*/
+
     .mobile-view .emp-leave .main-content.container-fluid {
         width: 100% !important;
         padding: 65px 0px;
@@ -520,6 +521,7 @@
     /* emp leave end*/
   
     /* emp ticket start */
+
     .mobile-view .employee-Ticketing {
         margin-top: 70px !important;
     }
@@ -882,9 +884,9 @@
         margin-top: 75px;
     }
 
-        .admin-selfservice-list-horizon .main-content.container-fluid {
-            width: 100% !important;
-        }
+    .admin-selfservice-list-horizon .main-content.container-fluid {
+        width: 100% !important;
+    }
 
     .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block1 {
         text-align: center;
@@ -1009,9 +1011,9 @@
         margin-top: 35px;
     }
 
-        .admin-maintenanceacknowledge-list-horizon #adminMaintenanceAcknowledge {
-            height: auto;
-        }
+    .admin-maintenanceacknowledge-list-horizon #adminMaintenanceAcknowledge {
+        height: auto;
+    }
 
     /* admin maintenance acknowledge end */  
 
@@ -5242,130 +5244,130 @@
         margin-top: 75px;
     }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block1 {
-            text-align: left;
-            padding: 30px 30px 0px 30px !important;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block1 {
+        text-align: left;
+        padding: 30px 30px 0px 30px !important;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block1 .admin-ss-details-block1-left {
-            width: 28% !important;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block1 .admin-ss-details-block1-left {
+        width: 28% !important;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block1 .admin-ss-details-block1-right {
-            width: 68% !important;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block1 .admin-ss-details-block1-right {
+        width: 68% !important;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-center {
-            display: none;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-center {
+        display: none;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-right {
-            max-width: 60% !important;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-right {
+        max-width: 60% !important;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details-all .block-view {
-            width: 100% !important;
-            margin-right: 0 !important;
-            margin-bottom: 20px;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details-all .block-view {
+        width: 100% !important;
+        margin-right: 0 !important;
+        margin-bottom: 20px;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details-all label {
-            margin-left: 0px !important;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details-all label {
+        margin-left: 0px !important;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details-all .form-group {
-            padding: 0 10px;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details-all .form-group {
+        padding: 0 10px;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details-all .admin-ss-detailed-all-header {
-            padding: 0;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details-all .admin-ss-detailed-all-header {
+        padding: 0;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-right .admin-ss-details-block4 .admin-change-password {
-            float: left;
-            margin-left: 15px;
-            margin-top: 10px;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-right .admin-ss-details-block4 .admin-change-password {
+        float: left;
+        margin-left: 15px;
+        margin-top: 10px;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block2 {
-            position: relative;
-            bottom: -295px;
-            z-index: 99;
-            background: #fff;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block2 {
+        position: relative;
+        bottom: -295px;
+        z-index: 99;
+        background: #fff;
+    }
 
-            .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block2 .responsive-tabs.nav-tabs > li {
-                display: block !important;
-            }
+    .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block2 .responsive-tabs.nav-tabs > li {
+        display: block !important;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details-all {
-            margin: 60px 0 0 0;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details-all {
+        margin: 60px 0 0 0;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left {
-            height: 150px;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left {
+        height: 150px;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details-all .admin-ss-details-all-block1,
-        .admin-selfservice-list-horizon .admin-selfservice-details-all .admin-ss-details-all-block2,
-        .admin-selfservice-list-horizon .admin-selfservice-details-all .admin-ss-details-all-block3 {
-            margin: 0px 0;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details-all .admin-ss-details-all-block1,
+    .admin-selfservice-list-horizon .admin-selfservice-details-all .admin-ss-details-all-block2,
+    .admin-selfservice-list-horizon .admin-selfservice-details-all .admin-ss-details-all-block3 {
+        margin: 0px 0;
+    }
 
-        .admin-selfservice-list-horizon .main-content.container-fluid {
-            padding-top: 0;
-            width: 76% !important;
-        }
+    .admin-selfservice-list-horizon .main-content.container-fluid {
+        padding-top: 0;
+        width: 76% !important;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block2 {
-            bottom: -20px;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details .admin-selfservice-details-left .admin-ss-details-block2 {
+        bottom: -20px;
+    }
 
-        .admin-selfservice-list-horizon .admin-selfservice-details .responsive-tabs.nav-tabs i.fa {
-            top: 5px;
-        }
+    .admin-selfservice-list-horizon .admin-selfservice-details .responsive-tabs.nav-tabs i.fa {
+        top: 5px;
+    }
 
-        .admin-selfservice-list-horizon .admin-ss-tab-details-desktop {
-            display: none;
-        }
+    .admin-selfservice-list-horizon .admin-ss-tab-details-desktop {
+        display: none;
+    }
 
-        .admin-selfservice-list-horizon .admin-ss-tab-details-mobile {
-            display: block !important;
-        }
+    .admin-selfservice-list-horizon .admin-ss-tab-details-mobile {
+        display: block !important;
+    }
 
-        .admin-selfservice-list-horizon .responsive-tabs.nav-tabs i.fa {
-            position: relative;
-            top: -27px;
-            right: -520px;
-        }
+    .admin-selfservice-list-horizon .responsive-tabs.nav-tabs i.fa {
+        position: relative;
+        top: -27px;
+        right: -520px;
+    }
 
-        .admin-selfservice-list-horizon #adminmaintenanceinfotable {
-            table-layout: fixed;
-        }
+    .admin-selfservice-list-horizon #adminmaintenanceinfotable {
+        table-layout: fixed;
+    }
 
-            .admin-selfservice-list-horizon #adminmaintenanceinfotable thead th:nth-child(1) {
-                width: 140px;
-            }
+    .admin-selfservice-list-horizon #adminmaintenanceinfotable thead th:nth-child(1) {
+        width: 140px;
+    }
 
-            .admin-selfservice-list-horizon #adminmaintenanceinfotable thead th:nth-child(2) {
-                width: 120px;
-            }
+    .admin-selfservice-list-horizon #adminmaintenanceinfotable thead th:nth-child(2) {
+        width: 120px;
+    }
 
-            .admin-selfservice-list-horizon #adminmaintenanceinfotable thead th:nth-child(3) {
-                width: 200px;
-            }
+    .admin-selfservice-list-horizon #adminmaintenanceinfotable thead th:nth-child(3) {
+        width: 200px;
+    }
 
-            .admin-selfservice-list-horizon #adminmaintenanceinfotable thead th:nth-child(4) {
-                width: 180px;
-            }
+    .admin-selfservice-list-horizon #adminmaintenanceinfotable thead th:nth-child(4) {
+        width: 180px;
+    }
 
-            .admin-selfservice-list-horizon #adminmaintenanceinfotable thead th:nth-child(5) {
-                width: 120px;
-            }
+    .admin-selfservice-list-horizon #adminmaintenanceinfotable thead th:nth-child(5) {
+        width: 120px;
+    }
 
-            .admin-selfservice-list-horizon #adminmaintenanceinfotable thead th:nth-child(6) {
-                width: 100px;
-            }
+    .admin-selfservice-list-horizon #adminmaintenanceinfotable thead th:nth-child(6) {
+        width: 100px;
+    }
 
     /* admin selfservice end */
 
@@ -5616,6 +5618,7 @@
     /* admin leave history end*/
 
     /* admin leave balance start*/
+
     .tablet-view .res-admin-leave-balance .res-admin-leave-balance-main-header .search-container {
         margin-left: 5% !important;
     }
@@ -5692,6 +5695,7 @@
     /* admin leave balance end*/
 
     /* admin leave import start */
+
     .tablet-view .admin-leaveimport-view .leave-file-upload {
         width: 100%;
     }
