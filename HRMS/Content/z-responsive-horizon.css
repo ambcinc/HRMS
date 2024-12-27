@@ -103,7 +103,7 @@
     }
 
     .emp-dashboard-horizon .dashboard-header-block .dashboard-header-right .checkputcolor {
-        width: 100%;
+        width: 100% !important;
     }
 
     .emp-dashboard-horizon .dashboard-body-block .emp-dash-block-1 .emp-dash-basic-info {
@@ -203,7 +203,7 @@
     }
 
     .emp-dashboard-horizon .dashboard-header-block .dashboard-header-right .dh-left .dh-attendance {
-        width: auto;
+        width: 100%;
     }
 
     /* emp dashboard end */
