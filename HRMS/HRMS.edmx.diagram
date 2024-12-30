@@ -17,7 +17,6 @@
         <EntityTypeShape EntityType="HRMS_EntityModel.Compoff" Width="1.5" PointX="10.375" PointY="6.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.con_leaveupdate" Width="1.5" PointX="9.375" PointY="11.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.Location" Width="1.5" PointX="11.375" PointY="11.75" />
-        <EntityTypeShape EntityType="HRMS_EntityModel.IT_Ticket" Width="1.5" PointX="11.375" PointY="0.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.ReminderLog" Width="1.5" PointX="12.375" PointY="7.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.VendorList" Width="1.5" PointX="13.75" PointY="0.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.VendorType" Width="1.5" PointX="0.75" PointY="13.75" />
@@ -36,6 +35,7 @@
         <EntityTypeShape EntityType="HRMS_EntityModel.EmployeeBasedClient" Width="1.5" PointX="3.375" PointY="11.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.HandBook" Width="1.5" PointX="13.375" PointY="19.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.HRAnnouncement" Width="1.5" PointX="19.375" PointY="14.75" />
+        <EntityTypeShape EntityType="HRMS_EntityModel.IT_Ticket" Width="1.5" PointX="15.375" PointY="19.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

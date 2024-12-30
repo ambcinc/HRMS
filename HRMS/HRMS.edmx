@@ -335,6 +335,7 @@
           <Property Name="ResponseTime" Type="bigint" />
           <Property Name="ClosedByName" Type="varchar" MaxLength="500" />
           <Property Name="ResolvedByName" Type="varchar" MaxLength="500" />
+          <Property Name="Comment" Type="varchar(max)" />
         </EntityType>
         <EntityType Name="JobDetails">
           <Key>
@@ -722,7 +723,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="Compoffs" EntityType="HRMS_EntityModel.Compoff" />
           <EntitySet Name="con_leaveupdate" EntityType="HRMS_EntityModel.con_leaveupdate" />
           <EntitySet Name="Locations" EntityType="HRMS_EntityModel.Location" />
-          <EntitySet Name="IT_Ticket" EntityType="HRMS_EntityModel.IT_Ticket" />
           <EntitySet Name="ReminderLogs" EntityType="HRMS_EntityModel.ReminderLog" />
           <EntitySet Name="VendorLists" EntityType="HRMS_EntityModel.VendorList" />
           <EntitySet Name="VendorTypes" EntityType="HRMS_EntityModel.VendorType" />
@@ -741,6 +741,7 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="EmployeeBasedClients" EntityType="HRMS_EntityModel.EmployeeBasedClient" />
           <EntitySet Name="HandBooks" EntityType="HRMS_EntityModel.HandBook" />
           <EntitySet Name="HRAnnouncements" EntityType="HRMS_EntityModel.HRAnnouncement" />
+          <EntitySet Name="IT_Ticket" EntityType="HRMS_EntityModel.IT_Ticket" />
         </EntityContainer>
         <EntityType Name="Client">
           <Key>
@@ -910,35 +911,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           </Key>
           <Property Name="Sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="LocationName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="IT_Ticket">
-          <Key>
-            <PropertyRef Name="TicketNo" />
-          </Key>
-          <Property Name="TicketNo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="TicketType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Category" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="EmployeeName" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="OfficialEmailID" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Description" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
-          <Property Name="AttatchimageFile" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Status" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="isacknowledge" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Subject" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Priority" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Created_date" Type="DateTime" Precision="3" />
-          <Property Name="Closed_date" Type="DateTime" Precision="3" />
-          <Property Name="Closedby" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Location" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="Resolved_by" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="ResolvedDate" Type="DateTime" Precision="3" />
-          <Property Name="ReopenedDate" Type="DateTime" Precision="3" />
-          <Property Name="ReopenedComments" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="AcknowledgeComments" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="ResponseTime" Type="Int64" />
-          <Property Name="ClosedByName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="ResolvedByName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="ReminderLog">
           <Key>
@@ -1352,6 +1324,36 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="UpdatedBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
         </EntityType>
+        <EntityType Name="IT_Ticket">
+          <Key>
+            <PropertyRef Name="TicketNo" />
+          </Key>
+          <Property Name="TicketNo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TicketType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Category" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeName" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="OfficialEmailID" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="AttatchimageFile" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="isacknowledge" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Subject" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Priority" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Created_date" Type="DateTime" Precision="3" />
+          <Property Name="Closed_date" Type="DateTime" Precision="3" />
+          <Property Name="Closedby" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Location" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Resolved_by" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="ResolvedDate" Type="DateTime" Precision="3" />
+          <Property Name="ReopenedDate" Type="DateTime" Precision="3" />
+          <Property Name="ReopenedComments" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="AcknowledgeComments" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="ResponseTime" Type="Int64" />
+          <Property Name="ClosedByName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ResolvedByName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+        </EntityType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1549,36 +1551,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
               <MappingFragment StoreEntitySet="Location">
                 <ScalarProperty Name="LocationName" ColumnName="LocationName" />
                 <ScalarProperty Name="Sno" ColumnName="Sno" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="IT_Ticket">
-            <EntityTypeMapping TypeName="HRMS_EntityModel.IT_Ticket">
-              <MappingFragment StoreEntitySet="IT_Ticket">
-                <ScalarProperty Name="ResolvedByName" ColumnName="ResolvedByName" />
-                <ScalarProperty Name="ClosedByName" ColumnName="ClosedByName" />
-                <ScalarProperty Name="ResponseTime" ColumnName="ResponseTime" />
-                <ScalarProperty Name="AcknowledgeComments" ColumnName="AcknowledgeComments" />
-                <ScalarProperty Name="ReopenedComments" ColumnName="ReopenedComments" />
-                <ScalarProperty Name="ReopenedDate" ColumnName="ReopenedDate" />
-                <ScalarProperty Name="ResolvedDate" ColumnName="ResolvedDate" />
-                <ScalarProperty Name="Resolved_by" ColumnName="Resolved_by" />
-                <ScalarProperty Name="Location" ColumnName="Location" />
-                <ScalarProperty Name="Closedby" ColumnName="Closedby" />
-                <ScalarProperty Name="Closed_date" ColumnName="Closed_date" />
-                <ScalarProperty Name="Created_date" ColumnName="Created_date" />
-                <ScalarProperty Name="Priority" ColumnName="Priority" />
-                <ScalarProperty Name="Subject" ColumnName="Subject" />
-                <ScalarProperty Name="isacknowledge" ColumnName="isacknowledge" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
-                <ScalarProperty Name="AttatchimageFile" ColumnName="AttatchimageFile" />
-                <ScalarProperty Name="Description" ColumnName="Description" />
-                <ScalarProperty Name="OfficialEmailID" ColumnName="OfficialEmailID" />
-                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
-                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
-                <ScalarProperty Name="Category" ColumnName="Category" />
-                <ScalarProperty Name="TicketType" ColumnName="TicketType" />
-                <ScalarProperty Name="TicketNo" ColumnName="TicketNo" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -2009,6 +1981,37 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
                 <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="Subject" ColumnName="Subject" />
                 <ScalarProperty Name="Sno" ColumnName="Sno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IT_Ticket">
+            <EntityTypeMapping TypeName="HRMS_EntityModel.IT_Ticket">
+              <MappingFragment StoreEntitySet="IT_Ticket">
+                <ScalarProperty Name="Comment" ColumnName="Comment" />
+                <ScalarProperty Name="ResolvedByName" ColumnName="ResolvedByName" />
+                <ScalarProperty Name="ClosedByName" ColumnName="ClosedByName" />
+                <ScalarProperty Name="ResponseTime" ColumnName="ResponseTime" />
+                <ScalarProperty Name="AcknowledgeComments" ColumnName="AcknowledgeComments" />
+                <ScalarProperty Name="ReopenedComments" ColumnName="ReopenedComments" />
+                <ScalarProperty Name="ReopenedDate" ColumnName="ReopenedDate" />
+                <ScalarProperty Name="ResolvedDate" ColumnName="ResolvedDate" />
+                <ScalarProperty Name="Resolved_by" ColumnName="Resolved_by" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="Closedby" ColumnName="Closedby" />
+                <ScalarProperty Name="Closed_date" ColumnName="Closed_date" />
+                <ScalarProperty Name="Created_date" ColumnName="Created_date" />
+                <ScalarProperty Name="Priority" ColumnName="Priority" />
+                <ScalarProperty Name="Subject" ColumnName="Subject" />
+                <ScalarProperty Name="isacknowledge" ColumnName="isacknowledge" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="AttatchimageFile" ColumnName="AttatchimageFile" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="OfficialEmailID" ColumnName="OfficialEmailID" />
+                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="TicketType" ColumnName="TicketType" />
+                <ScalarProperty Name="TicketNo" ColumnName="TicketNo" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

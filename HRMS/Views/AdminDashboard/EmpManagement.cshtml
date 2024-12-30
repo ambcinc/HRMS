@@ -224,14 +224,13 @@
                         var shortName = firstNameInitial + lastNameInitial;
                         imageHtml = '<div class="list-image" style="width: 45px; height: 45px; border-radius: 50%; margin-right: 10px; background-color: #C4C4C4; color: white; display: flex; justify-content: center; align-items: center;">' + shortName + '</div>';
                     }
-                    return '<div style="display: flex; align-items: center;">' +
+                    return '<div class="employeedetails" data-employee-id="' + full.EmployeeID + '" style="display: flex; align-items: center; cursor: pointer;">' +
                         imageHtml +
                         '<span style="margin-top: 0px; margin-right: 10px;">' + data.name + '<br><span style="color: #3E78CF;">' + data.email + '</span></span>' +
                         '</div>';
                 }
-
-
             },
+
 
             {
                 "width": '20%',
@@ -434,6 +433,11 @@
     });
 
 
-
+    $(document).on('click', '.employeedetails', function (event) {
+        var employeeId = $(this).data('employee-id');
+        if (employeeId) {
+            window.location.href = '/adminDash/adminsefservice?employeeId=' + employeeId;
+        }
+    });
 
 </script>
