@@ -3673,7 +3673,78 @@
         height: auto;
     }
 
-    /* admin maintenance acknowledge end */ 
+    /* admin maintenance acknowledge end */
+
+    /* admin employee list start */
+
+    .admin-empmanagement-container {
+        margin-top: 5px !important;
+    }
+
+    .admin-empmanagement-view .res-admin-empman-header-right {
+        display: inline-block !important;
+        text-align: right;
+    }
+
+    .res-admin-employee-management .addingemployee {
+        width: 100% !important;
+    }
+
+    .res-admin-employee-management .addingemployee select {
+        width: 100% !important;
+    }
+
+    .res-admin-employee-management .res-admin-emp-table {
+        width: 99% !important;
+    }
+
+    /* admin employee list end */
+
+    /* admin employee add start */
+
+    .admin-empmanagement-view .admin-empadd-view {
+        margin-top: 10px !important;
+    }
+
+    .res-admin-employee-management .addempheadline {
+        margin-bottom: 20px !important;
+    }
+
+    .res-admin-employee-management #myTabContent .tab-container {
+        margin-top: 15px !important;
+    }
+
+    .admin-empmanagement-view #myTabContent .container.tab-container .row {
+        width: 100%;
+    }
+
+    .admin-empmanagement-view #myTabContent .client-details-header {
+        width: 96%;
+    }
+
+    /* admin employee add end */
+
+    /* admin attendance start */
+
+    .tablet-view #dateDropdown .res-date-from-to .form-group.b-from, .tablet-view #dateDropdown .res-date-from-to .form-group.b-to {
+        width: auto !important;
+    }
+
+    /* admin attendance end */
+
+    /* admin left menu start */
+
+    #left-side-menu .sidebar-header .br div {
+        width: 100% !important;
+    }
+
+    #left-side-menu .sidebar-header .bl img {
+        width: 45px;
+        height: 45px;
+        object-fit: cover;
+    }
+
+    /* admin left menu end */
 
 }
 
