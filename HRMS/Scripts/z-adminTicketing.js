@@ -25,8 +25,7 @@ $(document).on('click', '.btn-apply-admin-hrticketing-submit', function (event) 
 
     var resolvedBy = $('#hrticketing-closedby').val();
     var status = $('#admin-hrticketing-status').val();
-    var date = $('#hrticketing-closeddate').val();
-    var comments = $('#admin-itticket-comments').val();
+    var date = $('#hrticketing-closeddate').val();   
     var isValid = true;
 
     
@@ -48,12 +47,7 @@ $(document).on('click', '.btn-apply-admin-hrticketing-submit', function (event) 
         $('#hrticketing-closeddate-error').text('Date is required.');
         isValid = false;
     }
-
-    if (!comments) {
-        $('#admin-itticket-comments').addClass('is-invalid');
-        $('#admin-itticket-comments-error').text('Comments are required.');
-        isValid = false;
-    }
+   
 
     if (isValid) {
         var ticketModel = {
@@ -64,8 +58,7 @@ $(document).on('click', '.btn-apply-admin-hrticketing-submit', function (event) 
             isacknowledge: "",
             ReopenedComments: "",
             AcknowledgeComments: "",
-            Closedby: resolvedBy,
-            Comments: comments
+            Closedby: resolvedBy           
         };
 
         $.ajax({
@@ -159,8 +152,7 @@ function AdminHRTicketingHistory(fromDate, toDate, status, location, closedBy) {
 
             $.each(response, function (index, ticket) {
                 var responseTimeHtml = '';
-                var responseTimeVisibility = "";
-                var commentsHtml = ticket.Comments ? '<div class="ticket-comments">' + ticket.Comments + '</div>' : '<div class="ticket-comments">No comments</div>';
+                var responseTimeVisibility = "";                
 
                 if (ticket.ResponseTime != null) {
                     // Convert the response time from seconds to hours, minutes, and seconds
@@ -218,11 +210,7 @@ function AdminHRTicketingHistory(fromDate, toDate, status, location, closedBy) {
                 html += '<td class="res-admin-ticketlisting-status">';
                 html += '<div class="hr-ticketing-empty-block"></div>';
                 html += '<div class="res-ticketlisting-status-level ' + statusColorClass + ' ticket-status-' + ticket.Status + '">' + ticket.Status + '</div>';
-                html += '</td>';
-                html += '<td class="res-admin-ticketlisting-comments">';
-                html += '<div class="hr-ticketing-empty-block"></div>';
-                html += '<td class="ticket-comments-column">' + commentsHtml + '</td>';
-                html += '</td>';
+                html += '</td>';                
                 html += '</tr>';
             });
            
@@ -319,6 +307,7 @@ $(document).on('click', '.btn-apply-admin-itticket-submit', function (event) {
     var resolvedBy = $('#admin-itticket-closedby').val();
     var status = $('#admin-itticket-status').val();
     var date = $('#admin-itticketing-closeddate').val();
+    var comments = $('#admin-itticket-comment').val();
     var isValid = true;
 
   
@@ -341,6 +330,7 @@ $(document).on('click', '.btn-apply-admin-itticket-submit', function (event) {
         $('#admin-itticket-closeddate-error').text('Date is required.');
         isValid = false;
     }
+        
 
     if (isValid) {
         var ticketModel = {
@@ -352,7 +342,8 @@ $(document).on('click', '.btn-apply-admin-itticket-submit', function (event) {
             ResolvedDate: date,
             ReopenedDate: date,
             Closedby: resolvedBy,
-            ClosedByName: $('#admin-itticket-closedby option:selected').text()
+            ClosedByName: $('#admin-itticket-closedby option:selected').text(),
+            Comment: comments
         };
 
         $.ajax({

@@ -213,14 +213,14 @@ namespace HRMS.Controllers
                 var ticket = _dbContext.IT_Ticket.FirstOrDefault(x => x.TicketNo == ticketModel.TicketNo);
                 if (ticket != null)
                 {
-                    ticket.Status = ticketModel.Status;
-                    ticket.Comments = ticketModel.Comments;
+                    ticket.Status = ticketModel.Status;                   
 
                     if (ticket.Status == "Resolved")
                     {
                         ticket.Resolved_by = ticketModel.Resolved_by;
                         ticket.ResolvedByName = ticketModel.ResolvedByName;
                         ticket.ResolvedDate = DateTime.Now;
+                        ticket.Comment = ticketModel.Comment;
 
                         if (ticket.Created_date.HasValue)
                         {
@@ -236,6 +236,7 @@ namespace HRMS.Controllers
                     {
                         ticket.ReopenedDate = DateTime.Now;
                         ticket.ReopenedComments = ticketModel.ReopenedComments;
+                        ticket.Comment = ticketModel.Comment;
                     }
                     else if (ticket.Status == "Closed")
                     {
@@ -243,6 +244,7 @@ namespace HRMS.Controllers
                         ticket.AcknowledgeComments = ticketModel.AcknowledgeComments;
                         ticket.Closed_date = DateTime.Now;
                         ticket.ClosedByName = ticketModel.ResolvedByName;
+                        ticket.Comment = ticketModel.Comment;
 
                         notificationFromID = ticketModel.Closedby;
                         notificationFromName = ticketModel.ResolvedByName;

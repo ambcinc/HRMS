@@ -1,4 +1,4 @@
-﻿
+﻿@model HRMS.emp_info
 @{
     ViewBag.Title = "AdminSelfService";
 }
@@ -260,7 +260,7 @@
             <div class="admin-selfservice-container">
                 <div class="row admin-selfservice-header">
                     <div class="col-lg-3 admin-selfservice-title">
-                        <h4>Test User</h4>
+                        <h4>@Model.EmployeeName</h4>
                     </div>
                 </div>
             </div>

@@ -22,7 +22,7 @@
                         <div class="admin-dashboard-header-title">
                             <h4 class="mb-3 header-title">Dashboard</h4>
                         </div>
-                        <div class="admin-dashboard-header-right ml-auto" style="display: none">
+                        <div class="admin-dashboard-header-right ml-auto">
                             <span class="admin-dash-handbook" title="Handbook" data-toggle="modal" data-target="#uploadHandbookModal"><img src="~/Assets/icon-handbook.png"></span>
                             <span class="admin-dash-announcement" title="HR Announcement" data-toggle="modal" data-target="#createAnnouncementModal"><img src="~/Assets/icon-announcement.png"></span>
                         </div>
@@ -44,10 +44,10 @@
                                                     : Model.AllEMployeeLeaves;
 
                                                 // Calculate count for "Today's Leave"
-                                                var todaysLeaveCount = Model.AllEMployeeLeaves
-                                                    .Count(x => x.LatestLeave.Fromdate.HasValue && x.LatestLeave.Todate.HasValue &&
-                                                                today >= x.LatestLeave.Fromdate.Value.Date &&
-                                                                today <= x.LatestLeave.Todate.Value.Date);
+                                                var todaysLeaveCount = Model.AllEMployeeLeavesToday
+                                                    .Count(x => x.Fromdate.HasValue && x.Todate.HasValue &&
+                                                                today >= x.Fromdate.Value.Date &&
+                                                                today <= x.Todate.Value.Date);
                                             }
                                             <span class="admin-leave-request active">Leave Request (@filteredLeaveRequests.Count())</span> |
                                             <span class="admin-today-leave">Todays Leave (@todaysLeaveCount)</span>
@@ -74,7 +74,7 @@
                                                                 @{
                                                                     var empImagePath = "/Assets/EmpImages/" + leave.LatestLeave.employee_id + ".jpeg" + "?" + System.DateTime.Now;
                                                                 }
-                                                                <img src="@empImagePath" alt="emp name" class="rounded-circle">
+                                                                <img src="@empImagePath" alt="" class="rounded-circle">
                                                                 <div class="leave-text mt-2">
                                                                     <span>@leave.LatestLeave.employee_name</span>
                                                                     @if (leave.LatestLeave.leavesource == "Hourly Permission")
@@ -118,49 +118,38 @@
                                                 </ul>
                                             }
                                         </div>
-                                        <div class="admin-todays-leave-details" style="display: none">
-                                            @* Filter today's date and the employees on leave *@
-                                            @{
-                                                var today1 = DateTime.Today;
-
-                                                // Filter leaves for "On Leave Today"
-                                                var onLeaveToday = Model.AllEMployeeLeaves
-                                                    .Where(x => x.LatestLeave.Fromdate.HasValue && x.LatestLeave.Todate.HasValue &&
-                                                                today1 >= x.LatestLeave.Fromdate.Value.Date &&
-                                                                today1 <= x.LatestLeave.Todate.Value.Date)
-                                                    .ToList();
-                                            }
+                                        <div class="admin-todays-leave-details" style="display: none">                                          
 
                                             <div class="admin-todays-leave-list-all">
-                                                @if (onLeaveToday.Any())
+                                                @if (Model.AllEMployeeLeavesToday?.Any() == true)
                                                 {
-                                                    foreach (var leave in onLeaveToday)
+                                                    foreach (var leave in Model.AllEMployeeLeavesToday)
                                                     {
-                                                        var empImagePath = "/Assets/EmpImages/" + leave.LatestLeave.employee_id + ".jpeg" + "?" + System.DateTime.Now;
+                                                        var empImagePath = "/Assets/EmpImages/" + leave.employee_id + ".jpeg" + "?" + System.DateTime.Now;
                                                         var leaveStatusIcon = "/Assets/Pending.png";
-                                                        if (leave.LatestLeave.LeaveStatus == "Approved")
+                                                        if (leave.LeaveStatus == "Approved")
                                                         {
                                                             leaveStatusIcon = "/Assets/Approve.png";
 
                                                         }
-                                                        else if (leave.LatestLeave.LeaveStatus == "Rejected")
+                                                        else if (leave.LeaveStatus == "Rejected")
                                                         {
                                                             leaveStatusIcon = "/Assets/Reject.png";
                                                         }
 
                                                         <div class="admin-todays-leave-list">
                                                             <div class="col-lg-1 col-md-1 col-sm-2 admin-todays-leave-left">
-                                                                <img class="userIcon" src="@empImagePath" alt="@leave.LatestLeave.employee_name">
+                                                                <img class="userIcon" src="@empImagePath" alt="">
                                                             </div>
                                                             <span class="col-lg-7 col-md-7 col-sm-7 admin-todays-leave-mid">
-                                                                <div class="admin-itodays-leave-userinfo">@leave.LatestLeave.employee_name</div>
+                                                                <div class="admin-itodays-leave-userinfo">@leave.employee_name</div>
                                                                 <div class="admin-todays-leave-date">
-                                                                    @leave.LatestLeave.leavesource | @leave.LatestLeave.Fromdate.Value.ToString("dd-MM-yyyy") to @leave.LatestLeave.Todate.Value.ToString("dd-MM-yyyy")
+                                                                    @leave.leavesource | @leave.leavedate.Value.ToString("dd-MM-yyyy") 
                                                                 </div>
                                                             </span>
                                                             <span class="col-lg-2 col-md-2 col-sm-2 admin-todays-leave-right">
                                                                 <div class="admin-todays-leave-status">
-                                                                    <img src="@leaveStatusIcon" alt="@leave.LatestLeave.LeaveStatus">
+                                                                    <img src="@leaveStatusIcon" alt="@leave.LeaveStatus">
                                                                 </div>
                                                             </span>
                                                         </div>
@@ -219,9 +208,7 @@
                                                         <p class="mutedText ml-3 admin-dash-hr-ticket-user"><i class="fa-solid fa-user mr-1"></i>Closed By: @hrTicket.EmployeeName</p>
                                                     }
                                                 </div>
-
                                             }
-
                                         }
                                     </div>
                                 </div>

@@ -59,6 +59,17 @@ namespace HRMS.Controllers
             var leavesAppliedToday = new LeaveCalculator().EmpLeaveInfoBasedonBasedOnTodayDate(DateTime.Today.ToString("yyyy-MM-dd"), DateTime.Today.ToString("yyyy-MM-dd"), "", "", "", "");
             model.AllEMployeeLeaves = leavesAppliedToday;
 
+            var today = DateTime.Today;
+
+            // Fetch employees on leave today
+            var onLeaveToday = _dbContext.con_leaveupdate
+                .Where(l => l.leavedate.HasValue &&
+                l.leavedate.Value == today)
+                .ToList();
+
+            // Populate the model
+            model.AllEMployeeLeavesToday = onLeaveToday;
+
             model.Employees = _dbContext.emp_info.ToList();
 
             model.AllHRTickets = _dbContext.IT_Ticket
@@ -377,10 +388,15 @@ namespace HRMS.Controllers
             return Json(new { success = true, message = "Announcement created successfully!" });
         }
 
-        
-        public ActionResult AdminSefservice()
-        {
-            return View("/Views/AdminDashboard/AdminSelfService.cshtml");
+
+        public ActionResult AdminSefservice(string employeeId)
+        {    
+          
+            var employeeData = _dbContext.emp_info
+                .FirstOrDefault(e => e.EmployeeID == employeeId);        
+                        
+            return View("/Views/AdminDashboard/AdminSelfService.cshtml", employeeData);
         }
+
     }
 }

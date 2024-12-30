@@ -37,7 +37,6 @@ namespace HRMS
         public virtual DbSet<Compoff> Compoffs { get; set; }
         public virtual DbSet<con_leaveupdate> con_leaveupdate { get; set; }
         public virtual DbSet<Location> Locations { get; set; }
-        public virtual DbSet<IT_Ticket> IT_Ticket { get; set; }
         public virtual DbSet<ReminderLog> ReminderLogs { get; set; }
         public virtual DbSet<VendorList> VendorLists { get; set; }
         public virtual DbSet<VendorType> VendorTypes { get; set; }
@@ -56,5 +55,6 @@ namespace HRMS
         public virtual DbSet<EmployeeBasedClient> EmployeeBasedClients { get; set; }
         public virtual DbSet<HandBook> HandBooks { get; set; }
         public virtual DbSet<HRAnnouncement> HRAnnouncements { get; set; }
+        public virtual DbSet<IT_Ticket> IT_Ticket { get; set; }
     }
 }

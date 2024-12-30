@@ -188,17 +188,9 @@
 
                 <div class="dh-left">
                     <div class="dh-date" id="dh-dashcurrentDate">@DateTime.Now.ToString("dddd, MMM dd yyyy")</div>
-                    <button class="@buttonDeafultbgcolor btn-checkin" data-checkinid="@loginID" @ButtonDisabled>
-                        <svg width="148px" height="35px" viewBox="0 0 148 35" >
-                            <polyline points="146,1 146,34 1,34 1,1 146,1" class="bg-line"></polyline>
-                            <polyline points="146,1 146,34 1,34 1,1 146,1" class="hl-line"></polyline>
-                        </svg>
-                    <span>@buttonText</span>
-                    </button>
+                    <div class="@buttonDeafultbgcolor btn-checkin" data-checkinid="@loginID" @ButtonDisabled>@buttonText</div>
                     <div class="dh-time" id="dh-checkinhoursminutes" data-signedindatetime="@formattedCheckInTime">@totalCheckInhours</div>
                 </div>
-
-
                 <div class="dh-right">
                     <div class="dh-checkin">
                         <label>Check In Time</label>
