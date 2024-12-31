@@ -23,7 +23,14 @@
                                 <h4>Job Application</h4>
                             </div>
                             <div class="adminpost_jobreferal ml-auto">
-                                <btn type="button" class="btn btn-primary btn_admin_postjobreferal">Post Job</btn>
+                                @*<btn type="button" class="btn btn-primary btn_admin_postjobreferal">Post Job</btn>*@
+                                <div class="admin-addingemployee form-group">
+                                    <select name="addjob" class="addjob form-control form-select" id="addjob">
+                                        <option value="" disabled="" selected="" hidden="">Post Job</option>
+                                        <option value="Addmanually">+ Add Manually</option>
+                                        <option value="importuser">+ Import Jobs</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -41,7 +48,7 @@
                             {
                                 <div class="admin-jobreferal-data-block open-jobs">
                                     <div class="admin-jobreferal-data-block-header">
-                                        <a class="admin-jobreferal-data-title" style="cursor:pointer;" data-jobId="@job.JobID">@job.JobTitle - @job.JobID</a>
+                                        <span class="admin-jobreferal-data-title" style="cursor:pointer;" data-jobId="@job.JobID"><span class="admin-jobreferal-jobtitle">@job.JobTitle - @job.JobID</span><span class="admin-jobreferal-priority priority-medium">Medium</span></span>
                                         <span class="admin-jobreferal-data-options" onclick="togglejobreferalActionOptions(this, event)">
                                             <i class="fa fa-ellipsis-v" aria-hidden="true"></i>
                                         </span>
