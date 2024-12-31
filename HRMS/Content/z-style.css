@@ -1492,6 +1492,7 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
 #adminaddendancetable .adminatt_tbody tr td:nth-child(2) {
     /* display: inline !important;*/
     width: 22%;
+    cursor: pointer;
 }
 
 #adminaddendancetable .adminatt_tbody tr td:nth-child(3) {
@@ -1529,7 +1530,7 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
 
 #adminaddendancetable .employee-details {
     width: 72% !important;
-    display: inline-block;
+    display: inline-block;    
 }
 
 #adminaddendancetable .initials-circle {
@@ -6799,6 +6800,35 @@ input[type=checkbox], input[type=radio] {
 
 /* admin dashboard todays leave end */
 
+/* admin jobreferral start */
+
+.admin-jobreferral-details .admin-jobreferal-data-block-header .admin-jobreferal-priority {
+    font-size: 12px;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-left: 10px;
+    font-weight: normal;
+    width: 60px;
+    display: inline-block;
+}
+
+.admin-jobreferral-details .admin-jobreferal-data-block-header .admin-jobreferal-priority.priority-high {
+    color: red;
+    border: 1px solid red;
+}
+
+.admin-jobreferral-details .admin-jobreferal-data-block-header .admin-jobreferal-priority.priority-medium {
+    color: green;
+    border: 1px solid green;
+}
+
+.admin-jobreferral-details .admin-jobreferal-data-block-header .admin-jobreferal-priority.priority-low {
+}
+
+/* admin jobreferral end */
+
 /* admin job import start */
 
 .res-admin-holidaysupload {
@@ -7218,6 +7248,7 @@ width: 100%;*/
 }
 
 /*----Admin job referal style sheet ends here----*/
+
 /*-----Admin Job referal Details style sheet starts here-----*/
 .admin-jobreferral-detail-horizon {
     height: auto;
