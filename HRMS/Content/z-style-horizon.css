@@ -668,6 +668,7 @@
     width: 100%;
     padding: 7px 15px;
     height: 260px;
+    overflow-y: scroll;
 }
 
 .emp-dashboard-horizon .dashboard-body-block .emp-dash-upcoming-holidays .emp-dash-upcoming-holidays-block {

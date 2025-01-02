@@ -268,6 +268,14 @@
         margin-left: -5px;
     }
 
+    .admin-dashboard-view .admin-dashboard-header {
+        width: 100%;
+    }
+
+    #uploadHandbookModal .handnook-uploaded-file-details {
+        margin-left: 5px !important;
+    }
+
     /* admin dashboard end */
 
     /* self services start*/
@@ -1732,6 +1740,10 @@
         padding: 20px 0;
     }
 
+    .AdminItTicketing-View .res-admin-it-ticketlisting-header-right {
+        margin-top: 10px;
+    }
+
     /* admin it ticket end */
 
     /* admin it ticket form start */
@@ -1818,6 +1830,10 @@
 
     .mobile-view #adminhrticketlistingTable_wrapper {
         padding: 20px 0;
+    }
+
+    .AdminHrTicketing-View .res-admin-hr-ticketlisting-header-right {
+        margin-top: 10px;
     }
 
     /* admin hr ticket end */
@@ -2749,6 +2765,74 @@
 
     /* admin dashboard end */
 
+    /* admin leave history start */
+
+    .res-admin-leave .main-content.container-fluid {
+        width: 97% !important;
+    }
+
+    .res-admin-leavehistory-main-header {
+        justify-content: center !important;
+    }
+
+    .res-admin-leavehistory-searchbar {
+        max-width: 38% !important;
+        margin-right: 0;
+    }
+
+    .res-admin-leave-history .res-admin-leavehistory-filter {
+        max-width: 26%;
+    }
+
+    .res-admin-leave-history .res-admin-total-leaves-import {
+        margin-right: 0px !important;
+    }
+
+    .res-admin-leave-history .res-admin-leave-balance-calender {
+        max-width: 2%;
+    }
+
+    /* admin leave history end */
+
+    /* admin it ticket start */
+
+    div.main-content.AdminItTicketing-View {
+        padding-top: 40px;
+    }
+
+    .res-admin-it-ticket-listing .search-container {
+        margin-left: 0 !important;
+    }
+
+    .res-admin-it-ticket-listing .res-admin-it-ticketlisting-header-right .res-admin-it-ticketlisting-block-header {
+        justify-content: left !important;
+    }
+
+    .AdminItTicketing-View .res-admin-it-ticketlisting-header-right {
+        margin-top: 10px;
+    }
+
+    /* admin it ticket end */
+
+    /* admin hr ticket start */
+
+    div.main-content.AdminHrTicketing-View {
+        padding-top: 40px;
+    }
+
+    .res-admin-hr-ticket-listing .search-container {
+        margin-left: 0 !important;
+    }
+
+    .res-admin-hr-ticket-listing .res-admin-hr-ticketlisting-header-right .res-admin-hr-ticketlisting-block-header {
+        justify-content: left !important;
+    }
+
+    .AdminHrTicketing-View .res-admin-hr-ticketlisting-header-right {
+        margin-top: 10px;
+    }
+
+    /* admin hr ticket end */
     
     /*vendor add start */
 
