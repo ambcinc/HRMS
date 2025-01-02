@@ -1,4 +1,8 @@
-﻿@model HRMS.emp_info
+﻿@model HRMS.Models.Admin.AdminEmployeeModel
+
+
+@using HRMS.Helpers
+
 @{
     ViewBag.Title = "AdminSelfService";
 }
@@ -260,7 +264,7 @@
             <div class="admin-selfservice-container">
                 <div class="row admin-selfservice-header">
                     <div class="col-lg-3 admin-selfservice-title">
-                        <h4>@Model.EmployeeName</h4>
+                        <h4>@Model.employeeData.EmployeeName</h4>
                     </div>
                 </div>
             </div>
@@ -273,7 +277,7 @@
                                 <img src="~/Assets/EmpImages/1020.jpeg" alt="Employee Image" class="admin-profileimage">
 
                                 @*<img src="" alt="Employee Image" class="admin-profileimage" style="display: none">
-                                <div class="default-image">asdsad sdsd</div>*@
+                                    <div class="default-image">asdsad sdsd</div>*@
 
                                 <div class="img-edit-icon"><span><i class="fas fa-camera"></i></span></div>
                                 <input type="file" id="imageInput" style="display: none;">
@@ -286,13 +290,13 @@
                                 </div>*@
                             <div class="admin-ss-details-block1-right">
                                 <div class="admin-ss-details-user-info-1">
-                                    <div class="admin-ss-details-username">dsfsffd</div>
-                                    <div class="admin-ss-details-designation color-gray">dcvxvx</div>
-                                    <div class="admin-ss-details-category color-gray">sfsdf</div>
+                                    <div class="admin-ss-details-username">@Model.employeeData.EmployeeName</div>
+                                    <div class="admin-ss-details-designation color-gray">@Model.employeeData.Designation</div>
+                                    <div class="admin-ss-details-category color-gray">@Model.employeeData.Department</div>
                                 </div>
                                 <div class="admin-ss-details-user-info-2">
-                                    <div class="admin-ss-details-empid">Employee ID: 323</div>
-                                    <div class="admin-ss-details-dob color-gray">Date of Joining: 12-12-2024</div>
+                                    <div class="admin-ss-details-empid">Employee ID: @Model.employeeData.EmployeeID</div>
+                                    <div class="admin-ss-details-dob color-gray">Date of Joining: @Model.employeeData.DOJ.ToString("dd-MM-yyyy")</div>
                                 </div>
                             </div>
                         </div>
@@ -320,23 +324,23 @@
                         <div class="admin-ss-details-block3">
                             <div class="admin-ss-details-right-left admin-ss-details-phone">
                                 <span class="col-lg-5 col-md-5 admin-ss-details-left-block">Phone:</span>
-                                <span class="col-lg-7 admin-ss-details-right-block" style="color: #267EC4;">yrtr</span>
+                                <span class="col-lg-7 admin-ss-details-right-block" style="color: #267EC4;">@Model.employeeData.MobileNumber</span>
                             </div>
                             <div class="admin-ss-details-right-left admin-ss-details-email">
                                 <span class="col-lg-5 col-md-5 admin-ss-details-left-block">Email:</span>
-                                <span class="col-lg-7 admin-ss-details-right-block" style="color: #267EC4;">fgfdg</span>
+                                <span class="col-lg-7 admin-ss-details-right-block" style="color: #267EC4;">@Model.employeeData.OfficalEmailid</span>
                             </div>
                             <div class="admin-ss-details-right-left admin-ss-details-shift">
                                 <span class="col-lg-5 col-md-5 admin-ss-details-left-block">Shift Timing:</span>
-                                <span class="col-lg-7 admin-ss-details-right-block color-gray">fdgfdg</span>
+                                <span class="col-lg-7 admin-ss-details-right-block color-gray">@Model.employeeData.ShiftTimings</span>
                             </div>
                             <div class="admin-ss-details-right-left admin-ss-details-location">
                                 <span class="col-lg-5 col-md-5 admin-ss-details-left-block">Location:</span>
-                                <span class="col-lg-7 admin-ss-details-right-block color-gray">gfdgfd</span>
+                                <span class="col-lg-7 admin-ss-details-right-block color-gray">@Model.employeeData.Location</span>
                             </div>
                             <div class="admin-ss-details-right-left admin-ss-details-emptype">
                                 <span class="col-lg-5 col-md-5 admin-ss-details-left-block">Employee Type:</span>
-                                <span class="col-lg-7 admin-ss-details-right-block color-gray">rter</span>
+                                <span class="col-lg-7 admin-ss-details-right-block color-gray">@Model.employeeData.EmployeeType</span>
                             </div>
                         </div>
                         <div class="admin-ss-details-block4">
@@ -383,39 +387,39 @@
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="reportingManager" class="col-md-5 col-sm-5" style="margin-left: 10px; margin-top: 10px;">Reporting Manager</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; margin-top: 10px; word-wrap: break-word;">sdfds</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; margin-top: 10px; word-wrap: break-word;">@Model.employeeData.ReportingManager</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="doj" class="col-md-5 col-sm-5" style="margin-left: 10px;">Date of Joining</label>
                                         <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">
-                                            <span>12-12-2023</span>
+                                            <span>@Model.employeeData.DOJ.ToString("dd-MM-yyyy")</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="employeeStatus" class="col-md-5 col-sm-5" style="margin-left: 10px;">Employee Status</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">oio</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.EmployeeStatus</div>
                                     </div>
                                 </div>
-                                <div class="form-group" style="line-height: normal;">
-                                    <div class="form-group row">
-                                        <label for="client" class="col-md-5 col-sm-5" style="margin-left: 10px;">Client</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">lpl</div>
-                                    </div>
-                                </div>
+                                @*<div class="form-group" style="line-height: normal;">
+                                        <div class="form-group row">
+                                            <label for="client" class="col-md-5 col-sm-5" style="margin-left: 10px;">Client</label>
+                                            <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">Model.</div>
+                                        </div>
+                                    </div>*@
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="leaveRm" class="col-md-5 col-sm-5" style="margin-left: 10px;">Leave RM</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">uy</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.LeavereportingManager</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="presentAddress" class="col-md-5 col-sm-5" style="margin-left: 10px;">Present Address</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;line-height: 1.5">uy</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;line-height: 1.5">@Model.employeeData.PresentAddress</div>
                                     </div>
                                 </div>
                             </div>
@@ -429,51 +433,51 @@
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="fatherName" class="col-md-5 col-sm-5" style="margin-left: 10px; margin-top: 10px;">Father Name</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; margin-top: 10px; word-wrap: break-word;">fr</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; margin-top: 10px; word-wrap: break-word;">@Model.employeeData.FatherName</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="dob" class="col-md-5 col-sm-5" style="margin-left: 10px;">Date of Birth</label>
                                         <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">
-                                            <span>3-9-2024</span>
+                                            <span>@Model.employeeData.DOB.ToString("dd-MM-yyyy")</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="age" class="col-md-5 col-sm-5" style="margin-left: 10px;">Age</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">zcv</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.Age</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="bloodGroup" class="col-md-5 col-sm-5" style="margin-left: 10px;">Blood Group</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">tu</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.BloodGroup</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="gender" class="col-md-5 col-sm-5" style="margin-left: 10px;">Gender</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">yu</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.Gender</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="maritalStatus" class="col-md-5 col-sm-5" style="margin-left: 10px;">Marital Status</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">rt</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.MaritalStatus</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="mobileNumber" class="col-md-5 col-sm-5" style="margin-left: 10px;">Mobile Number</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">se</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.MobileNumber</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="altMobileNumber" class="col-md-5 col-sm-5" style="margin-left: 10px;">Alt. Mobile Number</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">zz</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.FamilyMobileNumber</div>
                                     </div>
                                 </div>
                             </div>
@@ -489,19 +493,19 @@
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="departmentname" class="col-md-5 col-sm-5" style="margin-left: 10px; margin-top: 10px;">Name</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; margin-top: 10px; word-wrap: break-word;">aws</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; margin-top: 10px; word-wrap: break-word;">@Model.employeeData.RelationName</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="relationship" class="col-md-5 col-sm-5" style="margin-left: 10px;">Relationship</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">zs</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.Relationship</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="contactdetails" class="col-md-5 col-sm-5" style="margin-left: 10px;">Contact Details</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">we</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.FamilyMobileNumber</div>
                                     </div>
                                 </div>
                             </div>
@@ -514,19 +518,19 @@
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="uanNumber" class="col-md-5 col-sm-5" style="margin-left: 10px; margin-top: 10px;">UAN Number</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; margin-top: 10px; word-wrap: break-word;">opop</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; margin-top: 10px; word-wrap: break-word;">@Model.employeeData.UANNumber</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="pfNumber" class="col-md-5 col-sm-5" style="margin-left: 10px;">PF Number</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">uu</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.PFNumber</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="ecisNumber" class="col-md-5 col-sm-5" style="margin-left: 10px;">ECIS Number</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">aa</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.ESICNumber</div>
                                     </div>
                                 </div>
                             </div>
@@ -542,19 +546,19 @@
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="latestdegree" class="col-md-5 col-sm-5" style="margin-left: 10px; margin-top: 10px;">Latest Degree</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; margin-top: 10px; word-wrap: break-word;">asas</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; margin-top: 10px; word-wrap: break-word;">@Model.employeeData.LatestDegree</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="collegename" class="col-md-5 col-sm-5" style="margin-left: 10px;">College Name</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">asas</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.College_Name</div>
                                     </div>
                                 </div>
                                 <div class="form-group" style="line-height: normal;">
                                     <div class="form-group row">
                                         <label for="contactdetails" class="col-md-5 col-sm-5" style="margin-left: 10px;">Specialization</label>
-                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">ssd</div>
+                                        <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">@Model.employeeData.Specialization</div>
                                     </div>
                                 </div>
 
@@ -562,7 +566,7 @@
                                     <div class="form-group row">
                                         <label for="contactdetails" class="col-md-5 col-sm-5" style="margin-left: 10px;">Passout Year</label>
                                         <div class="col-md-6 col-sm-6" style="margin-left: 10px; word-wrap: break-word;">
-
+                                            @Model.employeeData.YearofCompletion
                                         </div>
                                     </div>
                                 </div>
@@ -580,17 +584,21 @@
                                     <div class="admin-project-details-edit"><span data-toggle="modal" data-target="#adminProjectRoleResModal"><img src="~/Assets/edit-icon.png"></span></div>
                                 </div>
                                 <div class="col-lg-12 emp-project-details-body">
-
+                                    @Html.Raw(Model.employeeData.Roles_Responsibilities)
                                 </div>
                             </div>
                             <div class="col-lg-4 admin-project-details-right">
                                 <div class="admin-project-details-clientinfo">
-                                    <div class="admin-project-clientinfo">
-                                        <div class="project-client"><span>Client : </span> www</div>
-                                        <div class="project-name"><span>Project : </span> ddd</div>
-                                        <div class="project-role"><span>Role : </span> eee</div>
-                                        <div class="project-rm"><span>RM : </span> dd</div>
-                                    </div>
+                                    @foreach (var client in Model.Empbasedclients)
+                                    {
+                                        <div class="admin-project-clientinfo">
+
+                                            <div class="project-client"><span>Client : </span> @client.Client</div>
+                                            <div class="project-name"><span>Project : </span>@client.ProjectName</div>
+                                            <div class="project-role"><span>Role : </span> @client.Role1</div>
+                                            <div class="project-rm"><span>RM : </span> @client.ReportingManager</div>
+                                        </div>
+                                    }
                                 </div>
                             </div>
 
@@ -601,117 +609,265 @@
                     <div class="tab-pane fade admin-ss-assetview" id="tab3" role="tabpanel" aria-labelledby="tab3-link">
 
                         <div class="container" style="margin-left: 0 auto">
-
-                            <div class="tree-structure">
-
-                                <div class="tree">
-                                    <ul>
-                                        <li>
-                                            <div class="family">
-                                                <div class="parent">
-                                                    <div class="person female" style="border: none;">
-                                                        <div class="name allocate-details tree-root">
-                                                        </div>
-                                                    </div>
-                                                    <ul>
-                                                            <li>
-                                                                <div class="family" style="width: 172px">
-                                                                    <div class="person child male">
-                                                                        <div class="name allocate-details tree-child">                                                                                  
-                                                                            <img src="~/Assets/asset-icon-5.png" alt="Default Asset Image" />
-                                                                                
-                                                                            <div class="allocate-info">
-                                                                                <div class="model"><span>Asset Name</span> Test Asset</div>
-                                                                                <div class="assetid"><span>Asset ID</span>WR34DE</div>
-                                                                                <div class="allocatedby"><span>Allocated By</span> Test</div>
-                                                                                <div class="allocateddate">
-                                                                                    <span>Allocated Date</span>12-12-2024
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </li>
-                                                            <li>
-                                                                <div class="family" style="width: 172px">
-                                                                    <div class="person child male">
-                                                                        <div class="name allocate-details tree-child">                                                                                  
-                                                                            <img src="~/Assets/asset-icon-5.png" alt="Default Asset Image" />
-                                                                                
-                                                                            <div class="allocate-info">
-                                                                                <div class="model"><span>Asset Name</span> Test Asset</div>
-                                                                                <div class="assetid"><span>Asset ID</span>WR34DE</div>
-                                                                                <div class="allocatedby"><span>Allocated By</span> Test</div>
-                                                                                <div class="allocateddate">
-                                                                                    <span>Allocated Date</span>12-12-2024
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </li>
-                                                            <li>
-                                                                <div class="family" style="width: 172px">
-                                                                    <div class="person child male">
-                                                                        <div class="name allocate-details tree-child">
-                                                                            <img src="~/Assets/asset-icon-5.png" alt="Default Asset Image" />
-
-                                                                            <div class="allocate-info">
-                                                                                <div class="model"><span>Asset Name</span> Test Asset</div>
-                                                                                <div class="assetid"><span>Asset ID</span>WR34DE</div>
-                                                                                <div class="allocatedby"><span>Allocated By</span> Test</div>
-                                                                                <div class="allocateddate">
-                                                                                    <span>Allocated Date</span>12-12-2024
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </li>
-                                                            <li>
-                                                                <div class="family" style="width: 172px">
-                                                                    <div class="person child male">
-                                                                        <div class="name allocate-details tree-child">
-                                                                            <img src="~/Assets/asset-icon-5.png" alt="Default Asset Image" />
-
-                                                                            <div class="allocate-info">
-                                                                                <div class="model"><span>Asset Name</span> Test Asset</div>
-                                                                                <div class="assetid"><span>Asset ID</span>WR34DE</div>
-                                                                                <div class="allocatedby"><span>Allocated By</span> Test</div>
-                                                                                <div class="allocateddate">
-                                                                                    <span>Allocated Date</span>12-12-2024
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </li>
-                                                            <li>
-                                                                <div class="family" style="width: 172px">
-                                                                    <div class="person child male">
-                                                                        <div class="name allocate-details tree-child">                                                                                  
-                                                                            <img src="~/Assets/asset-icon-5.png" alt="Default Asset Image" />
-                                                                                
-                                                                            <div class="allocate-info">
-                                                                                <div class="model"><span>Asset Name</span> Test Asset</div>
-                                                                                <div class="assetid"><span>Asset ID</span>WR34DE</div>
-                                                                                <div class="allocatedby"><span>Allocated By</span> Test</div>
-                                                                                <div class="allocateddate">
-                                                                                    <span>Allocated Date</span>12-12-2024
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </li>
-                                                        
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    </ul>
+                            @if (Model.empAsset == null)
+                            {
+                                <div class="emp-asset-no-data allocate-info">
+                                    <span>No assets assigned to this employee.</span>
                                 </div>
-                            </div>
+                            }
+                            else
+                            {
+                                <div class="tree-structure">
+
+                                    <div class="tree">
+                                        <ul>
+                                            <li>
+                                                <div class="family">
+                                                    <div class="parent">
+                                                        <div class="person female" style="border: none;">
+                                                            <div class="name allocate-details tree-root">
+                                                            </div>
+                                                        </div>
+                                                        <ul>
+                                                            @if (Model.empAsset != null)
+                                                            {
+                                                                if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType1) && Model.empAsset.AssetType1 != "null")
+                                                                {
+                                                                    <li>
+                                                                        <div class="family" style="width: 172px">
+                                                                            <div class="person child male">
+                                                                                <div class="name allocate-details tree-child">
+                                                                                    @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType1Image))
+                                                                                    {
+
+                                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                                        var assetIDParts = Model.empAsset.AssetID.Split('#');
+                                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
+
+                                                                                        // Construct the asset image URL
+                                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType1Image}";
+
+
+                                                                                        <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage">
+                                                                                    }
+                                                                                    else // Fallback image if asset image is not available
+                                                                                    {
+                                                                                        var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType1);
+                                                                                        <img src="@defaultImagePath" alt="Default Asset Image" />
+                                                                                    }
+
+                                                                                    <div class="allocate-info">
+                                                                                        <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType1</div>
+                                                                                        <div class="assetid"><span>Asset ID</span> @Model.empAsset.AssetID</div>
+                                                                                        <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
+                                                                                        <div class="allocateddate">
+                                                                                            <span>Allocated Date</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                                            {
+                                                                                                @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
+                                                                                            }
+                                                                                            else
+                                                                                            {
+                                                                                                <span>No Date</span>
+                                                                                            }
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                }
+                                                                if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType2) && Model.empAsset.AssetType2 != "null")
+                                                                {
+                                                                    <li>
+                                                                        <div class="family" style="width: 172px">
+                                                                            <div class="person child male">
+                                                                                <div class="name allocate-details tree-child">
+                                                                                    @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType2Image))
+                                                                                    {
+
+
+                                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                                        var assetIDParts = Model.empAsset.AssetID.Split('#');
+                                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
+
+                                                                                        // Construct the asset image URL
+                                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType2Image}";
+
+                                                                                        <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage"> }
+                                                                                    else
+                                                                                    {
+                                                                                        var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType2);
+                                                                                        <img src="@defaultImagePath" alt="Default Asset Image" />
+                                                                                    }
+
+                                                                                    <div class="allocate-info">
+                                                                                        <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType2</div>
+                                                                                        <div class="assetid"><span>Asset ID</span> @Model.empAsset.AssetID</div>
+                                                                                        <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
+                                                                                        <div class="allocateddate">
+                                                                                            <span>Allocated Date</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                                            {
+                                                                                                @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
+                                                                                            }
+                                                                                            else
+                                                                                            {
+                                                                                                <span>No Date</span>
+                                                                                            }
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                }
+                                                                if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType3) && Model.empAsset.AssetType3 != "null")
+                                                                {
+                                                                    <li>
+                                                                        <div class="family" style="width: 172px">
+                                                                            <div class="person child male">
+                                                                                <div class="name allocate-details tree-child">
+                                                                                    @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType3Image))
+                                                                                    {
+
+                                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                                        var assetIDParts = Model.empAsset.AssetID.Split('#');
+                                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
+
+                                                                                        // Construct the asset image URL
+                                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType3Image}";
+
+                                                                                        <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage" width="80"> }
+                                                                                    else
+                                                                                    {
+                                                                                        var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType3);
+                                                                                        <img src="@defaultImagePath" alt="Default Asset Image" />
+                                                                                    }
+                                                                                    <div class="allocate-info">
+                                                                                        <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType3</div>
+                                                                                        <div class="assetid"><span>Asset ID</span> @Model.empAsset.AssetID</div>
+                                                                                        <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
+                                                                                        <div class="allocateddate">
+                                                                                            <span>Allocated Date</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                                            {
+                                                                                                @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
+                                                                                            }
+                                                                                            else
+                                                                                            {
+                                                                                                <span>No Date</span>
+                                                                                            }
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                }
+                                                                if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType4) && Model.empAsset.AssetType4 != "null")
+                                                                {
+                                                                    <li>
+                                                                        <div class="family" style="width: 172px">
+                                                                            <div class="person child male">
+                                                                                <div class="name allocate-details tree-child">
+                                                                                    @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType4Image))
+                                                                                    {
+
+                                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                                        var assetIDParts = Model.empAsset.AssetID.Split('#');
+                                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
+
+                                                                                        // Construct the asset image URL
+                                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType4Image}";
+
+                                                                                        <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage"> }
+                                                                                    else
+                                                                                    {
+                                                                                        var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType4);
+                                                                                        <img src="@defaultImagePath" alt="Default Asset Image" />
+                                                                                    }
+                                                                                    <div class="allocate-info">
+                                                                                        <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType4</div>
+                                                                                        <div class="assetid"><span>Asset ID</span> @Model.empAsset.AssetID</div>
+                                                                                        <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
+                                                                                        <div class="allocateddate">
+                                                                                            <span>Allocated Date</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                                            {
+                                                                                                @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
+                                                                                            }
+                                                                                            else
+                                                                                            {
+                                                                                                <span>No Date</span>
+                                                                                            }
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                }
+                                                                if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType5) && Model.empAsset.AssetType5 != "null")
+                                                                {
+                                                                    <li>
+                                                                        <div class="family" style="width: 172px">
+                                                                            <div class="person child male">
+                                                                                <div class="name allocate-details tree-child">
+                                                                                    @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType5Image))
+                                                                                    {
+
+                                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                                        var assetIDParts = Model.empAsset.AssetID.Split('#');
+                                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
+
+                                                                                        // Construct the asset image URL
+                                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType5Image}";
+                                                                                        <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage">
+                                                                                    }
+
+                                                                                    else
+                                                                                    {
+                                                                                        var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType5);
+                                                                                        <img src="@defaultImagePath" alt="Default Asset Image" />
+                                                                                    }
+                                                                                    <div class="allocate-info">
+                                                                                        <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType5</div>
+                                                                                        <div class="assetid"><span>Asset ID</span> @Model.empAsset.AssetID</div>
+                                                                                        <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
+                                                                                        <div class="allocateddate">
+                                                                                            <span>Allocated Date</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                                            {
+                                                                                                @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
+                                                                                            }
+                                                                                            else
+                                                                                            {
+                                                                                                <span>No Date</span>
+                                                                                            }
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                }
+                                                            }
+                                                            else
+                                                            {
+                                                                <li>
+
+                                                                    <div class="name allocate-details tree-child">
+                                                                        <div class="allocate-info">
+                                                                            <span>No assets assigned to this employee.</span>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </li>
+                                                            }
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            }
 
                         </div>
 
@@ -722,7 +878,12 @@
                             <div class="mm-year-dropdown">
                                 <form id="yearFilterForm" method="get" action="/EmployeeDashboard/SelfService">
                                     <select class="form-control pointer" id="emp-mm-year" name="year">
-                                        <option value="1">2024</option>
+                                        @for (int i = DateTime.Now.Year; i >= 2020; i--)  // Adjust range as needed
+                                        {
+                                            <option value="@i" @(i == (Request["year"] != null ? int.Parse(Request["year"]) : DateTime.Now.Year) ? "selected" : "")>
+                                                @i
+                                            </option>
+                                        }
                                     </select>
                                 </form>
                             </div>
@@ -730,39 +891,8 @@
                         </div>
 
                         <div class="MaintenanceTableRows-div">
-                            @*@Html.Partial("_MaintenanceTableRows", Model)*@
-                            <div class="res-admin-maintenanceinfo-table table-responsive">
-                                <table id="adminmaintenanceinfotable" class="table display" style="width: 100%;">
-                                    <thead style="background-color: #3E78CF; border-radius: 10px;">
-                                        <tr>
-                                            <th style="text-align:center;">Acknowledge</th>
-                                            <th>Date</th>
-                                            <th>Agent Name</th>
-                                            <th>Change Request Date</th>
-                                            <th>Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="admin-ss-monthlymaintenanceview">
-                                        <tr class="odd">
-                                            <td class="admin-maintenancestatus-icon" style="text-align:center;">
-                                                <span class="admin-maintenanceapproved-btn">
-                                                        <img src="/assets/Pending.png" alt="Pending" style="width:25px" title="Pending">
-                                                </span>
-                                            </td>
-                                            <td>12-12-2024</td>
-                                            <td>werwer</td>
-                                            <td>
-                                                12-12-2024
-                                            </td>
-                                            <td>
-                                                <div class="admin-maintenance-status pending">
-                                                    Pending
-                                                </div>
-                                            </td>
-                                        </tr>                                            
-                                    </tbody>
-                                </table>
-                            </div>
+                         @Html.Partial("_AdminEmpMaintananceRows", Model)
+                            
 
                         </div>
 

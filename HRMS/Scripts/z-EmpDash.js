@@ -266,26 +266,35 @@ function generateCalendar(month, year) {
                         const cell = document.createElement("td");
                         cell.textContent = date;
 
-                        // Highlight Sunday (6) and Saturday (5) in red (because now Sunday is the 6th day)
+                        // Highlight Sunday (6) and Saturday (5) in gray
                         if (j === 5 || j === 6) {
                             cell.style.color = "#8C8C8C";
                         }
 
                         const festivalKey = `${month + 1}-${date}`;
-                        if (date === today.getDate() && year === today.getFullYear() && month === today.getMonth()) {
+                        const isHoliday = DashCalenderfestivals[festivalKey]; // Check if it's a holiday
+
+                        // Highlight "Today" only if it's not a holiday
+                        if (
+                            !isHoliday && // Ensure it's not a holiday
+                            date === today.getDate() &&
+                            year === today.getFullYear() &&
+                            month === today.getMonth()
+                        ) {
                             cell.classList.add("highlight-current");
                             const todayTooltip = document.createElement("div");
                             todayTooltip.classList.add("today-tooltip");
                             todayTooltip.textContent = "Today";
                             cell.appendChild(todayTooltip);
-                        } else if (DashCalenderfestivals[festivalKey]) {
-                            cell.dataset.festival = DashCalenderfestivals[festivalKey];
+                        } else if (isHoliday) {
+                            cell.dataset.festival = isHoliday;
                             cell.classList.add("highlight-festival");
                             const festivalTooltip = document.createElement("div");
                             festivalTooltip.classList.add("festival-tooltip");
-                            festivalTooltip.textContent = DashCalenderfestivals[festivalKey];
+                            festivalTooltip.textContent = isHoliday;
                             cell.appendChild(festivalTooltip);
                         }
+
                         row.appendChild(cell);
                         date++;
                     }

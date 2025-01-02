@@ -686,6 +686,7 @@ function populateModal(ticketdata, modalBody) {
                 <span class="col-lg-7 col-md-7 col-sm-5 admin-it-ticketing-commentbox-mid">
                     <div class="admin-it-ticketing-commentbox-userinfo">${ticket.Resolved_by} ${ticket.ResolvedByName}</div>
                     <div class="admin-it-ticketing-commentbox-status">Resolved</div>
+                    <div class="admin-it-ticketing-commentbox-comments">${ticket.Comment}</div>
                 </span>
                 <span class="col-lg-2 col-md-2 col-sm-2 admin-it-ticketing-commentbox-right">
                     <div class="admin-it-ticketing-commentbox-date">${formattedResolvedDate}</div>
@@ -725,6 +726,7 @@ function populateModal(ticketdata, modalBody) {
             <span class="col-lg-7 col-md-7 col-sm-5 admin-it-ticketing-commentbox-mid">
                 <div class="admin-it-ticketing-commentbox-userinfo">${ticket.Closedby} ${ticket.ClosedByName}</div>
                 <div class="admin-it-ticketing-commentbox-status">Closed</div>
+<div class="admin-it-ticketing-commentbox-comments">${ticket.Comment}</div>
                 <div class="admin-it-ticketing-commentbox-desc">${ticket.AcknowledgeComments !== null ? ticket.AcknowledgeComments : 'NA'}</div>
                 ${ticket.isacknowledge != null ? '<div><input type="checkbox" checked disabled> Acknowledged</div>' : '<div><input type="checkbox" disabled> Acknowledged</div>'}
             </span>

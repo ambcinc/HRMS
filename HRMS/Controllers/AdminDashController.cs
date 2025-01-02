@@ -390,12 +390,30 @@ namespace HRMS.Controllers
 
 
         public ActionResult AdminSefservice(string employeeId)
-        {    
-          
-            var employeeData = _dbContext.emp_info
-                .FirstOrDefault(e => e.EmployeeID == employeeId);        
-                        
-            return View("/Views/AdminDashboard/AdminSelfService.cshtml", employeeData);
+        {            
+            var model = new AdminEmployeeModel();
+
+            // Retrieve employee data
+            model.employeeData = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == employeeId);
+
+            // Retrieve asset data
+            model.empAsset = _dbContext.Assets.FirstOrDefault(x => x.AllocatedEmployeeID == employeeId);
+
+            // Get the current year
+            int currentYear = DateTime.Now.Year;
+
+            // Retrieve maintenance data for the current year
+            model.empMaintanance = _dbContext.IT_Maintenance
+                                             .Where(x => x.EmployeeID == employeeId && x.MaintenanceDate.HasValue && x.MaintenanceDate.Value.Year == currentYear)
+                                             .ToList();
+
+            // Retrieve active employee-based clients
+            model.Empbasedclients = _dbContext.EmployeeBasedClients
+                                              .Where(x => x.EmployeeID == employeeId && x.EmployeeStatus == "Active")
+                                              .ToList();
+
+            // Pass the model to the view
+            return View("/Views/AdminDashboard/AdminSelfService.cshtml", model);
         }
 
     }

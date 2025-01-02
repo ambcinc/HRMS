@@ -24,4 +24,13 @@ namespace HRMS.Models.Admin
 
         public List<IT_Ticket> AllHRTickets = new List<IT_Ticket>();
     }  
+
+    public class AdminEmployeeModel
+    {
+
+        public emp_info employeeData { get; set; } = new emp_info();
+        public Asset empAsset { get; set; } = new Asset(); 
+        public List<IT_Maintenance> empMaintanance { get; set; } = new List<IT_Maintenance>();               
+        public List<EmployeeBasedClient> Empbasedclients { get; set; } = new List<EmployeeBasedClient>();
+    }
 }
