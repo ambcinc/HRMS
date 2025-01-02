@@ -171,7 +171,7 @@
         console.log(data);
         return ["",
             data.EmployeeID,
-            { name: data.EmployeeName, email: data.OfficalEmailid, image: data.imagepath },
+            { name: data.EmployeeName, email: data.OfficalEmailid, image: data.imagepath, empid: data.EmployeeID },
             data.Designation,
             data.Department,
             data.EmployeeType,
@@ -224,7 +224,7 @@
                         var shortName = firstNameInitial + lastNameInitial;
                         imageHtml = '<div class="list-image" style="width: 45px; height: 45px; border-radius: 50%; margin-right: 10px; background-color: #C4C4C4; color: white; display: flex; justify-content: center; align-items: center;">' + shortName + '</div>';
                     }
-                    return '<div class="employeedetails" data-employee-id="' + full.EmployeeID + '" style="display: flex; align-items: center; cursor: pointer;">' +
+                    return '<div class="employeedetails" data-employee-id="' + data.empid + '" style="display: flex; align-items: center; cursor: pointer;">' +
                         imageHtml +
                         '<span style="margin-top: 0px; margin-right: 10px;">' + data.name + '<br><span style="color: #3E78CF;">' + data.email + '</span></span>' +
                         '</div>';

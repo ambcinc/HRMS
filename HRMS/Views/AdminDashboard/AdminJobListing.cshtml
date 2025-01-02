@@ -4,6 +4,19 @@
 }
 
 @Html.Partial("_NavBar")
+
+@functions { public string GetPriorityClass(string priority)
+            {
+                switch (priority)
+                {
+                    case "High":
+                        return "priority-high";
+                    case "Medium":
+                        return "priority-medium";
+                    default:
+                        return "priority-default";
+                }
+            } }
 <div class="container-fluid res-admin-jobreferral">
     <style>
         .admin-jobreferal-data-title {
@@ -48,7 +61,11 @@
                             {
                                 <div class="admin-jobreferal-data-block open-jobs">
                                     <div class="admin-jobreferal-data-block-header">
-                                        <span class="admin-jobreferal-data-title" style="cursor:pointer;" data-jobId="@job.JobID"><span class="admin-jobreferal-jobtitle">@job.JobTitle - @job.JobID</span><span class="admin-jobreferal-priority priority-medium">Medium</span></span>
+                                        <span class="admin-jobreferal-data-title" style="cursor:pointer;" data-jobId="@job.JobID">
+                                            <span class="admin-jobreferal-jobtitle">@job.JobTitle - @job.JobID</span>
+                                            <span class="admin-jobreferal-priority @GetPriorityClass(job.Priority)">@job.Priority</span>
+                                        </span>
+
                                         <span class="admin-jobreferal-data-options" onclick="togglejobreferalActionOptions(this, event)">
                                             <i class="fa fa-ellipsis-v" aria-hidden="true"></i>
                                         </span>

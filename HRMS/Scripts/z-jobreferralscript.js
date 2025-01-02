@@ -17,6 +17,15 @@ $(document).on('click', '.btn_admin_postjobreferal', function () {
     window.location.href = "/AdminDashboard/AdminPostJobs";
 });
 
+
+$(document).on('change', '#addjob', function () {
+    var selectedValue = $(this).val();
+    if (selectedValue === "Addmanually") {
+        window.location.href = "/AdminDashboard/AdminPostJobs";
+    } else if (selectedValue === "importuser") {
+        window.location.href = "/AdminDash/JobImport";
+    }
+});
 $(document).on('click', '[data-toggle="modal"]', function () {
     var jobID = $(this).data('jobid');
     var empID = $('.loggedinempid').text();

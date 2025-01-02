@@ -1,0 +1,56 @@
+﻿@model HRMS.Models.Admin.AdminEmployeeModel
+
+<div class="res-admin-maintenanceinfo-table table-responsive">
+    <table id="adminmaintenanceinfotable" class="table display" style="width: 100%;">
+        <thead style="background-color: #3E78CF; border-radius: 10px;">
+            <tr>
+                <th style="text-align:center;">Acknowledge</th>
+                <th>Date</th>
+                <th>Agent Name</th>
+                <th>Change Request Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody class="admin-ss-monthlymaintenanceview">
+            @if (Model.empMaintanance != null && Model.empMaintanance.Any())
+            {
+                foreach (var maintenance in Model.empMaintanance)
+                {
+            <tr class="@(maintenance.Status == "Pending" ? "odd" : "even")">
+                <td class="admin-maintenancestatus-icon" style="text-align:center;">
+                    <span class="admin-maintenanceapproved-btn">
+                        <img src="/assets/Pending.png" alt="Pending" style="width:25px" title="Pending">
+                    </span>
+                </td>
+                <td class="admin-maintenancestatus-icon" style="text-align:center;">
+                    <span class="admin-maintenanceapproved-btn">
+                        @if (string.IsNullOrEmpty(maintenance.Acknowledge) || maintenance.Acknowledge == "No" || maintenance.Acknowledge == "null")
+                        {
+                        <span class="admin-maintenanceapproved-btn"><img src="/assets/Pending.png" alt="Pending" style="width:25px"></span> }
+                        else if (maintenance.Acknowledge == "Yes")
+                        {
+                    <span class="admin-maintenanceapproved-btn"><img src="/assets/Approve.png" alt="Approved" style="width:25px"></span>}
+                    </span>
+                </td>
+                <td>12-12-2024</td>
+                <td>werwer</td>
+                <td>
+                    12-12-2024
+                </td>
+                <td>
+                    <div class="admin-maintenance-status pending">
+                        Pending
+                    </div>
+                </td>
+            </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" style="text-align:center;">No maintenance records found for the current year</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

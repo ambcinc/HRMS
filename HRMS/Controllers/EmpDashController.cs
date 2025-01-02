@@ -95,9 +95,9 @@ namespace HRMS.Controllers
 
             model.Employees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active").ToList();
 
-            model.MyTickets = _dbContext.IT_Ticket
-              .Where(x => x.EmployeeID == model.EmpInfo.EmployeeID && DbFunctions.TruncateTime(x.Created_date) == DateTime.Today)
-              .ToList();
+            ////model.MyTickets = _dbContext.IT_Ticket
+            //  .Where(x => x.EmployeeID == model.EmpInfo.EmployeeID && DbFunctions.TruncateTime(x.Created_date) == DateTime.Today)
+            //  .ToList();
 
 
             model.NewJoiners = _dbContext.emp_info.Where(x => x.DOJ == DateTime.Today && x.EmployeeID != model.EmpInfo.EmployeeID).ToList();
@@ -315,7 +315,7 @@ namespace HRMS.Controllers
                 });
             }
         }
-       
+
 
 
         public ActionResult Holidays()
@@ -325,11 +325,14 @@ namespace HRMS.Controllers
             var cuserContext = SiteContext.GetCurrentUserContext();
             var employeeLocation = cuserContext.EmpInfo.Location;
             var holidayList = _dbContext.tblambcholidays.ToList();
-
+                       
+            var currentYear = DateTime.Now.Year;
+                       
             var filteredHolidays = holidayList
-        .Where(x => x.region.Split(',').Select(r => r.Trim().ToLower()).Contains(employeeLocation.ToLower())) // Filter in-memory
-        .OrderBy(x => x.holiday_date) // Sort holidays by date
-        .ToList();
+                .Where(x => x.holiday_date.HasValue && x.holiday_date.Value.Year == currentYear) 
+                .Where(x => x.region.Split(',').Select(r => r.Trim().ToLower()).Contains(employeeLocation.ToLower())) 
+                .OrderBy(x => x.holiday_date) // Sort holidays by date
+                .ToList();
 
             model.Holidays = filteredHolidays;
             model.Employees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active").ToList();

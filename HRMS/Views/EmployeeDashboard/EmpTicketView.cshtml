@@ -181,6 +181,7 @@
                             <span class="col-lg-7 col-md-7 col-sm-5 admin-it-ticketing-commentbox-mid">
                                 <div class="admin-it-ticketing-commentbox-userinfo">@Model.ticketinfo.Resolved_by @Model.ticketinfo.ResolvedByName</div>
                                 <div class="admin-it-ticketing-commentbox-status">Resolved</div>
+                                <div class="admin-it-ticketing-commentbox-comments mt-3">@Model.ticketinfo.Comment</div>
                                 @*<div class="admin-it-ticketing-commentbox-desc" title="This is to acknowledge, that my tickets has been solved. Thanks for quick time support.">@Model.ticketinfo</div>*@
                             </span>
                             <span class="col-lg-2 col-md-2 col-sm-3 admin-it-ticketing-commentbox-right">
@@ -245,9 +246,11 @@
                         <div style="display: flex; align-items: center;">
                             @if (Model.ticketinfo.isacknowledge == "true")
                             {
-                        <img src="~/Assets/resolved.png" alt="Resolved" style="margin-right: 10px;">}
+                                <img src="~/Assets/resolved.png" alt="Resolved" style="margin-right: 10px;">}
                             <div class="admin-it-ticketing-commentbox-status mt-3">Closed</div>
+
                         </div>
+                        <div class="admin-it-ticketing-commentbox-comments mt-3">@Model.ticketinfo.Comment</div>
                         <div class="admin-it-ticketing-commentbox-desc" title="@Model.ticketinfo.AcknowledgeComments">@Model.ticketinfo.AcknowledgeComments</div>
                     </span>
 
