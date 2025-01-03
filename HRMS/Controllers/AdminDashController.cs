@@ -391,29 +391,54 @@ namespace HRMS.Controllers
 
         public ActionResult AdminSefservice(string employeeId)
         {            
-            var model = new AdminEmployeeModel();
-
-            // Retrieve employee data
-            model.employeeData = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == employeeId);
-
-            // Retrieve asset data
+            var model = new AdminEmployeeModel();            
+            model.employeeData = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == employeeId);           
             model.empAsset = _dbContext.Assets.FirstOrDefault(x => x.AllocatedEmployeeID == employeeId);
-
-            // Get the current year
+            
             int currentYear = DateTime.Now.Year;
-
-            // Retrieve maintenance data for the current year
+            
             model.empMaintanance = _dbContext.IT_Maintenance
                                              .Where(x => x.EmployeeID == employeeId && x.MaintenanceDate.HasValue && x.MaintenanceDate.Value.Year == currentYear)
                                              .ToList();
-
-            // Retrieve active employee-based clients
+           
             model.Empbasedclients = _dbContext.EmployeeBasedClients
                                               .Where(x => x.EmployeeID == employeeId && x.EmployeeStatus == "Active")
                                               .ToList();
 
             // Pass the model to the view
             return View("/Views/AdminDashboard/AdminSelfService.cshtml", model);
+        }
+
+        public AdminEmployeeModel GetMaintenanceDataForYear(int year, string empID)
+        {
+            var model = new AdminEmployeeModel();
+            
+            using (var context = new HRMS_EntityFramework())
+            {
+                // Query the database to get maintenance records for the given year
+
+                if (string.IsNullOrWhiteSpace(empID))
+                {
+                    model.empMaintanance = context.IT_Maintenance
+                      .Where(m => m.MaintenanceDate.HasValue && m.MaintenanceDate.Value.Year == year)
+                      .ToList();
+                }
+                else
+                {
+                    model.empMaintanance = context.IT_Maintenance
+                       .Where(m => m.MaintenanceDate.HasValue && m.MaintenanceDate.Value.Year == year && m.EmployeeID == empID)
+                      .ToList();
+                }
+            }
+
+            return model;
+        }
+
+        public ActionResult GetMaintenanceByYear(int year, string empID)
+        {
+            var model = new AdminEmployeeModel();
+            model = GetMaintenanceDataForYear(year, empID);
+            return PartialView("~/Views/AdminDashboard/_AdminEmpMaintananceRows.cshtml", model);
         }
 
     }

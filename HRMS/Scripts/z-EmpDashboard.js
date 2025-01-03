@@ -120,21 +120,21 @@ $('.emp-leavetracker').click(function (event) {
         type: 'POST',
         dataType: 'html',
         success: function (response) {
-    $(".hiddenempdashboard").html("");
-    $(".emp-dashboard-data").html("");
-    $(".selfservice-dashboard-data").html("");
-    $(".attedance-dashboard-data").html("");
-    $(".leave-dashboard-data").html("");
-    $(".myrequest-dashboard-data").html("");
-     $(".hiddenempdashboard").html(response);
-    var formContent = $(".hiddenempdashboard").find(".empleave-container").html();
-     $(".leave-dashboard-data").html(formContent);
-    $('.leave-dashboard-data').show();
-    $('.attedance-dashboard-data').hide();
-    $('.emp-dashboard-data').hide();
-    $('.selfservice-dashboard-data').hide();
-    $('.myrequest-dashboard-data').hide();
-    $(".hiddenempdashboard").html("");
+            $(".hiddenempdashboard").html("");
+            $(".emp-dashboard-data").html("");
+            $(".selfservice-dashboard-data").html("");
+            $(".attedance-dashboard-data").html("");
+            $(".leave-dashboard-data").html("");
+            $(".myrequest-dashboard-data").html("");
+            $(".hiddenempdashboard").html(response);
+            var formContent = $(".hiddenempdashboard").find(".empleave-container").html();
+            $(".leave-dashboard-data").html(formContent);
+            $('.leave-dashboard-data').show();
+            $('.attedance-dashboard-data').hide();
+            $('.emp-dashboard-data').hide();
+            $('.selfservice-dashboard-data').hide();
+            $('.myrequest-dashboard-data').hide();
+            $(".hiddenempdashboard").html("");
         },
         error: function (xhr, status, error) {
             var err = eval("(" + xhr.responseText + ")");
@@ -184,6 +184,8 @@ $(document).ready(function () {
 
     // Handle file input change
     $(document).on('change', '#imageInput', function (event) {
+        var changeImageEmpid = $(this).attr("data-adminside-empid");
+        var loggedinEmpID = $('.loggedinempid').text();
         event.preventDefault();
         console.log('Image input changed'); // Debug information
 
@@ -196,6 +198,7 @@ $(document).ready(function () {
 
         var formData = new FormData();
         formData.append('file', file);
+        formData.append('empID', changeImageEmpid);
 
         $.ajax({
             url: '/employeedashboard/uploadimage',
@@ -213,10 +216,12 @@ $(document).ready(function () {
                     // Self service page image update
                     $('.emp-profileimage').attr('src', newImageUrl);
                     $('.emp-profileimage').show();
-                    $('.default-image').hide();
+                    $('.default-image').hide();                 
 
                     // Navbar image update
-                    $('.nav-image-profile').attr('src', newImageUrl);
+                    if (changeImageEmpid === loggedinEmpID) {
+                        $('.nav-image-profile').attr('src', newImageUrl);
+                    }
                     $('.nav-image-profile').show();
                     $('.default-image-navbar').hide();
                 } else {

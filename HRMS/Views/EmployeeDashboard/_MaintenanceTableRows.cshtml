@@ -87,30 +87,3 @@
         </tbody>
     </table>
 </div>
-
-<script>
-
-    $(document).ready(function () {
-        function refreshMaintenanceDataTable() {
-            if ($.fn.DataTable.isDataTable('#adminmaintenanceinfotable')) {
-                $('#adminmaintenanceinfotable').DataTable().destroy();
-            }
-
-            $('#adminmaintenanceinfotable').DataTable({
-                "responsive": true,
-                "paging": false,
-                "searching": false,
-                "ordering": false,
-                "info": false,
-                "autoWidth": false,
-                "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
-            });
-        }
-
-        refreshMaintenanceDataTable();
-
-        $(document).on('ajaxComplete', function () {
-            refreshMaintenanceDataTable();
-        });
-    });
-</script>

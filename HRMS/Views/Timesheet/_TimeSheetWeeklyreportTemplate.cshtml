@@ -95,32 +95,32 @@
                                         </td>                                        <td class="headertd">
                                             @Model.SelectedClient.Client
                                         </td>                                    </tr>
-                                        <tr style="text-align:left">
-                                            @if (Model.WeeklyReport)
-                                            {
-                                                <td class="headertd"><b>Week Start Date</b></td>
-                                            }
-                                            else
-                                            {
-                                                <td class="headertd"><b>Start Date</b></td>
-                                            }
-                                            <td class="headertd">@Model.WeekStartDate.ToString("dd-MM-yyyy")</td>
-                                            @if (Model.WeeklyReport)
-                                            {
-                                                <td class="headertd">
-                                                    <b>Week End Date</b>
-                                                </td>
-                                            }
-                                            else
-                                            {
-                                                <td class="headertd">
-                                                    <b>End Date</b>
-                                                </td>
-                                            }
+                                    <tr style="text-align:left">
+                                        @if (Model.WeeklyReport)
+                                        {
+                                            <td class="headertd"><b>Week Start Date</b></td>
+                                        }
+                                        else
+                                        {
+                                            <td class="headertd"><b>Start Date</b></td>
+                                        }
+                                        <td class="headertd">@Model.WeekStartDate.ToString("MM-dd-yyyy")</td>
+                                        @if (Model.WeeklyReport)
+                                        {
                                             <td class="headertd">
-                                                @Model.WeekEndDate.ToString("dd-MM-yyyy")
-                                            </td>                                           
-                                        </tr>
+                                                <b>Week End Date</b>
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td class="headertd">
+                                                <b>End Date</b>
+                                            </td>
+                                        }
+                                        <td class="headertd">
+                                            @Model.WeekEndDate.ToString("MM-dd-yyyy")
+                                        </td>
+                                    </tr>
                                     </table>
                                 </td>
                                 <td style="width: 30%">

@@ -99,6 +99,7 @@ namespace HRMS.Controllers
 
 
             model.SelectedEndDate = model.SelectedDate;
+
             model.LeavesInfoBasedOnFromAndTodate = new LeaveCalculator().EmpLeaveInfoBasedonDate(model.SelectedDate.ToString("dd-MM-yyyy"), model.SelectedEndDate.ToString("dd-MM-yyyy"));
 
 

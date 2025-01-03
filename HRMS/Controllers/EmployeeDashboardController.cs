@@ -45,7 +45,7 @@ namespace HRMS.Controllers
 
                 int currentYear = DateTime.Now.Year;
 
-              
+
                 model.empMaintanance = _dbContext.IT_Maintenance
                                            .Where(x => x.EmployeeID == employeeid && x.MaintenanceDate.Value.Year == currentYear)
                                            .ToList();
@@ -53,7 +53,7 @@ namespace HRMS.Controllers
                 model.EmpInfo = siteContext.EmpInfo;
                 model.LoginInfo = siteContext.LoginInfo;
 
-                model.Empbasedclients = _dbContext.EmployeeBasedClients.Where(x => x.EmployeeID == employeeid && x.EmployeeStatus=="Active").ToList();
+                model.Empbasedclients = _dbContext.EmployeeBasedClients.Where(x => x.EmployeeID == employeeid && x.EmployeeStatus == "Active").ToList();
                 model.ITEmployees = _dbContext.emp_info.Where(x => x.Department.Contains("IT")).ToList();
 
                 return View("~/Views/EmployeeDashboard/SelfService.cshtml", model);
@@ -90,18 +90,23 @@ namespace HRMS.Controllers
         public ActionResult GetMaintenanceByYear(int year, string empID)
         {
             var model = new SelfServiceViewModel();
-            model = GetMaintenanceDataForYear(year, empID);  
+            model = GetMaintenanceDataForYear(year, empID);
             return PartialView("_MaintenanceTableRows", model);
         }
 
 
         [HttpPost]
-        public JsonResult UploadImage(HttpPostedFileBase file)
+        public JsonResult UploadImage(HttpPostedFileBase file, string empID)
         {
             var model = new SelfServiceEmpImageModel();
             try
             {
                 var cuserContext = SiteContext.GetCurrentUserContext();
+
+                if (string.IsNullOrEmpty(empID))
+                {
+                    empID = cuserContext.LoginInfo.EmployeeID;
+                }
 
                 if (file != null && file.ContentLength > 0)
                 {
@@ -116,7 +121,7 @@ namespace HRMS.Controllers
                         Directory.CreateDirectory(uploadsFolderPath);
 
                     // Construct the old file name and path
-                    var oldFileNamePattern = $"{cuserContext.LoginInfo.EmployeeID}.*";
+                    var oldFileNamePattern = $"{empID}.*";
                     var oldFilePath = Directory.GetFiles(uploadsFolderPath, oldFileNamePattern).FirstOrDefault();
 
                     // Delete the existing image if it exists
@@ -140,7 +145,7 @@ namespace HRMS.Controllers
                     // Construct the new file path
                     var fileName = Path.GetFileName(file.FileName);
                     var fileExtension = file.ContentType.Split('/')[1];
-                    var updatedFileName = $"{cuserContext.LoginInfo.EmployeeID}.{fileExtension}";
+                    var updatedFileName = $"{empID}.{fileExtension}";
                     var filePath = Path.Combine(uploadsFolderPath, updatedFileName);
 
                     // Save the file using stream
@@ -153,18 +158,21 @@ namespace HRMS.Controllers
                     }
 
                     // Update employee record with new image path
-                    var employee = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == cuserContext.LoginInfo.EmployeeID);
+                    var employee = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == empID);
 
                     if (employee != null)
                     {
                         employee.imagepath = updatedFileName;
                         _dbContext.SaveChanges();
-                        model.ImageURl = ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + $"{cuserContext.LoginInfo.EmployeeID}.{fileExtension}";
+                        model.ImageURl = ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + $"{empID}.{fileExtension}";
                         model.JsonResponse.Message = "Image Uploaded successfully!";
                         model.JsonResponse.StatusCode = 200;
 
-                        // Update the image in session object as well
-                        cuserContext.EmpInfo.imagepath = updatedFileName;
+                        if(empID == cuserContext.EmpInfo.EmployeeID)
+                        {
+                            // Update the image in session object as well
+                            cuserContext.EmpInfo.imagepath = updatedFileName;
+                        }                      
 
                         Session["SiteContext"] = cuserContext;
                     }
@@ -230,7 +238,7 @@ namespace HRMS.Controllers
 
         public JsonResult GetEmployeesByClient(string clientname)
         {
-            var employees = _dbContext.EmployeeBasedClients.Where(x => x.Client == clientname).ToList();          
+            var employees = _dbContext.EmployeeBasedClients.Where(x => x.Client == clientname).ToList();
             return Json(employees, JsonRequestBehavior.AllowGet);
         }
 
