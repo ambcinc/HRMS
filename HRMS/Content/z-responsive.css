@@ -2794,6 +2794,32 @@
 
     /* admin leave history end */
 
+    /* admin leave balance start */
+
+    .res-admin-leave-balance .res-admin-leave-balance-header-right {
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+
+    .res-admin-leave-balance .res-admin-leave-balance-export {
+        max-width: 14%;
+        flex: 0 0 14%;
+    }
+
+    /*  admin leave balance end */
+
+    /*  admin leave balance detailed start */
+
+    .res-adminleavebalance-update-block .table.leaveblanceupdate-table {
+        width: 100%;
+    }
+
+    .res-adminleavebalance-update-block #updateleavebalanceButton {
+        margin-right: 7%;
+    }
+
+    /*  admin leave balance  detailed end */
+
     /* admin it ticket start */
 
     div.main-content.AdminItTicketing-View {
