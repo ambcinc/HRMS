@@ -17,30 +17,41 @@
                 foreach (var maintenance in Model.empMaintanance)
                 {
             <tr class="@(maintenance.Status == "Pending" ? "odd" : "even")">
-                <td class="admin-maintenancestatus-icon" style="text-align:center;">
-                    <span class="admin-maintenanceapproved-btn">
-                        <img src="/assets/Pending.png" alt="Pending" style="width:25px" title="Pending">
-                    </span>
-                </td>
+                
                 <td class="admin-maintenancestatus-icon" style="text-align:center;">
                     <span class="admin-maintenanceapproved-btn">
                         @if (string.IsNullOrEmpty(maintenance.Acknowledge) || maintenance.Acknowledge == "No" || maintenance.Acknowledge == "null")
                         {
-                        <span class="admin-maintenanceapproved-btn"><img src="/assets/Pending.png" alt="Pending" style="width:25px"></span> }
+                            <span class="admin-maintenanceapproved-btn"><img src="/assets/Pending.png" alt="Pending" style="width:25px"></span> }
                         else if (maintenance.Acknowledge == "Yes")
                         {
-                    <span class="admin-maintenanceapproved-btn"><img src="/assets/Approve.png" alt="Approved" style="width:25px"></span>}
+                            <span class="admin-maintenanceapproved-btn"><img src="/assets/Approve.png" alt="Approved" style="width:25px"></span>}
                     </span>
                 </td>
-                <td>12-12-2024</td>
-                <td>werwer</td>
                 <td>
-                    12-12-2024
+                    @if (maintenance.MaintenanceDate.HasValue)
+                    {
+                        @maintenance.MaintenanceDate.Value.ToString("dd-MM-yyyy") }
+                    else
+                    {
+                        @:N/A
+                    }
+                </td>
+                <td>@maintenance.AgentName</td>
+                <td>
+                    @if (maintenance.RescheduleDate.HasValue)
+                    {
+                        @maintenance.RescheduleDate.Value.ToString("dd-MM-yyyy") }
+                    else
+                    {
+                        @:N/A
+                    }
                 </td>
                 <td>
-                    <div class="admin-maintenance-status pending">
-                        Pending
+                    <div class="admin-maintenance-status @(maintenance.Status == "Pending" ? "pending" : "completed")">
+                        @maintenance.Status
                     </div>
+                    
                 </td>
             </tr>
                 }
@@ -48,9 +59,10 @@
             else
             {
                 <tr>
-                    <td colspan="6" style="text-align:center;">No maintenance records found for the current year</td>
+                    <td colspan="4" style="text-align:center;">No maintenance records found for the current year</td>
                 </tr>
             }
         </tbody>
     </table>
 </div>
+

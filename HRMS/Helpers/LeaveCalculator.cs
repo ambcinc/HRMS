@@ -57,7 +57,7 @@ namespace HRMS.Helpers
         {
             var availableLeaves = new AvailableLeaves();
 
-            if (leaveType.Type == "Sick Leave" || leaveType.Type == "Emergency Leave" || leaveType.Type == "Bereavement Leave")
+            if (leaveType.Type == "Sick Leave" || leaveType.Type == "Emergency Leave" || leaveType.Type == "Bereavement Leave" || leaveType.Type == "Comp Off")
             {
                 Decimal totalSickLeaves = 3;
 
@@ -68,7 +68,10 @@ namespace HRMS.Helpers
                 Decimal totalBereavementLeaves = 3;
                 int monthDifference = (december31st.Year - employee.DOJ.Year) * 12 + december31st.Month - employee.DOJ.Month + (december31st.Day >= employee.DOJ.Day ? 1 : 0);
 
-                totalEmergencyLeaves = (int)(monthDifference / 3) + ((monthDifference % 3 > 0) ? 1 : 0);
+                //iF THE EMPLOYEE IS IN PROBATION THEN ONLY 1 EMERGENCY LEAVE WILL BE ALLOWED
+                //totalEmergencyLeaves = (int)(monthDifference / 3) + ((monthDifference % 3 > 0) ? 1 : 0);
+
+                totalEmergencyLeaves = 1;
 
                 var selectedLeaveTypeTaken = _dbContext.con_leaveupdate.Where(l => l.employee_id == employee.EmployeeID && l.leavesource == leaveType.Type && l.leavedate >= employee.DOJ && l.leavedate <= probationEndDate && (l.LeaveStatus != "Cancelled" && l.LeaveStatus != "Rejected")).ToList();
                 decimal totalLeaveDays = selectedLeaveTypeTaken.Sum(l => l.LeaveDays);
@@ -123,7 +126,7 @@ namespace HRMS.Helpers
 
             DateTime startDate = new DateTime(DateTime.Today.Year, 01, 01);
             DateTime endDate = new DateTime(DateTime.Today.Year, 12, 31);
-           
+
 
             if (leaveType.Type != "Bereavement Leave" && leaveType.Type != "Emergency Leave")
             {
@@ -307,7 +310,7 @@ namespace HRMS.Helpers
 
                         if (lastYearLeaveBalance != null)
                         {
-                            lastYearEarnedLeaveBalance = lastYearLeaveBalance.Earned >= 5 ? 5 : 0;
+                            lastYearEarnedLeaveBalance = lastYearLeaveBalance.Earned >= 5 ? 5 : lastYearLeaveBalance.Earned;
                         }
                     }
 

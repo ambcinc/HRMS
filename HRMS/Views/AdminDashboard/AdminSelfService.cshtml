@@ -5,6 +5,7 @@
 
 @{
     ViewBag.Title = "AdminSelfService";
+    var currentContext = Session["SiteContext"] as HRMS.Models.SiteContextModel;
 }
 @Html.Partial("_NavBar")
 @Html.Partial("_adminsidemenu")
@@ -274,13 +275,49 @@
                     <div class="col-lg-7 admin-selfservice-details-left">
                         <div class="admin-ss-details-block1">
                             <div class="admin-ss-details-block1-left">
-                                <img src="~/Assets/EmpImages/1020.jpeg" alt="Employee Image" class="admin-profileimage">
+
+                                @if (!string.IsNullOrWhiteSpace(Model.employeeData.imagepath))
+                                {
+                                    var empImageURl = System.Configuration.ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + Model.employeeData.imagepath + "?" + System.DateTime.Now;
+                                    <img src="@empImageURl" alt="Employee Image" class="emp-profileimage">
+                                }
+                                else
+                                {
+                                    <img src="" alt="Employee Image" class="emp-profileimage" style="display: none">
+                                    // Split the full name into first name and last name
+                                    string[] names = Model.employeeData.EmployeeName.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+                                    // Ensure we have at least one name
+                                    if (names.Length > 0)
+                                    {
+                                        // Get the first name
+                                        string firstName = names[0];
+
+                                        // Get the last name if available
+                                        string lastName = names.Length > 1 ? names[names.Length - 1] : string.Empty;
+
+                                        // Extract the first letters
+                                        char firstLetterOfFirstName = firstName[0];
+                                        char firstLetterOfLastName = !string.IsNullOrEmpty(lastName) ? lastName[0] : '\0';
+
+                                        // Convert to uppercase if needed
+                                        firstLetterOfFirstName = char.ToUpper(firstLetterOfFirstName);
+                                        firstLetterOfLastName = char.ToUpper(firstLetterOfLastName);
+
+                                        // Output the first letters
+                                        Console.WriteLine($"First letter of first name: {firstLetterOfFirstName}");
+                                        Console.WriteLine($"First letter of last name: {firstLetterOfLastName}");
+
+                                        <div class="default-image">@firstLetterOfFirstName @firstLetterOfLastName</div>
+
+                                    }
+                                }
 
                                 @*<img src="" alt="Employee Image" class="admin-profileimage" style="display: none">
                                     <div class="default-image">asdsad sdsd</div>*@
 
                                 <div class="img-edit-icon"><span><i class="fas fa-camera"></i></span></div>
-                                <input type="file" id="imageInput" style="display: none;">
+                                <input type="file" data-adminside-empid="@Model.employeeData.EmployeeID" id="imageInput" style="display: none;">
 
                             </div>
                             @*<div class="emp-ss-details-block1-left">
@@ -345,7 +382,11 @@
                         </div>
                         <div class="admin-ss-details-block4">
                             <div class="admin-change-password">
-                                @*<button class="btn btn-primary">Change Password</button>*@
+                                @if (Model.employeeData.EmployeeID == currentContext.EmpInfo.EmployeeID)
+                                {
+                                    <button class="btn btn-primary">Change Password</button>
+                                }
+
                             </div>
                         </div>
                     </div>
@@ -877,7 +918,7 @@
                             <h5 style="visibility:hidden;">Emp Monthly Maintenance</h5>
                             <div class="mm-year-dropdown">
                                 <form id="yearFilterForm" method="get" action="/EmployeeDashboard/SelfService">
-                                    <select class="form-control pointer" id="emp-mm-year" name="year">
+                                    <select class="form-control pointer" id="admin-mm-year" name="year">
                                         @for (int i = DateTime.Now.Year; i >= 2020; i--)  // Adjust range as needed
                                         {
                                             <option value="@i" @(i == (Request["year"] != null ? int.Parse(Request["year"]) : DateTime.Now.Year) ? "selected" : "")>
@@ -890,10 +931,8 @@
 
                         </div>
 
-                        <div class="MaintenanceTableRows-div">
-                         @Html.Partial("_AdminEmpMaintananceRows", Model)
-                            
-
+                        <div class="MaintenanceTableRows-div AdminMaintenanceTableRows-div">
+                            @Html.Partial("~/Views/AdminDashboard/_AdminEmpMaintananceRows.cshtml", Model)
                         </div>
 
 
@@ -911,6 +950,61 @@
 
 </div>
 
+
+<div id="empChangePasswordModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="empChangePasswordModal" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="empTicketConfirmCancelModalLabel">Change Password</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="far fa-times-circle"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="changepassword">Current Password</label>
+                        <input type="text" class="form-control" id="changepassword" placeholder="Enter Current Password">
+                        <span toggle="#changepassword" class="fa fa-fw fa-eye field-icon toggle-changepassword text-muted"></span>
+                        <span class="text-danger" id="changepasswordError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="newpassword">New Password</label>
+                        <input type="text" class="form-control" id="newpassword" placeholder="Enter New Password">
+                        <span toggle="#newpassword" class="fa fa-fw fa-eye field-icon toggle-newpassword text-muted"></span>
+                        <span class="text-danger" id="newpasswordError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmpassword">Confirm Password</label>
+                        <input type="text" class="form-control" id="confirmpassword" placeholder="Confirm New Password">
+                        <span toggle="#confirmpassword" class="fa fa-fw fa-eye field-icon toggle-confirmpassword text-muted"></span>
+                        <span class="text-danger" id="confirmpasswordError"></span>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" data-ticketname="" id="empChangePasswordSubmitButton">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Change Password Success Modal -->
+<div id="empChangePasswordSuccessModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="empChangePasswordSuccessModal" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="change-password-success-popup">
+                    <i class="fa fa-check" aria-hidden="true"></i>
+                    <div class="status-head">Password Updated!</div>
+                    <div class="status-desc">Your password has been changed successfully</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     $(document).ready(function () {
 
@@ -922,6 +1016,56 @@
         toolbar: 'bold italic underline | alignleft aligncenter alignright',
     });
 </script>
+<script>
+
+    function getQueryStringParameter(param) {
+        var urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
+
+    $(document).on('change', '#admin-mm-year', function () {
+        var selectedYear = $(this).val();
+
+        var employeeId = getQueryStringParameter("employeeId");
+
+        if (!employeeId) {
+            console.error("Employee ID not found in the query string.");
+            alert("Employee ID is missing.");
+            return;
+        }
+
+        // Perform the AJAX call
+        $.ajax({
+            url: '/admindash/getmaintenancebyyear',
+            type: 'GET',
+            data: { year: selectedYear, empID: employeeId },
+            success: function (data) {
+                // Update the maintenance records section with the new data
+                $('.AdminMaintenanceTableRows-div').html(data);
+            },
+            error: function (xhr, status, error) {
+                console.error("Error: " + error);
+                alert('An error occurred while filtering the maintenance data.');
+            }
+        });
+    });
+
+
+
+
+    $(document).on('click', '.admin-ss-details-block4 .admin-change-password', function (e) {
+        e.preventDefault();
+        $('#changepassword').val("");
+        $('#newpassword').val("");
+        $('#confirmpassword').val("");
+        $("#empChangePasswordModal").modal('show');
+    });
+
+
+</script>
+
+
 
 <script src="~/Scripts/Z-Maintanance.js"></script>
 
