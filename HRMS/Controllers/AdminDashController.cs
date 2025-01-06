@@ -382,7 +382,7 @@ namespace HRMS.Controllers
             _dbContext.HRAnnouncements.Add(announcement);
             _dbContext.SaveChanges();
 
-            string filePath = Path.Combine(announcementFolderPath, Path.GetFileName(File.FileName));
+            string filePath = Path.Combine(announcementFolderPath, Path.GetFileName(DateTime.Today.ToString("dd-MM-yyyy") + "-" + File.FileName));
             File.SaveAs(filePath);
 
             return Json(new { success = true, message = "Announcement created successfully!" });

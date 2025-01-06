@@ -1,4 +1,56 @@
-﻿<style>
+﻿@using HRMS.Helpers
+
+
+@{
+    var notifications = new List<Notification>();
+    var currentContext = Session["SiteContext"] as HRMS.Models.SiteContextModel;
+    using (var dbContext = new HRMS_EntityFramework())
+    {
+        var todayDate = DateTime.Today;
+
+        if (currentContext.IsAdmin)
+        {
+            notifications = dbContext.Notifications
+              .Where(x => x.NotificationDate.HasValue &&
+                          x.NotificationDate.Value.Year == todayDate.Year &&
+                          x.NotificationDate.Value.Month == todayDate.Month &&
+                          x.NotificationDate.Value.Day == todayDate.Day && x.NotificationType != "IT Ticket")
+              .ToList();
+        }
+        else if (currentContext.IsITAdmin)
+        {
+            notifications = dbContext.Notifications
+             .Where(x => x.NotificationDate.HasValue &&
+                         x.NotificationDate.Value.Year == todayDate.Year &&
+                         x.NotificationDate.Value.Month == todayDate.Month &&
+                         x.NotificationDate.Value.Day == todayDate.Day && x.NotificationType == "IT Ticket")
+             .ToList();
+        }
+        else if (currentContext.IsTimeAdmin)
+        {
+            notifications = dbContext.Notifications
+            .Where(x => x.NotificationDate.HasValue &&
+                        x.NotificationDate.Value.Year == todayDate.Year &&
+                        x.NotificationDate.Value.Month == todayDate.Month &&
+                        x.NotificationDate.Value.Day == todayDate.Day && x.NotificationType == "Timesheet")
+            .ToList();
+        }
+        else if (currentContext.IsSuperAdmin)
+        {
+            notifications = dbContext.Notifications
+           .Where(x => x.NotificationDate.HasValue &&
+                       x.NotificationDate.Value.Year == todayDate.Year &&
+                       x.NotificationDate.Value.Month == todayDate.Month &&
+                       x.NotificationDate.Value.Day == todayDate.Day)
+           .ToList();
+        }
+    }
+
+}
+
+
+
+<style>
     .navbar-nav .nav-item {
         position: relative;
     }
@@ -99,7 +151,6 @@
     .modal.right.fade.in .modal-dialog {
         right: 0;
     }
-
 </style>
 
 <nav class="navbar navbar-expand-md navbar-light bg-light fixed-top normal-design" style="box-shadow: 0 0 5px 2px rgba(0, 0, 0, .3); height: 55px;">
@@ -109,11 +160,9 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ml-auto">
-            <li class="header-notification" data-toggle="modal" data-target="#NotificationPopup"><i class="fa-regular fa-bell" aria-hidden="true" style="font-size:23px;"></i></li>
+            <li class="header-notification" data-toggle="modal" data-target="#NotificationPopup"><i class="fa-regular fa-bell" aria-hidden="true" style="font-size:23px;"></i><span class="notification-count">@notifications.Count()</span></li>
             <li class="nav-item" id="navbar-profile">
-                @{
-                    var currentContext = Session["SiteContext"] as HRMS.Models.SiteContextModel;
-                }
+
                 <div class="profile-image-container" onclick="toggleDropdown()">
                     @if (!string.IsNullOrWhiteSpace(currentContext.EmpInfo.imagepath))
                     {
@@ -176,21 +225,21 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="far fa-times-circle" aria-hidden="true"></i></button>
             </div>
             <div class="modal-body">
-                <div class="notification-list-blocks">                    
-                    <div class="notification-block">
-                        <div class="notification-block-left light-green"><img src="/Assets/mail-icon.png"></div>
-                        <div class="notification-block-right">
-                            <div class="notification-block-info notification-info-title" title="Test notification data notification data dummy">Test notification data</div>
-                            <div class="notification-block-info notification-info-date">09 October 9:20 AM</div>
+                <div class="notification-list-blocks">
+
+                    @foreach (var notification in notifications)
+                    {
+                        var formattedDate = notification.NotificationDate?.ToString("dd MMMM h:mm tt") ?? "";
+                        <div class="notification-block">
+                            <div class="notification-block-left light-blue"><img src="/Assets/mail-icon.png"></div>
+                            <div class="notification-block-right">
+                                <div class="notification-block-info notification-info-title" title="@NotificationHelper.GetNotificationTitle(notification)">@NotificationHelper.GetNotificationTitle(notification)</div>
+                                <div class="notification-block-info notification-info-date">
+                                    @formattedDate
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="notification-block">
-                        <div class="notification-block-left light-red"><img src="/Assets/mail-icon.png"></div>
-                        <div class="notification-block-right">
-                            <div class="notification-block-info notification-info-title" title="Test notification data notification data dummy">Test notification data</div>
-                            <div class="notification-block-info notification-info-date">09 October 9:20 AM</div>
-                        </div>
-                    </div>
+                    }
                 </div>
 
             </div>

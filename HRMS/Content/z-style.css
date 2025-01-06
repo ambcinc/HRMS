@@ -6649,7 +6649,7 @@ input[type=checkbox], input[type=radio] {
 }
 
 #createAnnouncementModal .announcementFile {
-    font-size: 12px;
+    font-size: 14px;
     margin-bottom: 5px;
     display: inline-block;
 }

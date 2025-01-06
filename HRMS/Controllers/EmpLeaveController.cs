@@ -260,7 +260,7 @@ namespace HRMS.Controllers
                                 var teamEmailRequest = new EmailRequest()
                                 {
                                     Body = teamEmailBody,
-                                    ToEmail = teamEmails,                                    
+                                    ToEmail = teamEmails,
                                     BCCEmail = leaveRequest.OfficalEmailid,
                                     Subject = emailSubject
                                 };
@@ -298,7 +298,7 @@ namespace HRMS.Controllers
                     teamEmails = teamEmails.Trim().Trim(',');
 
                     if (leaveRequest.LeaveType == "Hourly Permission")
-                    {                        
+                    {
                         var hourlyPermissionEmailBody = RenderPartialToString(this, "_HourlyPermissionEmail", leaves, ViewData, TempData);
                         var hourlyPermissionEmailRequest = new EmailRequest()
                         {
@@ -308,7 +308,7 @@ namespace HRMS.Controllers
                             Subject = "Hourly Permission Request from " + leaveRequest.EmpName + " - " + leaveRequest.EmpID
                         };
                         EMailHelper.SendEmail(hourlyPermissionEmailRequest);
-                        
+
                     }
                     else
                     {
@@ -333,7 +333,7 @@ namespace HRMS.Controllers
                                 var teamEmailRequest = new EmailRequest()
                                 {
                                     Body = teamEmailBody,
-                                    ToEmail = teamEmails,                                    
+                                    ToEmail = teamEmails,
                                     Subject = emailSubject
                                 };
 
@@ -380,7 +380,7 @@ namespace HRMS.Controllers
                 leaveRequest.jsonResponse = ErrorHelper.CaptureError(ex);
                 return Json(leaveRequest, JsonRequestBehavior.AllowGet);
             }
-        }       
+        }
 
 
 
@@ -599,48 +599,102 @@ namespace HRMS.Controllers
         {
             var cuserContext = SiteContext.GetCurrentUserContext();
             var leaves = _dbContext.con_leaveupdate.Where(l => l.LeaveRequestName == leaveRequestName).ToList();
-            if (leaves != null)
+            //if (leaves != null)
+            //{
+            //foreach (var leave in leaves)
+            //{
+            //    leave.LeaveStatus = "Rejected";
+            //    leave.rejectedbyname = cuserContext.LoginInfo.EmployeeName;
+            //    leave.rejectedbydate = DateTime.Now;
+            //    leave.leaveuniqkey = Guid.NewGuid().ToString();
+            //}
+
+            if (leaves != null && leaves.Any())
             {
-                foreach (var leave in leaves)
+                // Store the existing data temporarily
+                var recreatedItems = new List<con_leaveupdate>();
+
+                foreach (var item in leaves)
                 {
-                    leave.LeaveStatus = "Rejected";
-                    leave.rejectedbyname = cuserContext.LoginInfo.EmployeeName;
-                    leave.rejectedbydate = DateTime.Now;
+                    // Copy the existing data into a new object, changing the leaveuniqkey
+                    var newItem = new con_leaveupdate
+                    {
+                        leaveno = item.leaveno,
+                        leavedate = item.leavedate,
+                        employee_id = item.employee_id,
+                        leave_reason = item.leave_reason,
+                        DayType = item.DayType,
+                        LeaveDays = item.LeaveDays,
+                        HalfDayCategory = item.HalfDayCategory,
+                        submittedby = item.submittedby,
+                        leavesource = item.leavesource,
+                        leaveuniqkey = Guid.NewGuid().ToString(), // Generate a new unique key
+                        leavecategory = item.leavecategory,
+                        employee_name = item.employee_name,
+                        BackupResource_Name = item.BackupResource_Name,
+                        EmergencyContact_no = item.EmergencyContact_no,
+                        LeaveStatus = "Cancelled", // Update the leave status
+                        OfficalEmailid = item.OfficalEmailid,
+                        Fromdate = item.Fromdate,
+                        Todate = item.Todate,
+                        LeaveRequestName = Guid.NewGuid().ToString(),
+                        Location = item.Location,
+                        createdby = item.createdby,
+                        createddate = item.createddate,
+                        updatedby = item.updatedby,
+                        updateddate = item.updateddate,
+                        Designation = item.Designation,
+                        Department = item.Department,
+                        TeamEmails = item.TeamEmails,
+                        approvedbyname = item.approvedbyname,
+                        approvedbydate = item.approvedbydate,
+                        rejectedbyname = item.rejectedbyname,
+                        rejectedbydate = item.rejectedbydate
+                    };
+
+                    recreatedItems.Add(newItem);
                 }
+
+                // Remove the existing records
+                _dbContext.con_leaveupdate.RemoveRange(recreatedItems);
+
+                // Add the new records with the updated leaveuniqkey
+                _dbContext.con_leaveupdate.AddRange(recreatedItems);
+
+                // Save changes to the database
                 _dbContext.SaveChanges();
-
-                var emailSubject = "Leave Rejected";
-                var emailBody = RenderPartialToString(this, "_LeaveRejectedEmail", leaves, ViewData, TempData);
-
-                var emailRequest = new EmailRequest()
-                {
-                    Body = emailBody,
-                    ToEmail = leaves[0].OfficalEmailid,
-                    Subject = emailSubject
-                };
-
-                var sendNotification = EMailHelper.SendEmail(emailRequest);
-
-
-                var newNotification = new Notification
-                {
-                    NotificationDate = DateTime.Now,
-                    NotificationFromName = cuserContext.EmpInfo.EmployeeName,
-                    NotificationFromID = cuserContext.EmpInfo.EmployeeID,
-                    NotificationToName = leaves[0].employee_name,
-                    NotificationToID = leaves[0].employee_id,
-                    NotificationType = "Leave",
-                    Status = "Rejected",
-                    Comments = "",
-                    CreatedDate = DateTime.Now
-                };
-
-                _dbContext.Notifications.Add(newNotification);
-                _dbContext.SaveChanges();
-
-                return Json(new { success = true });
             }
-            return Json(new { success = false });
+
+            var emailSubject = "Leave Rejected";
+            var emailBody = RenderPartialToString(this, "_LeaveRejectedEmail", leaves, ViewData, TempData);
+
+            var emailRequest = new EmailRequest()
+            {
+                Body = emailBody,
+                ToEmail = leaves[0].OfficalEmailid,
+                Subject = emailSubject
+            };
+
+            var sendNotification = EMailHelper.SendEmail(emailRequest);
+
+
+            var newNotification = new Notification
+            {
+                NotificationDate = DateTime.Now,
+                NotificationFromName = cuserContext.EmpInfo.EmployeeName,
+                NotificationFromID = cuserContext.EmpInfo.EmployeeID,
+                NotificationToName = leaves[0].employee_name,
+                NotificationToID = leaves[0].employee_id,
+                NotificationType = "Leave",
+                Status = "Rejected",
+                Comments = "",
+                CreatedDate = DateTime.Now
+            };
+
+            _dbContext.Notifications.Add(newNotification);
+            _dbContext.SaveChanges();
+
+            return Json(new { success = true });
         }
 
         public ActionResult GetAllEmpLeavesInfoBasedonDate(string startdate, string enddate, string leaverequestname, string empID)
