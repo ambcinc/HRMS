@@ -2838,6 +2838,68 @@
         margin-top: 10px;
     }
 
+    .tablet-view #adminitticketlistingfilter .res-admin-it-ticketlisting-filter-inside {
+        display: inline-block !important;
+        width: 100%;
+    }
+
+    .tablet-view #adminitticketlistingfilter .res-admin-it-ticketlisting-filter-inside .res-adminadvfilter-itticketlisting {
+        width: 31%;
+        margin-bottom: 10px;
+    }
+
+    .tablet-view #adminitticketlistingfilter .res-admin-it-ticketlisting-filter-inside .res-adminadvfilter-itticketlisting label {
+        width: 27%;
+        margin-top: 0;
+    }
+
+    .tablet-view #adminitticketlistingfilter .res-admin-it-ticketlisting-filter-inside .res-adminadvfilter-itticketlisting input {
+        width: 58% !important;
+        margin-top: 0;
+        margin-right: 0px !important;
+    }
+
+    .res-admin-Ticketing .res-admin-it-ticket-listing .res-admin-it-ticketlisting-filter-show {
+        padding: 0;
+    }
+
+    .tablet-view #adminitticketlistingfilter .res-admin-it-ticketlisting-filter-inside .res-adminadvfilter-itticketlisting:nth-child(4) {
+        width: 20%;
+    }
+
+    .tablet-view #adminitticketlistingfilter .res-admin-it-ticketlisting-filter-inside .res-adminadvfilter-itticketlisting:nth-child(5) {
+        width: 20%;
+    }
+
+    #adminitticketlistingfilter .res-adminadvfilter-itticketlisting button {
+        margin-top: 0 !important;
+    }
+
+    .res-adminadvfilter-itticketlisting .cleariticketing-filter {
+        margin-top: 2px !important;
+    }
+
+    .tablet-view #adminitticketlistingTable {
+        table-layout: fixed;
+        margin: 0 0%;
+    }
+
+    .tablet-view #adminitticketlistingTable tbody td:nth-child(1) {
+        width: 450px !important;
+    }
+
+    .tablet-view #adminitticketlistingTable tbody td:nth-child(2) {
+        width: 400px !important;
+    }
+
+    .tablet-view #adminitticketlistingTable tbody td:nth-child(3) {
+        width: 120px !important;
+    }
+
+    .tablet-view #adminitticketlistingTable tbody td:nth-child(4) {
+        width: 100px !important;
+    }
+
     /* admin it ticket end */
 
     /* admin hr ticket start */
@@ -2858,9 +2920,71 @@
         margin-top: 10px;
     }
 
+    .tablet-view #adminhrticketlistingfilter .res-admin-hr-ticketlisting-filter-inside {
+        display: inline-block !important;
+        width: 100%;
+    }
+
+        .tablet-view #adminhrticketlistingfilter .res-admin-hr-ticketlisting-filter-inside .res-adminadvfilter-hrticketlisting {
+            width: 31%;
+            margin-bottom: 10px;
+        }
+
+            .tablet-view #adminhrticketlistingfilter .res-admin-hr-ticketlisting-filter-inside .res-adminadvfilter-hrticketlisting label {
+                width: 27%;
+                margin-top: 0;
+            }
+
+            .tablet-view #adminhrticketlistingfilter .res-admin-hr-ticketlisting-filter-inside .res-adminadvfilter-hrticketlisting input {
+                width: 58% !important;
+                margin-top: 0;
+                margin-right: 0px !important;
+            }
+
+    .res-admin-Ticketing .res-admin-hr-ticket-listing .res-admin-hr-ticketlisting-filter-show {
+        padding: 0;
+    }
+
+    .tablet-view #adminhrticketlistingfilter .res-admin-hr-ticketlisting-filter-inside .res-adminadvfilter-hrticketlisting:nth-child(4) {
+        width: 20%;
+    }
+
+    .tablet-view #adminhrticketlistingfilter .res-admin-hr-ticketlisting-filter-inside .res-adminadvfilter-hrticketlisting:nth-child(5) {
+        width: 20%;
+    }
+
+    #adminhrticketlistingfilter .res-adminadvfilter-hrticketlisting button {
+        margin-top: 0 !important;
+    }
+
+    .res-adminadvfilter-hrticketlisting .clearhrticketing-filter {
+        margin-top: 2px !important;
+    }
+
+    .tablet-view #adminhrticketlistingTable {
+        table-layout: fixed;
+        margin: 0 0%;
+    }
+
+    .tablet-view #adminhrticketlistingTable tbody td:nth-child(1) {
+        width: 450px !important;
+    }
+
+    .tablet-view #adminhrticketlistingTable tbody td:nth-child(2) {
+        width: 400px !important;
+    }
+
+    .tablet-view #adminhrticketlistingTable tbody td:nth-child(3) {
+        width: 120px !important;
+    }
+
+    .tablet-view #adminhrticketlistingTable tbody td:nth-child(4) {
+        width: 100px !important;
+    }
+
     /* admin hr ticket end */
     
-    /*vendor add start */
+    /* vendor add start */
 
     #hr-vendorlisting-status-dropdown {
         padding-left: 0px;
@@ -2874,7 +2998,7 @@
     .admin-vendoradd .navbar {
         margin-bottom: 10px !important;
     }
-    /*vendor add end */
+    /* vendor add end */
 
     /* vendor approval start */
 
@@ -3279,7 +3403,7 @@
     }
 
     .res-admin-assetinfo-table {
-        margin-top: 95px !important;
+        margin-top: 65px !important;
     }
 
     .asset-list-header .assetlist_cardset {
@@ -3336,6 +3460,11 @@
         position: relative !important;
         right: 50px !important;
         width: 115px !important;
+    }
+
+    .admin-assetinfo-view .asset-list-header {
+        max-width: 100%;
+        flex: 0 0 100%;
     }
 
     /* asset listing end */
@@ -3500,6 +3629,10 @@
 
     #RescheduleMaintenancePopup.modal.right.fade .modal-dialog {
         right: 15px;
+    }
+
+    .admin-maintenanceinfo-view .res-admin-maintenanceinfo-header-right {
+        max-width: 55% !important;
     }
 
     /* monthly maintenance end */
@@ -4938,7 +5071,7 @@
 
     .tablet-view .self-service-header-info h4 {
         line-height: 1.5;
-        //width: 200px; /* Set your desired width */
+        /*//width: 200px;*/ /* Set your desired width */
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -4946,7 +5079,7 @@
 
     .tablet-view .self-service-header-info p {
         line-height: 1.5;
-        //width: 200px; /* Set your desired width */
+        /*//width: 200px;*/ /* Set your desired width */
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -4987,7 +5120,7 @@
     }
 
     .tablet-view .att-table .attendence-thead th {
-        //width: auto !important;
+       /* //width: auto !important;*/
     }
 
     .tablet-view .att-calender .b-to {
@@ -5088,7 +5221,7 @@
     }
 
     .tablet-view .emp-leave .carousel-leave-item {
-        //display: inline-block;
+        /*//display: inline-block;*/
         width: 147% !important;
     }
 
@@ -6777,6 +6910,11 @@
         position: relative;
         right: 50px;
         width: 115px;
+    }
+
+    .admin-assetinfo-view .asset-list-header {
+        max-width: 100%;
+        flex: 0 0 100%;
     }
 
     /* asset listing end */
@@ -8945,8 +9083,8 @@
     }
 
     .tablet-view .asset-list-header .assetlist_cardset {
-        max-width: 30%;
-        flex: 0 0 30%;
+        max-width: 30% !important;
+        flex: 0 0 30% !important;
         margin: 5px 10px;
     }
 
@@ -8998,6 +9136,11 @@
         position: relative;
         right: 50px;
         width: 115px;
+    }
+
+    .admin-assetinfo-view .asset-list-header {
+        max-width: 100%;
+        flex: 0 0 100%;
     }
 
     /* asset listing end */
@@ -9394,10 +9537,14 @@
         right: 70px;
     }
 
+    .tablet-view .asset-list-header .assetlist_cardset {
+        max-width: 42%;
+        flex: 0 0 42%;
+    }
+
     /* asset view end */
 
     /* admin timesheet start */
-
     .res-admin-timesheet .main-content.container-fluid {
         width: 84% !important;
     }
@@ -10041,6 +10188,11 @@
         position: absolute;
         top: 122px;
         right: 80px;
+    }
+
+    .tablet-view .asset-list-header .assetlist_cardset {
+        max-width: 45%;
+        flex: 0 0 45%;
     }
 
     /* asset add end */
