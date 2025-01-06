@@ -278,6 +278,7 @@
                         <canvas id="emp-dash-attendance" style="width:100%;max-width:100%"></canvas>
                     </div>
                 </div>
+                          
 
                 <div class="col-lg-4 col-md-6 col-sm-12 emp-dash-basic-info emp-dash-hr-announcements">
                     <div class="emp-dash-block-header">
@@ -285,18 +286,39 @@
                         <span class="header-viewall"></span>
                     </div>
 
-                     <div class="emp-dash-block-content">
+                    <div class="emp-dash-block-content">
+                        @if (Model.Hrannouncements != null)
+                        {
+                        <div class="ed-hr-announcements-left">
+                            <p class="">Dear Team,</p>
+                            <p class="">- @Model.Hrannouncements.Subject</p>
+                            <p class="">@Model.Hrannouncements.Description</p>
+                            <div class="ed-hr-announcements-view" data-toggle="modal" data-target="#emp-dash-hr-announcement-popup">View</div>
+                        </div>
+                            <div class="ed-hr-announcements-right">
+                                @if (!string.IsNullOrWhiteSpace(Model.Hrannouncements.Filepath))
+                                {
+                                    var announcementimageurl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Announcement/{Model.Hrannouncements.Filepath}";
+                                    <img src="@announcementimageurl" alt="">
+                                }
+
+                            </div>
+                        }
+                        else
+                        {
                             <div class="ed-hr-announcements-left">
                                 <p class="">Dear Team,</p>
                                 <p class="">Wishing you all a wonderful day!</p>
-                                <p class="">Coming Soon..!!</p>
-                                @*<div class="ed-hr-announcements-view" data-toggle="modal" data-target="#emp-dash-hr-announcement-popup">View</div>*@
+                                <p class="">No Announcements Available!</p>
+                                <div class="ed-hr-announcements-view" data-toggle="modal" data-target="#emp-dash-hr-announcement-popup">View</div>
                             </div>
                             <div class="ed-hr-announcements-right">
                                 <img src="~/Assets/dashboard/Hyderabad.png">
                             </div>
-                     </div>         
+                        }
+                    </div>
                 </div>
+
 
                 <div class="col-lg-4 col-md-6 col-sm-12 emp-dash-basic-info emp-dash-upcoming-holidays">
                     <div class="emp-dash-block-header">
@@ -311,7 +333,20 @@
                             {
                                 <div class="emp-dash-upcoming-holidays-block">
                                     <div class="emp-upcoming-left">
-                                        <div class="holiday-name">@holiday.HolidayName</div>
+                                        <div class="holiday-container">
+                                            <div class="holiday-name">
+                                                @holiday.HolidayName
+                                                @if (holiday.HolidayName.Contains("Optional"))
+                                                {
+                                                    <i class="fa-solid fa-circle-info info-icon text-primary"
+                                                       data-bs-toggle="tooltip"
+                                                       data-bs-placement="top"
+                                                       title="Please note that this is an optional holiday & is not applicable to all employees. Only those who observe this occasion as part of their celebrations are eligible to take this holiday">
+                                                    </i>
+                                                }
+                                            </div>
+
+                                        </div>
                                         <div class="holiday-date smalltext">@holiday.HolidayDate.ToString("dddd, dd MMMM yyyy")</div>
                                     </div>
                                     <a class="dashhoiday_description Emp-CompOffRequest"
@@ -361,17 +396,17 @@
 
 
                         @*<div class="emp-dash-recent-tickets-block">
-                                <div class="emp-recent-tickets-left">
-                                    <div class="emp-ticket-navbar">IT</div>
-                                </div>
-                                <div class="emp-recent-tickets-right">
-                                    <div class="recent-tickets-title">System Not Working</div>
-                                    <div class="recent-tickets-info">
-                                        <span class="recent-tickets-info-left"><img src="/Assets/dashboard/iconoir-priority-high.png"><span class="emp-ticket-priority-label">Priority</span> - <span class="emp-ticket-priority-status priority-medium">Medium</span></span>
-                                        <span class="recent-tickets-info-right"><img src="/Assets/ei_user.png"> <span class="emp-ticket-priority-label">Status</span> <span class="emp-ticket-priority-status status-closed">Closed</span></span>
-                                    </div>
-                                </div>
-                            </div>*@
+                    <div class="emp-recent-tickets-left">
+                        <div class="emp-ticket-navbar">IT</div>
+                    </div>
+                    <div class="emp-recent-tickets-right">
+                        <div class="recent-tickets-title">System Not Working</div>
+                        <div class="recent-tickets-info">
+                            <span class="recent-tickets-info-left"><img src="/Assets/dashboard/iconoir-priority-high.png"><span class="emp-ticket-priority-label">Priority</span> - <span class="emp-ticket-priority-status priority-medium">Medium</span></span>
+                            <span class="recent-tickets-info-right"><img src="/Assets/ei_user.png"> <span class="emp-ticket-priority-label">Status</span> <span class="emp-ticket-priority-status status-closed">Closed</span></span>
+                        </div>
+                    </div>
+                </div>*@
                     </div>
                 </div>
 
@@ -399,19 +434,19 @@
                 </div>
 
                 @*<div class="col-lg-4 col-md-6 col-sm-12 emp-dash-basic-info emp-dash-hours-spent">
-                        <div class="emp-dash-block-header">
-                            <span class="header-title">Hours Spent</span>
-                            <span class="header-dropdown">
-                                <select name="emp-dash-hours-spent-yearly" id="emp-dash-hours-spent-yearly">
-                                    <option value="2024">2024</option>
-                                    <option value="2025">2025</option>
-                                </select>
-                            </span>
-                        </div>
-                        <div class="emp-dash-block-content">
-                            <canvas id="emp-dash-hours-spent" style="width:100%;max-width:100%"></canvas>
-                        </div>
-                    </div>*@
+            <div class="emp-dash-block-header">
+                <span class="header-title">Hours Spent</span>
+                <span class="header-dropdown">
+                    <select name="emp-dash-hours-spent-yearly" id="emp-dash-hours-spent-yearly">
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                    </select>
+                </span>
+            </div>
+            <div class="emp-dash-block-content">
+                <canvas id="emp-dash-hours-spent" style="width:100%;max-width:100%"></canvas>
+            </div>
+        </div>*@
 
 
 
@@ -670,31 +705,35 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="ed-hr-announcements-left">
-                        @if (Model.EmpInfo.Location == "Madurai")
-                        {
+
+                    @if (Model.Hrannouncements != null)
+                    {
+                        <div class="ed-hr-announcements-left">
                             <p class="">Dear Team,</p>
-                            <p class="">Wishing you all a wouderful day!</p>
-                            <p class="">We are excited to announce that AMBC Excel & Energize 2024 🏆 our annual sports event, is scheduled to take place on 23rd November 2024(Saturday).</p>
-                            <p class="">This event promises to be a day full of energy, enthusiasm, and team spirit, bringing us together to celebrate our competitive spirit.</p>
-                            <p class="">
-                                <b>Event Details:</b>
-                                <br />
-                                Date📅 : 23rd November 2024 (Saturday)
-                                <br />
-                                Location📍 : VVM Sports Academy
-                                <br />
-                                We encourage everyone to participate and represent yourselves in comfortable athletic attire and sports shoes with good grip to ensure your safety during the games and activities.
-                                <br />
-                                Mark your calendars and gear up for a day filled with joy, excitement, and memories to cherish!
-                                <br />
-                                Let’s come together and make AMBC Excel & Energize 2024 a grand success!
-                            </p>
-                        }
-                    </div>
-                    <div class="ed-hr-announcements-right">
-                        <img src="~/Assets/dashboard/Madurai.jfif">
-                    </div>
+                            <p class="">- @Model.Hrannouncements.Subject</p>
+                            <p class="">@Model.Hrannouncements.Description</p>                           
+                        </div>
+                        <div class="ed-hr-announcements-right">
+                            @if (!string.IsNullOrWhiteSpace(Model.Hrannouncements.Filepath))
+                            {
+                                var announcementimageurl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Announcement/{Model.Hrannouncements.Filepath}";
+                                <img src="@announcementimageurl" alt="">
+                            }
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="ed-hr-announcements-left">
+                            <p class="">Dear Team,</p>
+                            <p class="">Wishing you all a wonderful day!</p>
+                            <p class="">No Announcements Available!</p>
+                            <div class="ed-hr-announcements-view" data-toggle="modal" data-target="#emp-dash-hr-announcement-popup">View</div>
+                        </div>
+                        <div class="ed-hr-announcements-right">
+                            <img src="~/Assets/dashboard/Hyderabad.png">
+                        </div>
+                    }
                 </div>
             </div>
         </div>
@@ -814,4 +853,16 @@
     });
 
 
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl, {
+            placement: 'auto', // Automatically determines the best position
+            boundary: 'window', // Prevents overflow beyond the window boundary
+            fallbackPlacements: ['top', 'bottom', 'left', 'right'], // Tries alternative placements
+            container: 'body', // Appends the tooltip to <body> for accurate positioning
+        });
+    });
+
+
 </script>
+

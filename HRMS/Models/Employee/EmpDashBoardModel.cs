@@ -24,6 +24,8 @@ namespace HRMS.Models.Employee
         public con_leaveupdate empLeaveInfo { get; set; } = new con_leaveupdate();
         public List<IT_Ticket> MyTickets { get; set; } = new List<IT_Ticket>();
 
+        public HRAnnouncement Hrannouncements { get; set; } = new HRAnnouncement();
+
     }
 
 

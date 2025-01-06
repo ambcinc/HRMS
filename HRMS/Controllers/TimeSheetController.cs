@@ -107,7 +107,7 @@ namespace HRMS.Controllers
             var compoOffInfo = _dbContext.Compoffs.Where(x => x.addStatus == "Approved");
             var holidaysInfo = _dbContext.tblambcholidays;
             var leavesInfo = _dbContext.con_leaveupdate.Where(x => x.LeaveStatus != "Cancelled" && x.LeaveStatus != "Rejected");
-            var timeSheetInfo = !isAdminReport ? _dbContext.TimeSheets : _dbContext.TimeSheets.Where(x => x.submissionstatus == "Submitted" && x.Date>= weekStartDate && x.Date<= weekEndDate);
+            var timeSheetInfo = !isAdminReport ? _dbContext.TimeSheets : _dbContext.TimeSheets.Where(x => x.submissionstatus == "Submitted" && x.Date >= weekStartDate && x.Date <= weekEndDate);
 
             var categories = _dbContext.TimeSheetCategories.ToList();
             var clients = _dbContext.Clients.ToList();
@@ -246,20 +246,20 @@ namespace HRMS.Controllers
                     if (isLeave)
                     {
                         if (leaveInfo[0].DayType == "halfDay")
-                        {                           
+                        {
                             indexLabelLeave = "Halfday Leave";
                             leaveY = System.Convert.ToDecimal(0.2);
                         }
                         else if (leaveInfo[0].DayType == "fullDay")
-                        {                            
+                        {
                             indexLabelLeave = "Leave";
                             leaveY = System.Convert.ToDecimal(0.2);
                         }
                         else
-                        {                            
+                        {
                             indexLabelLeave = "";
                         }
-                    }                   
+                    }
                 }
                 // Leave data points
                 var dataPoints1 = new Graph
@@ -744,6 +744,22 @@ namespace HRMS.Controllers
 
                 // Send email
                 EMailHelper.SendEmail(emailRequest);
+
+                var newNotification = new Notification
+                {
+                    NotificationDate = DateTime.Now,
+                    NotificationFromName = cuserContext.EmpInfo.EmployeeName,
+                    NotificationFromID = cuserContext.EmpInfo.EmployeeID,
+                    NotificationToName = "Admin",
+                    NotificationToID = "",
+                    NotificationType = "Timesheet",
+                    Status = "Submitted",
+                    Comments = "",
+                    CreatedDate = DateTime.Now
+                };
+
+                _dbContext.Notifications.Add(newNotification);
+                _dbContext.SaveChanges();
 
 
                 return Json(new { success = true, message = "Timesheet submitted successfully!" });

@@ -174,7 +174,7 @@ namespace HRMS.Controllers
                     NotificationFromID = cuserContext.EmpInfo.EmployeeID,
                     NotificationToName = employeeName,
                     NotificationToID = employeeId,
-                    NotificationType = "Ticket",
+                    NotificationType = ticketType + " Ticket",
                     Status = "Submitted",
                     ReferenceNumber = raisedTicket.TicketNo.ToString(),
                     Comments = "",

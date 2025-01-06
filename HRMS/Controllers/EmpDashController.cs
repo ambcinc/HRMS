@@ -82,6 +82,10 @@ namespace HRMS.Controllers
             model.Birthdays = new EmployeeEventHelper().Birthday().Where(a => a.Empid != model.EmpInfo.EmployeeID).ToList(); ;
             model.UpcomingHolidays = new EmployeeEventHelper().GetUpcomingHolidays(model.EmpInfo.Location);
 
+            var latestAnnouncement = _dbContext.HRAnnouncements.Where(x => x.Location == model.EmpInfo.Location || x.Location == "All").OrderByDescending(x => x.UpdatedDate).FirstOrDefault();
+
+            model.Hrannouncements = latestAnnouncement;
+
             var isEmployeeAPpliedLeaveToday = _dbContext.con_leaveupdate.Where(x => x.employee_id == model.EmpInfo.EmployeeID && x.leavedate == DateTime.Today).FirstOrDefault();
 
             if (isEmployeeAPpliedLeaveToday != null)
@@ -325,12 +329,12 @@ namespace HRMS.Controllers
             var cuserContext = SiteContext.GetCurrentUserContext();
             var employeeLocation = cuserContext.EmpInfo.Location;
             var holidayList = _dbContext.tblambcholidays.ToList();
-                       
+
             var currentYear = DateTime.Now.Year;
-                       
+
             var filteredHolidays = holidayList
-                .Where(x => x.holiday_date.HasValue && x.holiday_date.Value.Year == currentYear) 
-                .Where(x => x.region.Split(',').Select(r => r.Trim().ToLower()).Contains(employeeLocation.ToLower())) 
+                .Where(x => x.holiday_date.HasValue && x.holiday_date.Value.Year == currentYear)
+                .Where(x => x.region.Split(',').Select(r => r.Trim().ToLower()).Contains(employeeLocation.ToLower()))
                 .OrderBy(x => x.holiday_date) // Sort holidays by date
                 .ToList();
 

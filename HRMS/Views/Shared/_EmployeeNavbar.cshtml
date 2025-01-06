@@ -15,8 +15,7 @@
                                              x.NotificationDate.HasValue &&
                                              x.NotificationDate.Value.Year == todayDate.Year &&
                                              x.NotificationDate.Value.Month == todayDate.Month &&
-                                             x.NotificationDate.Value.Day == todayDate.Day &&
-                                             (x.Status != "Submitted" && x.Status != "Open"))
+                                             x.NotificationDate.Value.Day == todayDate.Day)
                                  .ToList();
     }
 }
