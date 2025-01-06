@@ -75,8 +75,8 @@
     font-weight:100;
 }
 
-
 /* Vendor end */
+
 .vendor-list-edit
 {
     margin-left:20%;
@@ -168,6 +168,12 @@
     visibility: visible;
     opacity: 1;
 }
+
+.admin-vendorform .container {
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
 @media (min-width:750px) and (max-width:1000px) {
     #hr-vendorlisting-status-dropdown
         {

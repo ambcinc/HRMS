@@ -4320,6 +4320,11 @@ input[type=checkbox], input[type=radio] {
     margin-bottom: 10px;
 }
 
+.admin-purchase-add #purchase-form .container {
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
 /* Purchase add end */
 
 /* Purchase bulk upload start */
@@ -4884,10 +4889,9 @@ input[type=checkbox], input[type=radio] {
     background: orange;
 }
 
-    .admin-subscriptioninfo-list .subscriptioninfo-list-block .subscriptioninfo-list-right .subscriptioninfo-list-right-1.subscriptioninfo-list-no-expiration span {
-        background: DarkTurquoise;
-    }
-
+.admin-subscriptioninfo-list .subscriptioninfo-list-block .subscriptioninfo-list-right .subscriptioninfo-list-right-1.subscriptioninfo-list-no-expiration span {
+    background: DarkTurquoise;
+}
 
 .admin-subscriptioninfo-list .subscriptioninfo-list-block .subscriptioninfo-list-right .subscriptioninfo-list-right-1.subscriptioninfo-list-expired span {
     background: red;
@@ -4941,7 +4945,6 @@ input[type=checkbox], input[type=radio] {
     cursor: pointer;
     font-size: 10px;
 }
-
 
 .admin-subscriptioninfo-list .subscriptioninfo-list-block .subscriptioninfo-list-right .subscriptioninfo-action .subscriptioninfooptions {
     position: absolute;
@@ -5019,6 +5022,11 @@ input[type=checkbox], input[type=radio] {
 
 #subscriptionadd-form .form-control.is-invalid {
     padding-right: 10px;
+}
+
+#subscriptionadd-form .container {
+    margin-bottom: 20px;
+    display: inline-block;
 }
 
 /* subscription add end*/
@@ -5424,6 +5432,11 @@ input[type=checkbox], input[type=radio] {
 
 .assetadd-allocate-employee-field .select2.select2-container {
     width: 100% !important;
+}
+
+#assetadd-form .container {
+    margin-bottom: 20px;
+    display: inline-block;
 }
 
 /* asset add end */
