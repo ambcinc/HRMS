@@ -27,5 +27,7 @@ namespace HRMS
         public Nullable<decimal> Maternity { get; set; }
         public Nullable<decimal> Paternity { get; set; }
         public Nullable<decimal> CompOff { get; set; }
+        public string UpdatedBy { get; set; }
+        public Nullable<System.DateTime> UpdatedDate { get; set; }
     }
 }

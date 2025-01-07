@@ -95,7 +95,7 @@ namespace HRMS.Controllers
         }
 
 
-        private List<DaySpecifcData> DaysInfo(string weekstart, string weekend, string empID, string client, emp_info selecteEmployee, bool isAdminReport = false)
+        private List<DaySpecifcData> DaysInfo(string weekstart, string weekend, string empID, string client, emp_info selectedEmployee, bool isAdminReport = false)
         {
             //var cuserContext = SiteContext.GetCurrentUserContext();
 
@@ -112,7 +112,7 @@ namespace HRMS.Controllers
             var categories = _dbContext.TimeSheetCategories.ToList();
             var clients = _dbContext.Clients.ToList();
 
-            var empInfo = selecteEmployee;
+            var empInfo = selectedEmployee;
 
             var fullDayWorkingHours = System.Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["FullDayMaxWorkingHours"]);
             var halfDayWorkingHours = System.Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["HalfDayMaxWorkingHours"]);

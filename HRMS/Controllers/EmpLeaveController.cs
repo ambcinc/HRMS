@@ -357,7 +357,7 @@ namespace HRMS.Controllers
                 }
 
 
-                var newNotification = new Notification
+                    var newNotification = new Notification
                 {
                     NotificationDate = DateTime.Now,
                     NotificationFromName = currentContext.EmpInfo.EmployeeName,
@@ -474,8 +474,8 @@ namespace HRMS.Controllers
                             Location = item.Location,
                             createdby = item.createdby,
                             createddate = item.createddate,
-                            updatedby = item.updatedby,
-                            updateddate = item.updateddate,
+                            updatedby = currentContext.EmpInfo.EmployeeName,
+                            updateddate = DateTime.Now,
                             Designation = item.Designation,
                             Department = item.Department,
                             TeamEmails = item.TeamEmails,
@@ -598,25 +598,23 @@ namespace HRMS.Controllers
         public ActionResult RejectLeave(string leaveRequestName)
         {
             var cuserContext = SiteContext.GetCurrentUserContext();
-            var leaves = _dbContext.con_leaveupdate.Where(l => l.LeaveRequestName == leaveRequestName).ToList();
-            //if (leaves != null)
-            //{
-            //foreach (var leave in leaves)
-            //{
-            //    leave.LeaveStatus = "Rejected";
-            //    leave.rejectedbyname = cuserContext.LoginInfo.EmployeeName;
-            //    leave.rejectedbydate = DateTime.Now;
-            //    leave.leaveuniqkey = Guid.NewGuid().ToString();
-            //}
+
+            // Fetch the leave records associated with the given LeaveRequestName
+            var leaves = _dbContext.con_leaveupdate
+                .Where(l => l.LeaveRequestName == leaveRequestName)
+                .ToList();
 
             if (leaves != null && leaves.Any())
             {
-                // Store the existing data temporarily
+                // Delete the existing records
+                _dbContext.con_leaveupdate.RemoveRange(leaves);
+                _dbContext.SaveChanges();
+
+                // Recreate records with updated values
                 var recreatedItems = new List<con_leaveupdate>();
 
                 foreach (var item in leaves)
                 {
-                    // Copy the existing data into a new object, changing the leaveuniqkey
                     var newItem = new con_leaveupdate
                     {
                         leaveno = item.leaveno,
@@ -633,7 +631,7 @@ namespace HRMS.Controllers
                         employee_name = item.employee_name,
                         BackupResource_Name = item.BackupResource_Name,
                         EmergencyContact_no = item.EmergencyContact_no,
-                        LeaveStatus = "Cancelled", // Update the leave status
+                        LeaveStatus = "Rejected", // Update leave status
                         OfficalEmailid = item.OfficalEmailid,
                         Fromdate = item.Fromdate,
                         Todate = item.Todate,
@@ -641,61 +639,62 @@ namespace HRMS.Controllers
                         Location = item.Location,
                         createdby = item.createdby,
                         createddate = item.createddate,
-                        updatedby = item.updatedby,
-                        updateddate = item.updateddate,
+                        updatedby = cuserContext.EmpInfo.EmployeeName, // Update by current user
+                        updateddate = DateTime.Now,
                         Designation = item.Designation,
                         Department = item.Department,
                         TeamEmails = item.TeamEmails,
                         approvedbyname = item.approvedbyname,
                         approvedbydate = item.approvedbydate,
-                        rejectedbyname = item.rejectedbyname,
-                        rejectedbydate = item.rejectedbydate
+                        rejectedbyname = cuserContext.EmpInfo.EmployeeName,
+                        rejectedbydate = DateTime.Now
                     };
 
                     recreatedItems.Add(newItem);
                 }
 
-                // Remove the existing records
-                _dbContext.con_leaveupdate.RemoveRange(recreatedItems);
-
-                // Add the new records with the updated leaveuniqkey
+                // Add the recreated records back to the database
                 _dbContext.con_leaveupdate.AddRange(recreatedItems);
-
-                // Save changes to the database
                 _dbContext.SaveChanges();
+
+                // Prepare email notification
+                var emailSubject = "Leave Rejected";
+                var emailBody = RenderPartialToString(this, "_LeaveRejectedEmail", leaves, ViewData, TempData);
+
+                var emailRequest = new EmailRequest()
+                {
+                    Body = emailBody,
+                    ToEmail = leaves.First().OfficalEmailid,
+                    Subject = emailSubject
+                };
+
+                // Send email notification
+                EMailHelper.SendEmail(emailRequest);
+
+                // Add a notification for the leave rejection
+                var newNotification = new Notification
+                {
+                    NotificationDate = DateTime.Now,
+                    NotificationFromName = cuserContext.EmpInfo.EmployeeName,
+                    NotificationFromID = cuserContext.EmpInfo.EmployeeID,
+                    NotificationToName = leaves.First().employee_name,
+                    NotificationToID = leaves.First().employee_id,
+                    NotificationType = "Leave",
+                    Status = "Rejected",
+                    Comments = "",
+                    CreatedDate = DateTime.Now
+                };
+
+                _dbContext.Notifications.Add(newNotification);
+                _dbContext.SaveChanges();
+
+                return Json(new { success = true });
             }
 
-            var emailSubject = "Leave Rejected";
-            var emailBody = RenderPartialToString(this, "_LeaveRejectedEmail", leaves, ViewData, TempData);
-
-            var emailRequest = new EmailRequest()
-            {
-                Body = emailBody,
-                ToEmail = leaves[0].OfficalEmailid,
-                Subject = emailSubject
-            };
-
-            var sendNotification = EMailHelper.SendEmail(emailRequest);
-
-
-            var newNotification = new Notification
-            {
-                NotificationDate = DateTime.Now,
-                NotificationFromName = cuserContext.EmpInfo.EmployeeName,
-                NotificationFromID = cuserContext.EmpInfo.EmployeeID,
-                NotificationToName = leaves[0].employee_name,
-                NotificationToID = leaves[0].employee_id,
-                NotificationType = "Leave",
-                Status = "Rejected",
-                Comments = "",
-                CreatedDate = DateTime.Now
-            };
-
-            _dbContext.Notifications.Add(newNotification);
-            _dbContext.SaveChanges();
-
-            return Json(new { success = true });
+            // Handle case when no records are found
+            return Json(new { success = false, message = "No leave records found for the specified LeaveRequestName." });
         }
+
 
         public ActionResult GetAllEmpLeavesInfoBasedonDate(string startdate, string enddate, string leaverequestname, string empID)
         {

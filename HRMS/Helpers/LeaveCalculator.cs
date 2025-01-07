@@ -246,6 +246,7 @@ namespace HRMS.Helpers
 
         public LeaveTypesBasedOnEmpViewModel GetLeavesByEmp(string empId)
         {
+            var cuserContext = SiteContext.GetCurrentUserContext();
             var employess = new List<emp_info>();
             var empLeaveTypes = new LeaveTypesBasedOnEmpViewModel();
 
@@ -284,7 +285,9 @@ namespace HRMS.Helpers
                         Maternity = isEmpLeaveBalanceExists.Maternity,
                         Paternity = isEmpLeaveBalanceExists.Paternity,
                         Sick = isEmpLeaveBalanceExists.Sick,
-                        Year = isEmpLeaveBalanceExists.Year
+                        Year = isEmpLeaveBalanceExists.Year,
+                        UpdatedDate = DateTime.Now,
+                        UpdatedBy = cuserContext.EmpInfo.EmployeeName
                     };
 
                     foreach (var leaveType in leaveTypes)
@@ -362,6 +365,9 @@ namespace HRMS.Helpers
                     empLeaveBalance.EmpID = employee.empInfo.EmployeeID;
                     empLeaveBalance.EmployeeName = employee.empInfo.EmployeeName;
                     empLeaveBalance.Year = currentYear;
+                    empLeaveBalance.UpdatedBy = cuserContext.EmpInfo.EmployeeName;
+                    empLeaveBalance.UpdatedDate = DateTime.Now;
+
                     empLeaveTypes.LeaveTypes.Add(employee);
                     _dbContext.LeaveBalances.Add(empLeaveBalance);
                     _dbContext.SaveChanges();

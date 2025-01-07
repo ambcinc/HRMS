@@ -183,6 +183,7 @@ namespace HRMS.Controllers
 
         public ActionResult AddMaintenanceSchedule()
         {
+            var cuserContext = SiteContext.GetCurrentUserContext();
             var response = new JsonResponse();
             MaintananceModel model = new MaintananceModel();
             model.ITEmployees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT")).ToList();
@@ -223,6 +224,21 @@ namespace HRMS.Controllers
                             Status = "Pending",
                         };
 
+                        var newNotification = new Notification
+                        {
+                            NotificationDate = DateTime.Now,
+                            NotificationFromName = maintenance.AgentName,
+                            NotificationFromID = maintenance.AgentID,
+                            NotificationToName = employee.EmployeeName,
+                            NotificationToID = employee.EmployeeID,
+                            NotificationType = "Maintanance",
+                            Status = maintenance.Status,
+                            Comments = "",
+                            CreatedDate = DateTime.Now
+                        };
+
+                        _dbContext.Notifications.Add(newNotification);
+
                         _dbContext.IT_Maintenance.Add(maintenance);
                         _dbContext.SaveChanges();
 
@@ -241,7 +257,7 @@ namespace HRMS.Controllers
 
 
                     response.StatusCode = 200;
-                    response.Message = "Maintenance scheduled successfully for all selected employees!";
+                    response.Message = "Maintenance scheduled successfully for selected employees!";
                 }
 
                 else
@@ -333,8 +349,22 @@ namespace HRMS.Controllers
                     maintenanceItem.RescheduleDate = maintenanceData.RescheduleDate;
                     _dbContext.SaveChanges();
                 }
+                var newNotification = new Notification
+                {
+                    NotificationDate = DateTime.Now,
+                    NotificationFromName = maintenanceItem.AgentName,
+                    NotificationFromID = maintenanceItem.AgentID,
+                    NotificationToName = maintenanceItem.EmployeeName,
+                    NotificationToID = maintenanceItem.EmployeeID,
+                    NotificationType = "Maintanance",
+                    Status = maintenanceItem.Status,
+                    Comments = "",
+                    CreatedDate = DateTime.Now
+                };
 
+                _dbContext.Notifications.Add(newNotification);
                 jsonResponse.StatusCode = 200;
+
                 jsonResponse.Message = "Maintenance status updates successfully!";
             }
             catch (Exception)
