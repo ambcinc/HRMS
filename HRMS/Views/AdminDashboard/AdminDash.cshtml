@@ -327,11 +327,12 @@
                                 </div>
                             </div>
 
-                            <div class="col-12 col-sm-11 col-md-6 col-lg-4 col-xl-4 p-0 dashcard_style">
+                            <div class="col-12 col-sm-11 col-md-6 col-lg-4 col-xl-4 p-0 dashcard_style admin-dash-holidaylist-block">
                                 <!-- Upcoming Holidays Section -->
                                 <div class="card mx-2 my-card">
                                     <div class="card-header">
-                                        Holidays List
+                                        <span class="header-title">Holidays List</span>
+                                        <span class="header-viewall all-holidays-list">View All <i class="far fa-arrow-alt-circle-right"></i></span>
                                     </div>
                                     <div class="card-body scrollbar admindash_card p-2">
                                         <ul class="list-group list-group-flush res-admin-dash-upcomingholidays-block">
@@ -681,5 +682,9 @@
             fallbackPlacements: ['top', 'bottom', 'left', 'right'], // Tries alternative placements
             container: 'body', // Appends the tooltip to <body> for accurate positioning
         });
+    });
+
+    $(document).on('click', '.all-holidays-list', function () {
+        window.location.href = '/AdminDash/AdminHolidayView';
     });
 </script>

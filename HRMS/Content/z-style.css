@@ -603,6 +603,18 @@ div.main-content {
     box-shadow: 0px 4px 5px -4px #ccc;
 }
 
+.admin-dash-holidaylist-block .card-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 15px;
+}
+
+.admin-dash-holidaylist-block .card-header .all-holidays-list {
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: normal;
+}
+
 /* admin dashnoard end */
 
 /* admin employee management start */
@@ -6194,6 +6206,9 @@ input[type=checkbox], input[type=radio] {
     justify-content: space-between;
     align-items: center;
     background-color: transparent;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
 }
 
 .res-admin-timesheet .admin-timesheet-block3 .admintimesheet-dropdown-menu {
