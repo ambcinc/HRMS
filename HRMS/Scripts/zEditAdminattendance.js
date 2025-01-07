@@ -68,13 +68,12 @@ $(document).on('click', '.empattendence-edit', function () {
     $('#leaveUpdateModal').modal('show');
 });
 
-
-
 $(document).on('click', '.leaveupdate_btn', function (event) {
     var isModelValidated = true;
     var empId = $('.leaveupdate_empid').val();
     var empName = $('.leaveupdate_name').val();
     var date = $('.leaveupdate_date').val();
+    var checkOutDate = $('.leaveupdate_checkoutdate').val();
     var checkIn = $('.leaveupdate_checkin').val();
     var checkOut = $('.leaveupdate_checkout').val();
     var status = $('#eleaveupdate_status').val();
@@ -108,6 +107,7 @@ $(document).on('click', '.leaveupdate_btn', function (event) {
                 EmpId: empId,
                 EmpName: empName,
                 Date: date,
+                checkOutDate: checkOutDate,
                 CheckIn: checkIn,
                 CheckOut: checkOut,
                 Status: status,

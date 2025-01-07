@@ -543,11 +543,12 @@ namespace HRMS.Controllers
             var existingCheckIn = _dbContext.tbld_ambclogininformation.FirstOrDefault(e => e.Employee_Code == model.EmpId && e.Login_date == model.Date);
 
             var selectedCheckinDate = model.Date.ToString("dd-MM-yyyy");
+            var selectedCheckoutDate = model.CheckOutDate.ToString("dd-MM-yyyy");
             var selectedSignInTime = model.CheckIn.ToString("HH:mm:ss");
             var selectedChekoutTime = model.CheckOut.ToString("HH:mm:ss");
 
             model.CheckIn = DateTime.ParseExact($"{selectedCheckinDate} {selectedSignInTime}", "dd-MM-yyyy HH:mm:ss", CultureInfo.InvariantCulture);
-            model.CheckOut = DateTime.ParseExact($"{selectedCheckinDate} {selectedChekoutTime}", "dd-MM-yyyy HH:mm:ss", CultureInfo.InvariantCulture);
+            model.CheckOut = DateTime.ParseExact($"{selectedCheckoutDate} {selectedChekoutTime}", "dd-MM-yyyy HH:mm:ss", CultureInfo.InvariantCulture);
 
             if (existingCheckIn != null)
             {

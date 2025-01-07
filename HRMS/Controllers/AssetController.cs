@@ -219,6 +219,8 @@ namespace HRMS.Controllers
                     };
                     _dbContext.Assets.Add(assetModel);
 
+                    
+
                     if (!string.IsNullOrWhiteSpace(assignedByID))
                     {
                         var assetTransferModel = new AssetTransfer_();
@@ -232,6 +234,7 @@ namespace HRMS.Controllers
                         assetTransferModel.CreatedDate = DateTime.Now;
                     }
 
+                    
                     if (Request.Form["sendack"] == "true")
                     {
                         // Prepare the email
@@ -320,6 +323,24 @@ namespace HRMS.Controllers
                         existingAsset.UpdatedDate = DateTime.Now;
                     }
                 }
+                
+
+                var newNotification = new Notification
+                {
+                    NotificationDate = DateTime.Now,
+                    NotificationFromName = assignedByEmpName,
+                    NotificationFromID = assignedByID,
+                    NotificationToName = employeeName,
+                    NotificationToID = employeeID,
+                    NotificationType = "Asset",
+                    ReferenceNumber= assetID,
+                    Status = allocateStatus,
+                    Comments = "",
+                    CreatedDate = DateTime.Now
+                };
+
+                _dbContext.Notifications.Add(newNotification);
+
                 _dbContext.SaveChanges();
                 response.StatusCode = 200;
                 response.Message = "Asset allocation data successfully submitted!";
@@ -441,9 +462,25 @@ namespace HRMS.Controllers
                         transerAssetRecord.Location = assetTransferPostModel.location;
                         transerAssetRecord.UpdatedBy = cuserContext.EmpInfo.EmployeeName;
                         transerAssetRecord.UpdatedDate = DateTime.Now;
+                       
+
+
+                        var newNotification = new Notification
+                        {
+                            NotificationDate = DateTime.Now,
+                            NotificationFromName = transerAssetRecord.AssignedBy,
+                            NotificationFromID = transerAssetRecord.AssignedByEmpID,
+                            NotificationToName = transerAssetRecord.AllocatedEmployeeName,
+                            NotificationToID = assetTransferPostModel.allocatedempid,
+                            NotificationType = "Asset",
+                            ReferenceNumber = assetTransferModel.AssetID,
+                            Status = transerAssetRecord.AllocatedStatus,
+                            Comments = "",
+                            CreatedDate = DateTime.Now
+                        };
+
+                        _dbContext.Notifications.Add(newNotification);
                         _dbContext.SaveChanges();
-
-
                         // Prepare the email
                         var emailSubject = $"Asset allocation Confirmation: [" + transerAssetRecord.AssetID + "]";
                         var emailBody = RenderPartialToString(this, "AssetCreationEmail", model.EditAssets, ViewData, TempData);
@@ -657,8 +694,11 @@ namespace HRMS.Controllers
                     }
                 }
 
+                
+
                 return Json(model, JsonRequestBehavior.AllowGet);
             }
+
             catch (Exception ex)
             {
                 model = ErrorHelper.CaptureError(ex);

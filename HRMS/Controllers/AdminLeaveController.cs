@@ -236,6 +236,7 @@ namespace HRMS.Controllers
 
         public ActionResult UpdateLeaveBalanceBasedonEmpID(LeaveBalance leaveBalance)
         {
+            var cuserContext = SiteContext.GetCurrentUserContext();
             var currentYear = DateTime.Today.Year.ToString();
             var leaveBalanceInfo = _dbContext.LeaveBalances.Where(x => x.EmpID == leaveBalance.EmpID && x.Year == currentYear).FirstOrDefault();
             if (leaveBalanceInfo != null)
@@ -249,6 +250,8 @@ namespace HRMS.Controllers
                 leaveBalanceInfo.Sick = leaveBalance.Sick;
                 leaveBalanceInfo.Paternity = leaveBalance.Paternity;
                 leaveBalanceInfo.HourlyPermission = leaveBalance.HourlyPermission;
+                leaveBalanceInfo.UpdatedDate = DateTime.Now;
+                leaveBalanceInfo.UpdatedBy = cuserContext.EmpInfo.EmployeeName;
                 _dbContext.SaveChanges();
                 return Json(new { success = true, message = "Leave balance updated successfully." });
             }
@@ -822,6 +825,7 @@ namespace HRMS.Controllers
         [HttpPost]
         public JsonResult UploadTotalLeavesExcel(HttpPostedFileBase file)
         {
+            var cuserContext = SiteContext.GetCurrentUserContext();
             if (file == null || file.ContentLength == 0)
             {
                 return Json(new { success = false, message = "No file uploaded or file is empty." });
@@ -892,6 +896,8 @@ namespace HRMS.Controllers
                             isRecordExists.Maternity = record.Maternity;
                             isRecordExists.Paternity = record.Paternity;
                             isRecordExists.CompOff = record.CompOff;
+                            isRecordExists.UpdatedBy = cuserContext.EmpInfo.EmployeeName;
+                            isRecordExists.UpdatedDate = DateTime.Now;
                             _dbContext.SaveChanges();
                         }
                         else
@@ -909,7 +915,9 @@ namespace HRMS.Controllers
                                 Paternity = record.Paternity,
                                 Sick = record.Sick,
                                 Year = record.Year,
-                                HourlyPermission = record.HourlyPermission
+                                HourlyPermission = record.HourlyPermission,
+                                UpdatedBy = cuserContext.EmpInfo.EmployeeName,
+                                UpdatedDate = DateTime.Now
                             };
 
                             _dbContext.LeaveBalances.Add(leaveBalance);

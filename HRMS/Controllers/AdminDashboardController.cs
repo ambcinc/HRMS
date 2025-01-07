@@ -404,6 +404,8 @@ namespace HRMS.Controllers
                     empLeaveBalance.EmpID = newEmployee.EmployeeID;
                     empLeaveBalance.EmployeeName = newEmployee.EmployeeName;
                     empLeaveBalance.Year = currentYear;
+                    empLeaveBalance.UpdatedBy = cuserContext.EmpInfo.EmployeeName;
+                    empLeaveBalance.UpdatedDate = DateTime.Now;
 
                     //Add new entry
                     _dbContext.LeaveBalances.Add(empLeaveBalance);
@@ -661,6 +663,8 @@ namespace HRMS.Controllers
                         empLeaveBalance.EmpID = existingEmployee.EmployeeID;
                         empLeaveBalance.EmployeeName = existingEmployee.EmployeeName;
                         empLeaveBalance.Year = currentYear;
+                        empLeaveBalance.UpdatedBy = cuserContext.EmpInfo.EmployeeName;
+                        empLeaveBalance.UpdatedDate = DateTime.Now;
 
                         //Add new entry
                         _dbContext.LeaveBalances.Add(empLeaveBalance);

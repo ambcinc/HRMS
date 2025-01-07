@@ -37,6 +37,9 @@
                         </label>
                         <input type="file" id="file-upload-input" accept=".xlsx" onchange="handleHolidayFileUpload(this)">
                     </div>
+                    <div class="error-message" id="file-upload-error" style="display: none; color: red; font-size: 13px;">
+                        <!-- Error message will appear here -->
+                    </div>
 
                     <div class="uploaded-file" id="uploaded-file-info" style="display: none;">
                         <p style="color: green; font-size: 13px;" id="uploaded-file-text"></p>
@@ -89,18 +92,31 @@
 
     function handleHolidayFileUpload(input) {
         selectedFile = input.files[0]; // Store the selected file
+        const errorDiv = document.getElementById('file-upload-error');
+        const uploadedFileInfo = document.getElementById('uploaded-file-info');
+        const uploadedFileText = document.getElementById('uploaded-file-text');
+
         if (selectedFile) {
-            // Display the file name to the user
-            document.getElementById('uploaded-file-info').style.display = 'block';
-            document.getElementById('uploaded-file-text').innerText = `Selected File: ${selectedFile.name}`;
+            // Hide the error message and display the file name
+            errorDiv.style.display = 'none';
+            errorDiv.innerText = '';
+            uploadedFileInfo.style.display = 'block';
+            uploadedFileText.innerText = `Selected File: ${selectedFile.name}`;
         } else {
-            alert("Please select a file.");
+            // Show error message if no file is selected
+            errorDiv.style.display = 'block';
+            errorDiv.innerText = 'Please select a valid file.';
+            uploadedFileInfo.style.display = 'none';
         }
     }
 
     function submitFile() {
+        const errorDiv = document.getElementById('file-upload-error');
+
         if (!selectedFile) {
-            alert("Please select a file before submitting.");
+            // Show error message if no file is selected
+            errorDiv.style.display = 'block';
+            errorDiv.innerText = 'Please select a file before submitting.';
             return;
         }
 
@@ -115,19 +131,28 @@
             processData: false,
             success: function (response) {
                 if (response.success) {
+                    // Show success modal
                     $("#importSuccessModal").modal("show");
+
+                    // Hide file info and reset selected file
                     document.getElementById('uploaded-file-info').style.display = 'none';
+                    document.getElementById('uploaded-file-text').innerText = '';
                     selectedFile = null;
                 } else {
-                    alert("Error: " + response.message);
+                    // Show error message below file upload area
+                    errorDiv.style.display = 'block';
+                    errorDiv.innerText = `Error: ${response.message}`;
                 }
             },
             error: function (xhr, status, error) {
                 console.error("Error:", error);
-                alert("An error occurred while importing holidays.");
+                // Show error message below file upload area
+                errorDiv.style.display = 'block';
+                errorDiv.innerText = 'An error occurred while importing holidays.';
             }
         });
     }
+
 
     $(document).on('click', '.refresh-holidaysupload', function () {
         event.preventDefault();
