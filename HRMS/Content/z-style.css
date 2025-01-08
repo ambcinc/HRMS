@@ -146,6 +146,55 @@ div.main-content {
     /*display: none;*/
 }
 
+.normal-design #navbarNav .header-notification .nav-notification {
+    padding: 7px 10px;
+    background: #D6E2F3;
+    border-radius: 3px;
+}
+
+.normal-design #navbarNav .header-notification .nav-notification img {
+    width: 14px;
+    height: 14px;
+    vertical-align: initial;
+}
+
+.normal-design #navbarNav .header-notification .nav-notification .notification-count {
+    position: absolute;
+    font-size: 9px;
+    background: #267EC4;
+    color: #fff;
+    border-radius: 25px;
+    width: 15px;
+    height: 15px;
+    text-align: center;
+    vertical-align: middle;
+    top: 7px;
+}
+
+.normal-design .res-header-notification {
+    margin-right: -100px;
+    display: none;
+}
+
+.normal-design .res-header-notification .nav-notification {
+    padding: 12px 10px;
+    background: #D6E2F3;
+    border-radius: 3px;
+}
+
+.normal-design .res-header-notification .nav-notification .notification-count {
+    position: absolute;
+    font-size: 9px;
+    background: #267EC4;
+    color: #fff;
+    border-radius: 25px;
+    width: 15px;
+    height: 15px;
+    text-align: center;
+    vertical-align: middle;
+    top: 7px;
+}
+
 /* hover tooltip start */
 
 [data-tooltip] {

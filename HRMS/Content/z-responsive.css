@@ -186,6 +186,10 @@
         width: 36%;
     }
 
+    .normal-design .res-header-notification {
+        display: inline-block !important;
+    }
+
     /* header and side menu end*/
 
     /* emp dashboard start */
@@ -2756,6 +2760,15 @@
 }
 
 @media only screen and (min-width:360px) and (max-width:740px) and (orientation: landscape) {
+
+    /* admin header start */
+
+    .normal-design .res-header-notification {
+        display: inline-block !important;
+        margin-right: -470px !important;
+    }
+
+    /* admin header end */
 
     /* admin dashboard start */
 
