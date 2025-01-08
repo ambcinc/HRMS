@@ -288,7 +288,7 @@
             if (selectedEmployees.length === 0) {
                 // Add red border if no employee is selected
                 dropdownElement.removeClass('green-border').addClass('red-border');
-                alert("Please select at least one employee.");
+               /* alert("Please select at least one employee.");*/
                 return false;
             } else {
                 // Add green border if employees are selected
@@ -486,6 +486,10 @@
         });
 
         $(document).on('click', '.admin-timesheet-header-block-right img', function () {
+            let isValid = validateEmployeeDropdown();
+            if (!isValid) {
+                return;
+            }
             const client = $("#admintimesheetCompany").val();
             const weekStartDate = $(".admin-timesheet-block1").attr("data-weekstartdate");
             const weekEndDate = $(".admin-timesheet-block1").attr("data-weekenddate");
@@ -505,6 +509,9 @@
                 xhrFields: {
                     responseType: 'blob'
                 },
+                beforeSend: function () {
+                    $('.show-progress').show();
+                },
                 success: function (response, status, xhr) {
 
                     const disposition = xhr.getResponseHeader('Content-Disposition');
@@ -521,8 +528,10 @@
                     link.href = URL.createObjectURL(blob);
                     link.download = filename;
                     link.click();
+                    $('.show-progress').hide();
                 },
                 error: function (xhr, status, error) {
+                    $('.show-progress').hide();
                     alert('Error exporting timesheet: ' + error);
                 }
             });
@@ -540,9 +549,9 @@
                 clientField.focus();
                 $('#adminTimesheetSendRemainderModal').modal("hide");
                 return; // Exit the function to prevent the AJAX call
-            } else {               
+            } else {
                 clientField.css("border", "");
-              
+
                 $.ajax({
                     url: '/timesheet/timesheetremainders',
                     type: 'GET',
