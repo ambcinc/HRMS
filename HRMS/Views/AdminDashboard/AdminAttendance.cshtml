@@ -327,16 +327,17 @@
                                             @{
                                                 string starttimeWithAmPm = empCheckin.Signin_Time.ToString("hh:mm:ss tt", System.Globalization.CultureInfo.InvariantCulture);
                                                 string endtimeWithAmPm = "";
+                                                string checkoutDate = ""; // Store the date part of Signout_Time for the hidden field
 
                                                 if (empCheckin.Signout_Time != null && empCheckin.Signout_Time.HasValue && empCheckin.Signout_Time?.Hour == 0 && empCheckin.Signout_Time?.Minute == 0 && empCheckin.Signout_Time?.Second == 0)
                                                 {
-                                                    //Do nothing
+                                                    // Do nothing
                                                 }
                                                 else
                                                 {
                                                     endtimeWithAmPm = empCheckin.Signout_Time?.ToString("hh:mm:ss tt", System.Globalization.CultureInfo.InvariantCulture);
+                                                    checkoutDate = empCheckin.Signout_Time?.ToString("yyyy-MM-dd"); // Format the date portion as "yyyy-MM-dd"
                                                 }
-
 
                                                 string buttonColor = "present-btn";
                                                 string attedenceType = "Present";
@@ -393,7 +394,12 @@
                                             }
 
                                             <td>@starttimeWithAmPm</td>
-                                            <td>@endtimeWithAmPm</td>
+                                            <td>
+                                                @endtimeWithAmPm
+                                                @if (!string.IsNullOrEmpty(checkoutDate))
+                                                {
+                                            <input type="hidden" class="checkout-date" value="@checkoutDate" />}
+                                            </td>
 
                                             <td class="bar-wd">@hours.ToString("00").Trim()h:@minutes.ToString("00").Trim()m</td>
                                             <td><button class="@buttonColor" style="pointer-events:none">@attedenceType</button></td>

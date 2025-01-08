@@ -30,6 +30,7 @@ $(document).on('click', '.empattendence-edit', function () {
     var date = row.find('td:nth-child(4)').text().trim();
     var checkIn = row.find('td:nth-child(5)').text().trim();
     var checkOut = row.find('td:nth-child(6)').text().trim();
+    var checkoutDate = row.find('.checkout-date').val();
     var status = row.find('td:nth-child(8) button').text().trim();
     var loginID = $(this).attr('data-attendenceid');
 
@@ -63,6 +64,7 @@ $(document).on('click', '.empattendence-edit', function () {
     $('#leaveUpdateModal').find('.leaveupdate_date').val(isoDate);
     $('#leaveUpdateModal').find('.leaveupdate_checkin').val(formatAttedenceTime(checkIn));
     $('#leaveUpdateModal').find('.leaveupdate_checkout').val(formatAttedenceTime(checkOut));
+    $('#leaveUpdateModal').find('.leaveupdate_checkoutdate').val(checkoutDate);
     $('#leaveUpdateModal').find('#eleaveupdate_status').val(status);
     $('#leaveUpdateModal').find('.leaveupdate_btn').attr("data-updateid", loginID);
     $('#leaveUpdateModal').modal('show');
@@ -93,10 +95,16 @@ $(document).on('click', '.leaveupdate_btn', function (event) {
     //    $('.leaveupdate_checkout').addClass('is-invalid').after('<div class="invalid-feedback">Check out time is required.</div>');
     //    isModelValidated = false;
     //} else
-    if (checkIn && checkOut && checkIn >= checkOut) {
-        $('.leaveupdate_checkout').addClass('is-invalid').after('<div class="invalid-feedback">Check out time must be greater than check-in time.</div>');
-        isModelValidated = false;
+    if (checkIn && checkOut) {
+        var checkInDate = new Date(date + ' ' + checkIn); 
+        var checkOutDateTime = new Date(checkOutDate + ' ' + checkOut); 
+                
+        if (checkOutDateTime <= checkInDate) {
+            $('.leaveupdate_checkout').addClass('is-invalid').after('<div class="invalid-feedback">Check-out time must be greater than check-in time.</div>');
+            isModelValidated = false;
+        }
     }
+
 
     if (isModelValidated) {
         $.ajax({
