@@ -155,12 +155,16 @@
 
 <nav class="navbar navbar-expand-md navbar-light bg-light fixed-top normal-design" style="box-shadow: 0 0 5px 2px rgba(0, 0, 0, .3); height: 55px;">
     <a class="navbar-brand" href="#"><img src="~/Assets/AMBC_Logo.png" alt="logo" class="logo-img" /></a>
+    <span class="res-header-notification">
+        <span class="nav-notification" data-toggle="modal" data-target="#NotificationPopup"><img src="~/Assets/clarity_notification-line.png" alt="Notification" class="img-notification"><span class="notification-count">@notifications.Count()</span></span>
+    </span>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#left-side-menu" aria-controls="left-side-menu" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ml-auto">
-            <li class="header-notification" data-toggle="modal" data-target="#NotificationPopup"><i class="fa-regular fa-bell" aria-hidden="true" style="font-size:23px;"></i><span class="notification-count">@notifications.Count()</span></li>
+            @*<li class="header-notification" data-toggle="modal" data-target="#NotificationPopup"><i class="fa-regular fa-bell" aria-hidden="true" style="font-size:23px;"></i><span class="notification-count">@notifications.Count()</span></li>*@
+            <li class="header-notification"><span class="nav-notification" data-toggle="modal" data-target="#NotificationPopup"><img src="~/Assets/clarity_notification-line.png" alt="Notification" class="img-notification"><span class="notification-count">@notifications.Count()</span></span></li>
             <li class="nav-item" id="navbar-profile">
 
                 <div class="profile-image-container" onclick="toggleDropdown()">
