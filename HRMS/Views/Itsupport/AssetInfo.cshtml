@@ -166,7 +166,7 @@
                                 var assignedDate = @asset.AssignedDate.HasValue ? @asset.AssignedDate.Value.ToString("yyy-MM-dd") : "";
                             <tr class="">
                                 <td><input type="checkbox" class="Assetlist-check" data-assetid="@asset.SNo"></td>
-                                <td class="tdassetid"><span class="assetinfo-image-btn"><img src="~/Assets/image8.png" alt="@asset.AssetID" style="width:25px"></span><span class="Asset-id-select" data-assetid="@asset.SNo" style="margin-left: 5px; color: #3E78CF;">@asset.AssetID</span></td>
+                                <td class="tdassetid"><span class="assetinfo-image-btn"><img src="~/Assets/image8.png" alt="@asset.AssetID" style="width:25px"></span><span class="Asset-id-select" data-assetid="@asset.SNo" style="margin-left: 5px; color: #3E78CF;cursor:pointer;">@asset.AssetID</span></td>
                                 <td>
                                     @{ var allocatedEmployeeID = asset.AllocatedEmployeeID;
                                         var allocatedEmployeeName = asset.AllocatedEmployeeName;

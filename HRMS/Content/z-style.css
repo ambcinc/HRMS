@@ -5797,6 +5797,11 @@ input[type=checkbox], input[type=radio] {
     border-top-right-radius: 3px;
 }*/
 
+#adminmaintenanceinfotable .maintenanceinfo-list-edit,
+#adminmaintenanceinfotable .maintenance-id-select.maintanace-emp-history {
+    cursor: pointer;
+}
+
 #adminmaintenanceinfotable_length {
     display: none;
 }
