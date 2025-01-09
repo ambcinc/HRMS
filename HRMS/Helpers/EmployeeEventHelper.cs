@@ -21,7 +21,7 @@ namespace HRMS.Helpers
         {
             var today = DateTime.Today;
             var anniversaries = _dbContext.emp_info
-                .Where(e => e.DOJ.Month == today.Month && e.DOJ.Day == today.Day && (today.Year - e.DOJ.Year) >= 1)
+                .Where(e => e.DOJ.Month == today.Month && e.DOJ.Day == today.Day && (today.Year - e.DOJ.Year) >= 1 && e.EmployeeStatus == "Active" && e.EmployeeID != "0003" && e.EmployeeID != "0004")
                 .Select(e => new AnniversaryModel
                 {
                     EmpName = e.EmployeeName,
@@ -40,7 +40,7 @@ namespace HRMS.Helpers
         public List<BirthdayModel> Birthday()
         {
             var today = DateTime.Today;
-            var birthdays = _dbContext.emp_info.Where(e => e.DOB.Month == today.Month && e.DOB.Day == today.Day).Select(e => new BirthdayModel
+            var birthdays = _dbContext.emp_info.Where(e => e.DOB.Month == today.Month && e.DOB.Day == today.Day && e.EmployeeStatus == "Active" && e.EmployeeID != "0003" && e.EmployeeID != "0004").Select(e => new BirthdayModel
             {
                 EmpName = e.EmployeeName,
                 imagePath = e.imagepath,

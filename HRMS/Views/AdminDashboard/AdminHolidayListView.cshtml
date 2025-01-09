@@ -39,7 +39,16 @@
                                 var holidaydate = holiday.holiday_date.HasValue ? holiday.holiday_date.Value.ToString("dd-MM-yyyy") : "N/A";
                                 var holidayName = @holiday.holiday_name;
                                 <tr class="">
-                                    <td>@holidayName</td>
+                                    <td>
+                                        @holidayName                                        
+                                        @if (holiday.holiday_name.Contains("Optional"))
+                                                                        {
+                                                        <i class="fa-solid fa-circle-info info-icon text-primary"
+                                                           data-bs-toggle="tooltip"
+                                                           data-bs-placement="top"
+                                                           title="Please note that this is an optional holiday & is not applicable to all employees. Only those who observe this occasion as part of their celebrations are eligible to take this holiday">
+                                                        </i>}
+                                                                    </td>
                                     <td>@holidaydate</td>
                                     <td>@(holiday.holiday_date.HasValue ? holiday.holiday_date.Value.ToString("dddd") : "N/A")</td>
                                     <td class="admin-holidayslist-table-last">
@@ -95,9 +104,8 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary editHolidaysSubmit">Update</button>
-                <!-- Message container to show success or failure message -->
                 <div id="editHolidayMessage" class="mt-2" style="display: none;"></div>
+                <button type="button" class="btn btn-primary editHolidaysSubmit">Update</button>           
             </div>
         </div>
     </div>
@@ -194,6 +202,15 @@
         window.location.href = '/AdminDash/HolidayImport';
     });
 
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl, {
+            placement: 'auto', // Automatically determines the best position
+            boundary: 'window', // Prevents overflow beyond the window boundary
+            fallbackPlacements: ['top', 'bottom', 'left', 'right'], // Tries alternative placements
+            container: 'body', // Appends the tooltip to <body> for accurate positioning
+        });
+    });
 
 
 </script>

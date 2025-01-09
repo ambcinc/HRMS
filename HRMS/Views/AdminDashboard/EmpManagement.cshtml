@@ -176,11 +176,17 @@
             data.Department,
             data.EmployeeType,
             data.Location,
-            data.EmployeeStatus,
+            { status: data.EmployeeStatus, exitDate: data.DateofExit },
             "",
             ""];
     });
 
+    function formatDate(date) {
+        var day = date.getDate().toString().padStart(2, '0');
+        var month = (date.getMonth() + 1).toString().padStart(2, '0'); // Month is zero-indexed
+        var year = date.getFullYear();
+        return day + '-' + month + '-' + year;
+    }
 
     var table = $('#adminempmanagementtable').DataTable({
         data: data,
@@ -251,6 +257,14 @@
             {
                 "width": '12%',
                 "targets": 7,
+                "render": function (data, type, full, meta) {
+                    if (data.status === "Inactive") {
+                        var exitDate = data.exitDate ? formatDate(new Date(data.exitDate)) : "No Date Provided";
+                        return '<span class="status-inactive" title="Date of Exit: ' + exitDate + '" style="color: red; cursor: pointer;">Inactive</span>';
+                    } else {
+                        return '<span class="status-active" style="color: green;">' + data.status + '</span>';
+                    }
+                }
             },
             {
                 "width": '12%',
@@ -339,8 +353,7 @@
         if (value === 'All') {
             table.column(columnIndex).search('').draw(); // Clear search and redraw table
         } else {
-            table.column(columnIndex).search('^' + value + '$', true, false).draw();
-            //table.column(columnIndex).search(value).draw();
+            table.column(columnIndex).search('^' + value + '$', true, false).draw();            
         }
     });
 

@@ -26,6 +26,8 @@ namespace HRMS.Models.Employee
 
         public HRAnnouncement Hrannouncements { get; set; } = new HRAnnouncement();
 
+        public HandBook Handbook { get; set; } = new HandBook();
+
     }
 
 
