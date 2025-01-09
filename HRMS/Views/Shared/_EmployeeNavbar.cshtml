@@ -179,7 +179,7 @@
                     @if (!string.IsNullOrWhiteSpace(currentContext.EmpInfo.imagepath))
                     {
                         var empImageURl = System.Configuration.ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + currentContext.EmpInfo.imagepath + "?" + System.DateTime.Now;
-                        <img src="@empImageURl" alt="Employee Image" class="profile img-fluid nav-image-profile">
+                        <img src="@empImageURl" alt="Image" class="profile img-fluid nav-image-profile">
                     }
                     else
                     {
@@ -191,7 +191,7 @@
                             char firstLetterOfFirstName = char.ToUpper(firstName[0]);
                             char firstLetterOfLastName = !string.IsNullOrEmpty(lastName) ? char.ToUpper(lastName[0]) : '\0';
                             <div class="default-image-navbar">@firstLetterOfFirstName@firstLetterOfLastName</div>
-                            <img src="" alt="Employee Image" class="profile img-fluid nav-image-profile" style="display: none">
+                            <img src="" alt="Image" class="profile img-fluid nav-image-profile" style="display: none">
                         }
                     }
                 </div>
