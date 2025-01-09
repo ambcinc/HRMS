@@ -362,7 +362,7 @@ function AdminViewHistoryTable(fromDate, toDate) {
                     <td><img src="${statusImagePath}" alt="Leave Status" class="leaveStatusImage" style="width:28px;height:28px;"></td>
                      <td>
                         <div style="display: flex; align-items: center;">
-                            <img class="userIcon" src="${empImageUrl}" alt="Employee Image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                            <img class="userIcon" src="${empImageUrl}" alt="Image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                             <div class="default-image-navbar" style="display:none;">${initials}</div>
                             <span style="margin-top: 0px; margin-right: 10px;">
                                 ${leaveInfo.LatestLeave.employee_name}<br>

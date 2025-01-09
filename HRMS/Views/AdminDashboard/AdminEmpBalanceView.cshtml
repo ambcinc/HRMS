@@ -160,7 +160,7 @@
                                                 @if (!string.IsNullOrWhiteSpace(@emp.empInfo.imagepath))
                                                 {
                                                     var empImageURl = System.Configuration.ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + emp.empInfo.imagepath + "?" + System.DateTime.Now;
-                                                    <img src="@empImageURl" alt="Employee Image" class="userIcon">
+                                                    <img src="@empImageURl" alt="Image" class="userIcon">
                                                 }
                                                 else
                                                 {

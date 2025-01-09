@@ -273,11 +273,11 @@
                                 @if (!string.IsNullOrWhiteSpace(Model.EmpInfo.imagepath))
                                 {
                                     var empImageURl = System.Configuration.ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + Model.EmpInfo.imagepath + "?" + System.DateTime.Now;
-                                    <img src="@empImageURl" alt="Employee Image" class="emp-profileimage">
+                                    <img src="@empImageURl" alt="Image" class="emp-profileimage">
                                 }
                                 else
                                 {
-                                    <img src="" alt="Employee Image" class="emp-profileimage" style="display: none">
+                                    <img src="" alt="Image" class="emp-profileimage" style="display: none">
                                     // Split the full name into first name and last name
                                     string[] names = Model.EmpInfo.EmployeeName.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 
