@@ -83,9 +83,9 @@ namespace HRMS.Controllers
         {
             var currentYear = DateTime.Today.Year;
             var holidaysList = _dbContext.tblambcholidays
-                                         .Where(x => x.holiday_date.HasValue && x.holiday_date.Value.Year == currentYear)
-                                         .ToList(); // Fetch the list
-
+                                .Where(x => x.holiday_date.HasValue && x.holiday_date.Value.Year == currentYear)
+                                .OrderBy(x => x.holiday_date) 
+                                .ToList();
             // Pass the holidays list to the view
             return View("~/Views/AdminDashboard/AdminHolidayListView.cshtml", holidaysList);
         }

@@ -86,6 +86,10 @@ namespace HRMS.Controllers
 
             model.Hrannouncements = latestAnnouncement;
 
+            var latestHandBook = _dbContext.HandBooks.OrderByDescending(h => h.CreatedDate).FirstOrDefault();
+
+            model.Handbook = latestHandBook;
+
             var isEmployeeAPpliedLeaveToday = _dbContext.con_leaveupdate.Where(x => x.employee_id == model.EmpInfo.EmployeeID && x.leavedate == DateTime.Today).FirstOrDefault();
 
             if (isEmployeeAPpliedLeaveToday != null)

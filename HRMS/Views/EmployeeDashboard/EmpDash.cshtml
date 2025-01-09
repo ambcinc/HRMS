@@ -419,11 +419,22 @@
                     </div>
                     <div class="ed-blocks ed-policies pointer">
                         <div class="ed-block-left ed-b-left"><img src="~/Assets/dashboard/fluent-mdl2_entitlement-policy.png"></div>
-                        <div class="ed-block-right ed-b-right">
-                            <a href="~/Assets/Policies/Handbook.pdf" target="_blank" style="text-decoration: none;">
-                                <div class="ed-block-1 ed-b-policies" style="cursor:pointer">Handbook</div>
-                            </a>
-                        </div>
+                        @if (!string.IsNullOrWhiteSpace(Model.Handbook.FilePath))
+                        {
+                            var handbook = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingFolderPath"]}/Handbook/{Model.Handbook.FilePath}";
+                            <div class="ed-block-right ed-b-right">
+                                <a href="@handbook" target="_blank" style="text-decoration: none;">
+                                    <div class="ed-block-1 ed-b-policies" style="cursor:pointer">Handbook</div>
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="ed-block-right ed-b-right">
+                                <div class="ed-block-1 ed-b-policies" style="cursor:pointer">No Handbook Available</div>
+                            </div>
+                        }
+
                     </div>
                     <div class="ed-blocks ed-job-referal pointer">
                         <div class="ed-block-left ed-b-left"><img src="~/Assets/dashboard/circum_laptop.png"></div>
@@ -716,10 +727,9 @@
                         <div class="ed-hr-announcements-right">
                             @if (!string.IsNullOrWhiteSpace(Model.Hrannouncements.Filepath))
                             {
-                                var announcementimageurl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Announcement/{Model.Hrannouncements.Filepath}";
+                                var announcementimageurl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingFolderPath"]}/Announcement/{Model.Hrannouncements.Filepath}";
                                 <img src="@announcementimageurl" alt="">
                             }
-
                         </div>
                     }
                     else

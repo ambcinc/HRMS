@@ -38,7 +38,6 @@ namespace HRMS.Controllers
             var cuserContext = SiteContext.GetCurrentUserContext();
             model.EmpInfo = cuserContext.EmpInfo;
             model.LoginInfo = cuserContext.LoginInfo;
-
             model.SelectedDate = DateTime.Today;
             model.SelectedEndDate = DateTime.Today;
             if (!string.IsNullOrWhiteSpace(selectedStartDate))
