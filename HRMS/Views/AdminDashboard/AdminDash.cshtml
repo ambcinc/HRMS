@@ -52,7 +52,7 @@
                                             <span class="admin-leave-request active">Leave Request (@filteredLeaveRequests.Count())</span> |
                                             <span class="admin-today-leave">Todays Leave (@todaysLeaveCount)</span>
                                         </div>
-                                        
+
 
                                     </div>
                                     <div class="card-body admindash_card scrollbar p-2">
@@ -117,7 +117,7 @@
                                                 </ul>
                                             }
                                         </div>
-                                        <div class="admin-todays-leave-details" style="display: none">                                          
+                                        <div class="admin-todays-leave-details" style="display: none">
 
                                             <div class="admin-todays-leave-list-all">
                                                 @if (Model.AllEMployeeLeavesToday?.Any() == true)
@@ -143,7 +143,7 @@
                                                             <span class="col-lg-7 col-md-7 col-sm-7 admin-todays-leave-mid">
                                                                 <div class="admin-itodays-leave-userinfo">@leave.employee_name</div>
                                                                 <div class="admin-todays-leave-date">
-                                                                    @leave.leavesource | @leave.leavedate.Value.ToString("dd-MM-yyyy") 
+                                                                    @leave.leavesource | @leave.leavedate.Value.ToString("dd-MM-yyyy")
                                                                 </div>
                                                             </span>
                                                             <span class="col-lg-2 col-md-2 col-sm-2 admin-todays-leave-right">
@@ -349,15 +349,15 @@
                                                         <a class="dashhoiday_description res-holidays-details-left compOff-request" data-leavenumber="@holiday.HolidayNo" data-location="@holiday.Region">
                                                             <h6 class="mb-0 holiday-name">
                                                                 @holiday.HolidayName
-                                                                                                                        @if (holiday.HolidayName.Contains("Optional"))
-                                                                                                                        {
-                                                                                                                            <i class="fa-solid fa-circle-info info-icon text-primary"
-                                                                                                                               data-bs-toggle="tooltip"
-                                                                                                                               data-bs-placement="top"
-                                                                                                                               title="Please note that this is an optional holiday & is not applicable to all employees. Only those who observe this occasion as part of their celebrations are eligible to take this holiday">
-                                                                                                                            </i>
-                                                                                                                        }
-                                                                                                                    </h6>
+                                                                @if (holiday.HolidayName.Contains("Optional"))
+                                                                {
+                                                                    <i class="fa-solid fa-circle-info info-icon text-primary"
+                                                                       data-bs-toggle="tooltip"
+                                                                       data-bs-placement="top"
+                                                                       title="Please note that this is an optional holiday & is not applicable to all employees. Only those who observe this occasion as part of their celebrations are eligible to take this holiday">
+                                                                    </i>
+                                                                }
+                                                            </h6>
                                                             <p class="smalltext res-admin-dash-location holiday-date">
                                                                 @holiday.HolidayDate.ToString("dd MMMM yyyy dddd")
                                                             </p>
@@ -474,8 +474,16 @@
                         <input type="file" id="handbook-file-upload-input" accept=".pdf" onchange="handleHandbookFileUpload(this)">
                     </div>
 
+                    @{
+                        var existingHandbookname = Model.Handbook.FilePath;
+                        var handbook = "";
+                        if (!string.IsNullOrWhiteSpace(existingHandbookname))
+                        {
+                            handbook = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Handbook/{Model.Handbook.FilePath}";
+                        }
+                    }
                     <!-- Error message container -->
-                    <div class="handbook-uploaded-file" id="handbook-uploaded-file-info" style="display: none;">
+                    <div class="handbook-uploaded-file" id="handbook-uploaded-file-info" style="display: none">
                         <p style="color: red; font-size: 13px;" id="handbook-uploaded-file-text"></p>
                     </div>
                 </form>
@@ -485,7 +493,7 @@
                 <div class="handnook-uploaded-file-test"></div>
                 <div class="handnook-uploaded-file-details">
                     <img src="~/Assets/icon-pdf.png">
-                    <span class="handbook-uploaded-file-name"><a href="#">test</a></span>
+                    <span class="handbook-uploaded-file-name"><a href="@handbook" target="_blank" title="@existingHandbookname">@existingHandbookname</a></span>
                 </div>
                 <button type="button" class="btn btn-primary uploadHandbooktSubmit">Submit</button>
             </div>
@@ -594,7 +602,7 @@
         $("#handbook-uploaded-file-info").hide();
         $(".handnook-uploaded-file-test").text("").hide();
         $(".handnook-uploaded-file-details").show();
-        $(".handbook-uploaded-file-name").text("");
+        //$(".handbook-uploaded-file-name").text("");
     });
 
 

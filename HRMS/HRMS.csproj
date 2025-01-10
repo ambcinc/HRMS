@@ -229,6 +229,7 @@
     <Compile Include="Models\Employee\EmpLeaveModel.cs" />
     <Compile Include="Models\Employee\LeaveRequestModel.cs" />
     <Compile Include="Models\NotificationModel.cs" />
+    <Compile Include="Models\ReferralModel.cs" />
     <Compile Include="Models\TicketDetailsViewModel.cs" />
     <Compile Include="Models\TicketingModel.cs" />
     <Compile Include="Models\TimerModel.cs" />

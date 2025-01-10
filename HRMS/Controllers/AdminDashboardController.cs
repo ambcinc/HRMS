@@ -1137,12 +1137,22 @@ namespace HRMS.Controllers
 
         public ActionResult LoadCandidates(int jobId = 0)
         {
+            var model = new ReferralModel();
+            var jobDetails = _dbContext.JobDetails.Where(x => x.JobID == jobId).FirstOrDefault();
+
+            if(jobDetails != null)
+            {
+                model.JobDetails = jobDetails;
+            }
+
             // Fetch the candidate list from the database based on JobID
             var candidates = _dbContext.JobReferrals
                                        .Where(j => j.JobID == jobId)
                                        .ToList();
 
-            return PartialView("~/Views/AdminDashboard/_CandidateListPartial.cshtml", candidates);
+            model.ReferralCandidates = candidates;
+
+            return PartialView("~/Views/AdminDashboard/_CandidateListPartial.cshtml", model);
         }
 
 

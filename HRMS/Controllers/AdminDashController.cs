@@ -76,6 +76,10 @@ namespace HRMS.Controllers
                 .Where(x => x.TicketType == "HR" && DbFunctions.TruncateTime(x.Created_date) == DateTime.Today)
                 .ToList();
 
+            var latestHandBook = _dbContext.HandBooks.OrderByDescending(h => h.CreatedDate).FirstOrDefault();
+
+            model.Handbook = latestHandBook;
+
             return View("~/Views/AdminDashboard/AdminDash.cshtml", model);
         }
 
