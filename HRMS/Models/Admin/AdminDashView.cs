@@ -20,9 +20,8 @@ namespace HRMS.Models.Admin
 
         public List<con_leaveupdate> AllEMployeeLeavesToday = new List<con_leaveupdate>();
 
-
-
         public List<IT_Ticket> AllHRTickets = new List<IT_Ticket>();
+        public HandBook Handbook { get; set; } = new HandBook();
     }  
 
     public class AdminEmployeeModel

@@ -1,4 +1,4 @@
-﻿@model  List<HRMS.JobReferral>
+﻿@model  HRMS.Models.ReferralModel
 
 @using HRMS.Helpers
 <div class="modal-content" style="border-color:transparent">
@@ -9,7 +9,7 @@
     </style>
     <div class="modal-body" style="padding:0px;">
         <div class="modal-header">
-            <h5 class="modal-title" id="JobReferralProcessModalLabel">Recruitment Administrator-12891/#01</h5>
+            <h5 class="modal-title" id="JobReferralProcessModalLabel">@Model.JobDetails.JobTitle/#@Model.JobDetails.JobID</h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -27,9 +27,9 @@
                 </thead>
                 <tbody class="canjref_tbody">
 
-                    @if (Model != null && Model.Any())
+                    @if (Model != null && Model.ReferralCandidates.Any())
                     {
-                        foreach (var candidate in Model)
+                        foreach (var candidate in Model.ReferralCandidates)
                         {
                             <tr>
                                 <td class="jobreferred_candidatename">@candidate.CandidateName</td>
@@ -47,7 +47,7 @@
 
 
                                     @{
-                                        var empID = Model[0].ReferredById;
+                                        var empID = candidate.ReferredById;
                                         var empreferred = EmployeeHelper.GetEmployeeDisplayInfo(empID);
                                     }
 

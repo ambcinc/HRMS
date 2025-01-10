@@ -727,7 +727,7 @@
                         <div class="ed-hr-announcements-right">
                             @if (!string.IsNullOrWhiteSpace(Model.Hrannouncements.Filepath))
                             {
-                                var announcementimageurl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingFolderPath"]}/Announcement/{Model.Hrannouncements.Filepath}";
+                                var announcementimageurl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Announcement/{Model.Hrannouncements.Filepath}";
                                 <img src="@announcementimageurl" alt="">
                             }
                         </div>

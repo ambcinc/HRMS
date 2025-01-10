@@ -6828,7 +6828,7 @@ input[type=checkbox], input[type=radio] {
 }
 
 .admin-dashboard-view .admin-dashboard-header-right span {
-    border: 1px solid #ccc;
+   /* border: 1px solid #ccc;*/
     display: inline-block;
     vertical-align: top;
     padding: 4px 6px;
@@ -6839,7 +6839,7 @@ input[type=checkbox], input[type=radio] {
 }
 
 .admin-dashboard-view .admin-dashboard-header-right span img{
-    width: 25px;
+    width: 28px;
 }
 
 /* admin handbook end */

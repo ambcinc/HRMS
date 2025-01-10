@@ -179,6 +179,7 @@ $(document).on('change', '#referfriend-attach-file-upload', function () {
 
 $(document).on('click', '.admin_applied_jobreferal', function () {
     var jobId = $(this).data('jobid');
+    
 
     $.ajax({
         url: '/admindashboard/loadcandidates',
@@ -187,6 +188,7 @@ $(document).on('click', '.admin_applied_jobreferal', function () {
         success: function (result) {
             $('#adminJobReferralProcessModal .modal-body').html(result);
             $('#adminJobReferralProcessModal').modal('show');
+            $('#JobReferralProcessModalLabel').text($(this).data("jobtitle"));
         },
         error: function () {
             alert('Failed to load candidates.');

@@ -80,7 +80,7 @@
                                         <span class="admin-jobreferal-data-onsite"><i class="fas fa-check-circle"></i> On-Site</span>
                                         <span class="admin-jobreferal-data-candidate">
                                             <i class="fa-solid fa-user-group"></i>
-                                            <a class="admin_applied_jobreferal" data-jobId="@job.JobID" data-toggle="modal" data-target="#adminJobReferralProcessModal" style="cursor:pointer;">
+                                            <a class="admin_applied_jobreferal" data-jobtitle="@job.JobTitle #@job.JobID" data-jobId="@job.JobID" data-toggle="modal" data-target="#adminJobReferralProcessModal" style="cursor:pointer;">
                                                 @(job.TotalReferrers ?? 0) Candidates
                                             </a>
 
