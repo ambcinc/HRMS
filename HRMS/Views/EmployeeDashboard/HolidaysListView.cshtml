@@ -30,23 +30,33 @@
                         <tbody>
                             @foreach (var holiday in Model.Holidays)
                             {
+                                var holidayDate = holiday.holiday_date.Value;
                                 <tr class="odd">
-                                    <td>@holiday.holiday_name</td>
-                                    <td>@holiday.holiday_date.Value.ToString("dd-MM-yyyy")</td>
-                                    <td>@holiday.holiday_date.Value.ToString("dddd")</td>
+                                    <td class="holiday-name">@holiday.holiday_name</td>
+                                    <td class="holiday-date">@holidayDate.ToString("dd-MM-yyyy")</td>
+                                    <td>@holidayDate.ToString("dddd")</td>
                                     <td class="emp-upcomingholidays-table-last">
                                         <div class="emp-upcomingholidays-action">
                                             <a class="dashhoiday_description Emp-CompOffRequest"
                                                data-leavenumber="@holiday.holidayno"
-                                               data-location="@holiday.region">
-                                                <i class="fas fa-chevron-right"></i>
+                                               data-location="@holiday.region" data-holidayname="@holiday.holiday_name" data-holidaydate="@holidayDate.ToString("dd-MM-yyyy")">
+
+                                                @if (holidayDate > DateTime.Today)
+                                                {
+                                                    <i class="fas fa-chevron-right"></i> <!-- Icon visible if holiday is in the future -->
+                                                }
+                                                else
+                                                {
+                                                    <i class="fas fa-chevron-right" style="pointer-events: none; color: #ccc;"></i> <!-- Icon disabled if holiday is not in the future -->
+                                                }
                                             </a>
                                         </div>
                                     </td>
                                 </tr>
                             }
-                                                      
                         </tbody>
+
+
                     </table>
                 </div>
             </div>

@@ -421,7 +421,7 @@
                         <div class="ed-block-left ed-b-left"><img src="~/Assets/dashboard/fluent-mdl2_entitlement-policy.png"></div>
                         @if (!string.IsNullOrWhiteSpace(Model.Handbook.FilePath))
                         {
-                            var handbook = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingFolderPath"]}/Handbook/{Model.Handbook.FilePath}";
+                            var handbook = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Handbook/{Model.Handbook.FilePath}";
                             <div class="ed-block-right ed-b-right">
                                 <a href="@handbook" target="_blank" style="text-decoration: none;">
                                     <div class="ed-block-1 ed-b-policies" style="cursor:pointer">Handbook</div>

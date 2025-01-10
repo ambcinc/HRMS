@@ -38,26 +38,40 @@
                             {
                                 var holidaydate = holiday.holiday_date.HasValue ? holiday.holiday_date.Value.ToString("dd-MM-yyyy") : "N/A";
                                 var holidayName = @holiday.holiday_name;
-                                <tr class="">
-                                    <td>
-                                        @holidayName                                        
-                                        @if (holiday.holiday_name.Contains("Optional"))
-                                                                        {
-                                                        <i class="fa-solid fa-circle-info info-icon text-primary"
-                                                           data-bs-toggle="tooltip"
-                                                           data-bs-placement="top"
-                                                           title="Please note that this is an optional holiday & is not applicable to all employees. Only those who observe this occasion as part of their celebrations are eligible to take this holiday">
-                                                        </i>}
-                                                                    </td>
-                                    <td>@holidaydate</td>
-                                    <td>@(holiday.holiday_date.HasValue ? holiday.holiday_date.Value.ToString("dddd") : "N/A")</td>
-                                    <td class="admin-holidayslist-table-last">
+                            <tr class="">
+                                <td>
+                                    @holidayName
+                                    @if (holiday.holiday_name.Contains("Optional"))
+                                    {
+                                        <i class="fa-solid fa-circle-info info-icon text-primary"
+                                           data-bs-toggle="tooltip"
+                                           data-bs-placement="top"
+                                           title="Please note that this is an optional holiday & is not applicable to all employees. Only those who observe this occasion as part of their celebrations are eligible to take this holiday">
+                                        </i>}
+                                </td>
+                                <td>@holidaydate</td>
+                                <td>@(holiday.holiday_date.HasValue ? holiday.holiday_date.Value.ToString("dddd") : "N/A")</td>
+                                <td class="admin-holidayslist-table-last">
+                                    @if (holiday.holiday_date > DateTime.Now)
+                                    {
                                         <i class="fas fa-ellipsis-v admin-holidayslist-edit" onclick="toggleAdminHolidaysListActionOptions(this)"></i>
                                         <div class="admin-holidayslistoptions" style="display:none">
-                                            <a class="dropdown-item admin-holidayslist-edit-btn" data-holidayid="@holiday.holidayno" data-holidaydate="@holidaydate" data-holidayname="@holidayName" data-toggle="modal" data-target="#editHolidaysModal">Edit</a>
+                                            <a class="dropdown-item admin-holidayslist-edit-btn"
+                                               data-holidayid="@holiday.holidayno"
+                                               data-holidaydate="@holidaydate"
+                                               data-holidayname="@holidayName"
+                                               data-toggle="modal"
+                                               data-target="#editHolidaysModal">Edit</a>
                                         </div>
-                                    </td>
-                                </tr>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-ellipsis-v admin-holidayslist-edit disabled"
+                                           style="color: gray; pointer-events: none;"
+                                           title="Cannot edit past holidays"></i>
+                                    }
+                                </td>
+                            </tr>
                             }
 
 

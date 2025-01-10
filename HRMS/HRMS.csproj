@@ -273,6 +273,7 @@
     <Content Include="Assets\01_Keyboard.png" />
     <Content Include="Assets\01_Laptop.png" />
     <Content Include="Assets\01_Mouse.png" />
+    <Content Include="Assets\Announcement.png" />
     <Content Include="Assets\Approve.png" />
     <Content Include="Assets\asset-icon-1.png" />
     <Content Include="Assets\asset-icon-2.png" />
@@ -310,6 +311,7 @@
     <Content Include="Assets\Export.png" />
     <Content Include="Assets\Fonts\familyMaterial.css" />
     <Content Include="Assets\Fonts\familyRoboto.css" />
+    <Content Include="Assets\Handbook.png" />
     <Content Include="Assets\Headset.png" />
     <Content Include="Assets\icon-announcement.png" />
     <Content Include="Assets\icon-handbook.png" />
