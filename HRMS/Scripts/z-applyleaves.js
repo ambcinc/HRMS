@@ -786,8 +786,10 @@ $(document).on('click', '.dashhoiday_description', function (e) {
         holidayDate = $(this).find('.holiday-date').text();
     }
 
+    var holidayDate1 = holidayDate.trimStart();
+
     $('.selectedholidayname').text(holidayName);  // Set hidden div value
-    $('#Compdate').val(holidayDate);  // Set date in the input field
+    $('#Compdate').val(holidayDate1);  // Set date in the input field
 
     // Set the hidden fields for holiday number and location
     $('.selectedholidaynumber').text(holidayNumber);

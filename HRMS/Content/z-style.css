@@ -2649,6 +2649,7 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     text-align: center;
     padding: 5px 0px;
     font-size: 13px;
+    border-radius: 3px;
 }
 
 #adminitticketlistingTable .ticket-status-closed {
@@ -2985,6 +2986,7 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     text-align: center;
     padding: 5px 0px;
     font-size: 13px;
+    border-radius: 3px;
 }
 
 #adminhrticketlistingTable .ticket-status-closed {
@@ -6647,6 +6649,20 @@ input[type=checkbox], input[type=radio] {
 
 #editHolidaysModal .modal-body {
     padding-top: 0;
+}
+
+.res-admin-holidayslist #adminholidayslistTable tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+.res-admin-holidayslist #adminholidayslistTable tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
+}
+
+.res-admin-holidayslist #adminholidayslistTable tbody tr:nth-child(even) {
+    background-color: #EBFAFF !important;
 }
 
 /* admin holidays list end */

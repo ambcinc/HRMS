@@ -17,6 +17,10 @@
         display: inline-block;
     }
 
+    #NotificationPopup.right.fade .modal-dialog {
+        right: 0 !important;
+    }
+
     #left-side-menu .sidebar {
         left: 0;
         background: #fff;
@@ -636,6 +640,10 @@
 
     #ReferFriendPopup .ReferFriend-Contact-Fields #ReferFriend-Contact {
         width: 67%;
+    }
+
+    #ReferFriendPopup.right.fade .modal-dialog {
+        width: 330px !important;
     }
 
     /* emp job referral popup end */

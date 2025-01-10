@@ -956,6 +956,8 @@
     font-size: 13px;
     margin-right: 10px;
     display: inline-block;
+    height: 195px;
+    overflow-y: scroll;
 }
 
 .emp-dashboard-horizon .emp-dash-hr-announcements .emp-dash-block-content .ed-hr-announcements-left p {
@@ -3106,6 +3108,10 @@ width: 100%;*/
 #ReferFriendPopup .referfriend-submit {
     border-radius: 25px;
     padding: 5px 20px;
+}
+
+#ReferFriendPopup.right.fade .modal-dialog {
+    right: 0 !important;
 }
 
 /* emp job referral friend end */
