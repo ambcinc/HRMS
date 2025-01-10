@@ -91,20 +91,15 @@ $(document).on('click', '.leaveupdate_btn', function (event) {
         isModelValidated = false;
     }
 
-    //if (!checkOut) {
-    //    $('.leaveupdate_checkout').addClass('is-invalid').after('<div class="invalid-feedback">Check out time is required.</div>');
-    //    isModelValidated = false;
-    //} else
     if (checkIn && checkOut) {
-        var checkInDate = new Date(date + ' ' + checkIn); 
-        var checkOutDateTime = new Date(checkOutDate + ' ' + checkOut); 
-                
+        var checkInDate = new Date(date + ' ' + checkIn);
+        var checkOutDateTime = new Date(checkOutDate + ' ' + checkOut);
+
         if (checkOutDateTime <= checkInDate) {
             $('.leaveupdate_checkout').addClass('is-invalid').after('<div class="invalid-feedback">Check-out time must be greater than check-in time.</div>');
             isModelValidated = false;
         }
     }
-
 
     if (isModelValidated) {
         $.ajax({
@@ -123,8 +118,9 @@ $(document).on('click', '.leaveupdate_btn', function (event) {
             }),
             success: function (response) {
                 if (response.success) {
-                    console.log('Employee data updated successfully!');
-                    $('#leaveUpdateModal').modal('hide');
+                    $('#modalMessage').text(response.message).show();
+                    /*    $('#messageModal').modal('show');       */
+
 
                     var activeDiv = $('.days-container .day.active');
                     if (activeDiv.length) {
@@ -133,20 +129,21 @@ $(document).on('click', '.leaveupdate_btn', function (event) {
                         highlightDate(activeDiv);
                     }
                 } else {
-                    alert('Error: ' + response.message);
-                    $('#leaveUpdateModal').modal('hide');
+                    $('#modalMessage').text(response.message);
                 }
-
+                $('#leaveUpdateModal').modal('show');           
                 $('body').removeClass('modal-open');
                 $('.modal-backdrop').remove();
+             
             },
             error: function (xhr, status, error) {
-                alert('Error: ' + error);
+                $('#modalMessage').text(response.message);
                 $('#leaveUpdateModal').modal('hide');
             }
         });
     }
 });
+
 
 
 

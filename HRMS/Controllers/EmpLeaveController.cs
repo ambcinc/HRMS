@@ -706,7 +706,7 @@ namespace HRMS.Controllers
             {
                 // Query leave data and group by LeaveRequestName
                 leaves = _dbContext.con_leaveupdate
-                   .Where(x => x.leavedate >= dateStart && x.leavedate <= dateEnd && x.employee_id == empID && x.LeaveStatus != "Cancelled")
+                   .Where(x => x.leavedate >= dateStart && x.leavedate <= dateEnd && x.employee_id == empID && (x.LeaveStatus != "Cancelled" || x.LeaveStatus != "Rejected"))
                    .OrderByDescending(x => x.Fromdate)
                    .ToList();
             }

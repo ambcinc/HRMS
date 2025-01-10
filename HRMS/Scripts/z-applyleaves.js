@@ -779,12 +779,20 @@ $(document).on('click', '.dashhoiday_description', function (e) {
         // If clicked element is from the dashboard holiday block
         holidayName = $(this).siblings('.emp-upcoming-left').find('.holiday-name').text();
         holidayDate = $(this).siblings('.emp-upcoming-left').find('.holiday-date').text();
-    } else {
+    }
+    else if ($(this).closest('tr').length) {
+        // For the table row in the holiday list
+        var $row = $(this).closest('tr');
+        holidayName = $row.find('td:first-child').text(); // First column: holiday name
+        holidayDate = $row.find('td:nth-child(2)').text(); // Second column: holiday date
+    }
+    else {
         // If clicked element is from the table row
         var $row = $(this);
         holidayName = $(this).find('.holiday-name').text();
         holidayDate = $(this).find('.holiday-date').text();
     }
+
 
     var holidayDate1 = holidayDate.trimStart();
 

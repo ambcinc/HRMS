@@ -337,7 +337,7 @@ namespace HRMS.Controllers
             var currentYear = DateTime.Now.Year;
 
             var filteredHolidays = holidayList
-                .Where(x => x.holiday_date.HasValue && x.holiday_date.Value.Year == currentYear)
+                .Where(x => x.holiday_date.HasValue && x.holiday_date.Value.Year >= currentYear)
                 .Where(x => x.region.Split(',').Select(r => r.Trim().ToLower()).Contains(employeeLocation.ToLower()))
                 .OrderBy(x => x.holiday_date) // Sort holidays by date
                 .ToList();

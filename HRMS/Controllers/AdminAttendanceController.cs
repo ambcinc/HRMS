@@ -541,43 +541,58 @@ namespace HRMS.Controllers
         {
             var existingCheckIn = _dbContext.tbld_ambclogininformation.FirstOrDefault(e => e.Employee_Code == model.EmpId && e.Login_date == model.Date);
 
+           
             var selectedCheckinDate = model.Date.ToString("dd-MM-yyyy");
-            var selectedCheckoutDate = model.CheckOutDate.ToString("dd-MM-yyyy");
             var selectedSignInTime = model.CheckIn.ToString("HH:mm:ss");
-            var selectedChekoutTime = model.CheckOut.ToString("HH:mm:ss");
-
             model.CheckIn = DateTime.ParseExact($"{selectedCheckinDate} {selectedSignInTime}", "dd-MM-yyyy HH:mm:ss", CultureInfo.InvariantCulture);
-            model.CheckOut = DateTime.ParseExact($"{selectedCheckoutDate} {selectedChekoutTime}", "dd-MM-yyyy HH:mm:ss", CultureInfo.InvariantCulture);
+           
+            if (model.CheckOut != DateTime.MinValue)
+            {
+                var selectedCheckoutDate = model.CheckOutDate.ToString("dd-MM-yyyy");
+                var selectedChekoutTime = model.CheckOut.ToString("HH:mm:ss");
+                model.CheckOut = DateTime.ParseExact($"{selectedCheckoutDate} {selectedChekoutTime}", "dd-MM-yyyy HH:mm:ss", CultureInfo.InvariantCulture);
+            }
+            else
+            {
+                model.CheckOut = DateTime.MinValue; // Explicitly set CheckOut as default
+            }
 
             if (existingCheckIn != null)
-            {
+            {               
                 existingCheckIn.Signin_Time = model.CheckIn;
-                existingCheckIn.Signout_Time = model.CheckOut;
+
+                if (model.CheckOut != DateTime.MinValue)
+                {                    
+                    existingCheckIn.Signout_Time = model.CheckOut;
+                }
+
                 _dbContext.SaveChanges();
                 return Json(new { success = true, message = "Employee data updated successfully!" });
             }
             else
-            {
-                var checkInModel = new tbld_ambclogininformation();
-                checkInModel.Employee_Code = model.EmpId;
-                checkInModel.Employee_Designation = "";
-                checkInModel.Employee_LoginLocation = "";
-                checkInModel.Employee_Name = model.EmpName;
-                checkInModel.Login_date = model.CheckIn;
-                checkInModel.Signin_Time = model.CheckIn;
-                checkInModel.Signout_Time = model.CheckOut;
-                checkInModel.Employee_Hostname = Dns.GetHostName();
-                checkInModel.Concat_loginstring = model.EmpId + "_" + model.CheckIn.ToString("dd-MM-yyyy") + " 00:00:00";
-                checkInModel.Employee_Shift = "General";
-                checkInModel.Employee_IP = "";
+            {                
+                var checkInModel = new tbld_ambclogininformation
+                {
+                    Employee_Code = model.EmpId,
+                    Employee_Designation = "",
+                    Employee_LoginLocation = "",
+                    Employee_Name = model.EmpName,
+                    Login_date = model.CheckIn,
+                    Signin_Time = model.CheckIn,
+                    Signout_Time = model.CheckOut != DateTime.MinValue ? model.CheckOut : (DateTime?)null,
+                    Employee_Hostname = Dns.GetHostName(),
+                    Concat_loginstring = model.EmpId + "_" + model.CheckIn.ToString("dd-MM-yyyy") + " 00:00:00",
+                    Employee_Shift = "General",
+                    Employee_IP = ""
+                };
 
-                var newCheckInItem = _dbContext.tbld_ambclogininformation.Add(checkInModel);
+                _dbContext.tbld_ambclogininformation.Add(checkInModel);
                 _dbContext.SaveChanges();
                 return Json(new { success = true, message = "Employee data updated successfully!" });
             }
 
             return Json(new { success = false, message = "Employee check-in data not found." });
-
         }
+
     }
 }

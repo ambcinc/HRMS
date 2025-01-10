@@ -83,7 +83,7 @@ namespace HRMS.Controllers
         {
             var currentYear = DateTime.Today.Year;
             var holidaysList = _dbContext.tblambcholidays
-                                .Where(x => x.holiday_date.HasValue && x.holiday_date.Value.Year == currentYear)
+                                .Where(x => x.holiday_date.HasValue && x.holiday_date.Value.Year >= currentYear)
                                 .OrderBy(x => x.holiday_date) 
                                 .ToList();
             // Pass the holidays list to the view
@@ -336,7 +336,7 @@ namespace HRMS.Controllers
                 _dbContext.HandBooks.Add(handBookInfo);
                 _dbContext.SaveChanges();
 
-                string filePath = Path.Combine(handBookFolderPath, Path.GetFileName(file.FileName));
+                string filePath = Path.Combine(handBookFolderPath, Path.GetFileName(DateTime.Today.ToString("dd-MM-yyyy") + "-" + file.FileName));
                 file.SaveAs(filePath);
 
                 return Json(new { success = true, message = "Handbook uploaded successfully!" });
