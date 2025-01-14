@@ -14,7 +14,7 @@
               .Where(x => x.NotificationDate.HasValue &&
                           x.NotificationDate.Value.Year == todayDate.Year &&
                           x.NotificationDate.Value.Month == todayDate.Month &&
-                          x.NotificationDate.Value.Day == todayDate.Day && (x.NotificationType != "IT Ticket" || x.NotificationType!= "Maintanance" || x.NotificationType != "Asset"))
+                          x.NotificationDate.Value.Day == todayDate.Day && (x.NotificationType != "IT Ticket" && x.NotificationType != "Maintanance" && x.NotificationType != "Asset" && x.NotificationType != "CheckIn" && x.NotificationType != "CheckOut"))
               .ToList();
         }
         else if (currentContext.IsITAdmin)
@@ -23,7 +23,7 @@
              .Where(x => x.NotificationDate.HasValue &&
                          x.NotificationDate.Value.Year == todayDate.Year &&
                          x.NotificationDate.Value.Month == todayDate.Month &&
-                         x.NotificationDate.Value.Day == todayDate.Day &&( x.NotificationType == "IT Ticket" || x.NotificationType == "Maintanance" || x.NotificationType == "Asset"))
+                         x.NotificationDate.Value.Day == todayDate.Day && (x.NotificationType == "IT Ticket" || x.NotificationType == "Maintanance" || x.NotificationType == "Asset"))
              .ToList();
         }
         else if (currentContext.IsTimeAdmin)

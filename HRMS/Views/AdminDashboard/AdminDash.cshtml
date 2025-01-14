@@ -44,13 +44,10 @@
                                                     : Model.AllEMployeeLeaves;
 
                                                 // Calculate count for "Today's Leave"
-                                                var todaysLeaveCount = Model.AllEMployeeLeavesToday
-                                                    .Count(x => x.Fromdate.HasValue && x.Todate.HasValue &&
-                                                                today >= x.Fromdate.Value.Date &&
-                                                                today <= x.Todate.Value.Date);
+                                                var todaysLeaveCount = Model.AllEMployeeLeavesToday.Count();
                                             }
                                             <span class="admin-leave-request active">Leave Request (@filteredLeaveRequests.Count())</span> |
-                                            <span class="admin-today-leave">Todays Leave (@todaysLeaveCount)</span>
+                                            <span class="admin-today-leave">Today's Leave (@todaysLeaveCount)</span>
                                         </div>
 
 
@@ -475,7 +472,7 @@
                     </div>
 
                     @{
-                        var existingHandbookname = Model.Handbook.FilePath;
+                        var existingHandbookname = Model.Handbook != null ? Model.Handbook.FilePath : "";
                         var handbook = "";
                         if (!string.IsNullOrWhiteSpace(existingHandbookname))
                         {
