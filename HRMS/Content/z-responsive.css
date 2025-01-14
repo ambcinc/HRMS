@@ -2585,6 +2585,15 @@
         right: 7px;
     }
 
+    .maintenanceinfo-tab .admin-maintenanceinfoview .res-admin-maintenanceinfo-search {
+        padding-left: 0 !important;
+        margin-top: 5px !important;
+    }
+
+    .maintenanceinfo-tab .admin-maintenanceinfoview .search-container {
+        margin-left: 0 !important;
+    }
+
     /* monthly maintenance end */
 
     /* maintenance approved start */
@@ -3637,7 +3646,7 @@
     }
 
     .res-admin-maintenanceinfo-table {
-        margin-top: 0px !important;
+        margin-top: 25px !important;
     }
 
     #RescheduleMaintenancePopup.modal.right.fade .modal-dialog {
@@ -7055,7 +7064,7 @@
     }
 
     .res-admin-maintenanceinfo-table {
-        margin-top: 0 !important;
+        margin-top: 30px !important;
     }
 
     /* monthly maintenance end */
@@ -9624,6 +9633,27 @@
 
     /* admin job referral bulk import start */
 
+    /* maintenance start */
+
+    .main-content.maintenanceinfo-tab {
+        width: 77% !important;
+    }
+
+    .res-admin-maintenanceinfo-table {
+        margin-top: 0px !important;
+    }
+
+    .res-admin-maintenanceinfo-search {
+        padding-left: 5px !important;
+        margin-top: 10px;
+    }
+
+    .res-admin-maintenanceinfo-search .search-container {
+        margin-left: 0 !important;
+    }
+
+    /* maintenance end */
+
 }
 
 /* iPad Air (Landscape) */
@@ -9866,6 +9896,8 @@
 
     .admin-maintenanceinfo-view .res-admin-maintenanceinfo-header-right {
         justify-content: left !important;
+        max-width: 37% !important;
+        flex: 0 0 37% !important;
     }
 
     .admin-maintenanceinfoview .res-admin-maintenanceinfo-filter {
@@ -9936,6 +9968,16 @@
 
     .res-admin-maintenanceinfo-table {
         margin-top: 0 !important;
+    }
+
+    .admin-maintenanceinfo-view .res-admin-maintenanceinfo-search {
+        max-width: 30% !important;
+        flex: 0 0 30% !important;
+    }
+
+    .admin-maintenanceinfo-view .res-admin-title {
+        max-width: 27% !important;
+        flex: 0 0 27% !important;
     }
 
     /* monthly maintenance end */
@@ -11040,7 +11082,7 @@
     }
 
     .admin-maintenanceinfo-view .res-admin-maintenanceinfo-add {
-        max-width: 33%;
+        max-width: 38%;
     }
 
     .admin-maintenanceinfo-view #res-maintenance-filter-popup {
@@ -11225,7 +11267,7 @@
     }
 
     .admin-maintenanceinfo-view .res-admin-maintenanceinfo-add {
-        max-width: 26%;
+        max-width: 30%;
     }
 
     .admin-maintenanceinfo-view #res-maintenance-filter-popup {
