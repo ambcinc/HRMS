@@ -207,7 +207,7 @@ function validateHoursSpent(input) {
     }
 }
 $(document).on('click', '.btn-close-timesheetsave', function () {
-    
+
 
     // Get values from the modal's hidden divs
     var client = $('.sucesstimesheetselectedclient').text().trim();
@@ -288,6 +288,7 @@ $(document).ready(function () {
         var dayOfYear = Math.floor(diff / oneDay);
         return Math.ceil((dayOfYear + 1) / 7);
     }
+
 
     function getStartEndDateOfWeek(date) {
         var start = new Date(date);

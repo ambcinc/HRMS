@@ -56,20 +56,60 @@ namespace HRMS.Controllers
         {
             var model = new Timesheet();
             DateTime today = string.IsNullOrWhiteSpace(startDate) ? DateTime.Today : DateTime.Parse(startDate);
+
             if (isWeek)
             {
+                // Define the start of the week as Monday
                 DayOfWeek startOfWeek = DayOfWeek.Monday;
-                int diff = (7 + (today.DayOfWeek - startOfWeek)) % 7;
 
+                // Calculate the start and end dates of the current week
+                int diff = (7 + (today.DayOfWeek - startOfWeek)) % 7;
                 DateTime weekStartDate = today.AddDays(-diff);
                 DateTime weekEndDate = weekStartDate.AddDays(6);
 
                 model.WeekStartDate = weekStartDate;
                 model.WeekEndDate = weekEndDate;
 
-                model.Weeknumber = CultureInfo.CurrentCulture.Calendar.GetWeekOfYear(today, CalendarWeekRule.FirstDay, startOfWeek);
+                // Find the first Monday of the year
+                DateTime firstMondayOfYear = new DateTime(today.Year, 1, 1);
+                while (firstMondayOfYear.DayOfWeek != startOfWeek)
+                {
+                    firstMondayOfYear = firstMondayOfYear.AddDays(1);
+                }
+
+                // Adjust for weeks starting in December of the previous year
+                if (weekStartDate.Year < today.Year)
+                {
+                    // Find the last Monday of the previous year
+                    DateTime lastMondayOfPreviousYear = new DateTime(today.Year - 1, 12, 31);
+                    while (lastMondayOfPreviousYear.DayOfWeek != startOfWeek)
+                    {
+                        lastMondayOfPreviousYear = lastMondayOfPreviousYear.AddDays(-1);
+                    }
+
+                    if (weekStartDate >= lastMondayOfPreviousYear)
+                    {
+                        model.Weeknumber = 53; // Assign Week 53 for the previous year
+                    }
+                }
+                else
+                {
+                    // Calculate the week number dynamically
+                    int totalDaysFromFirstMonday = (weekStartDate - firstMondayOfYear).Days;
+                    int weekNumber = (totalDaysFromFirstMonday / 7) + 1;
+
+                    // Ensure Week 1 starts correctly after the first Monday
+                    if (firstMondayOfYear > weekStartDate)
+                    {
+                        weekNumber = 1;
+                    }
+
+                    model.Weeknumber = weekNumber;
+                }
+
                 model.WeeklyReport = true;
             }
+
             else
             {
                 DateTime start = string.IsNullOrWhiteSpace(startDate) ? DateTime.Today : DateTime.Parse(startDate);
@@ -721,7 +761,14 @@ namespace HRMS.Controllers
                 model.WeekEndDate = DateTime.Parse(weekend);
 
                 var cuserContext = SiteContext.GetCurrentUserContext();
-                var timeSheets = _dbContext.TimeSheets.Where(x => x.EmployeeID == empID && x.WeekNo == weeknumber && x.Client == client).ToList();
+                var timeSheets = _dbContext.TimeSheets
+     .Where(x => x.EmployeeID == empID
+                 && x.WeekNo == weeknumber
+                 && x.Client == client
+                 && x.Date.HasValue // Ensure the Date is not null
+                 && x.Date.Value >= model.WeekStartDate // Use .Value for nullable DateTime
+                 && x.Date.Value <= model.WeekEndDate) // Use .Value for nullable DateTime
+     .ToList();
 
                 foreach (var timeSheet in timeSheets)
                 {
@@ -738,7 +785,7 @@ namespace HRMS.Controllers
                 var emailRequest = new EmailRequest()
                 {
                     Body = emailBody,
-                    ToEmail = cuserContext.EmpInfo.OfficalEmailid,
+                    ToEmail = cuserContext.EmpInfo.OfficalEmailid.Trim(),
                     Subject = $"Submission of Timesheet - {cuserContext.EmpInfo.EmployeeName} - {cuserContext.EmpInfo.EmployeeID}"
                 };
 

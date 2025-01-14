@@ -29,13 +29,18 @@
             var activeClass = "";
             var datecolor = "";
 
-            if (dateFromUrl != null && date.Date.ToString("dd-MM-yyyy") == dateFromUrl)
+            //if (dateFromUrl != null && date.Date.ToString("dd-MM-yyyy") == dateFromUrl)
+            //{
+            //    activeClass = "active";
+            //}
+            //else if (dateFromUrl == null && index == 1)
+            //{
+            //    activeClass = "active";
+            //}
+
+            if (date.Date == Model.WeekStartDate)
             {
-                activeClass = "active";
-            }
-            else if (dateFromUrl == null && index == 1)
-            {
-                activeClass = "active";
+                activeClass = "active";              
             }
 
             if (date.IsWeekend)
@@ -80,13 +85,19 @@
         var activeClass = "";
         var display = "display:none;";
 
-        if (dateFromUrl != null && dayInfo.Date.ToString("dd-MM-yyyy") == dateFromUrl)
-        {
-            activeClass = "active";
-            display = "display:block;";
-        }
+        //if (dateFromUrl != null && dayInfo.Date.ToString("dd-MM-yyyy") == dateFromUrl)
+        //{
+        //    activeClass = "active";
+        //    display = "display:block;";
+        //}
 
-        else if (dateFromUrl == null && dayindex == 1)
+        //else if (dateFromUrl == null && dayindex == 1)
+        //{
+        //    activeClass = "active";
+        //    display = "display:block;";
+        //}
+
+        if (dayInfo.Date == Model.WeekStartDate)
         {
             activeClass = "active";
             display = "display:block;";

@@ -1,5 +1,11 @@
 ﻿@model HRMS.Models.ITsupport.MaintananceModel
 
+<style>
+    #adminmaintenanceinfotable_filter {
+        display: none;
+    }
+</style>
+
 <div class="res-admin-maintenanceinfo-table table-responsive">
     <table id="adminmaintenanceinfotable" class="display" style="width: 100%;">
         <thead style="background-color: #3E78CF; border-radius: 10px;">
@@ -180,7 +186,7 @@
             $('#adminmaintenanceinfotable').DataTable({
                 "responsive": true,
                 "paging": true,
-                "searching": false,
+                "searching": true,
                 "ordering": false,
                 "info": true,
                 "autoWidth": false,
@@ -189,6 +195,10 @@
         }
 
         refreshDataTable();
+
+        $('.maintanance-search').on('keyup', function () {
+            $('#adminmaintenanceinfotable').DataTable().search($(this).val()).draw();
+        });
 
         $(document).on('ajaxComplete', function () {
             refreshDataTable();

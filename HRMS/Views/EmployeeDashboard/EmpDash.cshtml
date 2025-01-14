@@ -278,7 +278,7 @@
                         <canvas id="emp-dash-attendance" style="width:100%;max-width:100%"></canvas>
                     </div>
                 </div>
-                          
+
 
                 <div class="col-lg-4 col-md-6 col-sm-12 emp-dash-basic-info emp-dash-hr-announcements">
                     <div class="emp-dash-block-header">
@@ -289,12 +289,12 @@
                     <div class="emp-dash-block-content">
                         @if (Model.Hrannouncements != null)
                         {
-                        <div class="ed-hr-announcements-left">
-                            <p class="">Dear Team,</p>
-                            <p class="">- @Model.Hrannouncements.Subject</p>
-                            <p class="">@Model.Hrannouncements.Description</p>
-                            <div class="ed-hr-announcements-view" data-toggle="modal" data-target="#emp-dash-hr-announcement-popup">View</div>
-                        </div>
+                            <div class="ed-hr-announcements-left">
+                                <p class="">Dear Team,</p>
+                                <p class="">- @Model.Hrannouncements.Subject</p>
+                                <p class="">@Model.Hrannouncements.Description</p>
+                                <div class="ed-hr-announcements-view" data-toggle="modal" data-target="#emp-dash-hr-announcement-popup">View</div>
+                            </div>
                             <div class="ed-hr-announcements-right">
                                 @if (!string.IsNullOrWhiteSpace(Model.Hrannouncements.Filepath))
                                 {
@@ -396,17 +396,17 @@
 
 
                         @*<div class="emp-dash-recent-tickets-block">
-                    <div class="emp-recent-tickets-left">
-                        <div class="emp-ticket-navbar">IT</div>
-                    </div>
-                    <div class="emp-recent-tickets-right">
-                        <div class="recent-tickets-title">System Not Working</div>
-                        <div class="recent-tickets-info">
-                            <span class="recent-tickets-info-left"><img src="/Assets/dashboard/iconoir-priority-high.png"><span class="emp-ticket-priority-label">Priority</span> - <span class="emp-ticket-priority-status priority-medium">Medium</span></span>
-                            <span class="recent-tickets-info-right"><img src="/Assets/ei_user.png"> <span class="emp-ticket-priority-label">Status</span> <span class="emp-ticket-priority-status status-closed">Closed</span></span>
-                        </div>
-                    </div>
-                </div>*@
+                                <div class="emp-recent-tickets-left">
+                                    <div class="emp-ticket-navbar">IT</div>
+                                </div>
+                                <div class="emp-recent-tickets-right">
+                                    <div class="recent-tickets-title">System Not Working</div>
+                                    <div class="recent-tickets-info">
+                                        <span class="recent-tickets-info-left"><img src="/Assets/dashboard/iconoir-priority-high.png"><span class="emp-ticket-priority-label">Priority</span> - <span class="emp-ticket-priority-status priority-medium">Medium</span></span>
+                                        <span class="recent-tickets-info-right"><img src="/Assets/ei_user.png"> <span class="emp-ticket-priority-label">Status</span> <span class="emp-ticket-priority-status status-closed">Closed</span></span>
+                                    </div>
+                                </div>
+                            </div>*@
                     </div>
                 </div>
 
@@ -419,7 +419,7 @@
                     </div>
                     <div class="ed-blocks ed-policies pointer">
                         <div class="ed-block-left ed-b-left"><img src="~/Assets/dashboard/fluent-mdl2_entitlement-policy.png"></div>
-                        @if (!string.IsNullOrWhiteSpace(Model.Handbook.FilePath))
+                        @if (Model.Handbook != null && !string.IsNullOrWhiteSpace(Model.Handbook.FilePath))
                         {
                             var handbook = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Handbook/{Model.Handbook.FilePath}";
                             <div class="ed-block-right ed-b-right">
@@ -445,19 +445,19 @@
                 </div>
 
                 @*<div class="col-lg-4 col-md-6 col-sm-12 emp-dash-basic-info emp-dash-hours-spent">
-            <div class="emp-dash-block-header">
-                <span class="header-title">Hours Spent</span>
-                <span class="header-dropdown">
-                    <select name="emp-dash-hours-spent-yearly" id="emp-dash-hours-spent-yearly">
-                        <option value="2024">2024</option>
-                        <option value="2025">2025</option>
-                    </select>
-                </span>
-            </div>
-            <div class="emp-dash-block-content">
-                <canvas id="emp-dash-hours-spent" style="width:100%;max-width:100%"></canvas>
-            </div>
-        </div>*@
+                        <div class="emp-dash-block-header">
+                            <span class="header-title">Hours Spent</span>
+                            <span class="header-dropdown">
+                                <select name="emp-dash-hours-spent-yearly" id="emp-dash-hours-spent-yearly">
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                </select>
+                            </span>
+                        </div>
+                        <div class="emp-dash-block-content">
+                            <canvas id="emp-dash-hours-spent" style="width:100%;max-width:100%"></canvas>
+                        </div>
+                    </div>*@
 
 
 
@@ -722,7 +722,7 @@
                         <div class="ed-hr-announcements-left">
                             <p class="">Dear Team,</p>
                             <p class="">- @Model.Hrannouncements.Subject</p>
-                            <p class="">@Model.Hrannouncements.Description</p>                           
+                            <p class="">@Model.Hrannouncements.Description</p>
                         </div>
                         <div class="ed-hr-announcements-right">
                             @if (!string.IsNullOrWhiteSpace(Model.Hrannouncements.Filepath))
