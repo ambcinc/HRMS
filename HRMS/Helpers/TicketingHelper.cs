@@ -17,6 +17,8 @@ namespace HRMS.Helpers
                     return "res-emp-ticketlisting-color-red";
                 case "mid":
                     return "res-emp-ticketlisting-color-orange";
+                case "medium":
+                    return "res-emp-ticketlisting-color-orange";
                 case "low":
                     return "res-emp-ticketlisting-color-green";
                 default:
@@ -88,6 +90,8 @@ namespace HRMS.Helpers
                     return "badge-low";
                 case "mid":
                     return "badge-mid";
+                case "medium":
+                    return "badge-mid";
                 case "high":
                     return "badge-danger";
                 default:
@@ -102,6 +106,8 @@ namespace HRMS.Helpers
                 case "high":
                     return "dash-ticket-priority-high";
                 case "mid":
+                    return "dash-ticket-priority-mid";
+                case "medium":
                     return "dash-ticket-priority-mid";
                 case "low":
                     return "dash-ticket-priority-low";

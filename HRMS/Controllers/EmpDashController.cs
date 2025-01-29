@@ -103,17 +103,15 @@ namespace HRMS.Controllers
 
             model.Employees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active").ToList();
 
-            ////model.MyTickets = _dbContext.IT_Ticket
-            //  .Where(x => x.EmployeeID == model.EmpInfo.EmployeeID && DbFunctions.TruncateTime(x.Created_date) == DateTime.Today)
-            //  .ToList();
-
+            model.MyTickets = _dbContext.IT_Ticket
+            .Where(x => x.EmployeeID == model.EmpInfo.EmployeeID && DbFunctions.TruncateTime(x.Created_date) == DateTime.Today)
+             .ToList();
 
             model.NewJoiners = _dbContext.emp_info.Where(x => x.DOJ == DateTime.Today && x.EmployeeID != model.EmpInfo.EmployeeID).ToList();
 
 
             return View("~/Views/EmployeeDashboard/EmpDash.cshtml", model);
         }
-
         public ActionResult CheckIn()
         {
             var model = new CheckInOutModel();
