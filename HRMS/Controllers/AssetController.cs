@@ -275,22 +275,26 @@ namespace HRMS.Controllers
                     if (existingAsset != null)
                     {
                         existingAsset.AssetID = assetID;
-                        existingAsset.AssetType1 = assetType;
-                        existingAsset.AssetType2 = assetType1;
-                        existingAsset.AssetType3 = assetType2;
-                        existingAsset.AssetType4 = assetType3;
-                        existingAsset.AssetType5 = assetType4;
-                        existingAsset.AssetType6 = assetType5;
-                        existingAsset.AssetType7 = assetType6;
 
-                        existingAsset.AssetSerialNo1 = assetTypesno1;
-                        existingAsset.AssetSerialNo2 = assetTypesno2;
-                        existingAsset.AssetSerialNo3 = assetTypesno3;
-                        existingAsset.AssetSerialNo4 = assetTypesno4;
-                        existingAsset.AssetSerialNo5 = assetTypesno5;
-                        existingAsset.AssetSerialNo6 = assetTypesno6;
-                        existingAsset.AssetSerialNo7 = assetTypesno7;
+                        // Update Asset Type fields
+                        existingAsset.AssetType1 = assetType == "Select Type" ? null : assetType;
+                        existingAsset.AssetType2 = assetType1 == "Select Type" ? null : assetType1;
+                        existingAsset.AssetType3 = assetType2 == "Select Type" ? null : assetType2;
+                        existingAsset.AssetType4 = assetType3 == "Select Type" ? null : assetType3;
+                        existingAsset.AssetType5 = assetType4 == "Select Type" ? null : assetType4;
+                        existingAsset.AssetType6 = assetType5 == "Select Type" ? null : assetType5;
+                        existingAsset.AssetType7 = assetType6 == "Select Type" ? null : assetType6;
 
+                        // Update Asset Serial Number fields
+                        existingAsset.AssetSerialNo1 = string.IsNullOrWhiteSpace(assetTypesno1) ? null : assetTypesno1;
+                        existingAsset.AssetSerialNo2 = string.IsNullOrWhiteSpace(assetTypesno2) ? null : assetTypesno2;
+                        existingAsset.AssetSerialNo3 = string.IsNullOrWhiteSpace(assetTypesno3) ? null : assetTypesno3;
+                        existingAsset.AssetSerialNo4 = string.IsNullOrWhiteSpace(assetTypesno4) ? null : assetTypesno4;
+                        existingAsset.AssetSerialNo5 = string.IsNullOrWhiteSpace(assetTypesno5) ? null : assetTypesno5;
+                        existingAsset.AssetSerialNo6 = string.IsNullOrWhiteSpace(assetTypesno6) ? null : assetTypesno6;
+                        existingAsset.AssetSerialNo7 = string.IsNullOrWhiteSpace(assetTypesno7) ? null : assetTypesno7;
+
+                        // Update other fields
                         existingAsset.Manufacturer = manufacture;
                         existingAsset.Model = model;
                         existingAsset.BarCode = barcode;
@@ -309,21 +313,22 @@ namespace HRMS.Controllers
                         existingAsset.AssignedDate = string.IsNullOrWhiteSpace(assignedDate) ? (DateTime?)null : System.Convert.ToDateTime(assignedDate);
                         existingAsset.AllocatedStatus = allocateStatus;
                         existingAsset.Remarks = remarks;
+
+                        // Update image paths (if any image is uploaded, update the path, else retain the existing one)
                         existingAsset.AssetType1Image = string.IsNullOrWhiteSpace(assetImage1Path) ? existingAsset.AssetType1Image : assetImage1Path;
                         existingAsset.AssetType2Image = string.IsNullOrWhiteSpace(assetImage2Path) ? existingAsset.AssetType2Image : assetImage2Path;
                         existingAsset.AssetType3Image = string.IsNullOrWhiteSpace(assetImage3Path) ? existingAsset.AssetType3Image : assetImage3Path;
                         existingAsset.AssetType4Image = string.IsNullOrWhiteSpace(assetImage4Path) ? existingAsset.AssetType4Image : assetImage4Path;
-
                         existingAsset.AssetType5Image = string.IsNullOrWhiteSpace(assetImage5Path) ? existingAsset.AssetType5Image : assetImage5Path;
                         existingAsset.AssetType6Image = string.IsNullOrWhiteSpace(assetImage6Path) ? existingAsset.AssetType6Image : assetImage6Path;
                         existingAsset.AssetType7Image = string.IsNullOrWhiteSpace(assetImage7Path) ? existingAsset.AssetType7Image : assetImage7Path;
 
                         existingAsset.AssetMainImage = string.IsNullOrWhiteSpace(mainImagePath) ? existingAsset.AssetMainImage : mainImagePath;
+
                         existingAsset.UpdatedBy = cuserContext.EmpInfo.EmployeeName;
                         existingAsset.UpdatedDate = DateTime.Now;
                     }
                 }
-                
 
                 var newNotification = new Notification
                 {

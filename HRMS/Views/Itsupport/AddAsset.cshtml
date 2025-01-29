@@ -165,15 +165,14 @@
                                             <div class="col-lg-12 col-md-12 AssetType-block-1" style="padding-left:0px;">
                                                 <div class="col-lg-7 col-md-7 assetadd-left-block">
                                                     <div class="form-group assetadd-tabs">
-                                                        <select name="AssetType-1" class="AssetType form-control form-select" id="AssetType-1" required>
-                                                            <option value="" disabled selected hidden>Select Type</option>
+                                                        <select name="AssetType-1" class="AssetType form-control form-select" id="AssetType-1">
+                                                            <option value="" @(!string.IsNullOrEmpty(Model.EditAssets.AssetType2) ? "" : "selected")>Select Type</option>
                                                             @foreach (var assetType in assetTypes)
                                                             {
                                                                 var isAssetSelected2 = assetType == Model.EditAssets.AssetType2 ? "selected" : "";
                                                                 <option value="@assetType" @isAssetSelected2>@assetType</option>
                                                             }
-                                                        </select>
-                                                        <div class="invalid-feedback">Asset Type is required.</div>
+                                                        </select>                                                       
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-4 assetadd-right-block">
@@ -198,8 +197,8 @@
                                                 </div>
                                                 <div class="col-lg-7 col-md-7">
                                                     <div class="form-group assetadd-tabs">
-                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo2" name="AssetSerialNumber-1" id="AssetSerialNumber-1" placeholder="Enter Serial Number" required>
-                                                        <div class="invalid-feedback">Serial Number is required.</div>
+                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo2" name="AssetSerialNumber-1" id="AssetSerialNumber-1" placeholder="Enter Serial Number">
+                                                        
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-4">
@@ -209,15 +208,14 @@
                                             <div class="col-lg-12 col-md-12 AssetType-block-2" style="padding-left:0px;">
                                                 <div class="col-lg-7 col-md-7 assetadd-left-block">
                                                     <div class="form-group assetadd-tabs">
-                                                        <select name="AssetType-2" class="AssetType form-control form-select" id="AssetType-2" required>
-                                                            <option value="" disabled selected hidden>Select Type</option>
+                                                        <select name="AssetType-2" class="AssetType form-control form-select" id="AssetType-2">
+                                                            <option value="" @(!string.IsNullOrEmpty(Model.EditAssets.AssetType3) ? "" : "selected")>Select Type</option>
                                                             @foreach (var assetType in assetTypes)
                                                             {
                                                                 var isAssetSelected3 = assetType == Model.EditAssets.AssetType3 ? "selected" : "";
                                                                 <option value="@assetType" @isAssetSelected3>@assetType</option>
                                                             }
-                                                        </select>
-                                                        <div class="invalid-feedback">Asset Type is required.</div>
+                                                        </select>                                                        
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-4 assetadd-right-block">
@@ -242,8 +240,7 @@
                                                 </div>
                                                 <div class="col-lg-7 col-md-7">
                                                     <div class="form-group assetadd-tabs">
-                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo3" name="AssetSerialNumber-2" id="AssetSerialNumber-2" placeholder="Enter Serial Number" required>
-                                                        <div class="invalid-feedback">Serial Number is required.</div>
+                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo3" name="AssetSerialNumber-2" id="AssetSerialNumber-2" placeholder="Enter Serial Number">                                                       
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-4">
@@ -253,8 +250,8 @@
                                             <div class="col-lg-12 col-md-12 AssetType-block-3" style="padding-left:0px;">
                                                 <div class="col-lg-7 col-md-7 assetadd-left-block">
                                                     <div class="form-group assetadd-tabs">
-                                                        <select name="AssetType-3" class="AssetType form-control form-select" id="AssetType-3" required>
-                                                            <option value="" disabled selected hidden>Select Type</option>
+                                                        <select name="AssetType-3" class="AssetType form-control form-select" id="AssetType-3">
+                                                            <option value="" @(!string.IsNullOrEmpty(Model.EditAssets.AssetType4) ? "" : "selected")>Select Type</option>
                                                             @foreach (var assetType in assetTypes)
                                                             {
                                                                 var isAssetSelected4 = assetType == Model.EditAssets.AssetType4 ? "selected" : "";
@@ -286,8 +283,7 @@
                                                 </div>
                                                 <div class="col-lg-7 col-md-7">
                                                     <div class="form-group assetadd-tabs">
-                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo4" name="AssetSerialNumber-3" id="AssetSerialNumber-3" placeholder="Enter Serial Number" required>
-                                                        <div class="invalid-feedback">Serial Number is required.</div>
+                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo4" name="AssetSerialNumber-3" id="AssetSerialNumber-3" placeholder="Enter Serial Number" >                                                        
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-4">
@@ -305,15 +301,14 @@
                                             <div class="col-lg-12 col-md-12 AssetType-block-4" style="@AssetType5Show padding-left: 0px;">
                                                 <div class="col-lg-7 col-md-7 assetadd-left-block">
                                                     <div class="form-group assetadd-tabs">
-                                                        <select name="AssetType-4" class="AssetType form-control form-select" id="AssetType-4" required>
-                                                            <option value="" disabled selected hidden>Select Type</option>
+                                                        <select name="AssetType-4" class="AssetType form-control form-select" id="AssetType-4">
+                                                            <option value="" @(!string.IsNullOrEmpty(Model.EditAssets.AssetType5) ? "" : "selected")>Select Type</option>
                                                             @foreach (var assetType in assetTypes)
                                                             {
                                                                 var isAssetSelected4 = assetType == Model.EditAssets.AssetType5 ? "selected" : "";
                                                                 <option value="@assetType" @isAssetSelected4>@assetType</option>
                                                             }
-                                                        </select>
-                                                        <div class="invalid-feedback">Asset Type is required.</div>
+                                                        </select>                                                       
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-4 assetadd-right-block">
@@ -338,15 +333,12 @@
                                                 </div>
                                                 <div class="col-lg-7 col-md-7">
                                                     <div class="form-group assetadd-tabs">
-                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo5" name="AssetSerialNumber-4" id="AssetSerialNumber-4" placeholder="Enter Serial Number" required>
-                                                        <div class="invalid-feedback">Serial Number is required.</div>
+                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo5" name="AssetSerialNumber-4" id="AssetSerialNumber-4" placeholder="Enter Serial Number">                                                        
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-4">
                                                 </div>
                                             </div>
-
-
                                             @{
                                                 var AssetType6Show = "display:none;";
                                                 if (Model.EditAssets.AssetType6 != "null" && !string.IsNullOrWhiteSpace(Model.EditAssets.AssetType6))
@@ -358,15 +350,14 @@
                                             <div class="col-lg-12 col-md-12 AssetType-block-5" style="@AssetType6Show padding-left:0px;">
                                                 <div class="col-lg-7 col-md-7 assetadd-left-block">
                                                     <div class="form-group assetadd-tabs">
-                                                        <select name="AssetType-5" class="AssetType form-control form-select" id="AssetType-5" required>
-                                                            <option value="" disabled selected hidden>Select Type</option>
+                                                        <select name="AssetType-5" class="AssetType form-control form-select" id="AssetType-5">
+                                                            <option value="" @(!string.IsNullOrEmpty(Model.EditAssets.AssetType6) ? "" : "selected")>Select Type</option>
                                                             @foreach (var assetType in assetTypes)
                                                             {
                                                                 var isAssetSelected4 = assetType == Model.EditAssets.AssetType6 ? "selected" : "";
                                                                 <option value="@assetType" @isAssetSelected4>@assetType</option>
                                                             }
-                                                        </select>
-                                                        <div class="invalid-feedback">Asset Type is required.</div>
+                                                        </select>                                                        
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-4 assetadd-right-block">
@@ -391,8 +382,7 @@
                                                 </div>
                                                 <div class="col-lg-7 col-md-7">
                                                     <div class="form-group assetadd-tabs">
-                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo6" name="AssetSerialNumber-5" id="AssetSerialNumber-5" placeholder="Enter Serial Number" required>
-                                                        <div class="invalid-feedback">Serial Number is required.</div>
+                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo6" name="AssetSerialNumber-5" id="AssetSerialNumber-5" placeholder="Enter Serial Number">                                                        
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-4">
@@ -409,15 +399,14 @@
                                             <div class="col-lg-12 col-md-12 AssetType-block-6" style="@AssetType7Show  padding-left: 0px;">
                                                 <div class="col-lg-7 col-md-7 assetadd-left-block">
                                                     <div class="form-group assetadd-tabs">
-                                                        <select name="AssetType-6" class="AssetType form-control form-select" id="AssetType-6" required>
-                                                            <option value="" disabled selected hidden>Select Type</option>
+                                                        <select name="AssetType-6" class="AssetType form-control form-select" id="AssetType-6">
+                                                            <option value="" @(!string.IsNullOrEmpty(Model.EditAssets.AssetType7) ? "" : "selected")>Select Type</option>
                                                             @foreach (var assetType in assetTypes)
                                                             {
                                                                 var isAssetSelected4 = assetType == Model.EditAssets.AssetType7 ? "selected" : "";
                                                                 <option value="@assetType" @isAssetSelected4>@assetType</option>
                                                             }
-                                                        </select>
-                                                        <div class="invalid-feedback">Asset Type is required.</div>
+                                                        </select>                                                      
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-4 assetadd-right-block">
@@ -442,8 +431,7 @@
                                                 </div>
                                                 <div class="col-lg-7 col-md-7">
                                                     <div class="form-group assetadd-tabs">
-                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo7" name="AssetSerialNumber-6" id="AssetSerialNumber-6" placeholder="Enter Serial Number" required>
-                                                        <div class="invalid-feedback">Serial Number is required.</div>
+                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo7" name="AssetSerialNumber-6" id="AssetSerialNumber-6" placeholder="Enter Serial Number">                                                        
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-4">
@@ -987,7 +975,6 @@
                 warrentyEndDate.removeClass('is-invalid');
             }
 
-
             // Warranty End Date validation
             const assetType = $('#AssetType');
             if (assetType.val() === "" || assetType.val() == null) {
@@ -1006,117 +993,7 @@
             } else {
                 assetImage.removeClass('is-invalid');
             }
-
-            const assetType1 = $('#AssetType-1');
-            if (assetType1.val() === null || assetType1.val() === "") {
-
-                assetType1.addClass('is-invalid');
-                isValid = false;
-
-            } else {
-                assetType1.removeClass('is-invalid');
-            }
-            const assetImage1 = $('#AssetImage-1');
-            if (assetImage1.val() === "") {
-                if ($('.edit-AssetType2Image').attr("href") == "") {
-                    assetImage1.addClass('is-invalid');
-                    isValid = false;
-                }
-            } else {
-                assetImage1.removeClass('is-invalid');
-            }
-
-
-            const assetType2 = $('#AssetType-2');
-            if (assetType2.val() == null || assetType2.val() === "") {
-                assetType2.addClass('is-invalid');
-                isValid = false;
-            } else {
-                assetType2.removeClass('is-invalid');
-            }
-            const assetImage2 = $('#AssetImage-2');
-            if (assetImage2.val() === "") {
-                if ($('.edit-AssetType3Image').attr("href") == "") {
-                    assetImage2.addClass('is-invalid');
-                    isValid = false;
-                }
-            } else {
-                assetImage2.removeClass('is-invalid');
-            }
-
-
-            const assetType3 = $('#AssetType-3');
-            if (assetType3.val() == null || assetType3.val() === "") {
-                assetType3.addClass('is-invalid');
-                isValid = false;
-            } else {
-                assetType3.removeClass('is-invalid');
-            }
-            const assetImage3 = $('#AssetImage-3');
-            if (assetImage3.val() === "") {
-                if ($('.edit-AssetType4Image').attr("href") == "") {
-                    assetImage3.addClass('is-invalid');
-                    isValid = false;
-                }
-            } else {
-                assetImage3.removeClass('is-invalid');
-            }
-
-            const assetType4 = $('#AssetType-4');
-            if (assetType4.val() == null || assetType4.val() === "") {
-                //assetType4.addClass('is-invalid');
-                //isValid = false;
-            } else {
-                assetType4.removeClass('is-invalid');
-            }
-            const assetImage4 = $('#AssetImage-4');
-            if (assetImage4.val() === "") {
-                //assetImage4.addClass('is-invalid');
-                /*  isValid = false;*/
-            } else {
-                assetImage4.removeClass('is-invalid');
-            }
-
-            const assetType5 = $('#AssetType-5');
-            if (assetType5.val() == null || assetType5.val() === "") {
-                //assetType5.addClass('is-invalid');
-                //isValid = false;
-            } else {
-                assetType5.removeClass('is-invalid');
-            }
-            const assetImage5 = $('#AssetImage-5');
-            if (assetImage5.val() === "") {
-                //assetImage5.addClass('is-invalid');
-                //isValid = false;
-            } else {
-                assetImage5.removeClass('is-invalid');
-            }
-
-            const assetType6 = $('#AssetType-6');
-            if (assetType6.val() == null || assetType6.val() === "") {
-                //assetType6.addClass('is-invalid');
-                //isValid = false;
-            } else {
-                assetType6.removeClass('is-invalid');
-            }
-            const assetImage6 = $('#AssetImage-6');
-            if (assetImage6.val() === "") {
-                //assetImage6.addClass('is-invalid');
-                //isValid = false;
-            } else {
-                assetImage6.removeClass('is-invalid');
-            }
-
-            const mainImage = $('#assetadd-file-upload-input');
-            if (mainImage.val() === "") {
-                if ($('.edit-AssetmainImage').attr("href") == "") {
-                    mainImage.addClass('is-invalid');
-                    isValid = false;
-                }
-            } else {
-                mainImage.removeClass('is-invalid');
-            }
-
+                           
             // If form is valid, submit it
             if (isValid) {
                 $('#tab2-link').click();

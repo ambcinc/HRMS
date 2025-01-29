@@ -695,7 +695,7 @@
                                                                                         <div class="assetid"><span>Asset ID</span> @Model.empAsset.AssetID</div>
                                                                                         <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
                                                                                         <div class="allocateddate">
-                                                                                            <span>Allocated Date</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                                            <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
                                                                                             {
                                                                                                 @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
                                                                                             }
@@ -736,10 +736,18 @@
 
                                                                                     <div class="allocate-info">
                                                                                         <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType2</div>
-                                                                                        <div class="assetid"><span>Asset ID</span> @Model.empAsset.AssetID</div>
+                                                                                        <div class="assetid">
+                                                                                            <span>Asset Serial</span>
+                                                                                            @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo2))
+                                                                                            {
+                                                                                        <span>N/A</span> }
+                                                                                                                else
+                                                                                                                {
+                                                                                        <span>@Model.empAsset.AssetSerialNo2</span>}
+                                                                                        </div>
                                                                                         <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
                                                                                         <div class="allocateddate">
-                                                                                            <span>Allocated Date</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                                            <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
                                                                                             {
                                                                                                 @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
                                                                                             }
@@ -778,10 +786,18 @@
                                                                                     }
                                                                                     <div class="allocate-info">
                                                                                         <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType3</div>
-                                                                                        <div class="assetid"><span>Asset ID</span> @Model.empAsset.AssetID</div>
+                                                                                        <div class="assetid">
+                                                                                            <span>Asset Serial</span>
+                                                                                            @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo3))
+                                                                                            {
+                                                                                        <span>N/A</span> }
+                                                                                                                else
+                                                                                                                {
+                                                                                        <span>@Model.empAsset.AssetSerialNo3</span>}
+                                                                                        </div>
                                                                                         <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
                                                                                         <div class="allocateddate">
-                                                                                            <span>Allocated Date</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                                            <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
                                                                                             {
                                                                                                 @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
                                                                                             }
@@ -820,10 +836,18 @@
                                                                                     }
                                                                                     <div class="allocate-info">
                                                                                         <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType4</div>
-                                                                                        <div class="assetid"><span>Asset ID</span> @Model.empAsset.AssetID</div>
+                                                                                        <div class="assetid">
+                                                                                            <span>Asset Serial</span>
+                                                                                            @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo4))
+                                                                                            {
+                                                                                        <span>N/A</span> }
+                                                                                                                else
+                                                                                                                {
+                                                                                        <span>@Model.empAsset.AssetSerialNo4</span>}
+                                                                                        </div>
                                                                                         <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
                                                                                         <div class="allocateddate">
-                                                                                            <span>Allocated Date</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                                            <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
                                                                                             {
                                                                                                 @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
                                                                                             }
@@ -863,10 +887,18 @@
                                                                                     }
                                                                                     <div class="allocate-info">
                                                                                         <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType5</div>
-                                                                                        <div class="assetid"><span>Asset ID</span> @Model.empAsset.AssetID</div>
+                                                                                        <div class="assetid">
+                                                                                            <span>Asset Serial</span>
+                                                                                            @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo5))
+                                                                                            {
+                                                                                        <span>N/A</span> }
+                                                                                                                else
+                                                                                                                {
+                                                                                        <span>@Model.empAsset.AssetSerialNo5</span>}
+                                                                                        </div>
                                                                                         <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
                                                                                         <div class="allocateddate">
-                                                                                            <span>Allocated Date</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                                            <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
                                                                                             {
                                                                                                 @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
                                                                                             }

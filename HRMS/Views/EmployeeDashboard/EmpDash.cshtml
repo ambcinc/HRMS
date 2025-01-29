@@ -167,6 +167,7 @@
         margin-bottom: 10px;
         width: 75%;
     }
+
 </style>
 
 @Html.Partial("_EmployeeNavbar")
@@ -198,7 +199,9 @@
                             @if (!string.IsNullOrWhiteSpace(starttimeWithAmPm))
                             {
                                 <div class="isusercheckedin" style="display: none">false</div>
-                                <span id="checkInTime">@starttimeWithAmPm</span> }
+                                <!-- Add the title attribute with the full timestamp (checkInTime) -->
+                                <span id="checkInTime" title="@checkInTime.ToString("yyyy-MM-dd")">@starttimeWithAmPm</span>
+                            }
                             else
                             {
                                 <div class="isusercheckedin" style="display: none">true</div>
@@ -206,17 +209,26 @@
                             }
                         </div>
                     </div>
+
                     <div class="dh-checkout">
                         <label>Check Out Time</label>
                         <div class="dh-checkout-time">
+                            @{                                
+                                var formattedCheckOutTime = (checkOutTime.HasValue && checkOutTime.Value != DateTime.MinValue)
+                                    ? checkOutTime.Value.ToString("yyyy-MM-dd")
+                                    : ""; 
+                            }
                             @if (!string.IsNullOrWhiteSpace(endtimeWithAmPm))
                             {
-                                <div class="isusercheckedout" style="display: none">false</div>
-                                <span id="checkOutTime">@endtimeWithAmPm</span> }
+                                <div class="isusercheckedout" style="display: none">false</div>                               
+                                <span id="checkOutTime" title="@formattedCheckOutTime">@endtimeWithAmPm</span>
+                            }
                             else
                             {
                                 <div class="isusercheckedout" style="display: none">true</div>
-                                <span id="checkOutTime">00:00:00</span>}
+                                <!-- Title remains empty if no checkOutTime -->
+                                <span id="checkOutTime" title="">00:00:00</span>
+                            }
                         </div>
                     </div>
                     <div class="dh-currenttime">
