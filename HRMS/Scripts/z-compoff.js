@@ -40,6 +40,9 @@
         return;
     }
 
+    // Show Spinner
+    $('.popup-spinner-container').show();
+
     // Proceed with AJAX request
     $.ajax({
         type: "POST",
@@ -47,24 +50,30 @@
         data: {
             employeeID: employeeID,
             empName: empName,
-            holidaylocation:empLocation,
+            holidaylocation: empLocation,
             compOffDate: compOffDate,
             reason: reason,
             submittedUser: submittedUser,
             holidayname: selectedHolidayName,
-            holidynumber: parseInt(selectedHolidayNumber),           
+            holidynumber: parseInt(selectedHolidayNumber),
             empEmail: empEmail
         },
         success: function (response) {
+            // Hide Spinner
+            $('.popup-spinner-container').hide();
+
             if (response.StatusCode === 200) {
                 $('#Compreason').val("");
-                $('#CompemployeeName').val("Select Employee Name");               
+                $('#CompemployeeName').val("Select Employee Name");
                 $('#compOffMessage').removeClass('alert-danger').addClass('alert-success').html(response.Message).show();
             } else {
                 $('#compOffMessage').removeClass('alert-success').addClass('alert-danger').html(response.Message).show();
             }
         },
         error: function () {
+            // Hide Spinner
+            $('.popup-spinner-container').hide();
+
             $('#compOffMessage').removeClass('alert-success').addClass('alert-danger').text('An error occurred while submitting Comp Off.').show();
         }
     });

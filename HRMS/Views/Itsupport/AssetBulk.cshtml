@@ -69,4 +69,7 @@
     </div>
 </div>
 
-<script src="~/Scripts/z-AssetScript.js"></script>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+<script src="~/Scripts/z-AssetScript.js?v=@scriptVersion"></script>

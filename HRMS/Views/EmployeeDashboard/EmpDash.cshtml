@@ -167,7 +167,6 @@
         margin-bottom: 10px;
         width: 75%;
     }
-
 </style>
 
 @Html.Partial("_EmployeeNavbar")
@@ -213,14 +212,14 @@
                     <div class="dh-checkout">
                         <label>Check Out Time</label>
                         <div class="dh-checkout-time">
-                            @{                                
+                            @{
                                 var formattedCheckOutTime = (checkOutTime.HasValue && checkOutTime.Value != DateTime.MinValue)
                                     ? checkOutTime.Value.ToString("yyyy-MM-dd")
-                                    : ""; 
+                                    : "";
                             }
                             @if (!string.IsNullOrWhiteSpace(endtimeWithAmPm))
                             {
-                                <div class="isusercheckedout" style="display: none">false</div>                               
+                                <div class="isusercheckedout" style="display: none">false</div>
                                 <span id="checkOutTime" title="@formattedCheckOutTime">@endtimeWithAmPm</span>
                             }
                             else
@@ -767,8 +766,13 @@
 <span class="showcheckinbuttonpostcheckout" style="display: none">@showCheckInButton</span>
 @Html.Partial("EmployeeFooter")
 
-<script src="~/Scripts/z-EmpDash.js"></script>
-<script src="~/Scripts/z-empleave.js"></script>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+
+<script src="~/Scripts/z-EmpDash.js?v=@scriptVersion"></script>
+<script src="~/Scripts/z-empleave.js?v=@scriptVersion"></script>
 
 <script>
     let currentIndex = 0;
@@ -820,9 +824,10 @@
 
 
 </script>
-<script src="~/Scripts/z-jobreferralscript.js"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+<script src="~/Scripts/z-jobreferralscript.js?v=@scriptVersion"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js?v=@scriptVersion"></script>
 <script>
 
 

@@ -83,51 +83,51 @@
                         <tbody>
                             @foreach (var vendor in Model.Allvendors)
                             {
-                            <tr class="odd">
-                                <td><input type="checkbox" class="vendor-check"></td>
-                                <td class="tdvendorid">@vendor.VedorID</td>
-                                <td class="tdvendorname">
-                                    <div style="display: flex; align-items: center;">
-                                        <span style="margin-top: 0px; margin-right: 10px;"><div title="@vendor.VendorName" class="t-vendorname">@vendor.VendorName</div><div title="@vendor.VendorName" class="t-vendoremail" style="color: #3E78CF;">@vendor.VendorEmail</div></span>
-                                    </div>
-                                </td>
-                                <td class="tdvendorcontact" title="@vendor.VendorContact">@vendor.VendorContact</td>
-                                <td title="@vendor.VendorAddress" class="tdvendoraddress">@vendor.VendorAddress</td>
-                                <td>
-                                    @if (vendor.CreatedDate.HasValue)
-                                    {
-                                        @vendor.CreatedDate.Value.ToString("dd-MM-yyyy")
-                                    }
-                                </td>
+                                <tr class="odd">
+                                    <td><input type="checkbox" class="vendor-check"></td>
+                                    <td class="tdvendorid">@vendor.VedorID</td>
+                                    <td class="tdvendorname">
+                                        <div style="display: flex; align-items: center;">
+                                            <span style="margin-top: 0px; margin-right: 10px;"><div title="@vendor.VendorName" class="t-vendorname">@vendor.VendorName</div><div title="@vendor.VendorName" class="t-vendoremail" style="color: #3E78CF;">@vendor.VendorEmail</div></span>
+                                        </div>
+                                    </td>
+                                    <td class="tdvendorcontact" title="@vendor.VendorContact">@vendor.VendorContact</td>
+                                    <td title="@vendor.VendorAddress" class="tdvendoraddress">@vendor.VendorAddress</td>
+                                    <td>
+                                        @if (vendor.CreatedDate.HasValue)
+                                        {
+                                            @vendor.CreatedDate.Value.ToString("dd-MM-yyyy")
+                                        }
+                                    </td>
 
-                                <td>@vendor.CreatedBy</td>
-                                <td>
-                                    <span class="sadmin-vendorapproved-btn" data-tooltip="@(vendor.Status == "Approved" ? "Approved by " + vendor.ApprovedBy : vendor.Status == "Rejected" ? "Rejected by " + vendor.RejectedBy : "Pending")" data-tooltip-location="left">
-                                        <img src="/assets/@(vendor.Status == "Approved" ? "Approve.png" : vendor.Status == "Rejected" ? "Reject.png" : "Pending.png")"
-                                             alt="@vendor.Status"
-                                             style="width:25px"
-                                             title="">
-                                        <div style="display:none">@vendor.Status</div>
-                                    </span>
-                                </td>
-                                <td>
-                                    @if (vendor.Status != "Approved" && vendor.Status != "Rejected")
-                                    {
-                                        // Show the enabled edit icon if the status is neither "Approved" nor "Rejected"
-                                        <span class="vendor-list-edit" data-vendorid="@vendor.VedorID" style="cursor:pointer">
-                                            <i class="fas fa-pencil-alt"></i>
+                                    <td>@vendor.CreatedBy</td>
+                                    <td>
+                                        <span class="sadmin-vendorapproved-btn" data-tooltip="@(vendor.Status == "Approved" ? "Approved by " + vendor.ApprovedBy : vendor.Status == "Rejected" ? "Rejected by " + vendor.RejectedBy : "Pending")" data-tooltip-location="left">
+                                            <img src="/assets/@(vendor.Status == "Approved" ? "Approve.png" : vendor.Status == "Rejected" ? "Reject.png" : "Pending.png")"
+                                                 alt="@vendor.Status"
+                                                 style="width:25px"
+                                                 title="">
+                                            <div style="display:none">@vendor.Status</div>
                                         </span>
-                                    }
-                                    else
-                                    {
-                                        // Show the disabled edit icon and prevent clicks
-                                        <span class="vendor-list-edit disabled" data-vendorid="@vendor.VedorID" title="Editing Disabled" style="pointer-events: none;">
-                                            <i class="fas fa-pencil-alt" style="color: gray; cursor: not-allowed;"></i>
-                                        </span>
-                                    }
-                                </td>
+                                    </td>
+                                    <td>
+                                        @if (vendor.Status != "Approved" && vendor.Status != "Rejected")
+                                        {
+                                            // Show the enabled edit icon if the status is neither "Approved" nor "Rejected"
+                                            <span class="vendor-list-edit" data-vendorid="@vendor.VedorID" style="cursor:pointer">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            // Show the disabled edit icon and prevent clicks
+                                            <span class="vendor-list-edit disabled" data-vendorid="@vendor.VedorID" title="Editing Disabled" style="pointer-events: none;">
+                                                <i class="fas fa-pencil-alt" style="color: gray; cursor: not-allowed;"></i>
+                                            </span>
+                                        }
+                                    </td>
 
-                            </tr>
+                                </tr>
                             }
                             @*<tr class="even">
                                     <td><input type="checkbox" class="vendor-check"></td>
@@ -189,7 +189,11 @@
         </div>
     </div>
 </div>
-<script src="~/Scripts/z-VendorScript.js"></script>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-VendorScript.js?v=@scriptVersion"></script>
 
 <script>
     $(document).ready(function () {

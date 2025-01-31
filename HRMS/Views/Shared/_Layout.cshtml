@@ -81,6 +81,7 @@
         .important-bg {
             background-color: #C70000 !important;
         }
+
     </style>
 </head>
 <body>
@@ -95,41 +96,51 @@
         </div>
     </div>
 
+    <div class="popup-spinner-container" style="display: none;">
+        <div class="popup-spinner-body">
+            <div class="popup-spinner"></div>
+        </div>
+    </div>
 
+    <div class="custom-spinner-overlay" style="display: none;">
+        <div class="custom-spinner-box">
+            <div class="custom-spinner"></div>
+        </div>
+    </div>
 
     @RenderBody()
     @{
         var abc = "@popperjs";
     }
-    <script src="~/Scripts/modernizr-2.8.3.js"></script>
-    <script src="~/Scripts/ajax.umdpopper.min.js"></script>
-    <script src="~/Scripts/4.5.2bootstrap.min.js"></script>
-    @*<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>*@
-    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.1/umd/popper.min.js"></script>*@
-    @*<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>*@
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@abc/core@1.16.0/dist/umd/popper.min.js"></script>
+    @{
+        var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+    }
 
-    <script src="~/Scripts/z-account.js"></script>
-    <script src="~/Scripts/z-EmpDashboard.js"></script>
-    <script src="~/Scripts/z-AdminDashboard.js"></script>
-    <script src="~/Scripts/z-Adminemp.js"></script>
-    <script src="~/Scripts/z-common.js"></script>
-    <script src="~/Scripts/zadminattendence.js"></script>
-    <script src="~/Scripts/zaddshift.js"></script>
-    @*<script src="~/Scripts/z-EmpDash.js"></script>*@
-    <script src="~/Scripts/zEditAdminattendance.js"></script>
-    @*<script src="~/Scripts/z-empleave.js"></script>*@
-    <script src="~/Scripts/z-adminBalaceView.js"></script>
-    @*<script src="~/Scripts/z-adminapplyLeave.js"></script>*@
-    <script src="~/Scripts/z-applyleaves.js"></script>
-    <script src="~/Scripts/z-adminLeave.js"></script>
-    <script src="~/Scripts/z-compoff.js"></script>
-    <script src="~/Scripts/z-adminLeave.js"></script>
-    <script src="~/Scripts/z-custom.js"></script>
-    <script src="~/Scripts/z-empTicketing.js"></script>
-    <script src="~/Scripts/z-adminTicketing.js"></script>       
-   
+    <script src="~/Scripts/modernizr-2.8.3.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/ajax.umdpopper.min.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/4.5.2bootstrap.min.js?v=@scriptVersion"></script>
+
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js?v=@scriptVersion"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@abc/core@1.16.0/dist/umd/popper.min.js?v=@scriptVersion"></script>
+
+    <script src="~/Scripts/z-account.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/z-EmpDashboard.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/z-AdminDashboard.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/z-Adminemp.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/z-common.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/zadminattendence.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/zaddshift.js?v=@scriptVersion"></script>
+
+    <script src="~/Scripts/zEditAdminattendance.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/z-adminBalaceView.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/z-applyleaves.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/z-adminLeave.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/z-compoff.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/z-adminLeave.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/z-custom.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/z-empTicketing.js?v=@scriptVersion"></script>
+    <script src="~/Scripts/z-adminTicketing.js?v=@scriptVersion"></script>
+
 
     <script>
         $(document).ready(function () {

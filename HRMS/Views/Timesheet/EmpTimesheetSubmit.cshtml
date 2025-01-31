@@ -46,5 +46,8 @@
     </div>
 </div>
 
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
 
-<script src="~/Scripts/z-EnterTimesheet.js"></script>
+<script src="~/Scripts/z-EnterTimesheet.js?v=@scriptVersion"></script>

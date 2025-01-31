@@ -158,7 +158,11 @@
     </div>
 </div>
 
-<script src="~/Scripts/Z-Maintanance.js"></script>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/Z-Maintanance.js?v=@scriptVersion"></script>
 
 
 

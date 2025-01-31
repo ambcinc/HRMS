@@ -181,7 +181,12 @@
     </div>
 </div>
 @Html.Partial("EmployeeFooter")
-<script src="~/Scripts/z-raiseticket.js"></script>
+
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-raiseticket.js?v=@scriptVersion"></script>
 
 <script>
     $(document).ready(function () {

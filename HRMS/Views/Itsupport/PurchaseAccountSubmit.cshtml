@@ -166,7 +166,7 @@
                                         }
 
                                         <a style="@showPOAttachment" class="itp_filepath attchedfile-2" href="/purchase/@Model.TaxInvoice" target="_blank">@Model.TaxInvoice</a><br />
-                                        <small style="font-size: 12px; float: left; width: 100%; margin-top: -5px; color: #3E78CF; ">File supported PDF, DOCS of 2MB</small>                                       
+                                        <small style="font-size: 12px; float: left; width: 100%; margin-top: -5px; color: #3E78CF; ">File supported PDF, DOCS of 2MB</small>
                                     </div>
                                 </div>
                             </div>
@@ -230,8 +230,11 @@
     </div>
 </div>
 
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
 
-<script src="~/Scripts/z-purchaseScript.js"></script>
+<script src="~/Scripts/z-purchaseScript.js?v=@scriptVersion"></script>
 
 <script>
 

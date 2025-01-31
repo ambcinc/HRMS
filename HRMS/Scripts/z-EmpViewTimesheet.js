@@ -172,17 +172,24 @@ $(document).ready(function () {
 
     $(document).on('click', '#empSubmitTimesheetSubmitButton', function (event) {
         event.preventDefault();
+
         var weekstartdate = $(this).data("weekstartdate");
         var weekenddate = $(this).data("weekenddate");
         var weeknumber = $(this).data("weeknumber");
         var clientName = $('#viewtimesheetclient').val();
         var empID = $(".loggedinempid").text();
 
+        // Show Spinner
+        $('.popup-spinner-container').show();
+
         $.ajax({
             url: "/timesheet/submittimesheet",
             type: "POST",
             data: { weekstart: weekstartdate, weekend: weekenddate, weeknumber: weeknumber, client: clientName, empID: empID },
             success: function (response) {
+                // Hide Spinner
+                $('.popup-spinner-container').hide();
+
                 if (response.success) {
                     $('#modalMessage')
                         .text(response.message)
@@ -200,10 +207,12 @@ $(document).ready(function () {
                     $('.timesheet-close-div').show();
                     $('#empSubmitTimesheetModal').modal('show');
                 }
-
             },
             error: function (error) {
                 console.error("Error submitting timesheet:", error);
+
+                // Hide Spinner
+                $('.popup-spinner-container').hide();
 
                 $('#modalMessage')
                     .text("An unexpected error occurred. Please try again.")
@@ -215,6 +224,7 @@ $(document).ready(function () {
             }
         });
     });
+
 
     //$(document).on('click', '.emp-timesheet-edit-btn', function (event) {
     //    event.preventDefault();

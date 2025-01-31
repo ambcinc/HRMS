@@ -19,7 +19,7 @@
                     </div>
                     <!-- Subscription Details Section -->
                     <div class="subscriptionlisting-header">
-                        @{                           
+                        @{
                             var imagePath = System.Configuration.ConfigurationManager.AppSettings["TicketingFolderPath"];
 
                             var logoImageUrl = string.IsNullOrEmpty(Model.CurrentSubscription.SubscriptionLogo)
@@ -136,16 +136,21 @@
                                     </div>
                                 </div>
                             }
-            else
-            {
-                <p>No Data Available
-                            </p>
-            }
-                         </div>
+                            else
+                            {
+                                <p>
+                                    No Data Available
+                                </p>
+                            }
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-<script src="~/Scripts/z-SubscriptionScript.js"></script>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-SubscriptionScript.js?v=@scriptVersion"></script>

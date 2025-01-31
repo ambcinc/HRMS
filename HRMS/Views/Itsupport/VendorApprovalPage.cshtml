@@ -104,7 +104,11 @@
     </div>
 </div>
 
-<script src="~/Scripts/z-VendorScript.js"></script>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-VendorScript.js?v=@scriptVersion"></script>
 <script>
 
     const textarea = document.getElementById('approvalreason');

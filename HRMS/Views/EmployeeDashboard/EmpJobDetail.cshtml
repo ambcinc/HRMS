@@ -219,7 +219,7 @@
                                 <span class="referfriend-file-name"></span>
                                 <div class="referfriend-attach-file-upload-size">Only doc, docx, pdf</div>
                             </span>
-                        </div>                        
+                        </div>
                         <span class="error-message" id="referfriend-attach-error"></span>
                     </div>
                     <div class="col-lg-12 col-md-12">
@@ -259,6 +259,9 @@
     </div>
 </div>
 
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
 
 
-<script src="~/Scripts/z-jobreferralscript.js"></script>
+<script src="~/Scripts/z-jobreferralscript.js?v=@scriptVersion"></script>

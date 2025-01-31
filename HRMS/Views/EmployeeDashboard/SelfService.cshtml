@@ -740,10 +740,10 @@
                                                                                             <span>Asset Serial</span>
                                                                                             @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo2))
                                                                                             {
-                                                                                        <span>N/A</span> }
-                                                                                                                else
-                                                                                                                {
-                                                                                        <span>@Model.empAsset.AssetSerialNo2</span>}
+                                                                                                <span>N/A</span> }
+                                                                                            else
+                                                                                            {
+                                                                                                <span>@Model.empAsset.AssetSerialNo2</span>}
                                                                                         </div>
                                                                                         <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
                                                                                         <div class="allocateddate">
@@ -790,10 +790,10 @@
                                                                                             <span>Asset Serial</span>
                                                                                             @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo3))
                                                                                             {
-                                                                                        <span>N/A</span> }
-                                                                                                                else
-                                                                                                                {
-                                                                                        <span>@Model.empAsset.AssetSerialNo3</span>}
+                                                                                                <span>N/A</span> }
+                                                                                            else
+                                                                                            {
+                                                                                                <span>@Model.empAsset.AssetSerialNo3</span>}
                                                                                         </div>
                                                                                         <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
                                                                                         <div class="allocateddate">
@@ -840,10 +840,10 @@
                                                                                             <span>Asset Serial</span>
                                                                                             @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo4))
                                                                                             {
-                                                                                        <span>N/A</span> }
-                                                                                                                else
-                                                                                                                {
-                                                                                        <span>@Model.empAsset.AssetSerialNo4</span>}
+                                                                                                <span>N/A</span> }
+                                                                                            else
+                                                                                            {
+                                                                                                <span>@Model.empAsset.AssetSerialNo4</span>}
                                                                                         </div>
                                                                                         <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
                                                                                         <div class="allocateddate">
@@ -891,10 +891,10 @@
                                                                                             <span>Asset Serial</span>
                                                                                             @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo5))
                                                                                             {
-                                                                                        <span>N/A</span> }
-                                                                                                                else
-                                                                                                                {
-                                                                                        <span>@Model.empAsset.AssetSerialNo5</span>}
+                                                                                                <span>N/A</span> }
+                                                                                            else
+                                                                                            {
+                                                                                                <span>@Model.empAsset.AssetSerialNo5</span>}
                                                                                         </div>
                                                                                         <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
                                                                                         <div class="allocateddate">
@@ -1188,5 +1188,9 @@
     });
 </script>
 
-<script src="~/Scripts/z-changepassword.js"></script>
-<script src="~/Scripts/Z-Maintanance.js"></script>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-changepassword.js?v=@scriptVersion"></script>
+<script src="~/Scripts/Z-Maintanance.js?v=@scriptVersion"></script>
