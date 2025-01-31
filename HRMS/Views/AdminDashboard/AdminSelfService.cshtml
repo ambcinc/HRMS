@@ -1065,7 +1065,10 @@
 
 </script>
 
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
 
 
-<script src="~/Scripts/Z-Maintanance.js"></script>
-<script src="~/Scripts/z-changepassword.js"></script>
+<script src="~/Scripts/Z-Maintanance.js?v=@scriptVersion"></script>
+<script src="~/Scripts/z-changepassword.js?v=@scriptVersion"></script>

@@ -161,7 +161,7 @@
                                             <div class="res-empticketlisting-status-level @HRMS.Helpers.TicketingHelper.GetTicketStatusEmpClass(ticket.Status)">
                                                 @if (ticket.isacknowledge == "true" && ticket.Status == "Closed")
                                                 {
-                                                    <span data-tooltip="Acknowledged" data-tooltip-location="left"><img src="~/Assets/resolved.png" alt="Resolved" ></span>
+                                                    <span data-tooltip="Acknowledged" data-tooltip-location="left"><img src="~/Assets/resolved.png" alt="Resolved"></span>
                                                 }
                                                 <span class="empticketing-satus">@ticket.Status</span>
                                             </div>
@@ -291,4 +291,9 @@
 
 </script>
 
-<script src="~/Scripts/z-raiseticket.js"></script>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+
+<script src="~/Scripts/z-raiseticket.js?v=@scriptVersion"></script>

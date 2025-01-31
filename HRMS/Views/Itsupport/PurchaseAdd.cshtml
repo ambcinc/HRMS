@@ -221,7 +221,7 @@
                                     </div>
                                 </div>
                             </div>
-                           
+
                             <div class="row purchasevendor-add-details">
                                 <div class="col-lg-3 col-md-6" style="padding-left: 0px;">
                                     <div class="form-group purchaseadd-tabs">
@@ -321,9 +321,8 @@
     </div>
 </div>
 
-<script src="~/Scripts/z-purchaseScript.js"></script>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
 
-<script>
-
-
-</script>
+<script src="~/Scripts/z-purchaseScript.js?v=@scriptVersion"></script>

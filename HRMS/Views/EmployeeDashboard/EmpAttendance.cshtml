@@ -138,4 +138,9 @@
 </div>
 @Html.Partial("EmployeeFooter")
 
-<script src="~/Scripts/z-EmpDash.js"></script>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+
+<script src="~/Scripts/z-EmpDash.js?v=@scriptVersion"></script>

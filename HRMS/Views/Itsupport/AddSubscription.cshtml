@@ -294,4 +294,7 @@
     });
 
 </script>
-<script src="~/Scripts/z-SubscriptionScript.js"></script>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+<script src="~/Scripts/z-SubscriptionScript.js?v=@scriptVersion"></script>

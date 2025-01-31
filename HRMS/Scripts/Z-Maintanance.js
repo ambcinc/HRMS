@@ -158,6 +158,7 @@ $(document).ready(function () {
         $('.error-message').remove();
         $('.form-control, .form-check-input').removeClass('is-invalid');
 
+        // Validate Location
         var location = $('input[name="schedulemaintenance-location"]:checked').val();
         if (!location) {
             isValid = false;
@@ -167,6 +168,7 @@ $(document).ready(function () {
             formData.append('Location', location);
         }
 
+        // Validate Employees
         if ($('#multiSelectDropdown option:selected').length === 0) {
             isValid = false;
             $('#multiSelectDropdown').after('<span class="error-message text-danger">Please select at least one employee.</span>');
@@ -179,6 +181,7 @@ $(document).ready(function () {
             });
         }
 
+        // Validate Agent
         var agentID = $('#ScheduleMaintenance-Agent').val();
         if (!agentID) {
             isValid = false;
@@ -190,6 +193,7 @@ $(document).ready(function () {
             formData.append('AgentName', AgentName);
         }
 
+        // Validate Date
         var date = $('#ScheduleMaintenance-Date').val();
         if (!date) {
             isValid = false;
@@ -199,6 +203,7 @@ $(document).ready(function () {
             formData.append('Date', date);
         }
 
+        // Validate Time In and Time Out
         var timeIn = $('#datetimepicker1').val();
         var timeOut = $('#datetimepicker2').val();
 
@@ -220,8 +225,10 @@ $(document).ready(function () {
             formData.append('TimeOut', timeOut);
         }
 
+        // Stop if form is invalid
         if (!isValid) return false;
 
+        // If form is valid, proceed with AJAX request
         if (isValid) {
             $.ajax({
                 url: '/Maintanance/AddMaintenanceSchedule',
@@ -230,7 +237,8 @@ $(document).ready(function () {
                 contentType: false,
                 data: formData,
                 beforeSend: function () {
-                    $('.show-progress').show();
+                    // Show the spinner
+                    $(".custom-spinner-overlay").show();
                 },
                 success: function (response) {
                     var messageSpan = $('#maintenanceMessage');
@@ -241,6 +249,7 @@ $(document).ready(function () {
                             messageSpan.fadeOut();
                         }, 5000);
 
+                        // Clear form fields
                         $('#addmaintenanceinfo-popup').find('input, select').val('');
                         $('#multiSelectDropdown option:selected').prop('selected', false);
                     } else {
@@ -251,17 +260,21 @@ $(document).ready(function () {
                         }, 5000);
                     }
 
-                    $('.show-progress').hide();
+                    // Hide the spinner
+                    $('.custom-spinner-overlay').hide();
                 },
                 error: function (error) {
                     var messageSpan = $('#maintenanceMessage');
                     messageSpan.text("An error occurred while scheduling maintenance.").removeClass('text-success').addClass('text-danger').show();
-                    $('.show-progress').hide();
+
+                    // Hide the spinner
+                    $('.custom-spinner-overlay').hide();
                 }
             });
         }
     });
 });
+
 
 
 $('#datetimepicker1, #datetimepicker2').on('input', function () {

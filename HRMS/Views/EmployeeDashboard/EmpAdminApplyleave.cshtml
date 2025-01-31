@@ -323,16 +323,21 @@ else
     @Html.Partial("EmployeeFooter")
 }
 
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
 <!-- Moment.js (required for Tempus Dominus) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js?v=@scriptVersion"></script>
 
 <!-- Tempus Dominus Bootstrap 4 CSS -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.39.0/css/tempusdominus-bootstrap-4.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.39.0/css/tempusdominus-bootstrap-4.min.css?v=@scriptVersion" />
 
 <!-- Tempus Dominus Bootstrap 4 JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.39.0/js/tempusdominus-bootstrap-4.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.39.0/js/tempusdominus-bootstrap-4.min.js?v=@scriptVersion"></script>
 
-<script src="~/Scripts/z-Teamemail.js"></script>
+
+<script src="~/Scripts/z-Teamemail.js?v=@scriptVersion"></script>
 <script>
     $(document).ready(function () {
         $('#leaveempname').select2();

@@ -164,66 +164,66 @@
                                 //var assetFolderID = asset.AssetID.Split('#')[1];
                                 //var assetImageURL = @System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"] + "/assets/" + assetFolderID + "/" + asset.AssetMainImage;
                                 var assignedDate = @asset.AssignedDate.HasValue ? @asset.AssignedDate.Value.ToString("yyy-MM-dd") : "";
-                            <tr class="">
-                                <td><input type="checkbox" class="Assetlist-check" data-assetid="@asset.SNo"></td>
-                                <td class="tdassetid"><span class="assetinfo-image-btn"><img src="~/Assets/image8.png" alt="@asset.AssetID" style="width:25px"></span><span class="Asset-id-select" data-assetid="@asset.SNo" style="margin-left: 5px; color: #3E78CF;cursor:pointer;">@asset.AssetID</span></td>
-                                <td>
-                                    @{ var allocatedEmployeeID = asset.AllocatedEmployeeID;
-                                        var allocatedEmployeeName = asset.AllocatedEmployeeName;
+                                <tr class="">
+                                    <td><input type="checkbox" class="Assetlist-check" data-assetid="@asset.SNo"></td>
+                                    <td class="tdassetid"><span class="assetinfo-image-btn"><img src="~/Assets/image8.png" alt="@asset.AssetID" style="width:25px"></span><span class="Asset-id-select" data-assetid="@asset.SNo" style="margin-left: 5px; color: #3E78CF;cursor:pointer;">@asset.AssetID</span></td>
+                                    <td>
+                                        @{ var allocatedEmployeeID = asset.AllocatedEmployeeID;
+                                            var allocatedEmployeeName = asset.AllocatedEmployeeName;
 
-                                        // Check if both values are null or whitespace
-                                        if (string.IsNullOrWhiteSpace(allocatedEmployeeID) ||
-                                        string.IsNullOrWhiteSpace(allocatedEmployeeName) ||
-                                        allocatedEmployeeName.Equals("Select Name", StringComparison.OrdinalIgnoreCase))
-                                        {
-                                            <text>N/A</text> }
-                                        else
-                                        {
-                                            <text>@allocatedEmployeeID @allocatedEmployeeName</text> } }
-                                </td>
-                                <td class="tdassetlocation">
-                                    @{
-                                        var assignedemplocation = "null";
+                                            // Check if both values are null or whitespace
+                                            if (string.IsNullOrWhiteSpace(allocatedEmployeeID) ||
+                                            string.IsNullOrWhiteSpace(allocatedEmployeeName) ||
+                                            allocatedEmployeeName.Equals("Select Name", StringComparison.OrdinalIgnoreCase))
+                                            {
+                                                <text>N/A</text> }
+                                            else
+                                            {
+                                                <text>@allocatedEmployeeID @allocatedEmployeeName</text> } }
+                                    </td>
+                                    <td class="tdassetlocation">
+                                        @{
+                                            var assignedemplocation = "null";
 
-                                        if (asset.Location == assignedemplocation)
-                                        {
-                                            <text>N/A</text> }
-                                        else
-                                        {
-                                            <text> @asset.Location</text>
-                                        }
-                                    }
-                                </td>
-
-                                <td>@asset.AllocatedStatus</td>
-                                <td>
-                                    @{
-                                        var assignedbyemp = asset.AssignedBy;
-
-                                        // Check if both values are null or whitespace
-                                        if (string.IsNullOrWhiteSpace(assignedbyemp) || assignedbyemp.Equals("Select Name", StringComparison.OrdinalIgnoreCase))
-                                        {
-                                            <text>N/A</text>
-                                        }
-                                        else
-                                        {
-                                            <text>  @asset.AssignedBy </text>
+                                            if (asset.Location == assignedemplocation)
+                                            {
+                                                <text>N/A</text> }
+                                            else
+                                            {
+                                                <text> @asset.Location</text>
                                             }
                                         }
-                                        </td>
-                                <td>@assignedDate</td>
-                                <td style="text-align:center;">
-                                    <span class="assetinfo-list-edit">
-                                        <i class="fas fa-ellipsis-v asset-edit-dropdown" onclick="toggleAssetActionOptions(this)"></i>
-                                        <div class="asset-options" style="display:none">
-                                            <a class="dropdown-item emp-leave-edit asset-info-view" data-assetid="@asset.SNo">View</a>
-                                            <a class="dropdown-item emp-leave-edit asset-info-edit" data-assetid="@asset.SNo">Edit</a>
-                                            <a class="dropdown-item emp-leave-cancel asset-info-transfer" data-toggle="modal" data-target="#assettransfer-popup" data-assetid="@asset.SNo">Asset Transfer</a>
-                                            <a class="dropdown-item emp-leave-cancel asset-info-delete" data-assetid="@asset.SNo" data-assetname="@asset.AssetID">Delete</a>
-                                        </div>
-                                    </span>
-                                </td>
-                            </tr>
+                                    </td>
+
+                                    <td>@asset.AllocatedStatus</td>
+                                    <td>
+                                        @{
+                                            var assignedbyemp = asset.AssignedBy;
+
+                                            // Check if both values are null or whitespace
+                                            if (string.IsNullOrWhiteSpace(assignedbyemp) || assignedbyemp.Equals("Select Name", StringComparison.OrdinalIgnoreCase))
+                                            {
+                                                <text>N/A</text>
+                                            }
+                                            else
+                                            {
+                                                <text>  @asset.AssignedBy </text>
+                                            }
+                                        }
+                                    </td>
+                                    <td>@assignedDate</td>
+                                    <td style="text-align:center;">
+                                        <span class="assetinfo-list-edit">
+                                            <i class="fas fa-ellipsis-v asset-edit-dropdown" onclick="toggleAssetActionOptions(this)"></i>
+                                            <div class="asset-options" style="display:none">
+                                                <a class="dropdown-item emp-leave-edit asset-info-view" data-assetid="@asset.SNo">View</a>
+                                                <a class="dropdown-item emp-leave-edit asset-info-edit" data-assetid="@asset.SNo">Edit</a>
+                                                <a class="dropdown-item emp-leave-cancel asset-info-transfer" data-toggle="modal" data-target="#assettransfer-popup" data-assetid="@asset.SNo">Asset Transfer</a>
+                                                <a class="dropdown-item emp-leave-cancel asset-info-delete" data-assetid="@asset.SNo" data-assetname="@asset.AssetID">Delete</a>
+                                            </div>
+                                        </span>
+                                    </td>
+                                </tr>
 
                             }
 
@@ -389,7 +389,7 @@
             </div>
             <div class="modal-body">
                 <p>Are you sure you want to delete this asset?</p>
-                <p><strong>Asset ID:</strong> <span id="assetNameToDelete"></span></p>               
+                <p><strong>Asset ID:</strong> <span id="assetNameToDelete"></span></p>
             </div>
             <div class="modal-footer">
 
@@ -405,10 +405,11 @@
 </div>
 
 
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
 
-
-
-<script src="~/Scripts/z-AssetScript.js"></script>
+<script src="~/Scripts/z-AssetScript.js?v=@scriptVersion"></script>
 <script>
     $(document).ready(function () {
         //$('#AssetTransfer-Employee').select2();
@@ -426,7 +427,7 @@
             $('.assetinfo-advancesearch').on('keyup', function () {
                 table.search(this.value).draw(); // Perform global search on all columns
             });
-                      
+
 
             $(document).on('change', '#assetinfo-status-dropdown', function () {
                 var value = $(this).val(); // Get the selected value

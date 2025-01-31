@@ -83,9 +83,9 @@
                                                                         <small>@leave.LatestLeave.leavesource | @leave.LatestLeave.Fromdate.Value.ToString("dd-MM-yyyy") to @leave.LatestLeave.Todate.Value.ToString("dd-MM-yyyy")</small>
                                                                     }
                                                                     @*else
-                                                                        {
-                                                                            <small>@leave.LatestLeave.leavesource | @leave.LatestLeave.Fromdate.Value.ToString("dd MMMM yyyy")</small>
-                                                                        }*@
+                                                            {
+                                                                <small>@leave.LatestLeave.leavesource | @leave.LatestLeave.Fromdate.Value.ToString("dd MMMM yyyy")</small>
+                                                            }*@
                                                                 </div>
                                                             </div>
                                                             <div class="btn-group">
@@ -213,12 +213,12 @@
                                 <!-- Calendar Section -->
                                 <div class="card mx-2 my-card">
                                     <!--<div class="card-header">
-                                        January 2024
-                                    </div>
-                                    <div class="card-body">-->
+                            January 2024
+                        </div>
+                        <div class="card-body">-->
                                     <!-- Calendar placeholder -->
                                     <!--<div id="calendar"></div>
-                                    </div>-->
+                        </div>-->
 
                                     <div class="card-header calendar-header text-dark">
                                         <div>
@@ -380,11 +380,17 @@
                     </div>
                 </div>
 
-                <script src="~/Scripts/z-EmpDash.js"></script>
-                <script src="~/Scripts/z-empleave.js"></script>
+                @{
+                    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+                }
+
+                <script src="~/Scripts/z-EmpDash.js?v=@scriptVersion"></script>
+                <script src="~/Scripts/z-empleave.js?v=@scriptVersion"></script>
+
+
                 @*<script>
-                        generateCalendar(new Date().getMonth(), new Date().getFullYear());
-                    </script>*@
+            generateCalendar(new Date().getMonth(), new Date().getFullYear());
+        </script>*@
 
             </div>
         </div>
@@ -558,7 +564,6 @@
     }
 
 
-
     $(document).on("click", ".uploadHandbooktSubmit", function () {
         const fileInput = $("#handbook-file-upload-input");
         const file = fileInput[0].files[0];
@@ -570,11 +575,14 @@
 
         $("#handbook-uploaded-file-info").hide();
         $(".handbook-uploaded-file-name").text(file.name);
-
         $(".handnook-uploaded-file-details").show();
+
+        // Show Spinner
+        $('.popup-spinner-container').show();
 
         const formData = new FormData();
         formData.append("file", file);
+
         $.ajax({
             url: '/admindash/uploadhandbook',
             type: 'POST',
@@ -582,6 +590,9 @@
             processData: false,
             contentType: false,
             success: function (response) {
+                // Hide Spinner
+                $('.popup-spinner-container').hide();
+
                 if (response.success) {
                     $(".handnook-uploaded-file-test").text(response.message).css("color", "green").show();
                 } else {
@@ -589,6 +600,9 @@
                 }
             },
             error: function () {
+                // Hide Spinner
+                $('.popup-spinner-container').hide();
+
                 $(".handnook-uploaded-file-test").text("An error occurred while uploading the file.").css("color", "red").show();
             }
         });
@@ -644,6 +658,9 @@
             formData.append("Description", announcementDescription);
             formData.append("File", $("#AnnouncementFile")[0].files[0] || null);
 
+            // Show Spinner (Button will remain enabled)
+            $('.popup-spinner-container').show();
+
             $.ajax({
                 url: '/admindash/createAnnouncement',
                 type: 'POST',
@@ -651,15 +668,20 @@
                 processData: false,
                 contentType: false,
                 success: function (response) {
+                    // Hide Spinner
+                    $('.popup-spinner-container').hide();
+
                     const messageDiv = $("#announcementMessage");
                     if (response.success) {
                         messageDiv.text("Announcement created successfully!").css("color", "green").show();
-                        $(".announcementSubmit").prop("disabled", true);  // Disable the submit button
                     } else {
                         messageDiv.text("Error: " + response.message).css("color", "red").show();
                     }
                 },
                 error: function () {
+                    // Hide Spinner
+                    $('.popup-spinner-container').hide();
+
                     const messageDiv = $("#announcementMessage");
                     messageDiv.text("An error occurred while creating the announcement.").css("color", "red").show();
                 }

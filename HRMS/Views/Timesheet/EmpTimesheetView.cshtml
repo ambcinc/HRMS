@@ -44,7 +44,6 @@
                                     {
                                         <option value="@client.Client">@client.Client</option>
                                     }
-
                                 </select>
                             </div>
                         </div>
@@ -96,13 +95,12 @@
 </div>
 @Html.Partial("EmployeeFooter")
 
-<script type="text/javascript" src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
-
-<script src="~/Scripts/z-EmpViewTimesheet.js"></script>
-<script>
-
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
 
 
-</script>
+<script type="text/javascript" src="https://cdn.canvasjs.com/canvasjs.min.js?v=@scriptVersion"></script>
 
+<script src="~/Scripts/z-EmpViewTimesheet.js?v=@scriptVersion"></script>
 

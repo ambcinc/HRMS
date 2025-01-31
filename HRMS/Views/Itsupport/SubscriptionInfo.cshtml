@@ -52,9 +52,9 @@
                             <div class="col-6 col-xl-6 col-md-12 col-sm-12">
                                 <div class="subscriptioninfo-list-block">
                                     @{
-                                        
+
                                         var logoImageUrl = string.IsNullOrEmpty(subscriptions.SubscriptionLogo)
-                                            ? Url.Content("~/Assets/WorkAnni.png") 
+                                            ? Url.Content("~/Assets/WorkAnni.png")
                                             : @System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"] + "/subscription/" + subscriptions.SubscriptionLogo;
                                     }
                                     <div class="subscriptioninfo-list-left">
@@ -153,8 +153,12 @@
 
     </div>
 </div>
-<script src="~/Scripts/z-SubscriptionScript.js"></script>
 
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-SubscriptionScript.js?v=@scriptVersion"></script>
 <script>
     //$(document).ready(function () {
     //    // Initialize DataTable if not already initialized

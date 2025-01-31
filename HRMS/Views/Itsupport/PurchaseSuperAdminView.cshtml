@@ -54,65 +54,65 @@
                         <tbody>
 
                             @foreach (var purchaserequest in Model.PurchaseRequests)
-                            {                                
-                            <tr class="odd">
-                                <td><input type="checkbox" class="purchasesuperadmin-check"></td>
-                                <td class="tdpsarequestno itprequestno" data-purchaseid="@purchaserequest.PurchaseRequestID">@purchaserequest.PRNumber</td>
-                                <td class="tdassettype">@purchaserequest.AssetType</td>
-                                <td class="tdvendor1 table-psa-vendor-info">
-                                    <div style="display: flex; align-items: center;">
-
-                                        @{
-                                            var vendor1Status = @purchaserequest.Vendor1Status;
-                                            var status1Class = string.IsNullOrEmpty(vendor1Status) ? "pending" : vendor1Status.ToLowerInvariant();
-                                            var status1Name = string.IsNullOrEmpty(vendor1Status) ? "Pending" : vendor1Status;
-                                        }
-
-                                        <span style="margin-top: 0px; margin-right: 10px;">@purchaserequest.VendorName1<br><span class="@status1Class">@status1Name</span></span>
-                                    </div>
-                                </td>
-
-
-                                @if (purchaserequest.VendorID2 != 0)
-                                {
-                                    <td class="tdvendor2 table-psa-vendor-info">
-                                        <div style="display: flex; align-items: center;">
-                                            @{
-                                                var vendor2Status = purchaserequest.Vendor2Status;
-                                                var status2Class = string.IsNullOrEmpty(vendor2Status) ? "pending" : vendor2Status.ToLowerInvariant();
-                                                var status2Name = string.IsNullOrEmpty(vendor2Status) ? "Pending" : vendor2Status;
-                                            }
-                                            <span style="margin-top: 0px; margin-right: 10px;">
-                                                @purchaserequest.VendorName2<br>
-                                                <span class="@status2Class">@status2Name</span>
-                                            </span>
-                                        </div>
-                                    </td>
-                                }
-                                else
-                                {
-                                    <td>N/A</td>
-                                }
-                                @if (purchaserequest.VendorID3 != 0)
-                                {
-                                    <td class="tdvendor3 table-psa-vendor-info">
+                            {
+                                <tr class="odd">
+                                    <td><input type="checkbox" class="purchasesuperadmin-check"></td>
+                                    <td class="tdpsarequestno itprequestno" data-purchaseid="@purchaserequest.PurchaseRequestID">@purchaserequest.PRNumber</td>
+                                    <td class="tdassettype">@purchaserequest.AssetType</td>
+                                    <td class="tdvendor1 table-psa-vendor-info">
                                         <div style="display: flex; align-items: center;">
 
                                             @{
-                                                var vendor3Status = @purchaserequest.Vendor3Status;
-                                                var status3Class = string.IsNullOrEmpty(vendor3Status) ? "pending" : vendor3Status.ToLowerInvariant();
-                                                var status3Name = string.IsNullOrEmpty(vendor3Status) ? "Pending" : vendor3Status;
+                                                var vendor1Status = @purchaserequest.Vendor1Status;
+                                                var status1Class = string.IsNullOrEmpty(vendor1Status) ? "pending" : vendor1Status.ToLowerInvariant();
+                                                var status1Name = string.IsNullOrEmpty(vendor1Status) ? "Pending" : vendor1Status;
                                             }
 
-                                            <span style="margin-top: 0px; margin-right: 10px;">@purchaserequest.VendorName3<br><span class="@status3Class">@status3Name</span></span>
+                                            <span style="margin-top: 0px; margin-right: 10px;">@purchaserequest.VendorName1<br><span class="@status1Class">@status1Name</span></span>
                                         </div>
                                     </td>
 
+
+                                    @if (purchaserequest.VendorID2 != 0)
+                                    {
+                                        <td class="tdvendor2 table-psa-vendor-info">
+                                            <div style="display: flex; align-items: center;">
+                                                @{
+                                                    var vendor2Status = purchaserequest.Vendor2Status;
+                                                    var status2Class = string.IsNullOrEmpty(vendor2Status) ? "pending" : vendor2Status.ToLowerInvariant();
+                                                    var status2Name = string.IsNullOrEmpty(vendor2Status) ? "Pending" : vendor2Status;
                                                 }
-                else
-                {
-                    <td>N/A</td>
-                }
+                                                <span style="margin-top: 0px; margin-right: 10px;">
+                                                    @purchaserequest.VendorName2<br>
+                                                    <span class="@status2Class">@status2Name</span>
+                                                </span>
+                                            </div>
+                                        </td>
+                                    }
+                                    else
+                                    {
+                                        <td>N/A</td>
+                                    }
+                                    @if (purchaserequest.VendorID3 != 0)
+                                    {
+                                        <td class="tdvendor3 table-psa-vendor-info">
+                                            <div style="display: flex; align-items: center;">
+
+                                                @{
+                                                    var vendor3Status = @purchaserequest.Vendor3Status;
+                                                    var status3Class = string.IsNullOrEmpty(vendor3Status) ? "pending" : vendor3Status.ToLowerInvariant();
+                                                    var status3Name = string.IsNullOrEmpty(vendor3Status) ? "Pending" : vendor3Status;
+                                                }
+
+                                                <span style="margin-top: 0px; margin-right: 10px;">@purchaserequest.VendorName3<br><span class="@status3Class">@status3Name</span></span>
+                                            </div>
+                                        </td>
+
+                                    }
+                                    else
+                                    {
+                                        <td>N/A</td>
+                                    }
 
                                     <td style="text-align:center;">
                                         <span class="purchasesuperadmin-approval-edit" data-purchaseid="@purchaserequest.PurchaseRequestID">
@@ -120,7 +120,7 @@
                                         </span>
                                     </td>
                                 </tr>
-                              }
+                            }
 
                         </tbody>
                     </table>
@@ -133,8 +133,12 @@
 
 
 @Html.Partial("~/Views/Itsupport/_purchaselistflow.cshtml")
-<script src="~/Scripts/z-purchaseScript.js"></script>
 
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-purchaseScript.js?v=@scriptVersion"></script>
 <script>
     $(document).ready(function () {
         // Initialize DataTable if not already initialized
@@ -165,7 +169,7 @@
     });
 
     $(document).ready(function () {
-        
+
         $(document).on('click', '.btn-close-refreshpage', function () {
             window.location.href = "/purchase/purchasesuperadmin";
         });

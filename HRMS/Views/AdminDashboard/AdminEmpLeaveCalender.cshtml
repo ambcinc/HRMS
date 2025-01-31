@@ -105,7 +105,7 @@
 
                                             @foreach (var emp in Model.Employees)
                                             {
-                                            <a class="dropdown-item admin-empbased-leave-calender" data-empid="@emp.EmployeeID" href="#">@emp.EmployeeName @emp.EmployeeID</a>
+                                                <a class="dropdown-item admin-empbased-leave-calender" data-empid="@emp.EmployeeID" href="#">@emp.EmployeeName @emp.EmployeeID</a>
                                             }
 
                                         </div>
@@ -203,5 +203,9 @@
     </div>
 </div>
 
-<script src="~/Scripts/z-EmpDash.js"></script>
-<script src="~/Scripts/z-empleave.js"></script>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-EmpDash.js?v=@scriptVersion"></script>
+<script src="~/Scripts/z-empleave.js?v=@scriptVersion"></script>

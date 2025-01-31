@@ -109,7 +109,7 @@
                                         </td>
                                         <td class="tdmaintenancehistory-date">@(maintenance.MaintenanceDate.HasValue ? maintenance.MaintenanceDate.Value.ToString("dd/MM/yyyy") : "N/A")</td>
                                         <td class="tdmaintenancehistory-changerequest">@(maintenance.RescheduleDate.HasValue ? maintenance.RescheduleDate.Value.ToString("dd/MM/yyyy") : "-")</td>
-                                        <td  class="tdmaintenancehistory-agentname">
+                                        <td class="tdmaintenancehistory-agentname">
                                             <span class="maintenancehistory-image-btn">
                                                 @foreach (var emp in Model.Employees.Where(x => x.EmployeeID == maintenance.AgentID))
                                                 {
@@ -160,12 +160,12 @@
 
                             </tbody>
                         </table>
-                    </div>
-
                 </div>
+
             </div>
         </div>
     </div>
+</div>
 </div>
 
 <script>
@@ -183,4 +183,8 @@
         }
     });
 </script>
-<script src="~/Scripts/Z-Maintanance.js"></script>
+
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+<script src="~/Scripts/Z-Maintanance.js?v=@scriptVersion"></script>
