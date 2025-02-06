@@ -29,7 +29,7 @@ namespace HRMS.Controllers
         {
             var model = new SubscriptionViewModel();
 
-            model.ITDeptEmployees = _dbContext.emp_info.Where(x => x.Department == "IT").ToList();
+            model.ITDeptEmployees = _dbContext.emp_info.Where(x => x.Department.Contains("IT Support")).ToList();
 
             model.Headline = "Add Subscription";
             if (subid.HasValue)

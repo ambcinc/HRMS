@@ -46,7 +46,7 @@ namespace HRMS.Controllers
             {
                 model.EditVendor = _dbContext.VendorLists.Where(x => x.VedorID == vendorid).FirstOrDefault();
             }
-            model.ITDeptEmployees = _dbContext.emp_info.Where(x => x.Department == "IT").ToList();
+            model.ITDeptEmployees = _dbContext.emp_info.Where(x => x.Department.Contains("IT Support")).ToList();
             model.vendorTypes = _dbContext.VendorTypes.ToList();
 
             var lastVendorId = _dbContext.VendorLists.OrderByDescending(x => x.VedorID).Select(x => x.VedorID).FirstOrDefault();

@@ -42,7 +42,7 @@ namespace HRMS.Controllers
             var endOfMonth = startOfMonth.AddMonths(1).AddDays(-1);
 
 
-            model.ITEmployees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT")).ToList();
+            model.ITEmployees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support")).ToList();
             model.Employees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active").ToList();
 
 
@@ -83,7 +83,6 @@ namespace HRMS.Controllers
                .Where(r => r.MaintenanceDate >= startOfMonth && r.MaintenanceDate <= endOfMonth)
                .OrderByDescending(r => r.MaintenanceDate)
                .ToList();
-
 
             if (!string.IsNullOrWhiteSpace(location) && location != "All")
             {
@@ -186,7 +185,7 @@ namespace HRMS.Controllers
             var cuserContext = SiteContext.GetCurrentUserContext();
             var response = new JsonResponse();
             MaintananceModel model = new MaintananceModel();
-            model.ITEmployees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT")).ToList();
+            model.ITEmployees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support")).ToList();
             model.Employees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active").ToList();
 
             try
@@ -319,13 +318,12 @@ namespace HRMS.Controllers
             MaintananceModel model = new MaintananceModel();
             var selectedMaintenanceSno = sno;
             var maintenanceItem = _dbContext.IT_Maintenance.Where(x => x.Sno == sno).FirstOrDefault();
-            model.ITEmployees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT")).ToList();
+            model.ITEmployees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support")).ToList();
             model.Employees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active").ToList();
             model.EditableRecord = maintenanceItem;
 
             return View("~/Views/Itsupport/MaintananceApprovalView.cshtml", model);
         }
-
         public ActionResult MaintananceReschedule(int sno)
         {
             MaintananceModel model = new MaintananceModel();

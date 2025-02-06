@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
-using System.Linq;
 using HRMS.Models.Admin;
 using System.Text;
 using System.Net.Mail;
