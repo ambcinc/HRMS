@@ -54,7 +54,7 @@ namespace HRMS.Controllers
                 model.LoginInfo = siteContext.LoginInfo;
 
                 model.Empbasedclients = _dbContext.EmployeeBasedClients.Where(x => x.EmployeeID == employeeid && x.EmployeeStatus == "Active").ToList();
-                model.ITEmployees = _dbContext.emp_info.Where(x => x.Department.Contains("IT")).ToList();
+                model.ITEmployees = _dbContext.emp_info.Where(x => x.Department.Contains("IT Support")).ToList();
 
                 return View("~/Views/EmployeeDashboard/SelfService.cshtml", model);
             }

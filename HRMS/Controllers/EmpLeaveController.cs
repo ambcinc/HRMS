@@ -2,25 +2,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using HRMS.Models;
-using System.Web.Mvc;
-using System.Text;
-using System.IO;
-using System.Web.UI;
-using System.Net.Mail;
 using System.Configuration;
-using System.Net;
-using HRMS;
-using System.Net.Http;
-using System.Threading.Tasks;
 using Newtonsoft.Json;
-using System.Web.Security;
 using HRMS.Helpers;
 
 namespace HRMS.Controllers
@@ -241,10 +226,7 @@ namespace HRMS.Controllers
                     {
                         if (leaveRequest.SendReasontoteamChecked)
                         {
-                            // Different emails for LeaveEmails and Team Emails
-                            var teamEmailBody = RenderPartialToString(this, "_EmpLeavewithoutReasonEmail", leaves, ViewData, TempData);
-
-                            // Email to LeaveEmails
+                           
                             var leaveEmailRequest = new EmailRequest()
                             {
                                 Body = emailBody,
@@ -259,7 +241,7 @@ namespace HRMS.Controllers
                             {
                                 var teamEmailRequest = new EmailRequest()
                                 {
-                                    Body = teamEmailBody,
+                                    Body = emailBody,
                                     ToEmail = teamEmails,
                                     BCCEmail = leaveRequest.OfficalEmailid,
                                     Subject = emailSubject
@@ -269,10 +251,11 @@ namespace HRMS.Controllers
                         }
                         else
                         {
-                            // One email to both LeaveEmails and Team Emails
+                            var teamEmailBody = RenderPartialToString(this, "_EmpLeavewithoutReasonEmail", leaves, ViewData, TempData);
+
                             var combinedEmailRequest = new EmailRequest()
                             {
-                                Body = emailBody,
+                                Body = teamEmailBody,
                                 ToEmail = ConfigurationManager.AppSettings["LeaveEmails"] + (!string.IsNullOrWhiteSpace(teamEmails) ? "," + teamEmails : ""),
                                 CCEmail = "",
                                 BCCEmail = leaveRequest.OfficalEmailid,
@@ -328,11 +311,10 @@ namespace HRMS.Controllers
 
                             // Email to Team (if team emails exist)
                             if (!string.IsNullOrWhiteSpace(teamEmails))
-                            {
-                                var teamEmailBody = RenderPartialToString(this, "_AdminLeaveWithoutReasonEmail", leaves, ViewData, TempData);
+                            {                                
                                 var teamEmailRequest = new EmailRequest()
                                 {
-                                    Body = teamEmailBody,
+                                    Body = emailBody,
                                     ToEmail = teamEmails,
                                     Subject = emailSubject
                                 };
@@ -342,10 +324,11 @@ namespace HRMS.Controllers
                         }
                         else
                         {
+                            var teamEmailBody = RenderPartialToString(this, "_AdminLeaveWithoutReasonEmail", leaves, ViewData, TempData);
                             // Send one combined email to both LeaveEmails and team emails
                             var combinedEmailRequest = new EmailRequest()
                             {
-                                Body = emailBody,
+                                Body = teamEmailBody,
                                 ToEmail = ConfigurationManager.AppSettings["LeaveEmails"],
                                 CCEmail = teamEmails + "," + leaveRequest.OfficalEmailid,
                                 Subject = emailSubject
@@ -356,8 +339,7 @@ namespace HRMS.Controllers
                     }
                 }
 
-
-                    var newNotification = new Notification
+                var newNotification = new Notification
                 {
                     NotificationDate = DateTime.Now,
                     NotificationFromName = currentContext.EmpInfo.EmployeeName,
