@@ -93,6 +93,9 @@
         </div>
     </div>
 </div>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
 
-<script src="~/Scripts/z-empleave.js"></script>
-<script src="~/Scripts/z-adminapplyLeave.js"></script>
+<script src="~/Scripts/z-empleave.js?v=@scriptVersion"></script>
+<script src="~/Scripts/z-adminapplyLeave.js?v=@scriptVersion"></script>
