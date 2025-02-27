@@ -219,122 +219,132 @@
 
                             @foreach (var leaveInfo in Model.AllEMployeeLeaves)
                             {
-                                <tr>
-                                    <td><input type="checkbox" name="leaveCheckbox" value="@leaveInfo.LatestLeave.leaveuniqkey" /></td>
-                                    <td>@leaveInfo.LatestLeave.employee_id</td>
-                                    <td style="vertical-align: middle;">
-                                        @{
-                                            string imagePath = "/Assets/Pending.png";
-                                            string status = leaveInfo.LatestLeave.LeaveStatus.ToLower();
-                                            string statusName = "";
-
-                                            switch (status)
-                                            {
-                                                case "pending":
-                                                    imagePath = "/Assets/Pending.png";
-                                                    statusName = "Pending";
-                                                    break;
-                                                case "rejected":
-                                                    imagePath = "/Assets/Reject.png";
-                                                    statusName = "Rejected";
-                                                    break;
-                                                case "approved":
-                                                    imagePath = "/Assets/Approve.png";
-                                                    statusName = "Approved";
-                                                    break;
-                                                case "cancelled":
-                                                    imagePath = "/Assets/Cancelled.png";
-                                                    statusName = "Cancelled";
-                                                    break;
-                                            }
-                                        }
-                                        <span data-tooltip="@statusName" data-tooltip-location="right"><img src="@imagePath" alt="status" class="leavehistory_status" style="width:28px;height:28px;margin-left:10%" /></span>
-
-                                    </td>
+                            <tr>
+                                <td><input type="checkbox" name="leaveCheckbox" value="@leaveInfo.LatestLeave.leaveuniqkey" /></td>
+                                <td>@leaveInfo.LatestLeave.employee_id</td>
+                                <td style="vertical-align: middle;">
                                     @{
-                                        var empImagePath = "/Assets/EmpImages/" + leaveInfo.LatestLeave.employee_id + ".jpeg";
-                                        var empImageUrl = Url.Content(empImagePath) + "?" + DateTime.Now.Ticks;
+                                        string imagePath = "/Assets/Pending.png";
+                                        string status = leaveInfo.LatestLeave.LeaveStatus.ToLower();
+                                        string statusName = "";
+
+                                        switch (status)
+                                        {
+                                            case "pending":
+                                                imagePath = "/Assets/Pending.png";
+                                                statusName = "Pending";
+                                                break;
+                                            case "rejected":
+                                                imagePath = "/Assets/Reject.png";
+                                                statusName = "Rejected";
+                                                break;
+                                            case "approved":
+                                                imagePath = "/Assets/Approve.png";
+                                                statusName = "Approved";
+                                                break;
+                                            case "cancelled":
+                                                imagePath = "/Assets/Cancelled.png";
+                                                statusName = "Cancelled";
+                                                break;
+                                        }
                                     }
-                                    <td>
-                                        <div style="display: flex; align-items: center;">
-                                            @if (System.IO.File.Exists(Server.MapPath(empImagePath)))
+                                    <span data-tooltip="@statusName" data-tooltip-location="right"><img src="@imagePath" alt="status" class="leavehistory_status" style="width:28px;height:28px;margin-left:10%" /></span>
+
+                                </td>
+                                @{
+                                    var empImagePath = "/Assets/EmpImages/" + leaveInfo.LatestLeave.employee_id + ".jpeg";
+                                    var empImageUrl = Url.Content(empImagePath) + "?" + DateTime.Now.Ticks;
+                                }
+                                <td>
+                                    <div style="display: flex; align-items: center;">
+                                        @if (System.IO.File.Exists(Server.MapPath(empImagePath)))
+                                        {
+                                            <img class="userIcon" src="@empImageUrl" alt="Image" />
+                                        }
+                                        else
+                                        {
+                                            if (!string.IsNullOrEmpty(leaveInfo.LatestLeave.employee_name))
                                             {
-                                                <img class="userIcon" src="@empImageUrl" alt="Image" />
-                                            }
-                                            else
-                                            {
-                                                if (!string.IsNullOrEmpty(leaveInfo.LatestLeave.employee_name))
+                                                string[] names = leaveInfo.LatestLeave.employee_name.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                                                if (names.Length > 0)
                                                 {
-                                                    string[] names = leaveInfo.LatestLeave.employee_name.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                                                    if (names.Length > 0)
-                                                    {
-                                                        string firstName = names[0];
-                                                        string lastName = names.Length > 1 ? names[names.Length - 1] : string.Empty;
-                                                        char firstLetterOfFirstName = char.ToUpper(firstName[0]);
-                                                        char firstLetterOfLastName = !string.IsNullOrEmpty(lastName) ? char.ToUpper(lastName[0]) : '\0';
-                                                        <div class="default-image-navbar">
-                                                            @firstLetterOfFirstName @firstLetterOfLastName
-                                                        </div>
-                                                    }
+                                                    string firstName = names[0];
+                                                    string lastName = names.Length > 1 ? names[names.Length - 1] : string.Empty;
+                                                    char firstLetterOfFirstName = char.ToUpper(firstName[0]);
+                                                    char firstLetterOfLastName = !string.IsNullOrEmpty(lastName) ? char.ToUpper(lastName[0]) : '\0';
+                                                    <div class="default-image-navbar">
+                                                        @firstLetterOfFirstName @firstLetterOfLastName
+                                                    </div>
                                                 }
                                             }
-                                            <span style="margin-top: 0px; margin-right: 10px;">
-                                                @leaveInfo.LatestLeave.employee_name<br>
-                                                <span style="color: #3E78CF; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; width: 195px; display: block;" title="@leaveInfo.LatestLeave.OfficalEmailid">@leaveInfo.LatestLeave.OfficalEmailid</span>
-                                            </span>
-                                        </div>
-                                    </td>
-                                    <td>@leaveInfo.LatestLeave.leavesource</td>
-                                    <td class="res-admin-leave-applieddate">
-                                        <div class="res-leave-his-date">
-                                            @(leaveInfo.LatestLeave.createddate.HasValue
+                                        }
+                                        <span style="margin-top: 0px; margin-right: 10px;">
+                                            @leaveInfo.LatestLeave.employee_name<br>
+                                            <span style="color: #3E78CF; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; width: 195px; display: block;" title="@leaveInfo.LatestLeave.OfficalEmailid">@leaveInfo.LatestLeave.OfficalEmailid</span>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>@leaveInfo.LatestLeave.leavesource</td>
+                                <td class="res-admin-leave-applieddate">
+                                    <div class="res-leave-his-date">
+                                        @(leaveInfo.LatestLeave.createddate.HasValue
                     ? leaveInfo.LatestLeave.createddate.Value.ToString("dd MMMM yyyy")
                     : "No Date Available")
-                                        </div>
-                                        <div class="res-leave-his-day mutedText">
-                                            @(leaveInfo.LatestLeave.createddate.HasValue
+                                    </div>
+                                    <div class="res-leave-his-day mutedText">
+                                        @(leaveInfo.LatestLeave.createddate.HasValue
                     ? leaveInfo.LatestLeave.createddate.Value.ToString("dddd")
                     : "No Date Available")
-                                        </div>
-                                    </td>
-                                    <td class="res-admin-leave-from">
-                                        <div class="res-leave-his-date">
-                                            @(leaveInfo.LatestLeave.Fromdate.HasValue
+                                    </div>
+                                </td>
+                                <td class="res-admin-leave-from">
+                                    <div class="res-leave-his-date">
+                                        @(leaveInfo.LatestLeave.Fromdate.HasValue
                     ? leaveInfo.LatestLeave.Fromdate.Value.ToString("dd MMMM yyyy")
                     : "No Date Available")
-                                        </div>
-                                        <div class="res-leave-his-day mutedText">
-                                            @(leaveInfo.LatestLeave.Fromdate.HasValue
+                                    </div>
+                                    <div class="res-leave-his-day mutedText">
+                                        @(leaveInfo.LatestLeave.Fromdate.HasValue
                     ? leaveInfo.LatestLeave.Fromdate.Value.ToString("dddd")
                     : "No Date Available")
-                                        </div>
-                                    </td>
-                                    <td class="res-admin-leave-to">
-                                        <div class="res-leave-his-date">
-                                            @(leaveInfo.LatestLeave.leavesource == "Hourly Permission" && leaveInfo.LatestLeave.Fromdate.HasValue
+                                    </div>
+                                </td>
+                                <td class="res-admin-leave-to">
+                                    <div class="res-leave-his-date">
+                                        @(leaveInfo.LatestLeave.leavesource == "Hourly Permission" && leaveInfo.LatestLeave.Fromdate.HasValue
                     ? leaveInfo.LatestLeave.Fromdate.Value.ToString("dd MMMM yyyy")
                     : leaveInfo.LatestLeave.Todate.HasValue
                         ? leaveInfo.LatestLeave.Todate.Value.ToString("dd MMMM yyyy")
                         : "No Date Available")
-                                        </div>
-                                        <div class="res-leave-his-day mutedText">
-                                            @(leaveInfo.LatestLeave.leavesource == "Hourly Permission" && leaveInfo.LatestLeave.Fromdate.HasValue
+                                    </div>
+                                    <div class="res-leave-his-day mutedText">
+                                        @(leaveInfo.LatestLeave.leavesource == "Hourly Permission" && leaveInfo.LatestLeave.Fromdate.HasValue
                     ? leaveInfo.LatestLeave.Fromdate.Value.ToString("dddd")
                     : leaveInfo.LatestLeave.Todate.HasValue
                         ? leaveInfo.LatestLeave.Todate.Value.ToString("dddd")
                         : "No Date Available")
-                                        </div>
-                                    </td>
-                                    <td>@leaveInfo.TotalLeaveDays</td>
-                                    <td>@leaveInfo.LatestLeave.Location</td>
-                                    <td class="admin-leavehistory-reasons"><span title="@leaveInfo.LatestLeave.leave_reason">@leaveInfo.LatestLeave.leave_reason</span></td>
-                                    <td style="display: none">@leaveInfo.LatestLeave.LeaveStatus</td>
-                                    <td style="display: none">@leaveInfo.LatestLeave.createdby</td>
-                                    <td style="display: none">@(leaveInfo.LatestLeave.createddate.HasValue ? leaveInfo.LatestLeave.createddate.Value.ToString("dd MMMM yyyy") : "No Date Available")</td>
-                                    <td style="display: none">@leaveInfo.LatestLeave.updatedby</td>
-                                    <td style="display: none">@(leaveInfo.LatestLeave.updateddate.HasValue ? leaveInfo.LatestLeave.updateddate.Value.ToString("dd MMMM yyyy") : "No Date Available")</td>
-                                    <td style="display: none"></td>
-                                </tr>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (leaveInfo.LatestLeave.leavesource == "Hourly Permission")
+                                    {
+                                        @($"{leaveInfo.TotalLeaveDays} hours")
+                                    }
+                                    else
+                                    {
+                                        @leaveInfo.TotalLeaveDays
+                                    }
+                                </td>
+
+                                <td>@leaveInfo.LatestLeave.Location</td>
+                                <td class="admin-leavehistory-reasons"><span title="@leaveInfo.LatestLeave.leave_reason">@leaveInfo.LatestLeave.leave_reason</span></td>
+                                <td style="display: none">@leaveInfo.LatestLeave.LeaveStatus</td>
+                                <td style="display: none">@leaveInfo.LatestLeave.createdby</td>
+                                <td style="display: none">@(leaveInfo.LatestLeave.createddate.HasValue ? leaveInfo.LatestLeave.createddate.Value.ToString("dd MMMM yyyy") : "No Date Available")</td>
+                                <td style="display: none">@leaveInfo.LatestLeave.updatedby</td>
+                                <td style="display: none">@(leaveInfo.LatestLeave.updateddate.HasValue ? leaveInfo.LatestLeave.updateddate.Value.ToString("dd MMMM yyyy") : "No Date Available")</td>
+                                <td style="display: none"></td>
+                            </tr>
                             }
                         </tbody>
                     </table>

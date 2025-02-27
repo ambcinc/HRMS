@@ -383,7 +383,10 @@ function AdminViewHistoryTable(fromDate, toDate) {
     <div class="res-leave-his-date">${isHourlyPermission ? fromDate : toDate}</div>
     <div class="res-leave-his-day mutedText">${isHourlyPermission ? fromDay : toDay}</div>
 </td>
-                    <td>${leaveInfo.TotalLeaveDays}</td>
+                    <td>
+    ${leaveInfo.LatestLeave.leavesource === "Hourly Permission" ? leaveInfo.TotalLeaveDays + " hours" : leaveInfo.TotalLeaveDays}
+</td>
+
                     <td>${leaveInfo.LatestLeave.Location}</td>
                     <td class="admin-leavehistory-reasons"><span title="${leaveInfo.LatestLeave.leave_reason}">${leaveInfo.LatestLeave.leave_reason}</span></td>
                     <td style="display: none">${leaveInfo.LatestLeave.LeaveStatus}</td>
