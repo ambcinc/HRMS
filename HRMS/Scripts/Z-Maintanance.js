@@ -146,6 +146,22 @@ $(document).on('click', '.reschedulemaintenance-Update', function (event) {
 });
 
 
+$(document).ready(function () {
+    populateYearDropdown(); // Populate the year dropdown dynamically
+});
+
+function populateYearDropdown() {
+    let startYear = 2024;  // Always start from 2024
+    let endYear = new Date().getFullYear() + 5; // Show next 5 years dynamically
+    let dropdown = $("#maintenance-filter-year-dropdown");
+
+    dropdown.empty(); // Clear existing options
+    dropdown.append('<option value="" disabled selected>Select Year</option>'); // Default option
+
+    for (let year = startYear; year <= endYear; year++) {
+        dropdown.append(`<option value="${year}">${year}</option>`);
+    }
+}
 
 
 

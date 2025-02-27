@@ -97,9 +97,6 @@ namespace HRMS.Controllers
             {
                 var worksheet = package.Workbook.Worksheets.Add("Maintenance Data");
 
-                // Add Headers
-
-                // Set the headers in the first row
                 worksheet.Cells[1, 1].Value = "EmployeeID";
                 worksheet.Cells[1, 2].Value = "EmployeeName";
                 worksheet.Cells[1, 3].Value = "EmailId";
@@ -107,15 +104,15 @@ namespace HRMS.Controllers
                 worksheet.Cells[1, 5].Value = "RescheduleDate";
                 worksheet.Cells[1, 6].Value = "AgentName";
                 worksheet.Cells[1, 7].Value = "Status";
-                worksheet.Cells[1, 8].Value = "Notes";
+                worksheet.Cells[1, 8].Value = "Admin Notes"; // Changed from Notes
                 worksheet.Cells[1, 9].Value = "Acknowledge";
                 worksheet.Cells[1, 10].Value = "Location";
                 worksheet.Cells[1, 11].Value = "IssueDate";
                 worksheet.Cells[1, 12].Value = "ProblemCategory";
-                worksheet.Cells[1, 13].Value = "IssueFacing";
+                worksheet.Cells[1, 13].Value = "Emp Comments"; // Changed from IssueFacing
                 worksheet.Cells[1, 14].Value = "NewAssetRequirement";
 
-                // Apply styling to the header
+
                 using (var headerRange = worksheet.Cells[1, 1, 1, 14])
                 {
                     headerRange.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
