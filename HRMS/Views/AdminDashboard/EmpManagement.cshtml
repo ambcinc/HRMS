@@ -109,21 +109,22 @@
                                 <th>Type</th>
                                 <th>Location</th>
                                 <th>Status</th>
+                                <th id="date-header">DOJ</th>
                                 <th>Action</th>
                                 <!--<th>
-                                    <div class="dropdown dropdown-columns">
-                                        <span class="menu-icon dropdown-th" id="dropdownMenu"><i class="fa-solid fa-list"></i></span>
-                                        <div class="action-menu" id="dropdownMenuContent" style="display: none; background-color:white; border-radius:5px;">
-                                            <a href="#" class="empid"><input type="checkbox"> Emp ID</a>
-                                            <a href="#" class="name"><input type="checkbox">Name</a>
-                                            <a href="#" class="Designation"><input type="checkbox"> Designation</a>
-                                            <a href="#" class="Department"><input type="checkbox"> Department</a>
-                                            <a href="#" class="Type"><input type="checkbox"> Type</a>
-                                            <a href="#" class="Location"><input type="checkbox"> Location</a>
-                                            <a href="#" class="Status"><input type="checkbox"> Status</a>
-                                        </div>
-                                    </div>
-                                </th>-->
+        <div class="dropdown dropdown-columns">
+            <span class="menu-icon dropdown-th" id="dropdownMenu"><i class="fa-solid fa-list"></i></span>
+            <div class="action-menu" id="dropdownMenuContent" style="display: none; background-color:white; border-radius:5px;">
+                <a href="#" class="empid"><input type="checkbox"> Emp ID</a>
+                <a href="#" class="name"><input type="checkbox">Name</a>
+                <a href="#" class="Designation"><input type="checkbox"> Designation</a>
+                <a href="#" class="Department"><input type="checkbox"> Department</a>
+                <a href="#" class="Type"><input type="checkbox"> Type</a>
+                <a href="#" class="Location"><input type="checkbox"> Location</a>
+                <a href="#" class="Status"><input type="checkbox"> Status</a>
+            </div>
+        </div>
+    </th>-->
                             </tr>
                         </thead>
                         <tbody>
@@ -176,7 +177,8 @@
             data.Department,
             data.EmployeeType,
             data.Location,
-            { status: data.EmployeeStatus, exitDate: data.DateofExit },
+            { status: data.EmployeeStatus, exitDate: data.DateofExit, joiningDate: data.DOJ },
+            data.DOJ,
             "",
             ""];
     });
@@ -262,22 +264,45 @@
                         var exitDate = data.exitDate ? formatDate(new Date(data.exitDate)) : "No Date Provided";
                         return '<span class="status-inactive" title="Date of Exit: ' + exitDate + '" style="color: red; cursor: pointer;">Inactive</span>';
                     } else {
-                        return '<span class="status-active" style="color: green;">' + data.status + '</span>';
+                        var joiningDate = data.joiningDate ? formatDate(new Date(data.joiningDate)) : "No Date Provided";
+                        return '<span class="status-active" title="Date of Joining: ' + joiningDate + '" style="color: green; cursor: pointer;">' + data.status + '</span>';
                     }
                 }
             },
             {
                 "width": '12%',
                 "targets": 8,
+                "render": function (data, type, full, meta) {
+                    let statusInfo = full[7];
+
+                    let date = null;
+
+                    if (statusInfo.status === "Inactive") {
+                        date = statusInfo.exitDate;
+                    } else {
+                        date = statusInfo.joiningDate;
+                    }
+
+                    if (date) {
+                        let formattedDate = new Date(date);
+                        let day = formattedDate.getDate().toString().padStart(2, '0');
+                        let month = (formattedDate.getMonth() + 1).toString().padStart(2, '0');
+                        let year = formattedDate.getFullYear();
+                        return day + '-' + month + '-' + year;
+                    } else {
+                        return "-";
+                    }
+                }
+            },
+
+            {
+                "width": '12%',
+                "targets": 9,
                 "orderable": false,
                 "render": function (data, type, full, meta) {
                     return '<span class="edit-btn" title="Edit"><i class="fas fa-pencil-alt"></i></span><span class="delete-btn" data-toggle="modal" title="Delete"><i class="fas fa-trash-alt"></i></span>';
                 }
             },
-            /*{
-                "targets": 9,
-                "orderable": false,
-            },*/
 
         ],
 
@@ -350,12 +375,29 @@
     $(document).on('change', '#status-dropdown', function () {
         var value = $(this).val();
         var columnIndex = 7;
+
         if (value === 'All') {
-            table.column(columnIndex).search('').draw(); // Clear search and redraw table
+            table.column(columnIndex).search('').draw();
         } else {
-            table.column(columnIndex).search('^' + value + '$', true, false).draw();            
+            table.column(columnIndex).search('^' + value + '$', true, false).draw();
         }
+
+        updateDateHeader(value);
     });
+
+
+    function updateDateHeader(value) {
+        var dateHeader = $('#date-header');
+
+        if (value === 'Active') {
+            dateHeader.text('DOJ');
+        } else if (value === 'Inactive') {
+            dateHeader.text('DOE');
+        } else {
+            dateHeader.text('Date');
+        }
+    }
+
 
     $(document).on('click', '.clearfilter', function () {
         $('#department-dropdown').val($('#department-dropdown option:first').val());

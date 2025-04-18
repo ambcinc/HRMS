@@ -252,11 +252,15 @@ namespace HRMS.Helpers
 
             if (!string.IsNullOrWhiteSpace(empId))
             {
-                employess = _dbContext.emp_info.Where(x => x.EmployeeID == empId).ToList();
+                employess = _dbContext.emp_info
+                                      .Where(x => x.EmployeeID == empId && x.EmployeeStatus == "Active")
+                                      .ToList();
             }
             else
             {
-                employess = _dbContext.emp_info.ToList();
+                employess = _dbContext.emp_info
+                                      .Where(x => x.EmployeeStatus == "Active")
+                                      .ToList();
             }
 
             var leaveTypes = LeaveCategories();
