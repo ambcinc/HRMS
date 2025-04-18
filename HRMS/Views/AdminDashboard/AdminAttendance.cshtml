@@ -373,7 +373,7 @@
                                                     }
                                                 }
 
-                                                if (empLeave != null)
+                                                if (empLeave != null && empLeave.LeaveStatus != "Rejected" && empLeave.LeaveStatus != "Cancelled")
                                                 {
                                                     if (empLeave.DayType == "fullDay")
                                                     {

@@ -121,11 +121,11 @@
                             <span class="maintenanceapproved-btn">
                                 @if (schedule.Acknowledge == "Yes")
                                 {
-                                    <img src="/assets/Approve.png" alt="Approved" style="width:25px">
+                                    <img src="/assets/Approve.png" alt="Approved" style="width:25px" title="@schedule.IssueFacing">
                                 }
                                 else
                                 {
-                                    <img src="/assets/Pending.png" alt="Pending" style="width:25px">
+                                    <img src="/assets/Pending.png" alt="Pending" style="width:25px" title="Pending">
                                 }
                             </span>
                         </td>

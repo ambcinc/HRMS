@@ -17,148 +17,132 @@
 
         @foreach (var leave in Model)
         {
-            <tr class="rowBorder">
-                <td class="fontSmall empleave-status">
+        <tr class="rowBorder">
+            <td class="fontSmall empleave-status">
 
-                    @if (leave.LatestLeave.LeaveStatus.ToLowerInvariant() == "pending")
-                    {
-                        <span class="fontWtMedium " data-tooltip="Pending" data-tooltip-location="right"><img src="/Assets/Pending.png"></span>
-                    }
-
-
-                    @if (leave.LatestLeave.LeaveStatus.ToLowerInvariant() == "approved")
-                    {
-                        <span class="fontWtMedium " data-tooltip="Approved" data-tooltip-location="right"><img src="/Assets/Approve.png"></span>
-                    }
-
-                    @if (leave.LatestLeave.LeaveStatus.ToLowerInvariant() == "rejected")
-                    {
-                        <span class="fontWtMedium " data-tooltip="Rejected" data-tooltip-location="right"><img src="/Assets/reject.png"></span>
-                    }
-
-                    @if (leave.LatestLeave.LeaveStatus.ToLowerInvariant() == "cancelled")
-                    {
-                        <span class="fontWtMedium " data-tooltip="Cancelled" data-tooltip-location="right"><img src="~/Assets/Cancelled.png"></span>
-                    }
-
-                </td>
-                <td class="fontSmall dataMinWidth">
-                    <span class="fontWtbold">@leave.LatestLeave.leavesource</span>
-                </td>
-                <td class="fontSmall dataMinWidth dateMaxWidth">
-                    @if (leave.LatestLeave.Fromdate == leave.LatestLeave.Todate || leave.LatestLeave.leavesource.ToLowerInvariant() == "hourly permission")
-                    {
-                        var formattedDate = leave.LatestLeave.Fromdate.HasValue
-                    ? leave.LatestLeave.Fromdate.Value.ToString("dd MMMM yyyy")
-                    : "N/A";
-                        var dayOfWeek = leave.LatestLeave.Fromdate.HasValue
-                                        ? leave.LatestLeave.Fromdate.Value.ToString("dddd")
-                                        : "";
+                @if (leave.LatestLeave.LeaveStatus.ToLowerInvariant() == "pending")
+                {
+                    <span class="fontWtMedium " data-tooltip="Pending" data-tooltip-location="right"><img src="/Assets/Pending.png"></span>
+                }
 
 
-                        <p class="mb-0 fontWtMedium">@formattedDate</p>
-                        <span class="mutedText">@dayOfWeek</span>
+                @if (leave.LatestLeave.LeaveStatus.ToLowerInvariant() == "approved")
+                {
+                    <span class="fontWtMedium " data-tooltip="Approved" data-tooltip-location="right"><img src="/Assets/Approve.png"></span>
+                }
 
-                    }
-                    else
-                    {
-                        var formattedFromDate = leave.LatestLeave.Fromdate.HasValue
-                    ? leave.LatestLeave.Fromdate.Value.ToString("dd MMMM yyyy")
-                    : "N/A";
-                        var formattedToDate = leave.LatestLeave.Todate.HasValue
-                                              ? leave.LatestLeave.Todate.Value.ToString("dd MMMM yyyy")
-                                              : "N/A";
+                @if (leave.LatestLeave.LeaveStatus.ToLowerInvariant() == "rejected")
+                {
+                    <span class="fontWtMedium " data-tooltip="Rejected" data-tooltip-location="right"><img src="/Assets/reject.png"></span>
+                }
 
-                        var fromDay = leave.LatestLeave.Fromdate.HasValue
-                                      ? leave.LatestLeave.Fromdate.Value.ToString("dddd")
-                                      : "";
-                        var toDay = leave.LatestLeave.Todate.HasValue
-                                    ? leave.LatestLeave.Todate.Value.ToString("dddd")
+                @if (leave.LatestLeave.LeaveStatus.ToLowerInvariant() == "cancelled")
+                {
+                    <span class="fontWtMedium " data-tooltip="Cancelled" data-tooltip-location="right"><img src="~/Assets/Cancelled.png"></span>
+                }
+
+            </td>
+            <td class="fontSmall dataMinWidth">
+                <span class="fontWtbold">@leave.LatestLeave.leavesource</span>
+            </td>
+            <td class="fontSmall dataMinWidth dateMaxWidth">
+                @if (leave.LatestLeave.Fromdate == leave.LatestLeave.Todate || leave.LatestLeave.leavesource.ToLowerInvariant() == "hourly permission")
+                {
+                    var formattedDate = leave.LatestLeave.Fromdate.HasValue
+                ? leave.LatestLeave.Fromdate.Value.ToString("dd MMMM yyyy")
+                : "N/A";
+                    var dayOfWeek = leave.LatestLeave.Fromdate.HasValue
+                                    ? leave.LatestLeave.Fromdate.Value.ToString("dddd")
                                     : "";
 
-                        <p class="mb-0 fontWtMedium">
-                            @(formattedFromDate == formattedToDate
+
+                    <p class="mb-0 fontWtMedium">@formattedDate</p>
+                    <span class="mutedText">@dayOfWeek</span>
+
+                }
+                else
+                {
+                    var formattedFromDate = leave.LatestLeave.Fromdate.HasValue
+                ? leave.LatestLeave.Fromdate.Value.ToString("dd MMMM yyyy")
+                : "N/A";
+                    var formattedToDate = leave.LatestLeave.Todate.HasValue
+                                          ? leave.LatestLeave.Todate.Value.ToString("dd MMMM yyyy")
+                                          : "N/A";
+
+                    var fromDay = leave.LatestLeave.Fromdate.HasValue
+                                  ? leave.LatestLeave.Fromdate.Value.ToString("dddd")
+                                  : "";
+                    var toDay = leave.LatestLeave.Todate.HasValue
+                                ? leave.LatestLeave.Todate.Value.ToString("dddd")
+                                : "";
+
+                    <p class="mb-0 fontWtMedium">
+                        @(formattedFromDate == formattedToDate
             ? formattedFromDate
             : $"{formattedFromDate} - {formattedToDate}")
-                        </p>
-                        <span class="mutedText">
-                            @(formattedFromDate == formattedToDate
+                    </p>
+                    <span class="mutedText">
+                        @(formattedFromDate == formattedToDate
              ? fromDay
             : $"{fromDay} - {toDay}")
-                        </span>
-                    }
+                    </span>
+                }
 
-                </td>
-                <td class="fontSmall">
+            </td>
+            <td class="fontSmall">
 
-                    @{
-                        string timespan = "";
-                        DateTime startDateTime, endDateTime;
-                    }
-                    @if (leave.LatestLeave.leavesource == "Hourly Permission"
-                        && leave.LatestLeave.StartTime.HasValue
-                        && leave.LatestLeave.EndTime.HasValue)
+                @{
+                    string timespan = "";
+                    DateTime startDateTime, endDateTime;
+                }
+                @if (leave.LatestLeave.leavesource == "Hourly Permission"
+                    && leave.LatestLeave.StartTime.HasValue
+                    && leave.LatestLeave.EndTime.HasValue)
+                {
+                    // Convert TimeSpan to DateTime at midnight (00:00) to apply AM/PM formatting
+                    startDateTime = DateTime.Today.Add(leave.LatestLeave.StartTime.Value);
+                    endDateTime = DateTime.Today.Add(leave.LatestLeave.EndTime.Value);
+
+                    // Format to 12-hour AM/PM format
+                    timespan = startDateTime.ToString("h:mm tt") + " - " + endDateTime.ToString("h:mm tt");
+
+                    <span class="fontWtMedium">@leave.TotalLeaveDays (@timespan)</span>
+                }
+                else
+                {
+                    <span class="fontWtMedium">@leave.TotalLeaveDays</span>
+                }
+
+            </td>
+
+            <td style="width: 420px;" class="fontSmall commentSec">
+                <div class="dFlex d-flex">
+                    <p title="@leave.LatestLeave.leave_reason">@leave.LatestLeave.leave_reason</p>
+                </div>
+            </td>
+
+            <td class="fontSmall position-relative">
+                @{
+                    var today = DateTime.Now.Date; // Get today's date (ignoring time)
+                    var fromDateInDateFormat = leave.LatestLeave.Fromdate?.Date ?? DateTime.MinValue; // Get FromDate
+                    var leaveStatus = leave.LatestLeave.LeaveStatus.ToLower();
+
+                    // Show Edit & Cancel only if FromDate is in the future or today and status is pending
+                    if (fromDateInDateFormat >= today && leaveStatus == "pending")
                     {
-                        // Convert TimeSpan to DateTime at midnight (00:00) to apply AM/PM formatting
-                        startDateTime = DateTime.Today.Add(leave.LatestLeave.StartTime.Value);
-                        endDateTime = DateTime.Today.Add(leave.LatestLeave.EndTime.Value);
-
-                        // Format to 12-hour AM/PM format
-                        timespan = startDateTime.ToString("h:mm tt") + " - " + endDateTime.ToString("h:mm tt");
-
-                        <span class="fontWtMedium">@leave.TotalLeaveDays (@timespan)</span>
-                    }
-                    else
-                    {
-                        <span class="fontWtMedium">@leave.TotalLeaveDays</span>
-                    }                    
-
-                </td>
-
-                <td style="width: 420px;" class="fontSmall commentSec">
-                    <div class="dFlex d-flex">
-                        <p title="@leave.LatestLeave.leave_reason">@leave.LatestLeave.leave_reason</p>
-                    </div>
-                </td>
-
-                <td class="fontSmall position-relative">
-                    @{
-                        var today = DateTime.Now;
-                        var fromDateInDateFormat = leave.LatestLeave.Fromdate ?? DateTime.MinValue; // Use default if null
-                        var leaveStatus = leave.LatestLeave.LeaveStatus.ToLower();
-
-                        if (today > fromDateInDateFormat)
-                        {
-                            // If leave date has passed and status is 'pending', show 'Edit' option only
-                            if (leaveStatus == "pending")
-                            {
-                                <i class="fas fa-ellipsis-v leave-edit-history" onclick="toggleLeaveActionOptions(this)"></i>
-                                <div class="emp-leaveoptions" style="display:none">
-                                    <a class="dropdown-item emp-leave-edit" onclick="empleaveedit($(this))" data-leavename="@leave.LatestLeave.LeaveRequestName">Edit</a>
-                                </div>
-                            }
-                        }
-                        else
-                        {
-                            // If leave date is today or in the future and status is 'pending', show both 'Edit' and 'Cancel' options
-                            if (leaveStatus == "pending")
-                            {
-                                <i class="fas fa-ellipsis-v leave-edit-history" onclick="toggleLeaveActionOptions(this)"></i>
-                                <div class="emp-leaveoptions" style="display:none">
-                                    <a class="dropdown-item emp-leave-edit" onclick="empleaveedit($(this))" data-leavename="@leave.LatestLeave.LeaveRequestName">Edit</a>
-                                    <a class="dropdown-item emp-leave-cancel" onclick="empleavecancel($(this))" data-leavename="@leave.LatestLeave.LeaveRequestName">Cancel</a>
-                                </div>
-                            }
-                        }
-                    }
-                </td>
-
-
-
-                @*<td class="fontSmall position-relative">
                         <i class="fas fa-ellipsis-v leave-edit-history" onclick="toggleLeaveActionOptions(this)"></i>
-                    </td>*@
-            </tr>
+                        <div class="emp-leaveoptions" style="display:none">
+                            <a class="dropdown-item emp-leave-edit" onclick="empleaveedit($(this))" data-leavename="@leave.LatestLeave.LeaveRequestName">Edit</a>
+                            <a class="dropdown-item emp-leave-cancel" onclick="empleavecancel($(this))" data-leavename="@leave.LatestLeave.LeaveRequestName">Cancel</a>
+                        </div>
+                    }
+                }
+            </td>
+
+            @*<td class="fontSmall position-relative">
+            <i class="fas fa-ellipsis-v leave-edit-history" onclick="toggleLeaveActionOptions(this)"></i>
+        </td>*@
+        </tr>
 
         }
 

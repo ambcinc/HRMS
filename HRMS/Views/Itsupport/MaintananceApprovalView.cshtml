@@ -124,6 +124,12 @@
                                             <input type="text" class="form-control" id="MaintenanceApproved-Notes" value="@Model.EditableRecord.Notes">
                                         </div>
                                     </div>
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="form-group maintenanceapproved-tabs">
+                                            <label for="MaintenanceApproved-Notes">Acknowledge Comments</label>
+                                            <input type="text" class="form-control" id="MaintenanceApproved-Notes" value="@Model.EditableRecord.IssueFacing" readonly>
+                                        </div>
+                                    </div>
 
                                     <div class="row">
                                         <div class="col-lg-12 col-md-12 text-right">
@@ -161,6 +167,7 @@
 @{
     var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
 }
+
 
 <script src="~/Scripts/Z-Maintanance.js?v=@scriptVersion"></script>
 

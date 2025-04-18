@@ -238,7 +238,7 @@ namespace HRMS.Controllers
 
         public JsonResult GetEmployeesByClient(string clientname)
         {
-            var employees = _dbContext.EmployeeBasedClients.Where(x => x.Client == clientname).ToList();
+            var employees = _dbContext.EmployeeBasedClients.Where(x => x.Client == clientname && x.EmployeeStatus == "Active").ToList();
             return Json(employees, JsonRequestBehavior.AllowGet);
         }
 
