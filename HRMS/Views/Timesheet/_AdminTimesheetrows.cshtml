@@ -17,22 +17,27 @@
             </thead>
             <tbody id="admintimesheetBody">
 
-                @foreach (var weekinfo in Model.WeekInfo)
+                @if (Model.WeekInfo != null)
                 {
-                    foreach (var timeSheet in weekinfo.TimeSheets.Where(x => x.HoursSpent > 0))
+                    foreach (var weekinfo in Model.WeekInfo)
                     {
-                        <tr>
-                            <td class="admin-timesheet-tbl-date">@(timeSheet.Date.HasValue ? timeSheet.Date.Value.ToString("dd-MM-yyyy") : "N/A")</td>
-                            <td class="admin-timesheet-tbl-category" title="@timeSheet.Category">@timeSheet.Category</td>
-                            <td class="admin-timesheet-tbl-taskname" title="@timeSheet.IncidentTaskName">@timeSheet.IncidentTaskName</td>
-                            <td class="admin-timesheet-tbl-taskdesc" title="@timeSheet.IncidentTaskDescription">@timeSheet.IncidentTaskDescription</td>
-                            <td class="admin-timesheet-tbl-priority">@timeSheet.Priority</td>
-                            <td class="admin-timesheet-tbl-requester" title="@timeSheet.Requester">@timeSheet.Requester</td>
-                            <td class="admin-timesheet-tbl-status">@timeSheet.Status</td>
-                            <td class="admin-timesheet-tbl-totalhours">@timeSheet.HoursSpent</td>
-                        </tr>
+                        foreach (var timeSheet in weekinfo.TimeSheets.Where(x => x.HoursSpent > 0))
+                        {
+                            <tr>
+                                <td class="admin-timesheet-tbl-date">@(timeSheet.Date.HasValue ? timeSheet.Date.Value.ToString("dd-MM-yyyy") : "N/A")</td>
+                                <td class="admin-timesheet-tbl-category" title="@timeSheet.Category">@timeSheet.Category</td>
+                                <td class="admin-timesheet-tbl-taskname" title="@timeSheet.IncidentTaskName">@timeSheet.IncidentTaskName</td>
+                                <td class="admin-timesheet-tbl-taskdesc" title="@timeSheet.IncidentTaskDescription">@timeSheet.IncidentTaskDescription</td>
+                                <td class="admin-timesheet-tbl-priority">@timeSheet.Priority</td>
+                                <td class="admin-timesheet-tbl-requester" title="@timeSheet.Requester">@timeSheet.Requester</td>
+                                <td class="admin-timesheet-tbl-status">@timeSheet.Status</td>
+                                <td class="admin-timesheet-tbl-totalhours">@timeSheet.HoursSpent</td>
+                            </tr>
+                        }
                     }
                 }
+
+
             </tbody>
         </table>
     </div>

@@ -124,11 +124,11 @@
             <td class="fontSmall position-relative">
                 @{
                     var today = DateTime.Now.Date; // Get today's date (ignoring time)
-                    var toDateInDateFormat = leave.LatestLeave.Todate?.Date ?? DateTime.MinValue;
+                    var fromDateInDateFormat = leave.LatestLeave.Fromdate?.Date ?? DateTime.MinValue; // Get FromDate
                     var leaveStatus = leave.LatestLeave.LeaveStatus.ToLower();
 
-                    // Show Edit & Cancel only if Todate is less than or equal to today's date and status is pending
-                    if (toDateInDateFormat <= today && leaveStatus == "pending")
+                    // Show Edit & Cancel only if FromDate is in the future or today and status is pending
+                    if (fromDateInDateFormat >= today && leaveStatus == "pending")
                     {
                         <i class="fas fa-ellipsis-v leave-edit-history" onclick="toggleLeaveActionOptions(this)"></i>
                         <div class="emp-leaveoptions" style="display:none">
@@ -138,6 +138,7 @@
                     }
                 }
             </td>
+
             @*<td class="fontSmall position-relative">
             <i class="fas fa-ellipsis-v leave-edit-history" onclick="toggleLeaveActionOptions(this)"></i>
         </td>*@

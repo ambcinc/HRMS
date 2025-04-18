@@ -23,13 +23,20 @@
 <script type="text/javascript" src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
 
+@if (@Model.SelectedEmployee == null)
+{
+    return;
+}
+
 <div class="admin-timesheet-graph-header">
     <span class="admin-timesheet-graph-resourcename"><span class="admin-timesheet-graph-resourcename-title">Resource Name </span> <span class="admin-timesheet-graph-resourcename-info">@Model.SelectedEmployee.EmployeeID @Model.SelectedEmployee.EmployeeName</span></span>
-    <span class="admin-timesheet-graph-reportingmanager"><span class="admin-timesheet-graph-reportingmanager-title">Reporting Manager </span> <span class="admin-timesheet-graph-reportingmanager-info">
-    @(!string.IsNullOrEmpty(Model.SelectedClient?.ReportingManager)
+    <span class="admin-timesheet-graph-reportingmanager">
+        <span class="admin-timesheet-graph-reportingmanager-title">Reporting Manager </span> <span class="admin-timesheet-graph-reportingmanager-info">
+            @(!string.IsNullOrEmpty(Model.SelectedClient?.ReportingManager)
             ? Model.SelectedClient.ReportingManager
             : "N/A")
-</span></span>
+        </span>
+    </span>
 </div>
 <div class="admin-timesheet-graph-body">
     <div class="admin-timesheet-hours-spent">
@@ -40,7 +47,7 @@
     <div class="admin-timesheet-attendance">
         <div class="admin-timesheet-block-content admin-timesheet-block-donut">
             <div class="admin-timesheet-block-donut-title">Hours Spent</div>
-            <canvas id="admin-timesheet-attendance" style="height: 190px; width: 100%; max-width: 100%;"></canvas>
+            <canvas id="admin-timesheet-attendance" style="width: 100%; max-width: 100%;"></canvas>
         </div>
     </div>
 </div>

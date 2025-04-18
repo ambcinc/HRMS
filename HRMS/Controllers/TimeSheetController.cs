@@ -126,7 +126,10 @@ namespace HRMS.Controllers
             var selectedEmployee = _dbContext.emp_info.Where(x => x.EmployeeID == empID).FirstOrDefault();
             model.SelectedDate = today;
             model.SelectedEmployee = selectedEmployee;
-            model.SelectedClient = _dbContext.EmployeeBasedClients.Where(x => x.EmployeeID == empID && x.Client == client).FirstOrDefault();
+            if (selectedEmployee == null)
+                return model;
+
+            model.SelectedClient = _dbContext.EmployeeBasedClients.Where(x => x.EmployeeID == empID && x.EmployeeStatus == "Active" && x.Client == client).FirstOrDefault();
             model.WeekInfo = DaysInfo(model.WeekStartDate.ToString("dd MMMM yyyy"), model.WeekEndDate.ToString("dd MMMM yyyy"), empID, client, selectedEmployee, isAdminReport);
             model.SiteContext = SiteContext.GetCurrentUserContext();
             model.Client = client;
@@ -154,12 +157,17 @@ namespace HRMS.Controllers
 
             var empInfo = selectedEmployee;
 
+
+
             var fullDayWorkingHours = System.Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["FullDayMaxWorkingHours"]);
             var halfDayWorkingHours = System.Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["HalfDayMaxWorkingHours"]);
 
             decimal standardWorkingHours = 8;
 
             var model = new List<DaySpecifcData>();
+
+            if (empInfo == null)
+                return model;
 
             for (DateTime date = weekStartDate; date <= weekEndDate; date = date.AddDays(1))
             {
@@ -202,6 +210,8 @@ namespace HRMS.Controllers
 
                 bool isWeekend = date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday;
 
+                bool isBeforeJoining = date < empInfo.DOJ;
+                bool isDateOfJoining = date.Date == empInfo.DOJ.Date;
 
                 var timeSheetForDate = timeSheetInfo.Where(x => x.Date == date && x.EmployeeID == empInfo.EmployeeID && x.Client == client).ToList();
                 //decimal hoursSpent = timeSheetForDate.Sum(x => x.HoursSpent ?? 0);
@@ -362,19 +372,31 @@ namespace HRMS.Controllers
                     indexLabel = overtime > 0 ? "Overtime" : ""
                 };
 
-                if (isWeekend || isHoliday)
+
+                if (isBeforeJoining || isWeekend || isHoliday)
                 {
-                    allowedHours = 0;
+                    allowedHours = 0;   // No hours required
                 }
 
-                var DateValidated = allowedHours == 0 ? true : (allowedHours != 0 && hoursSpent > 0) ? true : false;
+                bool DateValidated = false;
 
-                if (allowedHours == 0 && DateValidated)
+                // Before joining, weekend, or holiday: allow 0 hours
+                if (isBeforeJoining || isWeekend || isHoliday)
+                {
+                    DateValidated = true;
+                }
+                // On or after joining (if not weekend or holiday): must have hoursSpent > 0
+                else if (!isBeforeJoining && !isWeekend && !isHoliday && hoursSpent > 0)
+                {
+                    DateValidated = true;
+                }
+
+                if (DateValidated)
                 {
                     TimeSheetSubmitted = true;
                 }
 
-                //Add to model
+                // Add to model
                 model.Add(new DaySpecifcData()
                 {
                     CheckInInfo = loginInfo.Where(x => x.Employee_Code == empID && x.Login_date == date).FirstOrDefault(),
@@ -396,13 +418,12 @@ namespace HRMS.Controllers
                     DataPoints4 = new List<Graph> { dataPoints4 },
                     DataPoints5 = new List<Graph> { dataPoints5 },
 
-                    //Based on this value when submitting timesheet will check hurs enetred for specifc date or not
                     AllowedHours = allowedHours,
-
                     HoursSpent = hoursSpent - overtime,
                     OverTime = overtime,
-                    DateValidated = allowedHours == 0 ? true : (allowedHours != 0 && hoursSpent > 0) ? true : false
+                    DateValidated = DateValidated
                 });
+
             }
 
             return model;
@@ -747,6 +768,11 @@ namespace HRMS.Controllers
         {
             var cuserContext = SiteContext.GetCurrentUserContext();
 
+            if (cuserContext.EmpBasedClients == null || !cuserContext.EmpBasedClients.Any())
+            {
+                cuserContext.EmpBasedClients.Add(new EmployeeBasedClient());
+            }
+
             Timesheet model = CurrentWeekTimeSheetDetails(cuserContext.EmpBasedClients[0].Client, cuserContext.EmpInfo.EmployeeID, "", "", true);
             return View("~/Views/Timesheet/EmpTimesheetView.cshtml", model);
         }
@@ -920,7 +946,7 @@ namespace HRMS.Controllers
                                    "<body>" + empSpecificReport + "</body></html>";
 
 
-                        byte[] byteArray = Encoding.ASCII.GetBytes(wrappedHtmlContent);
+                        byte[] byteArray = Encoding.UTF8.GetBytes(wrappedHtmlContent);
 
                         sourceFiles.Add(new SourceFile()
                         {
