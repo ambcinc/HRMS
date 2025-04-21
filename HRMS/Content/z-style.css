@@ -819,7 +819,7 @@ div.main-content {
 }
 
 #adminempmanagementtable tbody td:nth-child(3) {
-    width: 290px !important;
+    width: 240px !important;
 }
 
 #adminempmanagementtable tbody td:nth-child(4) {
@@ -831,7 +831,7 @@ div.main-content {
 }
 
 #adminempmanagementtable tbody td:nth-child(6) {
-    width: 90px !important;
+    width: 100px !important;
 }
 
 #adminempmanagementtable tbody td:nth-child(7) {
@@ -839,10 +839,16 @@ div.main-content {
 }
 
 #adminempmanagementtable tbody td:nth-child(8) {
-    width: 50px !important;
+    width: 30px !important;
 }
 
 #adminempmanagementtable tbody td:nth-child(9) {
+    width: 75px !important;
+    display: inline-flex;
+    padding-top: 20px;
+}
+
+#adminempmanagementtable tbody td:nth-child(10) {
     width: 50px !important;
 }
 
