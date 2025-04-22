@@ -79,7 +79,7 @@ namespace HRMS.Controllers
                         .Where(emp => emp.EmployeeID == loginModel.EmployeeID)
                         .FirstOrDefault();
 
-                    var empClients = _dbContext.EmployeeBasedClients.Where(x => x.EmployeeID == loginModel.EmployeeID).OrderBy(x => x.CreatedDate).ToList();
+                    var empClients = _dbContext.EmployeeBasedClients.Where(x => x.EmployeeID == loginModel.EmployeeID && x.EmployeeStatus == "Active").OrderBy(x => x.CreatedDate).ToList();
                     if (empClients != null)
                     {
                         SiteContext.EmpBasedClients = empClients;

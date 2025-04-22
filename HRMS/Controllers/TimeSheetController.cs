@@ -381,7 +381,7 @@ namespace HRMS.Controllers
                 bool DateValidated = false;
 
                 // Before joining, weekend, or holiday: allow 0 hours
-                if (isBeforeJoining || isWeekend || isHoliday)
+                if (isBeforeJoining || isWeekend || isHoliday || allowedHours == 0)
                 {
                     DateValidated = true;
                 }
@@ -392,7 +392,7 @@ namespace HRMS.Controllers
                 }
 
                 if (DateValidated)
-                {
+                {                    
                     TimeSheetSubmitted = true;
                 }
 
