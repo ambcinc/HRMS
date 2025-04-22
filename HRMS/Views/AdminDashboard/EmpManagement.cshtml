@@ -274,13 +274,10 @@
                 "targets": 8,
                 "render": function (data, type, full, meta) {
                     let statusInfo = full[7];
+                    let date = statusInfo.status === "Inactive" ? statusInfo.exitDate : statusInfo.joiningDate;
 
-                    let date = null;
-
-                    if (statusInfo.status === "Inactive") {
-                        date = statusInfo.exitDate;
-                    } else {
-                        date = statusInfo.joiningDate;
+                    if (type === 'sort') {
+                        return date ? new Date(date).toISOString().split('T')[0] : '';
                     }
 
                     if (date) {
@@ -294,6 +291,7 @@
                     }
                 }
             },
+
 
             {
                 "width": '12%',
@@ -323,11 +321,11 @@
     });
 
     $('#menuIcon').on('click', function () {
-        // Your menu icon click handler code here
+      
     });
 
     $('#dropdownMenu').on('click', function () {
-        // Your dropdown menu click handler code here
+        
     });
 
     $('#dropdownMenuContent input[type="checkbox"]').change(function () {
@@ -356,7 +354,7 @@
         var value = $(this).val();
         var columnIndex = 4;
         if (value === 'All') {
-            table.column(columnIndex).search('').draw(); // Clear search and redraw table
+            table.column(columnIndex).search('').draw(); 
         } else {
             table.column(columnIndex).search(value).draw();
         }
@@ -366,7 +364,7 @@
         var value = $(this).val();
         var columnIndex = 6;
         if (value === 'All') {
-            table.column(columnIndex).search('').draw(); // Clear search and redraw table
+            table.column(columnIndex).search('').draw(); 
         } else {
             table.column(columnIndex).search(value).draw();
         }
@@ -374,12 +372,15 @@
 
     $(document).on('change', '#status-dropdown', function () {
         var value = $(this).val();
-        var columnIndex = 7;
+        var statusColumnIndex = 7;  
+        var dateColumnIndex = 8;   
 
         if (value === 'All') {
-            table.column(columnIndex).search('').draw();
+            table.column(statusColumnIndex).search('').draw();
+            table.order([dateColumnIndex, 'desc']).draw();  
         } else {
-            table.column(columnIndex).search('^' + value + '$', true, false).draw();
+            table.column(statusColumnIndex).search('^' + value + '$', true, false).draw();
+            table.order([dateColumnIndex, 'desc']).draw();  
         }
 
         updateDateHeader(value);
