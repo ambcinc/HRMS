@@ -10899,8 +10899,14 @@
         width: 40px !important;
     }
 
-    .res-admin-emp-table #adminempmanagementtable tbody td:nth-child(9) {
-        width: 30px !important;
+    #adminempmanagementtable tbody td:nth-child(9) {
+        width: 75px !important;
+        display: inline-flex;
+        padding-top: 20px;
+    }
+
+    #adminempmanagementtable tbody td:nth-child(10) {
+        width: 50px !important;
     }
 
     #attendanceTable_wrapper .dataTables_scrollBody {
