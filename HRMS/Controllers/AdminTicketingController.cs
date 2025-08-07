@@ -19,7 +19,7 @@ namespace HRMS.Controllers
 
         public AdminTicketingController()
         {
-            _dbContext = new HRMS_EntityFramework(); // Replace YourDbContext with your actual DbContext class
+            _dbContext = new HRMS_EntityFramework(); 
         }
 
         // GET: AdminHrTicketing
@@ -34,7 +34,7 @@ namespace HRMS.Controllers
             var cuserContext = SiteContext.GetCurrentUserContext();
 
 
-            var employeeId = cuserContext.EmpInfo.EmployeeID; // Retrieve this from session or authentication context
+            var employeeId = cuserContext.EmpInfo.EmployeeID; 
             var employeeTickets = _dbContext.IT_Ticket.Where(t => t.EmployeeID == employeeId).ToList();
             return View(employeeTickets);
         }
@@ -82,13 +82,25 @@ namespace HRMS.Controllers
         {
             var model = new TicketingModel();
 
-            var employeeTickets = _dbContext.IT_Ticket.Where(x => x.TicketType == "IT").OrderByDescending(x => x.Created_date);
+            // Define the custom order for statuses
+            var statusOrder = new List<string> { "Open", "Re-Open", "Resolved", "Closed", "Cancelled" };
+
+            // Fetch and sort tickets by status priority and then by Created_date
+            var employeeTickets = _dbContext.IT_Ticket
+                .Where(x => x.TicketType == "IT")
+                .ToList() // move to memory
+                .OrderBy(x => statusOrder.IndexOf(x.Status)) // custom order
+                .ThenByDescending(x => x.Created_date);      // latest first within each group
+
             model.empTickets = employeeTickets.ToList();
 
-            model.itEmployees = _dbContext.emp_info.Where(x => x.Department.Contains("IT Support")).ToList();
+            model.itEmployees = _dbContext.emp_info
+                .Where(x => x.Department.Contains("IT Support"))
+                .ToList();
 
             return View("~/Views/AdminDashboard/AdminTicketingView.cshtml", model);
         }
+
         public ActionResult GetItTicketDetails(int ticketNo)
         {
             var model = new TicketDetailsViewModel();
@@ -168,37 +180,47 @@ namespace HRMS.Controllers
 
         private List<IT_Ticket> GetTicketsFilter(string fromDate, string toDate, string status, string location, string closedBy, string type)
         {
-            DateTime dateStart = !string.IsNullOrEmpty(fromDate) ? System.DateTime.Parse(fromDate) : DateTime.MinValue;
-            DateTime dateEnd = !string.IsNullOrEmpty(toDate) ? System.DateTime.Parse(toDate) : DateTime.MinValue;
+            // Define the custom status order
+            var statusOrder = new List<string> { "Open", "Re-Open", "Resolved", "Closed", "Cancelled" };
 
-            var employeeTickets = _dbContext.IT_Ticket.Where(x => x.TicketType == type);
+            DateTime dateStart = !string.IsNullOrEmpty(fromDate) ? DateTime.Parse(fromDate) : DateTime.MinValue;
+            DateTime dateEnd = !string.IsNullOrEmpty(toDate) ? DateTime.Parse(toDate) : DateTime.MaxValue;
 
-            if (fromDate != null && !string.IsNullOrEmpty(fromDate))
+            var employeeTickets = _dbContext.IT_Ticket
+                .Where(x => x.TicketType == type);
+
+            if (!string.IsNullOrEmpty(fromDate) && fromDate != "null")
             {
                 employeeTickets = employeeTickets.Where(x => DbFunctions.TruncateTime(x.Created_date) >= DbFunctions.TruncateTime(dateStart));
             }
 
-            if (toDate != null && !string.IsNullOrEmpty(toDate))
+            if (!string.IsNullOrEmpty(toDate) && toDate != "null")
             {
                 employeeTickets = employeeTickets.Where(x => DbFunctions.TruncateTime(x.Created_date) <= DbFunctions.TruncateTime(dateEnd));
             }
 
-            if (status != "null" && status != "All" && !string.IsNullOrEmpty(status))
+            if (!string.IsNullOrEmpty(status) && status != "All" && status != "null")
             {
                 employeeTickets = employeeTickets.Where(x => x.Status == status);
             }
 
-            if (location != "null" && location != "All" && !string.IsNullOrEmpty(location))
+            if (!string.IsNullOrEmpty(location) && location != "All" && location != "null")
             {
                 employeeTickets = employeeTickets.Where(x => x.Location == location);
             }
 
-            if (closedBy != "null" && closedBy != "All" && !string.IsNullOrEmpty(closedBy))
+            if (!string.IsNullOrEmpty(closedBy) && closedBy != "All" && closedBy != "null")
             {
                 employeeTickets = employeeTickets.Where(x => x.Closedby == closedBy);
             }
 
-            var ticketsList = employeeTickets.OrderByDescending(x => x.Created_date).ToList();
+            // Move to memory to apply custom ordering
+            var ticketsList = employeeTickets
+                .ToList()
+                .OrderBy(x => statusOrder.IndexOf(x.Status))
+                .ThenByDescending(x => x.Created_date)
+                .ToList();
+
             return ticketsList;
         }
 

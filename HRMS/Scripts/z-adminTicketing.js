@@ -571,30 +571,20 @@ $(document).on('click', '.itticketlisting-view', function (event) {
     var location = $('#it-ticketlisting-location-dropdown').val();
     var closedBy = $('#it-ticketlisting-closedby-dropdown').val();
 
+    // Show loading or progress
+    $('.show-progress').show();
 
-    $('.validation-error').remove();
-    $('#itticketlisting-fromDate').removeClass('is-invalid');
-    $('#itticketlisting-toDate').removeClass('is-invalid');
+    // Call the function to show results
+    AdminITTicketingHistory(fromDate, toDate, status, location, closedBy);
 
-    var isValid = true;
-    if (!fromDate) {
-        $('#itticketlisting-fromDate').addClass('is-invalid');
-        $('#itticketlisting-fromDate').closest('.form-group').append('<span class="validation-error text-danger"></span>');
-        isValid = false;
-    }
-    if (!toDate) {
-        $('#itticketlisting-toDate').addClass('is-invalid');
-        $('#itticketlisting-toDate').closest('.form-group').append('<span class="validation-error text-danger"></span>');
-        isValid = false;
-    }
-
-
-    // If both dates are provided, proceed with the export
-    if (isValid) {
-        $('.show-progress').show();
-        AdminITTicketingHistory(fromDate, toDate, status, location, closedBy);
-    }
+    // Auto-clear all filter fields
+    $('#itticketlisting-fromDate').val('');
+    $('#itticketlisting-toDate').val('');
+    $('#it-ticketlisting-status-dropdown').val('');
+    $('#it-ticketlisting-location-dropdown').val('');
+    $('#it-ticketlisting-closedby-dropdown').val('');
 });
+
 
 $(document).on('click', '.cleariticketing-filter', function (event) {
     event.preventDefault();
