@@ -90,9 +90,17 @@
 
                                 <div class="col-lg-3 col-md-6">
                                     <div class="form-group subscriptionadd-tabs">
-                                        <label for="SubscriptionCategory">Category*</label>
-                                        <input type="text" class="form-control" name="SubscriptionCategory" id="SubscriptionCategory" placeholder="Enter Category Name" value="@Model.Editsubscription.Category" required>
-                                        <div class="invalid-feedback">Category is required.</div>
+                                        <label for="SubscriptionPurchaseType">Purchase Type*</label>
+                                        @*<input type="text" class="form-control" name="SubscriptionCategory" id="SubscriptionCategory" placeholder="Enter Category Name" value="@Model.Editsubscription.Category" required>*@
+                                        <select name="SubscriptionPurchaseType" class="form-control form-select" id="SubscriptionPurchaseType">
+                                            <option value="" disabled selected hidden>Select Purchase Type</option>
+                                            <option value="Monthly">Monthly</option>
+                                            <option value="Yearly">Yearly</option>
+                                            <option value="Onetime">Onetime</option>
+                                            <option value="Free">Free</option>
+                                            <option value="Others">Others</option>
+                                        </select>
+                                        <div class="invalid-feedback">Purchase Type is required.</div>
                                     </div>
                                 </div>
                             </div>

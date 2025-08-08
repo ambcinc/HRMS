@@ -2748,6 +2748,8 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     white-space: nowrap;
     overflow: hidden;
     width: 310px;
+    text-decoration: underline;
+    color: blue;
 }
 
 #adminitticketlistingTable_wrapper {
@@ -2816,6 +2818,10 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
 .admin-ticket-it-popup-form .div-admin-itticket-priority {
     display: inline-block;
     width: 48%;
+}
+
+#admin-ticket-it-Form textarea {
+    scrollbar-width: none;
 }
 
 /* admin it ticket form end */
