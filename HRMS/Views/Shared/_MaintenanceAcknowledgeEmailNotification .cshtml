@@ -1,0 +1,77 @@
+﻿@model HRMS.IT_Maintenance
+@{
+    var siteURL = System.Configuration.ConfigurationManager.AppSettings["siteURL"];
+    var logoURL = siteURL + "/Assets/AMBC_Logo.png";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #333;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-color: transparent;
+        }
+
+        p {
+            margin: 0 0 10px;
+        }
+
+        .table_head td {
+            border: 1px solid transparent;
+        }
+
+        .table_body th, .table_body td, .table_body tr {
+            border: 1px solid transparent;
+        }
+
+        .email-footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }
+
+            .email-footer a {
+                color: #007bff;
+                text-decoration: none;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <table class="table_head" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+                <td style="padding: 15px 0;">
+                    <p>Dear @Model.EmployeeName,</p>
+                </td>
+                <td align="right" style="padding: 15px 0;">
+                    <a href="@siteURL" target="_blank">
+                        <img src="@logoURL" alt="AMBC Logo" width="80" style="display: block;">
+                    </a>
+                </td>
+            </tr>
+        </table>
+
+        <p>Your maintenance has been completed. Please acknowledge the same through the portal.</p>
+
+        <p>Best regards,<br>Maintenance Team</p>
+
+        <div class="email-footer">
+            <p>This is an automated email, please do not reply.</p>
+            <p>
+                Automated mail from
+                <a href="https://prm.ambctechnologies.com">https://prm.ambctechnologies.com</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -67,14 +67,29 @@ function validateForm() {
     }
 
     const vendorCreatedBy = $('#VendorCreatedby');
-    if (vendorCreatedBy.val() === "") {
+    if (!vendorCreatedBy.val()) {  // catches "", null, undefined, 0
         vendorCreatedBy.addClass('is-invalid');
         isValid = false;
     } else {
         vendorCreatedBy.removeClass('is-invalid');
     }
+    const vendorType = $('#VendorType');
+    if (!vendorType.val() || vendorType.val().trim() === "") {
+        vendorType.addClass('is-invalid');
+        vendorType.closest('.form-group').find('.invalid-feedback').show();
+        isValid = false;
+    } else {
+        vendorType.removeClass('is-invalid');
+        vendorType.closest('.form-group').find('.invalid-feedback').hide();
+    }
 
-
+    //const vendorType = $('#VendorType');
+    //if (!vendorType.val()) {  // null-safe
+    //    vendorType.addClass('is-invalid');
+    //    isValid = false;
+    //} else {
+    //    vendorType.removeClass('is-invalid');
+    //}
     const vendorCreatedDate = $('#VendorCreateddate');
     if (vendorCreatedDate.val() === "") {
         vendorCreatedDate.addClass('is-invalid');

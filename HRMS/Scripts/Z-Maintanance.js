@@ -20,7 +20,6 @@ $(document).on('click', '.maintenance-updatestatus', function (event) {
 
     var maintenancesno = $(this).attr("data-maintenancesno");
 
-
     var maintenanceData = {
         Sno: maintenancesno,
         MaintenanceDate: $('#MaintenanceApproved-Date').val(),
@@ -29,6 +28,9 @@ $(document).on('click', '.maintenance-updatestatus', function (event) {
         Status: $('#MaintenanceApproved-Status').val(),
         Notes: $('#MaintenanceApproved-Notes').val()
     };
+
+    // Show spinner
+    $('.show-progress').show();
 
     $.ajax({
         url: '/maintanance/updatemaintenancestatus',
@@ -42,17 +44,70 @@ $(document).on('click', '.maintenance-updatestatus', function (event) {
             } else {
                 $('#MaintenancemodalMessage').css('color', 'red');
             }
-
             $('#MaintenancemessageModal').modal('show');
         },
         error: function (xhr, status, error) {
             $('#MaintenancemodalMessage').text('An unexpected error occurred!');
             $('#MaintenancemodalMessage').css('color', 'red');
             $('#MaintenancemessageModal').modal('show');
+        },
+        complete: function () {
+            // Hide spinner after request completes (success or error)
+            $('.show-progress').hide();
         }
     });
 });
 
+
+$(document).on('click', '.maintenance-info-delete', function () {
+    var sno = $(this).data('maintenancesno'); 
+    $('#deleteMaintenance .delete-Maintenance').data('sno', sno); 
+});
+
+// When modal delete button is clicked
+$(document).on('click', '.delete-Maintenance', function () {
+    var sno = $(this).data('sno');
+
+    if (!sno) {
+        $('.delete-message')
+            .text("No Maintenance ID found.")
+            .removeClass('text-success')
+            .addClass('text-danger');
+        return;
+    }
+
+    $.ajax({
+        url: '/Maintanance/Delete',
+        type: 'POST',
+        data: { sno: sno },
+        success: function (response) {
+            if (response.success) {
+                $('.delete-message')
+                    .text(response.message)
+                    .removeClass('text-danger')
+                    .addClass('text-success');
+               
+                $('.delete-Maintenance').prop('disabled', true);
+               
+                setTimeout(function () {
+                    $('#deleteMaintenance').modal('hide');
+                    window.location.href = "/maintanance/maintananceInfo";
+                }, 2000);
+            } else {
+                $('.delete-message')
+                    .text(response.message)
+                    .removeClass('text-success')
+                    .addClass('text-danger');
+            }
+        },
+        error: function () {
+            $('.delete-message')
+                .text("Error deleting maintenance.")
+                .removeClass('text-success')
+                .addClass('text-danger');
+        }
+    });
+});
 
 $(document).on('click', '.btn-close-refreshmaintenance', function () {
     window.location.href = "/maintanance/maintananceinfo";
@@ -265,9 +320,16 @@ $(document).ready(function () {
                             messageSpan.fadeOut();
                         }, 5000);
 
-                        // Clear form fields
                         $('#addmaintenanceinfo-popup').find('input, select').val('');
-                        $('#multiSelectDropdown option:selected').prop('selected', false);
+
+                        // Clear Bootstrap Multiselect dropdown
+                        $('#multiSelectDropdown').multiselect('deselectAll', false).multiselect('updateButtonText');
+
+                        // Clear the "Selected Employees" text
+                        $('#selectedNames').text('Selected Employees:');
+
+                        // If your Agent dropdown is Select2
+                        $('#ScheduleMaintenance-Agent').val(null).trigger('change');
                     } else {
                         messageSpan.text(response.Message).removeClass('text-success').addClass('text-danger').show();
 
@@ -385,6 +447,15 @@ $(document).on('click', '#exportmaintenancehistory', function () {
 $(document).on('click', '.refresh-scheduletablelist', function () {
     window.location.href = "/maintanance/maintananceInfo";
     return false;
+});
+
+$(document).on('click', '.close-scheduletablelist', function () {
+    window.location.href = "/maintanance/maintananceInfo";
+    return false;
+});
+
+$('#addmaintenanceinfo-popup').on('hidden.bs.modal', function () {
+    window.location.href = "/maintanance/maintananceInfo";
 });
 
 $(document).on('click', '.emp-maintenanceacknowledge-submit', function () {

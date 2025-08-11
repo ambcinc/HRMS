@@ -83,7 +83,7 @@ function validateAndSubmitForm() {
         formData.append("SubscriptionNumber", $('#SubscriptionID').val());
         formData.append("SubscriptionName", $('#SubscriptionName').val());
         formData.append("SubscriptionLogo", $('#SubscriptionLogo')[0].files[0]); // For file input
-        formData.append("SubscriptionCategory", $('#SubscriptionCategory').val());
+        formData.append("SubscriptionCategory", $('#SubscriptionPurchaseType').val());
         formData.append("SubscriptionPurchasedate", $('#SubscriptionPurchasedate').val());
         formData.append("SubscriptionAmount", $('#SubscriptionAmount').val());
         formData.append("SubscriptionLicense", $('#SubscriptionLicense').val());

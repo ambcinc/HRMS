@@ -682,6 +682,7 @@
     <Content Include="Views\AdminDashboard\JobBulkImport.cshtml" />
     <Content Include="Views\AdminDashboard\AdminSelfService.cshtml" />
     <Content Include="Views\AdminDashboard\_AdminEmpMaintananceRows.cshtml" />
+    <Content Include="Views\Shared\_MaintenanceAcknowledgeEmailNotification .cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -1,5 +1,10 @@
 ﻿@model HRMS.Models.ITsupport.VendorViewModel
+<style>
+    .form-select.is-invalid {
+        border-color: #dc3545;
+    }
 
+</style>
 @{
     var headline = Model != null && Model.EditVendor != null && Model.EditVendor.VedorID != 0 ? "Edit Vendor Details" : "Add Vendor Details";
     var finalSubmitButtn = Model != null && Model.EditVendor != null && Model.EditVendor.VedorID != 0 ? "Update" : "Submit";
@@ -81,14 +86,15 @@
                                                     <option value="@vendortype.VendorType1" @selectedVendorType>@vendortype.VendorType1</option>
                                                 }
                                             </select>
-
                                             <div class="input-group-append">
                                                 <button class="btn btn-secondary btn-sm" type="button" data-toggle="modal" data-target="#addVendorTypeModal">
                                                     <i class="fas fa-plus fa-xs"></i>
                                                 </button>
                                             </div>
+
                                         </div>
                                         <div class="invalid-feedback">Vendor Type is required.</div>
+
                                     </div>
                                 </div>
 
@@ -103,37 +109,33 @@
                             <div class="row">
                                 <div class="col-lg-3 col-md-6">
                                     <div class="form-group vendoradd-tabs">
-                                        <label for="VendorCreatedby">Created By</label>
+                                        <label for="VendorCreatedby">Created By*</label>
                                         <select name="VendorCreatedby" class="VendorCreatedby form-control form-select" id="VendorCreatedby" required>
                                             <option value="" disabled selected hidden>Created by</option>
                                             @foreach (var deptEmp in Model.ITDeptEmployees)
                                             {
                                                 var createdVendorName = !string.IsNullOrEmpty(Model.EditVendor.CreatedBy) && (Model.EditVendor.CreatedBy == deptEmp.EmployeeName) ? "selected" : "";
                                                 <option value="@deptEmp.EmployeeName" @createdVendorName>@deptEmp.EmployeeName</option>
-
                                             }
                                         </select>
                                         <div class="invalid-feedback">Created By is required.</div>
                                     </div>
                                 </div>
+
                                 <div class="col-lg-3 col-md-6">
                                     <div class="form-group vendoradd-tabs">
                                         <label for="VendorCreateddate">Created Date*</label>
-
                                         @if (Model.EditVendor.CreatedDate == null || Model.EditVendor.CreatedDate == DateTime.MinValue)
                                         {
                                             Model.EditVendor.CreatedDate = DateTime.Today;
                                         }
-
-
-                                        @Html.TextBoxFor(m => m.EditVendor.CreatedDate, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control", @id = "VendorCreateddate" })
-
-
-                                        @*<input type="date" class="form-control" name="VendorCreateddate" id="VendorCreateddate" required>*@
+                                        @Html.TextBoxFor(m => m.EditVendor.CreatedDate, "{0:yyyy-MM-dd}",
+                                            new { @type = "date", @class = "form-control", @id = "VendorCreateddate", required = "required" })
                                         <div class="invalid-feedback">Created Date is required.</div>
                                     </div>
                                 </div>
                             </div>
+
                             <div class="row">
                                 <div class="col-lg-12 col-md-12 text-right">
                                     <button type="button" class="btn vendoradd-Cancel">Cancel</button>
