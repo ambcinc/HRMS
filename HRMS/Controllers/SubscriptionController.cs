@@ -215,55 +215,79 @@ namespace HRMS.Controllers
 
             foreach (var subscription in subscriptions)
             {
-                if (!subscription.RenewalDate.HasValue) // No renewal date case
+                var daysUntilRenewal = 0;
+
+                if (!subscription.RenewalDate.HasValue)
                 {
+                    // No renewal date
                     subscription.SubscriptionStatus = "No Expiration";
-                    subscription.SubscriptionStatusClass = "subscriptioninfo-list-no-expiration"; // Add a class if needed
+                    subscription.SubscriptionStatusClass = "subscriptioninfo-list-no-expiration";
                 }
                 else
                 {
-                    // If renewal date exists, calculate the days until renewal
-                    var daysUntilRenewal = (subscription.RenewalDate.Value - DateTime.Now).Days;
+                    daysUntilRenewal = (subscription.RenewalDate.Value.Date - DateTime.Now.Date).Days;
                     subscription.DaysUntilRenewal = daysUntilRenewal;
 
                     if (daysUntilRenewal < 0)
                     {
-                        // Expired case
+                        // Expired in the past
                         subscription.SubscriptionStatus = "Expired";
                         subscription.SubscriptionStatusClass = "subscriptioninfo-list-expired";
                     }
+                    else if (daysUntilRenewal == 0)
+                    {
+                        // Expires today
+                        subscription.SubscriptionStatus = "Expires Today";
+                        subscription.SubscriptionStatusClass = "subscriptioninfo-list-due"; // Highlight as urgent
+
+                        if (!(subscription.EmailSendBool ?? false))
+                        {
+                            SendSubscriptionReminderEmail(subscription);
+                        }
+                    }
                     else if (daysUntilRenewal <= 30)
                     {
-                        // Due soon case
+                        // Due soon
                         subscription.SubscriptionStatus = $"Due in {daysUntilRenewal} Days";
                         subscription.SubscriptionStatusClass = "subscriptioninfo-list-due";
 
-                        // If it's due in 15 or fewer days and no email has been sent
-                        if (daysUntilRenewal <= 15 && !(subscription.EmailSendBool ?? false)) // Handle nullable bool
+                        if (daysUntilRenewal <= 15 && !(subscription.EmailSendBool ?? false))
                         {
-                            var emailBody = RenderPartialToString(this, "_SubscriptionReminderEmail", subscription, ViewData, TempData);
-
-                            var emailRequest = new EmailRequest()
-                            {
-                                Body = emailBody,
-                                ToEmail = ConfigurationManager.AppSettings["SubscriptionEmailsTo"],
-                                Subject = "Subscription Renewal Reminder of " + subscription.SubscriptionName,
-                            };
-
-                            EMailHelper.SendEmail(emailRequest);
-
-                            subscription.EmailSendBool = true;
-
-                            _dbContext.Entry(subscription).State = EntityState.Modified;
-                            _dbContext.SaveChanges();
+                            SendSubscriptionReminderEmail(subscription);
                         }
                     }
+                    else // More than 30 days left
+                    {
+                        subscription.SubscriptionStatus = $"Due in {daysUntilRenewal} Days";
+                        subscription.SubscriptionStatusClass = "subscriptioninfo-list-due";
+                    }
                 }
+
+
             }
 
             model.Subscriptions = subscriptions.OrderByDescending(x => x.SubscriptionID).ToList();
 
             return View("~/Views/Itsupport/SubscriptionInfo.cshtml", model);
+        }
+
+        private void SendSubscriptionReminderEmail(Subscription subscription)
+        {
+            var emailBody = RenderPartialToString(this, "_SubscriptionReminderEmail", subscription, ViewData, TempData);
+
+            var emailRequest = new EmailRequest()
+            {
+                Body = emailBody,
+                ToEmail = ConfigurationManager.AppSettings["SubscriptionEmailsTo"],
+                Subject = "Subscription Renewal Reminder of " + subscription.SubscriptionName,
+            };
+
+            EMailHelper.SendEmail(emailRequest);
+
+            subscription.EmailSendBool = true;
+
+            _dbContext.Entry(subscription).State = EntityState.Modified;
+            _dbContext.SaveChanges();
         }
 
 

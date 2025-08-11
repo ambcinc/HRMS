@@ -134,9 +134,14 @@
                                 <i class="fas fa-ellipsis-v asset-edit-dropdown" onclick="toggleMaintenanceActionOptions(this)"></i>
                                 <div class="maintenance-options" style="display:none">
                                     <a class="dropdown-item maintenance-info-view" data-maintenancesno="@schedule.Sno">View</a>
-                                    <a class="dropdown-item maintenance-info-delete" data-maintenancesno="" data-toggle="modal" data-target="#deleteMaintenance">Delete</a>
                                     @if (schedule.Status == "Pending")
                                     {
+                                        <a class="dropdown-item maintenance-info-delete"
+                                           data-maintenancesno="@schedule.Sno"
+                                           data-toggle="modal"
+                                           data-target="#deleteMaintenance">
+                                            Delete
+                                        </a>
                                         <a class="btn btn-demo dropdown-item maintenance-info-reschedule" data-maintenancesno="@schedule.Sno" data-toggle="modal" data-target="#RescheduleMaintenancePopup">Reschedule</a>
                                     }
                                 </div>
@@ -190,7 +195,9 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary refresh-emptablist" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-danger delete-Maintenance">Delete</button>
+                <button type="button" class="btn btn-danger delete-Maintenance" data-sno="">
+                    Delete
+                </button>
             </div>
         </div>
     </div>

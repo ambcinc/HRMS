@@ -10,6 +10,7 @@ using System.Web.Mvc;
 using Newtonsoft.Json;
 using OfficeOpenXml;
 using System.IO;
+using System.Configuration;
 
 namespace HRMS.Controllers
 {
@@ -244,6 +245,7 @@ namespace HRMS.Controllers
                         {
                             Body = emailBody,
                             ToEmail = maintenance.EmailId,
+                            CCEmail = ConfigurationManager.AppSettings["MaintenanceEmailCC"],
                             Subject = "Maintenance Scheduled Notification"
                         };
 
@@ -330,12 +332,38 @@ namespace HRMS.Controllers
             return Json(JsonConvert.SerializeObject(model), JsonRequestBehavior.AllowGet);
         }
 
+        [HttpPost]       
+        public ActionResult Delete(int sno)
+        {
+            try
+            {
+                var maintenance = _dbContext.IT_Maintenance.FirstOrDefault(m => m.Sno == sno);
+
+                if (maintenance == null)
+                {
+                    return Json(new { success = false, message = "Maintenance record not found." });
+                }
+
+                _dbContext.IT_Maintenance.Remove(maintenance);
+                _dbContext.SaveChanges();
+
+                return Json(new { success = true, message = "Maintenance deleted successfully." });
+            }
+            catch (Exception ex)
+            {
+                // Log the exception here
+                return Json(new { success = false, message = "Error: " + ex.Message });
+            }
+        }
+
+
         public ActionResult UpdateMaintenanceStatus(IT_Maintenance maintenanceData)
         {
             var jsonResponse = new JsonResponse();
             try
             {
-                var maintenanceItem = _dbContext.IT_Maintenance.Where(x => x.Sno == maintenanceData.Sno).FirstOrDefault();
+                var maintenanceItem = _dbContext.IT_Maintenance
+                    .FirstOrDefault(x => x.Sno == maintenanceData.Sno);
 
                 if (maintenanceItem != null)
                 {
@@ -343,30 +371,53 @@ namespace HRMS.Controllers
                     maintenanceItem.Notes = maintenanceData.Notes;
                     maintenanceItem.RescheduleDate = maintenanceData.RescheduleDate;
                     _dbContext.SaveChanges();
+
+                    // Create a notification
+                    var newNotification = new Notification
+                    {
+                        NotificationDate = DateTime.Now,
+                        NotificationFromName = maintenanceItem.AgentName,
+                        NotificationFromID = maintenanceItem.AgentID,
+                        NotificationToName = maintenanceItem.EmployeeName,
+                        NotificationToID = maintenanceItem.EmployeeID,
+                        NotificationType = "Maintanance",
+                        Status = maintenanceItem.Status,
+                        Comments = "",
+                        CreatedDate = DateTime.Now
+                    };
+
+                    _dbContext.Notifications.Add(newNotification);
+                    _dbContext.SaveChanges();
+
+                    // Prepare and send email
+                    var emailBody = RenderPartialToString(
+                        this,
+                        "_MaintenanceEmailNotification",
+                        maintenanceItem,
+                        ViewData,
+                        TempData
+                    );
+
+                    var emailRequest = new EmailRequest
+                    {
+                        Body = emailBody,
+                        ToEmail = maintenanceItem.EmailId,
+                        CCEmail = ConfigurationManager.AppSettings["MaintenanceEmailCC"],
+                        Subject = "Maintenance Completed please Acknowledge through portal"
+                    };
+
+                    EMailHelper.SendEmail(emailRequest);
                 }
-                var newNotification = new Notification
-                {
-                    NotificationDate = DateTime.Now,
-                    NotificationFromName = maintenanceItem.AgentName,
-                    NotificationFromID = maintenanceItem.AgentID,
-                    NotificationToName = maintenanceItem.EmployeeName,
-                    NotificationToID = maintenanceItem.EmployeeID,
-                    NotificationType = "Maintanance",
-                    Status = maintenanceItem.Status,
-                    Comments = "",
-                    CreatedDate = DateTime.Now
-                };
 
-                _dbContext.Notifications.Add(newNotification);
                 jsonResponse.StatusCode = 200;
-
-                jsonResponse.Message = "Maintenance status updates successfully!";
+                jsonResponse.Message = "Maintenance status updated successfully!";
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 jsonResponse.StatusCode = 500;
-                jsonResponse.Message = "Error when updated Maintenace status!";
+                jsonResponse.Message = "Error when updating Maintenance status: " + ex.Message;
             }
+
             return Json(jsonResponse, JsonRequestBehavior.AllowGet);
         }
 
