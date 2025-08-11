@@ -3755,7 +3755,7 @@ input[type=checkbox], input[type=radio] {
 }
 
 #empticketlistingTable .emp-ticket-info {
-    width: 130px;
+    width: 160px;
     display: inline-block;
     margin-left: 15px;
 }
