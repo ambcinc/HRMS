@@ -562,28 +562,32 @@ function AdminITTicketingHistory(fromDate, toDate, status, location, closedBy) {
 }
 
 
-$(document).on('click', '.itticketlisting-view', function (event) {
-    event.preventDefault();
 
+
+$(document).on('click', '.itticketlisting-view', function () {
     var fromDate = $('#itticketlisting-fromDate').val();
     var toDate = $('#itticketlisting-toDate').val();
     var status = $('#it-ticketlisting-status-dropdown').val();
     var location = $('#it-ticketlisting-location-dropdown').val();
     var closedBy = $('#it-ticketlisting-closedby-dropdown').val();
 
-    // Show loading or progress
-    $('.show-progress').show();
+    $.get('/AdminTicketing/FilterItTickets', {
+        fromDate: fromDate,
+        toDate: toDate,
+        status: status,
+        location: location,
+        closedBy: closedBy
+    }, function (data) {
+        $('#ticketing-table-container').html(data);
 
-    // Call the function to show results
-    AdminITTicketingHistory(fromDate, toDate, status, location, closedBy);
-
-    // Auto-clear all filter fields
-    $('#itticketlisting-fromDate').val('');
-    $('#itticketlisting-toDate').val('');
-    $('#it-ticketlisting-status-dropdown').val('');
-    $('#it-ticketlisting-location-dropdown').val('');
-    $('#it-ticketlisting-closedby-dropdown').val('');
+        $('#itticketlisting-fromDate').val('');
+        $('#itticketlisting-toDate').val('');
+        $('#it-ticketlisting-status-dropdown').val('');
+        $('#it-ticketlisting-location-dropdown').val('');
+        $('#it-ticketlisting-closedby-dropdown').val('');
+    });
 });
+
 
 
 $(document).on('click', '.cleariticketing-filter', function (event) {

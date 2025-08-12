@@ -76,19 +76,25 @@ $(document).on('click', '.delete-Maintenance', function () {
         return;
     }
 
+    // Show popup spinner before making AJAX call
+    $('.popup-spinner-container').show();
+
     $.ajax({
         url: '/Maintanance/Delete',
         type: 'POST',
         data: { sno: sno },
         success: function (response) {
+            // Hide spinner after request finishes
+            $('.popup-spinner-container').hide();
+
             if (response.success) {
                 $('.delete-message')
                     .text(response.message)
                     .removeClass('text-danger')
                     .addClass('text-success');
-               
+
                 $('.delete-Maintenance').prop('disabled', true);
-               
+
                 setTimeout(function () {
                     $('#deleteMaintenance').modal('hide');
                     window.location.href = "/maintanance/maintananceInfo";
@@ -101,6 +107,9 @@ $(document).on('click', '.delete-Maintenance', function () {
             }
         },
         error: function () {
+            // Hide spinner on error
+            $('.popup-spinner-container').hide();
+
             $('.delete-message')
                 .text("Error deleting maintenance.")
                 .removeClass('text-success')
@@ -461,13 +470,16 @@ $('#addmaintenanceinfo-popup').on('hidden.bs.modal', function () {
 $(document).on('click', '.emp-maintenanceacknowledge-submit', function () {
     var formData = new FormData();
 
-    // Collecting values from the relevant fields (make sure the IDs correspond to your actual inputs)
+    // Show progress spinner
+    $('.show-progress').show();
+
+    // Collecting values from the relevant fields
     var maintenanceackDate = $('#MaintenanceAcknowledge-Date').val().trim();
     var problemCategory = $('#MaintenanceAcknowledge-ProblemCategory').val();
     var issueFacing = $('#MaintenanceAcknowledge-IssueFacing').val().trim();
     var newAssetRequirement = $('#MaintenanceAcknowledge-AssetReplacement').val().trim();
     var acknowledge = $('#MaintenanceAcknowledge-Completed').val(); // "Yes" or "No"
-    var sno = $(this).data('maintenancesno'); // Get the Sno from the clicked link
+    var sno = $(this).data('maintenancesno');
 
     // Append data to the FormData object
     formData.append('AcknowledgeDate', maintenanceackDate);
@@ -475,7 +487,7 @@ $(document).on('click', '.emp-maintenanceacknowledge-submit', function () {
     formData.append('IssueFacing', issueFacing);
     formData.append('NewAssetRequirement', newAssetRequirement);
     formData.append('Acknowledge', acknowledge);
-    formData.append('Sno', sno); // Include the Sno
+    formData.append('Sno', sno);
 
     // Send the data using AJAX
     $.ajax({
@@ -485,13 +497,15 @@ $(document).on('click', '.emp-maintenanceacknowledge-submit', function () {
         contentType: false, // Important for FormData
         processData: false, // Important for FormData
         success: function (response) {
+            // Hide progress spinner
+            $('.show-progress').hide();
+
             // Clear previous message classes
             $('#responseModalLabel').removeClass('success-message error-message');
 
-            // Check if the response indicates success or error
             if (response.success) {
                 $('#responseModalLabel').text('Success');
-                $('#responseModalBody').text(response.message).addClass('success-message');;
+                $('#responseModalBody').text(response.message).addClass('success-message');
             } else {
                 $('#responseModalLabel').text('Error');
                 $('#responseModalBody').text(response.message || 'An error occurred while submitting the data.').addClass('error-message');
@@ -499,13 +513,15 @@ $(document).on('click', '.emp-maintenanceacknowledge-submit', function () {
             $('#responseModal').modal('show');
         },
         error: function (xhr, status, error) {
+            // Hide progress spinner
+            $('.show-progress').hide();
+
             console.error(error);
             $('#responseModalLabel').text('Error').addClass('error-message');
             $('#responseModalBody').text('An error occurred while submitting the data.');
             $('#responseModal').modal('show');
         }
     });
-
 });
 
 

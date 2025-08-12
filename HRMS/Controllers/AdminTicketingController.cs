@@ -21,8 +21,7 @@ namespace HRMS.Controllers
         {
             _dbContext = new HRMS_EntityFramework(); 
         }
-
-        // GET: AdminHrTicketing
+              
         public ActionResult Index()
         {
             var tickets = _dbContext.IT_Ticket.ToList();
@@ -99,6 +98,40 @@ namespace HRMS.Controllers
                 .ToList();
 
             return View("~/Views/AdminDashboard/AdminTicketingView.cshtml", model);
+        }
+
+        [HttpGet]
+        public ActionResult FilterItTickets(DateTime? fromDate, DateTime? toDate, string status, string location, string closedBy)
+        {
+            var statusOrder = new List<string> { "Open", "Re-Open", "Resolved", "Closed", "Cancelled" };
+
+            var query = _dbContext.IT_Ticket.Where(x => x.TicketType == "IT");
+
+            if (fromDate.HasValue)
+                query = query.Where(x => x.Created_date >= fromDate);
+
+            if (toDate.HasValue)
+                query = query.Where(x => x.Created_date <= toDate);
+
+            if (!string.IsNullOrEmpty(status) && status != "All")
+                query = query.Where(x => x.Status == status);
+
+            if (!string.IsNullOrEmpty(location) && location != "All")
+                query = query.Where(x => x.Location == location);
+
+            if (!string.IsNullOrEmpty(closedBy) && closedBy != "All")
+                query = query.Where(x => x.Closedby == closedBy);
+
+            var model = new TicketingModel
+            {
+                empTickets = query
+                    .ToList()
+                    .OrderBy(x => statusOrder.IndexOf(x.Status))
+                    .ThenByDescending(x => x.Created_date)
+                    .ToList()
+            };
+
+            return PartialView("~/Views/AdminDashboard/_ItTicketingTable.cshtml", model);
         }
 
         public ActionResult GetItTicketDetails(int ticketNo)
@@ -364,5 +397,86 @@ namespace HRMS.Controllers
             var json = JsonConvert.SerializeObject(ticket);
             return Json(json, JsonRequestBehavior.AllowGet);
         }
+
+        [HttpGet]
+        public ActionResult ExportSelectedTickets(string ticketNos)
+        {
+            if (string.IsNullOrWhiteSpace(ticketNos))
+                return new HttpStatusCodeResult(400, "No tickets selected.");
+
+            var ticketList = ticketNos.Split(',').Select(x => x.Trim()).ToList();
+
+            var tickets = _dbContext.IT_Ticket
+                .Where(t => ticketList.Contains(t.TicketNo.ToString()))
+                .ToList();
+
+            if (!tickets.Any())
+                return new HttpStatusCodeResult(404, "No matching tickets found.");            
+
+            using (var package = new ExcelPackage())
+            {
+                var worksheet = package.Workbook.Worksheets.Add("Tickets");
+
+                // Header
+                worksheet.Cells[1, 1].Value = "Ticket No";
+                worksheet.Cells[1, 2].Value = "Subject";
+                worksheet.Cells[1, 3].Value = "Category";
+                worksheet.Cells[1, 4].Value = "Employee ID";
+                worksheet.Cells[1, 5].Value = "Employee Name";
+                worksheet.Cells[1, 6].Value = "Priority";
+                worksheet.Cells[1, 7].Value = "Location";
+                worksheet.Cells[1, 8].Value = "Status";
+                worksheet.Cells[1, 9].Value = "Created Date";
+
+                using (var headerRange = worksheet.Cells[1, 1, 1, 9])
+                {
+                    headerRange.Style.Font.Bold = true;
+                    headerRange.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
+                    headerRange.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightBlue);
+                }
+
+                // Data
+                int row = 2;
+                foreach (var ticket in tickets)
+                {
+                    worksheet.Cells[row, 1].Value = ticket.TicketNo;
+                    worksheet.Cells[row, 2].Value = ticket.Subject;
+                    worksheet.Cells[row, 3].Value = ticket.Category;
+                    worksheet.Cells[row, 4].Value = ticket.EmployeeID;
+                    worksheet.Cells[row, 5].Value = ticket.EmployeeName;
+                    worksheet.Cells[row, 6].Value = ticket.Priority;
+                    worksheet.Cells[row, 7].Value = ticket.Location;
+                    worksheet.Cells[row, 8].Value = ticket.Status;
+                    worksheet.Cells[row, 9].Value = ticket.Created_date?.ToString("dd-MMM-yyyy hh:mm tt");
+                    row++;
+                }
+
+                worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
+
+                var excelBytes = package.GetAsByteArray();
+                return File(excelBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Selected_Tickets.xlsx");
+            }
+        }
+
+        [HttpPost]
+        public JsonResult DeleteMultipleTickets(List<int> ticketNos)
+        {
+            if (ticketNos == null || !ticketNos.Any())
+                return Json(new { success = false, message = "No tickets selected." });
+
+            var ticketsToDelete = _dbContext.IT_Ticket
+                .Where(t => ticketNos.Contains(t.TicketNo))
+                .ToList();
+
+            if (!ticketsToDelete.Any())
+                return Json(new { success = false, message = "No matching tickets found." });
+
+            _dbContext.IT_Ticket.RemoveRange(ticketsToDelete);
+            _dbContext.SaveChanges();
+
+            return Json(new { success = true, message = $"{ticketsToDelete.Count} ticket(s) deleted successfully." });
+        }
+
+
     }
 }

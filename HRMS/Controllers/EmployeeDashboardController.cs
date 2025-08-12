@@ -7,12 +7,12 @@ using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using System.Configuration;
+
 
 namespace HRMS.Controllers
-{
-    using Helpers;
-    using System.Configuration;
-
+{    
+    using static HRMS.Helpers.PartialViewHelper;
     public class EmployeeDashboardController : BaseController
     {
         // Database context
@@ -201,7 +201,13 @@ namespace HRMS.Controllers
         }
 
         [HttpPost]
-        public ActionResult AcknowledgeMaintenance(string AcknowledgeDate, string ProblemCategory, string IssueFacing, string NewAssetRequirement, string Acknowledge, int Sno)
+        public ActionResult AcknowledgeMaintenance(
+    string AcknowledgeDate,
+    string ProblemCategory,
+    string IssueFacing,
+    string NewAssetRequirement,
+    string Acknowledge,
+    int Sno)
         {
             using (var context = new HRMS_EntityFramework())
             {
@@ -214,7 +220,8 @@ namespace HRMS.Controllers
                     {
                         return Json(new { success = true, message = "You've already acknowledged!" });
                     }
-                    // Update the fields with the provided values
+
+                    // Update acknowledgment details
                     maintenanceRecord.AcknowledgeDate = string.IsNullOrEmpty(AcknowledgeDate)
                         ? (DateTime?)null
                         : DateTime.Parse(AcknowledgeDate);
@@ -223,17 +230,54 @@ namespace HRMS.Controllers
                     maintenanceRecord.NewAssetRequirement = NewAssetRequirement;
                     maintenanceRecord.Acknowledge = Acknowledge.Equals("Yes", StringComparison.OrdinalIgnoreCase) ? "Yes" : "No";
 
-                    // Save changes to the database
+                    // Save changes
                     context.SaveChanges();
 
-                    return Json(new { success = true, message = "Maintenance successfully acknowledged!" }); // Return a success message
+                    // Create notification
+                    var newNotification = new Notification
+                    {
+                        NotificationDate = DateTime.Now,
+                        NotificationFromName = maintenanceRecord.EmployeeName, 
+                        NotificationFromID = maintenanceRecord.EmployeeID,
+                        NotificationToName = maintenanceRecord.AgentName,
+                        NotificationToID = maintenanceRecord.AgentID,
+                        NotificationType = "Maintanance",
+                        Status = maintenanceRecord.Status,
+                        Comments = "Acknowledged by employee",
+                        CreatedDate = DateTime.Now
+                    };
+
+                    context.Notifications.Add(newNotification);
+                    context.SaveChanges();
+
+                    // Prepare and send email
+                    var emailBody = RenderPartialToString(
+                        this,
+                        "_EmployeeMaintenanceAcknowledgeEmail",
+                        maintenanceRecord,
+                        ViewData,
+                        TempData
+                    );
+
+                    var emailRequest = new EmailRequest
+                    {
+                        Body = emailBody,
+                        ToEmail = ConfigurationManager.AppSettings["MaintenanceEmailCC"],
+                        CCEmail = maintenanceRecord.EmailId,
+                        Subject = "Maintenance Acknowledgment Notification"
+                    };
+
+                    EMailHelper.SendEmail(emailRequest);
+
+                    return Json(new { success = true, message = "Maintenance successfully acknowledged!" });
                 }
                 else
                 {
-                    return Json(new { success = false, message = "No record found." }); // Handle record not found
+                    return Json(new { success = false, message = "No record found." });
                 }
             }
         }
+
 
 
         public JsonResult GetEmployeesByClient(string clientname)
