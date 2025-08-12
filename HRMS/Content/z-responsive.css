@@ -11197,7 +11197,7 @@
     }
 
     .res-admin-emp-table #adminempmanagementtable tbody td:nth-child(3) {
-        width: 25% !important;
+        width: 22% !important;
     }
 
     .res-admin-emp-table #adminempmanagementtable tbody td:nth-child(6) {
@@ -11214,6 +11214,10 @@
 
     .res-admin-emp-table #adminempmanagementtable tbody td:nth-child(7) {
         width: 10% !important;
+    }
+
+    .res-admin-emp-table #adminempmanagementtable tbody td:nth-child(9) {
+        width: 80px !important;
     }
 
     #myTabContent .tab-pane .tabs-view .container.tab-container {

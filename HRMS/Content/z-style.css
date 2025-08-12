@@ -2756,6 +2756,17 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     padding: 0px 5px 20px 5px;
 }
 
+#adminitticketlistingTable_length {
+    margin-bottom: 0px !important;
+    font-size: 13px;
+    text-align: start;
+    width: 100%;
+}
+
+#adminitticketlistingTable td:nth-child(1) {
+    vertical-align: middle;
+}
+
 /* admin it ticket end */
 
 /* admin it ticket form start */
