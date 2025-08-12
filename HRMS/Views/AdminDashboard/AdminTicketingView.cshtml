@@ -59,8 +59,8 @@
                         <div id="adminitticketlistingfilter" class="collapse adminiticketlistingfilter">
                             <div class="collapse-topic align-items-center justify-content-end res-admin-it-ticketlisting-filter-inside" style="margin-right: 0; display: flex;">
                                 @*<span class="mr-3 res-admin-filter">
-                                    Filter By<span class="res-close-btn" style="display:none;">X</span>
-                                </span>*@
+                            Filter By<span class="res-close-btn" style="display:none;">X</span>
+                        </span>*@
                                 <div class="form-group res-adminadvfilter-itticketlisting d-flex">
                                     <label for="from" class="mr-2">From Date</label>
                                     <input type="date" class="form-control form-control-sm mr-2" id="itticketlisting-fromDate" style="width: 120px;">
@@ -108,82 +108,10 @@
                     </div>
                 </div>
 
-                <div class="res-admin-it-ticket-listing-table table-responsive">
-                    <table class="table table-admin-it-ticket-listing" id="adminitticketlistingTable" style="font-size:14px;">
-                        <thead style="background-color: #EEF4FF; border-radius: 10px;display:none;">
-                            <tr>
-                                <th><input type="checkbox" id="itticketing-selectAll"></th>
-                                <th>Emp-ID</th>
-                                <th>Priority</th>
-                                <th>Location</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var ticket in Model.empTickets)
-                            {
-                                var responseTime = TimeSpan.Zero;
-                                var totalHours = 0;
-                                var totalMinutes = 0;
-                                var isVisible = "visibility: hidden;";
-
-                                if (ticket.ResponseTime != null && ticket.ResponseTime.HasValue && ticket.ResponseTime.Value > 0)
-                                {
-                                    responseTime = TimeSpan.FromSeconds(ticket.ResponseTime.Value);
-                                    totalHours = (int)responseTime.TotalHours;
-                                    totalMinutes = responseTime.Minutes;
-                                    isVisible = "visibility: visible;";
-                                }
-
-                                var priorityColorClass = HRMS.Helpers.TicketingHelper.GetPriorityColor(ticket.Priority);
-                                var statusColorClass = HRMS.Helpers.TicketingHelper.GetTicketStatusCssClass(ticket.Status);
-
-                            <tr>
-                                <td style="width: 10px"><input type="checkbox" class="itticketing-check"></td>
-                                <td style="width: 400px">
-                                    <div class="res-admin-it-ticketlisting-user-details" style="display: flex; align-items: center;">
-                                        <i class="it-ticket-msg-icon fa-regular fa-message"></i>
-                                        <span style="margin-top: 0px; margin-right: 10px;">
-                                            <div class="admin-it-ticketing-listing-title" title="@ticket.Subject" data-ticketnum="@ticket.TicketNo" style="cursor: pointer;">@ticket.Subject</div>
-                                            <div class="admin-it-ticketing-listing-details">
-                                                <span class="it-ticket-id">#@ticket.TicketNo</span>
-                                                <span class="it-ticket-info"><i class="fa-solid fa-folder" aria-hidden="true"></i> @ticket.Category</span>
-                                                <span class="id-name">@ticket.EmployeeID @ticket.EmployeeName</span>
-                                            </div>
-                                        </span>
-                                    </div>
-                                </td>
-                                <td style="width: 400px" class="res-admin-it-ticketlisting-priority">
-                                    <div style="@isVisible" class="it-ticketing-response-time">
-                                        Response Time: @totalHours.ToString("00"):@totalMinutes.ToString("00") Hr
-                                    </div>
-                                    <div class="it-ticketing-priority-date">
-                                        <span class="it-ticket-prioritylevel">
-                                            <span class="res-it-ticketlisting-color @priorityColorClass"></span>
-                                            <span class="res-it-ticketlisting-priority-status">@ticket.Priority</span>
-                                        </span>
-                                        <span class="res-admin-it-ticketlisting-date">
-                                            <i class="fa-solid fa-clock" aria-hidden="true"></i>
-                                            <span class="res-itticketlisting-priority-status">
-                                                @(ticket.Created_date.HasValue ? ticket.Created_date.Value.ToString("dd MMM yyyy, ddd hh:mmtt") : "N/A")
-                                            </span>
-                                        </span>
-                                    </div>
-                                </td>
-                                <td class="res-admin-itticketlisting-location-info">
-                                    <div class="it-ticketing-empty-block"></div>
-                                    <div class="res-itticketlisting-location">@ticket.Location</div>
-                                </td>
-                                <td class="res-admin-itticketlisting-status">
-                                    <div class="it-ticketing-empty-block"></div>
-                                    <div class="res-itticketlisting-status-level @statusColorClass ticket-status-@ticket.Status" style="cursor: pointer;" onclick="adminitticketcommentpopup($(this))">@ticket.Status</div>
-                                </td>
-                            </tr>
-                            }
-
-                        </tbody>
-                    </table>
+                <div class="res-admin-it-ticket-listing-table table-responsive" id="ticketing-table-container">
+                    @Html.Partial("~/Views/AdminDashboard/_ItTicketingTable.cshtml", Model)
                 </div>
+
 
             </div>
         </div>
@@ -254,104 +182,5 @@
     </div>
 </div>
 
-<div class="modal fade" id="deleteConfirmationITTicketing" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmationModalITTicketing" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="deleteConfirmationModalLabel">Delete IT Ticketing</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <p class="delete-message">Are you sure you want to delete selected entries?</p>
 
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary refresh-emptablist" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-danger delete-ITTicketing">Delete</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-    $(document).ready(function () {
-        if (!$.fn.DataTable.isDataTable('#adminitticketlistingTable')) {
-            var table = $('#adminitticketlistingTable').DataTable({
-                "paging": true,
-                "searching": true,
-                "ordering": false,
-                "info": true,
-                "autoWidth": false,
-                "lengthMenu": [[7, 14, 21, -1], [7, 14, 21, "All"]],
-                "columnDefs": [
-                    { "orderable": false, "targets": 1 },
-                    { "orderable": false, "targets": 3 }
-                ]
-            });
-
-            $(document).on('keyup', '.it-search', function () {
-                table.search(this.value).draw(); // Search value across all columns and redraw table
-            });
-
-            // Add custom div before <thead>
-            $('#adminitticketlistingTable_length').after(`
-                <div class="custom-select-all" style="padding:6px;display: inline-block;">
-                    <label>
-                        <input type="checkbox" id="selectAll"> <span style="margin-left:10px;font-size: 14px;">Select All</span>
-                    </label>
-                </div>
-            `);
-
-            // Append the dropdown near "Show entries"
-            $('.dataTables_length').append(`
-                <select id="customAction" style="display:inline-block; margin-left:10px; padding:4px;">
-                    <option value="" disabled selected>Action</option>
-                    <option value="export">Export</option>
-                    <option value="delete">Delete</option>
-                </select>
-            `);
-
-            $('#customAction').on('change', function () {
-                let action = $(this).val();
-
-                if (action === 'export') {
-                    alert('Export clicked');
-                    // your export function here
-                }
-                else if (action === 'delete') {
-                    var myModal = new bootstrap.Modal(document.getElementById('deleteConfirmationITTicketing'));
-                    myModal.show();
-                }
-
-                // Reset to "Action" after a short delay so browser registers change
-                setTimeout(() => {
-                    $(this).prop('selectedIndex', 0); // 0 = "Action"
-                }, 0);
-            });
-
-            // Handle click
-            $(document).on('change', '#selectAll', function () {
-                let checked = $(this).is(':checked');
-                $('#adminitticketlistingTable tbody .itticketing-check').prop('checked', checked);
-            });
-        }
-
-
-    });
-    // It ticketing search
-
-
-
-
-    //function adminitticketcommentpopup(currentthis) {
-    //    var ticketName = currentthis.attr("data-ticketname");
-
-    //    // Show the confirmation modal
-    //    $('#adminItTicketCommentsModal').modal('show');
-    //}
-
-
-</script>
-
+  

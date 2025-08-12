@@ -389,10 +389,9 @@ namespace HRMS.Controllers
                     _dbContext.Notifications.Add(newNotification);
                     _dbContext.SaveChanges();
 
-                    // Prepare and send email
                     var emailBody = RenderPartialToString(
                         this,
-                        "_MaintenanceEmailNotification",
+                        "_MaintenanceAcknowledgeEmailNotification",
                         maintenanceItem,
                         ViewData,
                         TempData
@@ -407,6 +406,8 @@ namespace HRMS.Controllers
                     };
 
                     EMailHelper.SendEmail(emailRequest);
+                    
+                    
                 }
 
                 jsonResponse.StatusCode = 200;
