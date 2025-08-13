@@ -62,7 +62,8 @@
 #adminvendortable_length {
     margin-bottom: 0px !important;
     font-size: 13px;
-    text-align:start;
+    text-align: start;
+    width: 100%;
 }
 
 #adminvendortable_filter, #sadminvendorapprovaltable_filter {
