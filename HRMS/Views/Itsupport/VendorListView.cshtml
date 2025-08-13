@@ -126,39 +126,9 @@
                                             </span>
                                         }
                                     </td>
-
                                 </tr>
                             }
-                            @*<tr class="even">
-                                    <td><input type="checkbox" class="vendor-check"></td>
-                                    <td class="tdvendorid">2000</td>
-                                    <td class="tdvendorname">
-                                        <div style="display: flex; align-items: center;">
-                                            <span style="margin-top: 0px; margin-right: 10px;">Mithun Sivaprakasam<br><span style="color: #3E78CF;">mithun@ambconline.com</span></span>
-                                        </div>
-                                    </td>
-                                    <td>+901212122</td>
-                                    <td>Test Address</td>
-                                    <td>03-09-2024</td>
-                                    <td>Test User</td>
-                                    <td><span class="vendorapproved-btn"><img src="/assets/Approve.png" alt="Approved" style="width:25px"></span></td>
-                                    <td><span class="vendor-list-edit"><i class="fas fa-pencil-alt"></i></span></td>
-                                </tr>
-                                <tr class="odd">
-                                    <td><input type="checkbox" class="vendor-check"></td>
-                                    <td class="tdvendorid">2000</td>
-                                    <td class="tdvendorname">
-                                        <div style="display: flex; align-items: center;">
-                                            <span style="margin-top: 0px; margin-right: 10px;">Mithun Sivaprakasam<br><span style="color: #3E78CF;">mithun@ambconline.com</span></span>
-                                        </div>
-                                    </td>
-                                    <td>+901212122</td>
-                                    <td>Test Address</td>
-                                    <td>03-09-2024</td>
-                                    <td>Test User</td>
-                                    <td><span class="vendorapproved-btn"><img src="/assets/Approve.png" alt="Approved" style="width:25px"></span></td>
-                                    <td><span class="vendor-list-edit"><i class="fas fa-pencil-alt"></i></span></td>
-                                </tr>*@
+                           
                         </tbody>
                     </table>
                 </div>
@@ -219,75 +189,108 @@
 
 <script>
     $(document).ready(function () {
-        // Initialize DataTable if not already initialized
         if (!$.fn.DataTable.isDataTable('#adminvendortable')) {
             var table = $('#adminvendortable').DataTable({
-                "responsive": true,
-                "paging": true,
-                "searching": true,
-                "ordering": false,
-                "info": true,
-                "autoWidth": false,
-                "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
+                responsive: true,
+                paging: true,
+                searching: true,
+                ordering: false,
+                info: true,
+                autoWidth: false,
+                lengthMenu: [[10, 20, 50, -1], [10, 20, 50, "All"]]
             });
+
+            // Search
             $('.vendor-advancesearch').on('keyup', function () {
-                table.search(this.value).draw(); // Perform global search on all columns
+                table.search(this.value).draw();
             });
 
-
-            $(document).on('change', '#hr-vendorlisting-status-dropdown', function (event) {
+            // Status filter
+            $(document).on('change', '#hr-vendorlisting-status-dropdown', function () {
                 var status = $(this).val();
-                if (status == "All") {
-                    status = "";
-                }
-                table.column(7).search(status).draw();
+                table.column(7).search(status === "All" ? "" : status).draw();
             });
 
-            // Add custom div before <thead>
-            $('#adminvendortable_length').after(`
-                <div class="custom-select-all" style="padding:6px;display: inline-block;">
-                    <label>
-                        <input type="checkbox" id="selectAll"> <span style="margin-left:10px;font-size: 14px;">Select All</span>
-                    </label>
-                </div>
-            `);
-
-            // Append the dropdown near "Show entries"
+            // Action dropdown
             $('.dataTables_length').append(`
-                <select id="customAction" style="display:inline-block; margin-left:10px; padding:4px;">
-                    <option value="" disabled selected>Action</option>
-                    <option value="export">Export</option>
-                    <option value="delete">Delete</option>
-                </select>
-            `);
+            <select id="customAction" style="display:inline-block; margin-left:10px; padding:4px;">
+                <option value="" disabled selected>Action</option>
+                <option value="delete">Delete</option>
+            </select>
+        `);
 
+            // Action handler
             $('#customAction').on('change', function () {
                 let action = $(this).val();
-
-                if (action === 'export') {
-                    alert('Export clicked');
-                    // your export function here
+                if (action === 'delete') {
+                    var selectedCount = $('#adminvendortable tbody .vendor-check:checked').length;
+                    if (selectedCount === 0) {
+                        alert("Please select at least one vendor to delete.");
+                    } else {
+                        $('#deleteConfirmationVendorList').modal('show'); // your existing modal
+                    }
                 }
-                else if (action === 'delete') {
-                    var myModal = new bootstrap.Modal(document.getElementById('deleteConfirmationVendorList'));
-                    myModal.show();
-                }
-
-                // Reset to "Action" after a short delay so browser registers change
-                setTimeout(() => {
-                    $(this).prop('selectedIndex', 0); // 0 = "Action"
-                }, 0);
+                setTimeout(() => $(this).prop('selectedIndex', 0), 0);
             });
 
-            // Handle click
-            $(document).on('change', '#selectAll', function () {
+            // Select All checkbox
+            $(document).on('change', '#vendor-selectAll', function () {
                 let checked = $(this).is(':checked');
-                $('#adminvendortable #vendor-selectAll').prop('checked', checked);
                 $('#adminvendortable tbody .vendor-check').prop('checked', checked);
+            });
+
+            // If any single checkbox is unchecked → uncheck Select All
+            $(document).on('change', '.vendor-check', function () {
+                if (!$(this).is(':checked')) {
+                    $('#vendor-selectAll').prop('checked', false);
+                }
+            });
+
+            // DELETE button click from modal
+            $(document).on('click', '.delete-VendorList', function () {
+                let selectedIds = [];
+                $('#adminvendortable tbody .vendor-check:checked').each(function () {
+                    let vendorId = parseInt($(this).closest('tr').find('.tdvendorid').text().trim(), 10);
+                    selectedIds.push(vendorId);
+                });
+
+                if (selectedIds.length === 0) {
+                    $('.delete-message').text("No vendors selected.");
+                    return;
+                }
+
+                $.ajax({
+                    url: '/Vendor/DeleteVendors',
+                    type: 'POST',
+                    data: JSON.stringify({ vendorIds: selectedIds }), // MVC 5 binding-friendly
+                    contentType: 'application/json; charset=utf-8',
+                    success: function (res) {
+                        if (res.success) {
+                            // Remove rows from DataTable instantly
+                            $('#adminvendortable tbody .vendor-check:checked').each(function () {
+                                $('#adminvendortable').DataTable().row($(this).closest('tr')).remove().draw();
+                            });
+
+                            // Show success message in the same modal
+                            $('.delete-message').text("Selected vendors have been deleted successfully.")
+                                .css({ "color": "green" });
+
+                            // Hide buttons and only show Close after success
+                            $('.delete-VendorList').hide();
+                            $('.refresh-emptablist').text("Close");
+
+                        } else {
+                            $('.delete-message').text(res.message || "Error deleting vendors.")
+                                .css({ "color": "red", "font-weight": "bold" });
+                        }
+                    },
+                    error: function () {
+                        $('.delete-message').text("An error occurred while deleting vendors.")
+                            .css({ "color": "red", "font-weight": "bold" });
+                    }
+                });
             });
         }
     });
-
-
 
 </script>
