@@ -4228,6 +4228,7 @@ input[type=checkbox], input[type=radio] {
     margin-bottom: 0px !important;
     font-size: 13px;
     text-align: start;
+    width: 100%;
 }
 
 #adminpurchasetable_filter, #adminpurchaseapprovaltable_filter {
@@ -5223,6 +5224,7 @@ input[type=checkbox], input[type=radio] {
     margin-bottom: 0px !important;
     font-size: 13px;
     text-align: start;
+    width: 100%;
 }
 
 #adminassetinfotable_filter {
@@ -6137,7 +6139,11 @@ input[type=checkbox], input[type=radio] {
 }
 */
 #maintenancehistorytable_length {
-    display: none;
+    /*display: none;*/
+    margin-bottom: 0px !important;
+    font-size: 13px;
+    text-align: start;
+    width: 100%;
 }
 
 #maintenancehistorytable tbody tr:nth-child(even) {
@@ -6179,27 +6185,31 @@ input[type=checkbox], input[type=radio] {
 }
 
 #maintenancehistorytable thead th:nth-child(1) {
+    width: 6px;
+}
+
+#maintenancehistorytable thead th:nth-child(2) {
     width: 100px;
     text-align: center;
 }
 
-#maintenancehistorytable thead th:nth-child(2) {
+#maintenancehistorytable thead th:nth-child(3) {
     width: 130px;
 }
 
-#maintenancehistorytable thead th:nth-child(3) {
+#maintenancehistorytable thead th:nth-child(4) {
     width: 140px;
 }
 
-#maintenancehistorytable thead th:nth-child(4) {
+#maintenancehistorytable thead th:nth-child(5) {
     width: 150px;
 }
 
-#maintenancehistorytable thead th:nth-child(5) {
+#maintenancehistorytable thead th:nth-child(6) {
     width: 70px;
 }
 
-#maintenancehistorytable thead th:nth-child(6) {
+#maintenancehistorytable thead th:nth-child(7) {
     width: 200px;
 }
 
