@@ -470,31 +470,25 @@
         }
 
         // Add custom div before <thead>
-        $('#adminassetinfotable_length').after(`
-            <div class="custom-select-all" style="padding:6px;display: inline-block;">
-                <label>
-                    <input type="checkbox" id="selectAll"> <span style="margin-left:10px;font-size: 14px;">Select All</span>
-                </label>
-            </div>
-        `);
+        //$('#adminassetinfotable_length').after(`
+        //    <div class="custom-select-all" style="padding:6px;display: inline-block;">
+        //        <label>
+        //            <input type="checkbox" id="selectAll"> <span style="margin-left:10px;font-size: 14px;">Select All</span>
+        //        </label>
+        //    </div>
+        //`);
 
         // Append the dropdown near "Show entries"
         $('.dataTables_length').append(`
             <select id="customAction" style="display:inline-block; margin-left:10px; padding:4px;">
-                <option value="" disabled selected>Action</option>
-                <option value="export">Export</option>
+                <option value="" disabled selected>Action</option>               
                 <option value="delete">Delete</option>
             </select>
         `);
 
         $('#customAction').on('change', function () {
             let action = $(this).val();
-
-            if (action === 'export') {
-                alert('Export clicked');
-                // your export function here
-            }
-            else if (action === 'delete') {
+            if (action === 'delete') {
                 var myModal = new bootstrap.Modal(document.getElementById('deleteConfirmationAssetList'));
                 myModal.show();
             }

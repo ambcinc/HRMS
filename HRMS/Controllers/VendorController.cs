@@ -384,6 +384,31 @@ namespace HRMS.Controllers
                 return Json(model, JsonRequestBehavior.AllowGet);
             }
         }
+        [HttpPost]
+        public JsonResult DeleteVendors(List<int> vendorIds)
+        {
+            if (vendorIds == null || vendorIds.Count == 0)
+            {
+                return Json(new { success = false, message = "No vendor IDs provided." }, JsonRequestBehavior.AllowGet);
+            }
+
+            try
+            {
+                using (var db = new HRMS_EntityFramework())
+                {
+                    var vendors = db.VendorLists.Where(v => vendorIds.Contains(v.VedorID)).ToList();
+                    db.VendorLists.RemoveRange(vendors);
+                    db.SaveChanges();
+                }
+                return Json(new { success = true }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+
 
     }
 }
