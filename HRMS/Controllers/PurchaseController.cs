@@ -21,14 +21,12 @@ namespace HRMS.Controllers
     {
 
         private readonly HRMS_EntityFramework _dbContext;
-
-        // Constructor to initialize database context
+        
         public PurchaseController()
         {
-            _dbContext = new HRMS_EntityFramework(); // Replace YourDbContext with your actual DbContext class
+            _dbContext = new HRMS_EntityFramework(); 
         }
-
-        // GET: Purchase
+              
         public ActionResult Index()
         {
             var model = PurchaseListView();
@@ -193,8 +191,7 @@ namespace HRMS.Controllers
                     var purchaseRequest = context.PurchaseRequests.FirstOrDefault(pr => pr.PRNumber == PRNumber);
 
                     if (purchaseRequest == null)
-                    {
-                        // Create new record
+                    {                        
                         purchaseRequest = new PurchaseRequest
                         {
                             AssetType = assetType,
@@ -305,6 +302,41 @@ namespace HRMS.Controllers
 
         }
 
+
+        [HttpPost]
+        public JsonResult DeleteSelectedPurchaseRequests(List<int> purchaseRequestIds)
+        {
+            if (purchaseRequestIds == null || purchaseRequestIds.Count == 0)
+            {
+                return Json(new { success = false, message = "No purchase request IDs provided." });
+            }
+
+            try
+            {
+                using (var db = new HRMS_EntityFramework())
+                {
+                    var itemsToDelete = db.PurchaseRequests
+                                          .Where(p => purchaseRequestIds.Contains(p.PurchaseRequestID))
+                                          .ToList();
+
+                    if (itemsToDelete.Count == 0)
+                    {
+                        return Json(new { success = false, message = "No matching purchase requests found." });
+                    }
+
+                    db.PurchaseRequests.RemoveRange(itemsToDelete);
+                    db.SaveChanges();
+                }
+
+                return Json(new { success = true, message = "Selected purchase requests deleted successfully." });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Error while deleting purchase requests.", details = ex.Message });
+            }
+        }
+
+
         [HttpPost]
         public JsonResult PurchaseSubmitRequest()
         {
@@ -411,8 +443,7 @@ namespace HRMS.Controllers
                     worksheet.Cells[1, 7].Value = "Vendor 2 File";
                     worksheet.Cells[1, 8].Value = "Vendor 3 Name";
                     worksheet.Cells[1, 9].Value = "Vendor 3 File";
-
-                    // Style headers
+                   
                     using (var range = worksheet.Cells[1, 1, 1, 9])
                     {
                         range.Style.Fill.PatternType = ExcelFillStyle.Solid;
@@ -420,8 +451,7 @@ namespace HRMS.Controllers
                         range.Style.Font.Color.SetColor(Color.White);
                         range.Style.Font.Bold = true;
                     }
-
-                    // Add data
+                                       
                     for (int i = 0; i < purchaseRequests.Count; i++)
                     {
                         var pr = purchaseRequests[i];
@@ -429,16 +459,15 @@ namespace HRMS.Controllers
                         worksheet.Cells[i + 2, 2].Value = pr.AssetType;
                         worksheet.Cells[i + 2, 3].Value = pr.RequestedBy;
                         worksheet.Cells[i + 2, 4].Value = pr.VendorName1;
-                        worksheet.Cells[i + 2, 5].Value = pr.AttachFile1; // File name only
+                        worksheet.Cells[i + 2, 5].Value = pr.AttachFile1; 
                         worksheet.Cells[i + 2, 6].Value = pr.VendorName2;
-                        worksheet.Cells[i + 2, 7].Value = pr.AttachFile2; // File name only
+                        worksheet.Cells[i + 2, 7].Value = pr.AttachFile2;
                         worksheet.Cells[i + 2, 8].Value = pr.VendorName3;
-                        worksheet.Cells[i + 2, 9].Value = pr.AttachFile3; // File name only
+                        worksheet.Cells[i + 2, 9].Value = pr.AttachFile3; 
                     }
 
                     var stream = new MemoryStream(excelPackage.GetAsByteArray());
-
-                    // Return file for download
+                                       
                     return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "SelectedPurchaseRequests.xlsx");
                 }
             }

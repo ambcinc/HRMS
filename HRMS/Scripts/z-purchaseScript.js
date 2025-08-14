@@ -235,7 +235,7 @@ function exportPurchaseSuperAdmin() {
 
     $.ajax({
         type: 'POST',
-        url: '/purchase/ExportSelectedPurchaseRequests',
+        url: '/Purchase/ExportSelectedPurchaseRequests',
         data: JSON.stringify({ selectedPurchaseRequestIds: selectedPurchaseRequestIds }),
         contentType: 'application/json; charset=utf-8',
         xhrFields: {

@@ -284,26 +284,81 @@
 
         // Append the dropdown near "Show entries"
         $('.dataTables_length').append(`
-                <select id="customAction" style="display:inline-block; margin-left:10px; padding:4px;">
-                    <option value="" disabled selected>Action</option>                   
+                <select id="PurchaseAction" style="display:inline-block; margin-left:10px; padding:4px;">
+                    <option value="" disabled selected>Action</option>
+                    <option value="export">Export</option>
                     <option value="delete">Delete</option>
                 </select>
             `);
 
-        $('#customAction').on('change', function () {
+        $('#PurchaseAction').on('change', function () {
             let action = $(this).val();
 
-            if (action === 'delete') {
+            if (action === 'export') {
+                exportPurchase();
+            }
+            else if (action === 'delete') {
+                // Collect selected IDs
+                var selectedIds = getSelectedPurchaseIds();
+
+                if (selectedIds.length === 0) {
+                    alert('Please select at least one purchase request to delete.');
+                    resetDropdown();
+                    return;
+                }
+
+                // Store IDs in modal data for later use
+                $('#deleteConfirmationPurchaseRequestListing').data('selectedIds', selectedIds);
+
+                // Show modal
                 var myModal = new bootstrap.Modal(document.getElementById('deleteConfirmationPurchaseRequestListing'));
                 myModal.show();
             }
 
-            // Reset to "Action" after a short delay so browser registers change
-            setTimeout(() => {
-                $(this).prop('selectedIndex', 0); // 0 = "Action"
-            }, 0);
+            resetDropdown();
         });
 
+        function resetDropdown() {
+            setTimeout(() => {
+                $('#PurchaseAction').prop('selectedIndex', 0);
+            }, 0);
+        }
+
+        // Get selected IDs helper
+        function getSelectedPurchaseIds() {
+            var ids = [];
+            $('#adminpurchasetable').find('.purchaseitadmin-check:checked').each(function () {
+                var purchaseId = $(this).closest('tr').find('.itprequestno').data('purchaseid');
+                ids.push(purchaseId);
+            });
+            return ids;
+        }
+
+        // Handle Delete click in modal
+        $(document).on('click', '.delete-PurchaseRequestListing', function () {
+            var selectedIds = $('#deleteConfirmationPurchaseRequestListing').data('selectedIds');
+
+            $.ajax({
+                type: 'POST',
+                url: '/Purchase/DeleteSelectedPurchaseRequests',
+                data: JSON.stringify({ purchaseRequestIds: selectedIds }),
+                contentType: 'application/json; charset=utf-8',
+                success: function (res) {
+                    // Show success message inside the popup
+                    $('.delete-message').text('Selected purchase requests deleted successfully!')
+                        .css('color', 'green');
+
+                    // Optionally refresh table after 1.5 sec
+                    setTimeout(function () {
+                        location.reload();
+                    }, 1500);
+                },
+                error: function () {
+                    $('.delete-message').text('Error deleting purchase requests. Please try again.')
+                        .css('color', 'red');
+                }
+            });
+        });
         // Handle click
         $(document).on('change', '#selectAll', function () {
             let checked = $(this).is(':checked');
