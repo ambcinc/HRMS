@@ -77,6 +77,10 @@ namespace HRMS.Controllers
             return Json(json, JsonRequestBehavior.AllowGet);
         }
 
+        public ActionResult AdminRaiseTicket()
+        {
+            return View("~/Views/AdminDashboard/AdminRaiseTicket.cshtml");
+        }
         public ActionResult ItTicketing()
         {
             var model = new TicketingModel();

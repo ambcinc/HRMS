@@ -38,7 +38,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-xl-2 col-lg-1  navbarl1 col-sm-2 col-md-2 res-admin-vendor-export p-0">
+                            <div class="col-xl-2 col-lg-1  navbarl1 col-sm-2 col-md-2 res-admin-vendor-export p-0" style="display:none">
                                 <div class="adminvendor-export" style="">
                                     <button type="button" class="btn vendorlist-export-btn pt-0" id="exportVendor" onclick="exportVendor()">
                                         <span class="vendorlist-export"><img src="/assets/Export.png" alt="Export" style=""></span>
@@ -215,14 +215,43 @@
             $('.dataTables_length').append(`
             <select id="customAction" style="display:inline-block; margin-left:10px; padding:4px;">
                 <option value="" disabled selected>Action</option>
+                <option value="export">Export</option>
                 <option value="delete">Delete</option>
             </select>
         `);
 
+            $('#customAction').on('change', function () {
+                let action = $(this).val();
+
+                if (action === 'export') {
+                    alert('Export clicked');
+                    // your export function here
+                }
+                else if (action === 'delete') {
+                    var myModal = new bootstrap.Modal(document.getElementById('deleteConfirmationVendorList'));
+                    myModal.show();
+                }
+
+                // Reset to "Action" after a short delay so browser registers change
+                setTimeout(() => {
+                    $(this).prop('selectedIndex', 0); // 0 = "Action"
+                }, 0);
+            });
+
+            // Handle click
+            $(document).on('change', '#selectAll', function () {
+                let checked = $(this).is(':checked');
+                $('#adminvendortable #vendor-selectAll').prop('checked', checked);
+                $('#adminvendortable tbody .vendor-check').prop('checked', checked);
+            });
+
             // Action handler
             $('#customAction').on('change', function () {
                 let action = $(this).val();
-                if (action === 'delete') {
+                if (action === 'export') {
+                    exportVendor()
+                }
+                else if (action === 'delete') {
                     var selectedCount = $('#adminvendortable tbody .vendor-check:checked').length;
                     if (selectedCount === 0) {
                         alert("Please select at least one vendor to delete.");
@@ -233,12 +262,12 @@
                 setTimeout(() => $(this).prop('selectedIndex', 0), 0);
             });
 
-            // Select All checkbox
-            $(document).on('change', '#vendor-selectAll', function () {
+            
+            $(document).on('change', '#selectAll', function () {
                 let checked = $(this).is(':checked');
+                $('#adminvendortable #vendor-selectAll').prop('checked', checked);
                 $('#adminvendortable tbody .vendor-check').prop('checked', checked);
             });
-
             // If any single checkbox is unchecked → uncheck Select All
             $(document).on('change', '.vendor-check', function () {
                 if (!$(this).is(':checked')) {
