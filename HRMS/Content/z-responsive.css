@@ -1873,6 +1873,11 @@
 
     /* vendor list start */
 
+    .res-admin-vendor-table #adminvendortable_length {
+        padding: 10px 0px;
+        display: inline-block;
+    }
+
     .mobile-view #adminvendortable {
         table-layout: fixed;
     }
@@ -2020,7 +2025,7 @@
     }
 
     .mobile-view .res-itadmin-purchase-table {
-        margin-top: 95px;
+        margin-top: 80px;
     }
 
     .itadmin-purchase-view .res-itadmin-purchase-add {
@@ -2062,6 +2067,11 @@
 
     #adminpurchasetable thead th:nth-child(8) {
         width: 85px !important;
+    }
+
+    .res-itadmin-purchase-table #adminpurchasetable_length {
+        padding: 0 0 10px 0px;
+        display: inline-block;
     }
 
     /* purchase view end */
@@ -3020,6 +3030,12 @@
     .admin-vendoradd .navbar {
         margin-bottom: 10px !important;
     }
+
+    .res-admin-vendor-table #adminvendortable_length {
+        padding: 5px 0px;
+        display: inline-block;
+    }
+
     /* vendor add end */
 
     /* vendor approval start */
@@ -3097,7 +3113,12 @@
     }
 
     .res-itadmin-purchase-table {
-        margin-top: 55px !important;
+        margin-top: 45px !important;
+    }
+
+    .res-itadmin-purchase-table #adminpurchasetable_length {
+        padding: 0px 0px 10px 0;
+        display: inline-block;
     }
 
     .itadmin-purchase-view .res-itadmin-purchase-add {
@@ -6366,6 +6387,11 @@
         width: 70px !important;
     }
 
+    .res-admin-vendor-table #adminvendortable_length {
+        padding: 0px 0px 10px 0px;
+        display: inline-block;
+    }
+
     /* vendor view end */
 
     /* vendor import start */
@@ -6471,6 +6497,7 @@
     .tablet-view .res-itadmin-purchase-header-right {
         padding-left: 0;
         justify-content: left !important;
+        margin-top: 15px;
     }
 
     .tablet-view .admin-purchase-view .res-admin-purchase-add {
@@ -6479,6 +6506,11 @@
 
     .tablet-view .res-itadmin-purchase-table {
         margin-top: 60px;
+    }
+
+    .res-itadmin-purchase-table #adminpurchasetable_length {
+        padding: 0px 0px 10px 0;
+        display: inline-block;
     }
 
     .tablet-view .itadmin-purchase-view .res-admin-title {
@@ -6524,6 +6556,10 @@
 
     #adminpurchasetable thead th:nth-child(8) {
         width: 85px !important;
+    }
+
+    .tablet-view .itadmin-purchase-view .res-admin-title .header {
+        font-size: 22px;
     }
 
     /* purchase view end */
@@ -8683,6 +8719,11 @@
         width: 70px !important;
     }
 
+    .res-admin-vendor-table #adminvendortable_length {
+        padding: 10px 0px;
+        display: inline-block;
+    }
+
     /* vendor view end */
 
     /* vendor approval start */
@@ -8762,6 +8803,7 @@
     .tablet-view .res-itadmin-purchase-header-right {
         padding-left: 0;
         /*justify-content: left !important;*/
+        margin-top: 15px;
     }
 
     .tablet-view .itadmin-purchase-view .res-itadmin-purchase-export {
@@ -9668,12 +9710,17 @@
     }
 
     .itadmin-purchase-view .res-admin-title {
-        max-width: 30%;
-        flex: 0 0 30%;
+        max-width: 36%;
+        flex: 0 0 36%;
     }
 
     .itadmin-purchase-view .res-itadmin-purchase-table {
         margin-top: 40px;
+    }
+
+    .res-itadmin-purchase-table #adminpurchasetable_length {
+        padding: 0px 0px 10px 0;
+        display: inline-block;
     }
 
     .itadmin-purchase-view .res-itadmin-purchase-add {
@@ -10734,9 +10781,18 @@
         flex: 0 0 33%;
     }
 
+    .itadmin-purchase-view .res-itadmin-purchase-header-right {
+        margin-top: 15px;
+    }
+
     .admin-vendor-view .res-admin-vendor-header-right .res-admin-vendor-status {
         flex: 0 0 28%;
         max-width: 28%;
+    }
+
+    .res-admin-vendor-table #adminvendortable_length {
+        padding: 10px 0px;
+        display: inline-block;
     }
 
 }
@@ -11021,6 +11077,10 @@
         width: 100px !important;
     }
 
+    .res-admin-emp-table #adminempmanagementtable tbody td:nth-child(9) {
+        width: 100px !important;
+    }
+
     #adminaddendancetable_wrapper .dataTables_scrollBody {
         max-height: 480px !important;
         height: 480px !important;
@@ -11088,6 +11148,7 @@
     .admin-maintenanceinfo-view #res-maintenance-filter-popup {
         width: 580%;
     }
+
 
 }
 
@@ -11277,6 +11338,7 @@
     .admin-maintenanceinfo-view #res-maintenance-filter-popup {
         width: 474%;
     }
+
 }
 
 @media only screen and (min-width: 2047px) and (max-width: 2600px) {
@@ -11460,6 +11522,7 @@
             flex: 0 0 68.666667%;
             max-width: 68.666667%;
         }
+
     }
 }
 
@@ -11485,6 +11548,16 @@
     .admin-empmanagement-view .nav-tabs.responsive-tabs {
         display: inline-flex;
         justify-content: space-between;
+    }
+
+    .res-admin-vendor-table #adminvendortable_length {
+        padding: 0px 0px 10px 0;
+        display: inline-block;
+    }
+
+    .res-itadmin-purchase-table #adminpurchasetable_length {
+        padding: 0px 0px 10px 0;
+        display: inline-block;
     }
 
 }
