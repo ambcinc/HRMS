@@ -7,13 +7,11 @@ $(document).on('click', '.maintenance-info-view', function (event) {
 
 
 
-$(document).on('click', '.maintanace-emp-history', function () {
-    event.preventDefault();
-    var maintenaceempid = $(this).attr("data-maintenanceempid");
-    window.location.href = "/Maintanance/EmpMaintananceHistory?empid=" + maintenaceempid;
-})
-
-
+$(document).on("click", ".maintanace-emp-history", function () {
+    var empid = $(this).data("maintenanceempid");
+   
+    window.location.href = '/Maintanance/EmpMaintananceHistory?empid=' + empid;
+});
 
 $(document).on('click', '.maintenance-updatestatus', function (event) {
     event.preventDefault();
@@ -382,10 +380,11 @@ $('#addmaintenanceinfo-popup').on('show.bs.modal', function () {
 });
 
 
-$('.maintenance-filter-view').on('click', function () {
+$(document).on('click', '.maintenance-filter-view', function () {
     var year = $('#maintenance-filter-year-dropdown').val();
     var month = $('#maintenance-filter-month-dropdown').val();
     var location = $('#maintenance-filter-location-dropdown').val();
+
     $.ajax({
         url: '/maintanance/maintananceinfo',
         type: 'GET',
@@ -393,6 +392,7 @@ $('.maintenance-filter-view').on('click', function () {
         success: function (result) {
             $('#adminmaintenanceinfotable').html($(result).find('#adminmaintenanceinfotable').html());
             $(document).trigger('ajaxComplete');
+            closeMaintenanceFilter(); // ✅ close after view
         },
         error: function (xhr, status, error) {
             console.log(error);
@@ -400,8 +400,7 @@ $('.maintenance-filter-view').on('click', function () {
     });
 });
 
-
-
+// Export button
 $(document).on('click', '.maintenance-filter-export', function () {
     var year = $('#maintenance-filter-year-dropdown').val();
     var month = $('#maintenance-filter-month-dropdown').val();
@@ -421,6 +420,8 @@ $(document).on('click', '.maintenance-filter-export', function () {
             link.href = window.URL.createObjectURL(blob);
             link.download = filename;
             link.click();
+
+            closeMaintenanceFilter(); // ✅ close after export
         },
         error: function (xhr, status, error) {
             console.log("Error: " + error);
@@ -428,7 +429,22 @@ $(document).on('click', '.maintenance-filter-export', function () {
     });
 });
 
+function closeMaintenanceFilter() {
+    // Collapse the filter popup
+    $('#res-maintenance-filter-popup').collapse('hide');
 
+    // Reset dropdown fields
+    $('#maintenance-filter-year-dropdown').val('');
+    $('#maintenance-filter-month-dropdown').prop('selectedIndex', 0);
+    $('#maintenance-filter-location-dropdown').prop('selectedIndex', 0);
+}
+
+// Close when clicking outside
+$(document).on('click', function (e) {
+    if (!$(e.target).closest('#res-maintenance-filter-popup, .admin-maintenanceinfo-button').length) {
+        closeMaintenanceFilter();
+    }
+});
 $(document).on('click', '#exportmaintenancehistory', function () {
     var year = $('#maintenancehistory-status-dropdown').val();
     var empid = $('.maintenancehistory-id-select').attr("data-selectedempid");

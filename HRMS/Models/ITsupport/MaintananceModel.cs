@@ -16,6 +16,7 @@ namespace HRMS.Models.ITsupport
 
         public emp_info SelectedEmp { get; set; } = new emp_info();
 
+        public int SelectedYear { get; set; }
         public List<int> Years { get; set; } = new List<int>();
 
     }

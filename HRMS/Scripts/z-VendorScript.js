@@ -285,16 +285,19 @@ function exportVendor() {
             link.href = window.URL.createObjectURL(blob);
             link.download = 'SelectedVendors.xlsx';
             link.click();
+            
+            $(".vendor-check:checked").prop("checked", false);
         },
         error: function (error) {
             console.error(error);
             alert('An error occurred while exporting vendors. Please try again.');
         },
         complete: function () {
-            $('.show-progress').hide(); // Hide loader after request completes
+            $('.show-progress').hide(); 
         }
     });
 }
+
 
 
 

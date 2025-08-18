@@ -815,6 +815,38 @@ namespace HRMS.Controllers
             }
         }
 
+        [HttpPost]
+        public JsonResult DeleteSelectedAssets(List<int> ids)
+        {
+            if (ids == null || !ids.Any())
+            {
+                return Json(new { success = false, message = "No asset IDs provided." });
+            }
+
+            try
+            {
+                using (var db = new HRMS_EntityFramework()) // ✅ your DbContext
+                {
+                    // Assuming AssetID is a string column in your Assets table
+                    var assetsToDelete = db.Assets.Where(a => ids.Contains(a.SNo)).ToList();
+
+                    if (assetsToDelete.Any())
+                    {
+                        db.Assets.RemoveRange(assetsToDelete);
+                        db.SaveChanges();
+
+                        return Json(new { success = true, message = "Selected assets deleted successfully." });
+                    }
+
+                    return Json(new { success = false, message = "No matching assets found." });
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log ex if needed
+                return Json(new { success = false, message = "Error deleting assets: " + ex.Message });
+            }
+        }
 
     }
 }

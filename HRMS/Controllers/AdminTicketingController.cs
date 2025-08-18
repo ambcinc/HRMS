@@ -84,16 +84,14 @@ namespace HRMS.Controllers
         public ActionResult ItTicketing()
         {
             var model = new TicketingModel();
-
-            // Define the custom order for statuses
+          
             var statusOrder = new List<string> { "Open", "Re-Open", "Resolved", "Closed", "Cancelled" };
-
-            // Fetch and sort tickets by status priority and then by Created_date
+           
             var employeeTickets = _dbContext.IT_Ticket
                 .Where(x => x.TicketType == "IT")
-                .ToList() // move to memory
-                .OrderBy(x => statusOrder.IndexOf(x.Status)) // custom order
-                .ThenByDescending(x => x.Created_date);      // latest first within each group
+                .ToList() 
+                .OrderBy(x => statusOrder.IndexOf(x.Status)) 
+                .ThenByDescending(x => x.Created_date);      
 
             model.empTickets = employeeTickets.ToList();
 
@@ -158,11 +156,11 @@ namespace HRMS.Controllers
         {
             List<IT_Ticket> ticketsList = GetTicketsFilter(fromDate, toDate, status, location, closedBy, "HR");
 
-            // Create Excel package
+          
             ExcelPackage excelPackage = new ExcelPackage();
             var worksheet = excelPackage.Workbook.Worksheets.Add("Tickets");
 
-            // Insert filter criteria
+           
             worksheet.Cells["A1"].Value = "From Date:";
             worksheet.Cells["B1"].Value = fromDate;
             worksheet.Cells["C1"].Value = "To Date:";
@@ -176,8 +174,7 @@ namespace HRMS.Controllers
 
 
             worksheet.Cells["A2:F2"].Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
-            worksheet.Cells["A2:F2"].Style.Fill.BackgroundColor.SetColor(Color.LightGray);
-            // Adjust header row
+            worksheet.Cells["A2:F2"].Style.Fill.BackgroundColor.SetColor(Color.LightGray);            
             worksheet.Cells["A2"].Value = "Employee ID";
             worksheet.Cells["B2"].Value = "Subject";
             worksheet.Cells["C2"].Value = "Priority";
@@ -185,10 +182,8 @@ namespace HRMS.Controllers
             worksheet.Cells["E2"].Value = "Status";
             worksheet.Cells["F2"].Value = "Created Date";
 
-
-
-            // Data rows
-            int row = 3; // Start after filter criteria and header row
+                       
+            int row = 3; 
             foreach (var ticket in ticketsList)
             {
                 worksheet.Cells[string.Format("A{0}", row)].Value = ticket.EmployeeID;
@@ -201,10 +196,9 @@ namespace HRMS.Controllers
                 row++;
             }
 
-            // Auto fit columns
+           
             worksheet.Cells.AutoFitColumns();
-
-            // Prepare the response
+            
             var memoryStream = new MemoryStream();
             excelPackage.SaveAs(memoryStream);
             memoryStream.Position = 0;
@@ -217,7 +211,7 @@ namespace HRMS.Controllers
 
         private List<IT_Ticket> GetTicketsFilter(string fromDate, string toDate, string status, string location, string closedBy, string type)
         {
-            // Define the custom status order
+           
             var statusOrder = new List<string> { "Open", "Re-Open", "Resolved", "Closed", "Cancelled" };
 
             DateTime dateStart = !string.IsNullOrEmpty(fromDate) ? DateTime.Parse(fromDate) : DateTime.MinValue;
