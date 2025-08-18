@@ -281,37 +281,48 @@ namespace HRMS.Controllers
             return employee != null ? employee.OfficalEmailid : string.Empty;
         }
 
-        public ActionResult EmpMaintananceHistory(string empid)
+        public ActionResult EmpMaintananceHistory(string empid, int? year)
         {
-            MaintananceModel model = new MaintananceModel();
+            var model = new MaintananceModel();
 
-            int currentYear = DateTime.Now.Year;
-            DateTime startDate = new DateTime(currentYear, 1, 1);
-            DateTime endDate = new DateTime(currentYear, 12, 31);
+            // ✅ Default to current year
+            int selectedYear = year ?? DateTime.Now.Year;
 
-            model.Employees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active").ToList();
+            // Date range for the selected year
+            DateTime startDate = new DateTime(selectedYear, 1, 1);
+            DateTime endDate = new DateTime(selectedYear, 12, 31);
 
+            
+            model.Employees = _dbContext.emp_info
+                .Where(x => x.EmployeeStatus == "Active")
+                .ToList();
+
+            // Schedules for employee in selected year
             model.monthlyschedules = _dbContext.IT_Maintenance
-           .Where(r => r.MaintenanceDate >= startDate && r.MaintenanceDate <= endDate && r.EmployeeID == empid)
-           .OrderByDescending(r => r.MaintenanceDate)
-           .ToList();
-            model.SelectedEmp = _dbContext.emp_info.Where(x => x.EmployeeID == empid).FirstOrDefault();
+                .Where(r => r.MaintenanceDate >= startDate &&
+                            r.MaintenanceDate <= endDate &&
+                            r.EmployeeID == empid)
+                .OrderByDescending(r => r.MaintenanceDate)
+                .ToList();
+           
+            model.SelectedEmp = _dbContext.emp_info.FirstOrDefault(x => x.EmployeeID == empid);
 
+            // Years list (for dropdown) → last 10 years + 2 future years
+            model.Years = Enumerable.Range(DateTime.Now.Year - 10, 13).ToList();
 
-            // Create a list to hold the years
-            List<int> years = new List<int>();
+            // Track current selected year
+            model.SelectedYear = selectedYear;
 
-            // Add the past 10 years
-            for (int i = -10; i <= 2; i++)
+            // ✅ If AJAX request (like year change), return partial only
+            if (Request.IsAjaxRequest())
             {
-                years.Add(currentYear + i);
+                return PartialView("~/Views/Itsupport/_EmpMaintananceHistoryPartial.cshtml", model);
             }
 
-            model.Years = years;
-
-
+            // ✅ Otherwise return full page
             return View("~/Views/Itsupport/EmpMaintananceHistory.cshtml", model);
         }
+
         public ActionResult MaintananceApproval(int sno)
         {
             MaintananceModel model = new MaintananceModel();

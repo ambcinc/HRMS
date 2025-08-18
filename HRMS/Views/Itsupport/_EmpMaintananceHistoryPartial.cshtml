@@ -1,0 +1,90 @@
+﻿@model HRMS.Models.ITsupport.MaintananceModel
+
+<table id="maintenancehistorytable" class="display" style="width: 100%;">
+    <thead style="background-color: #3E78CF; border-radius: 10px; ">
+        <tr>
+            <th>Acknowledge</th>
+            <th>Maintenance Date</th>
+            <th>Change Request Date</th>
+            <th>Agent Name</th>
+            <th>Status</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @for (int i = 0; i < Model.monthlyschedules.Count; i++)
+        {
+            var maintenance = Model.monthlyschedules[i];
+            var rowClass = i % 2 == 0 ? "even" : "odd";
+
+            <tr class="@rowClass">
+                <td class="maintenancehistoryacknowledge-icon">
+                    <span class="maintenancehistory-btn">
+
+                        @if (maintenance.Acknowledge == "Yes")
+                        {
+                            <img src="/assets/Approve.png" alt="Approved" style="width:25px">
+                        }
+                        else
+                        {
+                            <img src="/assets/Pending.png" alt="Pending" style="width:25px">
+                        }
+
+                    </span>
+                </td>
+                <td class="tdmaintenancehistory-date">@(maintenance.MaintenanceDate.HasValue ? maintenance.MaintenanceDate.Value.ToString("dd/MM/yyyy") : "N/A")</td>
+                <td class="tdmaintenancehistory-changerequest">@(maintenance.RescheduleDate.HasValue ? maintenance.RescheduleDate.Value.ToString("dd/MM/yyyy") : "-")</td>
+                <td class="tdmaintenancehistory-agentname">
+                    <span class="maintenancehistory-image-btn">
+                        @foreach (var emp in Model.Employees.Where(x => x.EmployeeID == maintenance.AgentID))
+                        {
+
+                            if (emp.imagepath != null && !string.IsNullOrWhiteSpace(emp.imagepath))
+                            {
+                                var empImageURl = System.Configuration.ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + emp.imagepath + "?" + System.DateTime.Now;
+                                <img src="@empImageURl" alt="Image" class="userIcon">
+                            }
+                            else
+                            {
+                                // Default image logic using initials
+                                if (!string.IsNullOrEmpty(emp.EmployeeName))
+                                {
+                                    string[] names = emp.EmployeeName.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+                                    if (names.Length > 0)
+                                    {
+                                        string firstName = names[0];
+                                        string lastName = names.Length > 1 ? names[names.Length - 1] : string.Empty;
+                                        char firstLetterOfFirstName = char.ToUpper(firstName[0]);
+                                        char firstLetterOfLastName = !string.IsNullOrEmpty(lastName) ? char.ToUpper(lastName[0]) : '\0';
+
+                                        <div class="default-image-navbar">
+                                            @firstLetterOfFirstName @firstLetterOfLastName
+                                        </div>
+                                    }
+                                }
+
+                            }
+                        }
+                    </span><span class="maintenance-id-select" title="@maintenance.AgentName" data-assetid="name">@maintenance.AgentName</span>
+                </td>
+                <td>
+                    @if (maintenance.Status == "Completed")
+                    {
+                        <div class="maintenancehistory-status completed">@maintenance.Status</div>
+                    }
+                    else
+                    {
+                        <div class="maintenancehistory-status pending">@maintenance.Status</div>
+                    }
+                </td>
+                <td class="tdmaintenancehistory-notes"><span title="@maintenance.Notes">@maintenance.Notes</span></td>
+            </tr>
+        }
+
+
+    </tbody>
+</table>
+
+

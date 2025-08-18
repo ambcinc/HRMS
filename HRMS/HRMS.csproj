@@ -686,6 +686,7 @@
     <Content Include="Views\Shared\_EmployeeMaintenanceAcknowledgeEmail.cshtml" />
     <Content Include="Views\AdminDashboard\AdminRaiseTicket.cshtml" />
     <None Include="Views\AdminDashboard\_ItTicketingTable.cshtml" />
+    <Content Include="Views\Itsupport\_EmpMaintananceHistoryPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -173,8 +173,6 @@ $('#itpurchase-selectAll').click(function () {
 
 function exportPurchase() {
     var selectedPurchaseRequestIds = [];
-
-    // Gather selected purchase request IDs
     $('#adminpurchasetable').find('.purchaseitadmin-check:checked').each(function () {
         var purchaseId = $(this).closest('tr').find('.itprequestno').data('purchaseid');
         selectedPurchaseRequestIds.push(purchaseId);
@@ -191,15 +189,15 @@ function exportPurchase() {
         data: JSON.stringify({ selectedPurchaseRequestIds: selectedPurchaseRequestIds }),
         contentType: 'application/json; charset=utf-8',
         xhrFields: {
-            responseType: 'blob' // Handle the response as a blob
+            responseType: 'blob' 
         },
-        success: function (data) {
-            // Create a new Blob object with the response data
+        success: function (data) {           
             var blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
             var link = document.createElement('a');
             link.href = window.URL.createObjectURL(blob);
-            link.download = 'SelectedPurchaseRequests.xlsx'; // File name for download
-            link.click(); // Trigger the download
+            link.download = 'SelectedPurchaseRequests.xlsx'; 
+            link.click();             
+            $('#adminpurchasetable').find('.purchaseitadmin-check:checked').prop('checked', false);
         },
         error: function (xhr, status, error) {
             console.error('Error Details:', {
@@ -211,6 +209,7 @@ function exportPurchase() {
         }
     });
 }
+
 
 
 $('#vendor-selectAll').click(function () {

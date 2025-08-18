@@ -116,7 +116,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-xl-2 col-lg-2  navbarl1 col-sm-1 col-md-2 res-admin-assetinfo-export p-0 text-right">
+                            <div class="col-xl-2 col-lg-2  navbarl1 col-sm-1 col-md-2 res-admin-assetinfo-export p-0 text-right" style="display:none">
                                 <div class="adminassetinfo-export" style="">
                                     <button type="button" class="btn assetinfo-export-btn pt-0" id="exportAssetinfo" onclick="exportAssetinfo()">
                                         <span class="assetinfo-export"><img src="/assets/Export.png" alt="Export" style=""></span>
@@ -419,7 +419,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary refresh-emptablist" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-danger delete-VendorList">Delete</button>
+                <button type="button" class="btn btn-danger delete-AssetList">Delete</button>
             </div>
         </div>
     </div>
@@ -468,32 +468,28 @@
             });
 
         }
+               
 
-        // Add custom div before <thead>
-        //$('#adminassetinfotable_length').after(`
-        //    <div class="custom-select-all" style="padding:6px;display: inline-block;">
-        //        <label>
-        //            <input type="checkbox" id="selectAll"> <span style="margin-left:10px;font-size: 14px;">Select All</span>
-        //        </label>
-        //    </div>
-        //`);
-
-        // Append the dropdown near "Show entries"
         $('.dataTables_length').append(`
-            <select id="customAction" style="display:inline-block; margin-left:10px; padding:4px;">
-                <option value="" disabled selected>Action</option>               
+            <select id="AssetAction" style="display:inline-block; margin-left:10px; padding:4px;">
+                <option value="" disabled selected>Action</option>
+                <option value="export">Export</option>
                 <option value="delete">Delete</option>
             </select>
         `);
 
-        $('#customAction').on('change', function () {
+        $('#AssetAction').on('change', function () {
             let action = $(this).val();
-            if (action === 'delete') {
+
+            if (action === 'export') {
+                exportAssetinfo();
+            }
+            else if (action === 'delete') {
                 var myModal = new bootstrap.Modal(document.getElementById('deleteConfirmationAssetList'));
+                $('.delete-message').text("Are you sure you want to delete selected entries?");
+
                 myModal.show();
             }
-
-            // Reset to "Action" after a short delay so browser registers change
             setTimeout(() => {
                 $(this).prop('selectedIndex', 0); // 0 = "Action"
             }, 0);
@@ -558,7 +554,46 @@
             }
         });
     }
+    $(document).on('click', '.delete-AssetList', function () {
+        var selectedIds = [];
 
+        // Gather selected asset IDs
+        $('#adminassetinfotable').find('.Assetlist-check:checked').each(function () {
+            var id = $(this).data('assetid'); // assumes you set data-id on checkbox
+            selectedIds.push(id);
+        });
+
+        if (selectedIds.length === 0) {
+            // Show message if nothing selected
+            $('.delete-message').text("⚠️ Please select at least one to delete.");
+            return;
+        }
+
+       
+        $.ajax({
+            url: '/asset/DeleteSelectedAssets',  
+            type: 'POST',
+            data: JSON.stringify({ ids: selectedIds }),
+            contentType: 'application/json; charset=utf-8',
+            success: function (response) {                
+                $('.delete-message').text("✅ Selected assets deleted successfully.");
+                
+                $('.delete-AssetList').prop("disabled", true);
+                
+                setTimeout(function () {
+                    $('#deleteConfirmationAssetList').modal('hide');
+                    location.reload();
+                }, 3000);
+            },
+            error: function () {
+                $('.delete-message').text("❌ An error occurred while deleting. Please try again.");
+            }
+        });
+    });
+   
+    $(document).on('click', '.refresh-emptablist', function () {
+        location.reload();
+    });
 
 </script>
 

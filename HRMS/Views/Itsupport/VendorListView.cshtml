@@ -220,30 +220,8 @@
             </select>
         `);
 
-            $('#customAction').on('change', function () {
-                let action = $(this).val();
-
-                if (action === 'export') {
-                    alert('Export clicked');
-                    // your export function here
-                }
-                else if (action === 'delete') {
-                    var myModal = new bootstrap.Modal(document.getElementById('deleteConfirmationVendorList'));
-                    myModal.show();
-                }
-
-                // Reset to "Action" after a short delay so browser registers change
-                setTimeout(() => {
-                    $(this).prop('selectedIndex', 0); // 0 = "Action"
-                }, 0);
-            });
-
-            // Handle click
-            $(document).on('change', '#selectAll', function () {
-                let checked = $(this).is(':checked');
-                $('#adminvendortable #vendor-selectAll').prop('checked', checked);
-                $('#adminvendortable tbody .vendor-check').prop('checked', checked);
-            });
+           
+           
 
             // Action handler
             $('#customAction').on('change', function () {
