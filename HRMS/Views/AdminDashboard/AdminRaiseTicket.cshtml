@@ -3,5 +3,106 @@
     ViewBag.Title = "AdminRaiseTicket";
 }
 
-<h2>AdminRaiseTicket</h2>
+@Html.Partial("_NavBar")
+<div class="container-fluid res-itsupport-raiseticket">
+    @Html.Partial("_adminsidemenu")
+    <div class="main-content container-fluid itsupport-raiseticket-View" style="width: 84%">
+        <div class="content itsupport-raiseticket-form-container">
 
+            <div class="itsupport-raiseticket-container">
+                <div class="row res-itsupport-raiseticket-header">
+                    <div class="col-lg-3 res-itsupport-raiseticket-title">
+                        <h4 class="itsupport-raiseticket-pagetitle">Raise Ticket</h4>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="itsupportRaiseTicket-view" id="itsupportRaiseTicketFields">
+                <div class="container1 itsupport-raiseticket-form">
+                    <div class="row">
+                        <div class="col-lg-5 col-md-11 popup-form">
+                            <form id="raiseTicketForm">
+                                <div class="form-group">
+                                    <div class="form-group div-raiseticket-empname">
+                                        <label for="raiseticketempname" class="empname_label">Select Employee*</label>
+                                        <select class="form-control" id="raiseticketempname">
+                                            <option selected disabled>Select Employee Name</option>
+                                            <option value="a1">A1</option>
+                                            <option value="a1">A2</option>
+                                            <option value="a1">A3</option>
+                                        </select>
+                                        <span class="error-message" id="raiseticketempname-error"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="form-group div-raiseticket-tickettype">
+                                        <label for="raisetickettickettype" class="tickettype_label">Ticket Type*</label>
+                                        <select class="form-control" id="raisetickettickettype">
+                                            <option selected disabled>Select IT or HR</option>
+                                            <option value="a1">A1</option>
+                                            <option value="a1">A2</option>
+                                            <option value="a1">A3</option>
+                                        </select>
+                                        <span class="error-message" id="raisetickettickettype-error"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="raiseticketsubject">Subject*</label>
+                                    <input type="text" class="form-control" id="raiseticketsubject" value="" placeholder="Enter Subject">
+                                    <span class="error-message" id="raiseticketsubject-error"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="raiseticketdescription">Description*</label>
+                                    <textarea class="form-control" id="raiseticketdescription"></textarea>
+                                    <span class="error-message" id="raiseticketdescription-error"></span>
+                                </div>
+                                <div class="form-group itsupport-raiseticketing-upload-field">
+                                    <div class="col-lg-12 itsupport-raiseticketing-upload-left pointer">
+                                        <span class="itsupport-raiseticketing-upload-icon"><img src="~/Assets/upload-icon.png"></span>
+                                        <span class="itsupport-raiseticketing-upload-btn">
+                                            <span class="itsupport-raiseticket-attach-upload-btn-wrapper">
+                                                <button type="button" class="btn itsupport-raiseticket-attach-label">Upload file</button>
+                                                <input type="file" id="itsupport-raiseticket-attach-file-upload" name="itsupport-raiseticket-attach-file-upload" accept="image/jpeg, image/png">
+                                                <span class="itsupport-raiseticket-file-name">
+                                                    
+                                                </span>
+                                            </span>
+                                            <div class="itsupport-raiseticket-attach-file-upload-size">Only JPEG, PNG with max size of 2MB</div>
+                                        </span>
+                                        <span class="error-message" id="itsupport-raiseticket-attach-error"></span>
+                                    </div>
+                                    <div class="col-lg-3 col-md-2 itsupport-raiseticketing-upload-right"></div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="form-group div-raiseticket-priority">
+                                        <label for="raiseticketpriority" class="priority_label">Priority*</label>
+                                        <select class="form-control" id="raiseticketpriority">
+                                            <option selected disabled>Select Priority</option>
+                                            <option value="a1">A1</option>
+                                            <option value="a1">A2</option>
+                                            <option value="a1">A3</option>
+                                        </select>
+                                        <span class="error-message" id="raiseticketpriority-error"></span>
+                                    </div>
+                                </div>
+                                <div class="apply-raiseticket-submit-block">
+                                    <button type="button" class="btn btn-itsupport-raiseticket-cancel mb-4">Cancel</button>
+                                    <button type="submit" class="btn btn-primary btn-apply-itsupport-raiseticket-submit mb-4">Raise</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#raiseticketempname, #raisetickettickettype, #raiseticketpriority').select2();
+    });
+</script>

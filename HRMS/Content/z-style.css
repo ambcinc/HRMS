@@ -7504,6 +7504,111 @@ width: 100%;*/
 
 /* Admin job referal detailed end */
 
+/* ItSupport raise ticket start */
+
+.res-itsupport-raiseticket .main-content.container-fluid {
+    width: 87% !important;
+    margin-left: 180px;
+    margin-top: 20px;
+}
+
+.res-itsupport-raiseticket .itsupport-raiseticket-container .container-fluid {
+    margin-top: 10px;
+    padding-left: 0px;
+}
+
+.res-itsupport-raiseticket .itsupport-raiseticket-form-container {
+    margin: 10px 0px 0px 1%;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .apply-raiseticket-submit-block {
+    float: right;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .form-group {
+    padding-left: 0px;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-left {
+    float: left;
+    border: 1px solid #ced4da;
+    padding: 10px 10px;
+    border-radius: 3px;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-icon {
+    display: inline-block;
+    width: 15%;
+    vertical-align: top;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-icon img {
+    width: 55px;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-btn {
+    display: inline-block;
+    width: 80%;
+    vertical-align: text-top;
+    margin-left: 10px;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticket-attach-upload-btn-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticket-attach-label {
+    border: 0px solid #b3b3b3;
+    color: #0066B1;
+    background-color: transparent;
+    font-size: 12px;
+    padding: 0;
+    text-decoration: underline;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticket-attach-upload-btn-wrapper input[type=file] {
+    font-size: 100px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    width: 31%;
+    height: 30px;
+    cursor: pointer;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticket-file-name {
+    margin-left: 10px;
+    font-size: 12px;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticket-attach-file-upload-size {
+    font-size: 12px;
+    margin-top: -6px;
+    color: #6B6B6B;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-right {
+    display: inline-block;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-field {
+    margin-bottom: 0;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .btn-apply-itsupport-raiseticket-submit {
+    padding: 5px 25px;
+    border-radius: 20px;
+}
+
+/* ItSupport raise ticket end */
+
+
 .pointer{
     cursor:pointer;
 }
