@@ -79,8 +79,54 @@ namespace HRMS.Controllers
 
         public ActionResult AdminRaiseTicket()
         {
-            return View("~/Views/AdminDashboard/AdminRaiseTicket.cshtml");
+            var model = new RaiseTicketingModel
+            {
+                Employees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active").ToList(),
+                ticket = new IT_Ticket() // initialize empty ticket
+            };
+
+            return View("~/Views/AdminDashboard/AdminRaiseTicket.cshtml", model);
         }
+
+        [HttpPost]
+        public JsonResult SaveTicket(RaiseTicketingModel model, HttpPostedFileBase AttatchimageFile)
+        {
+            try
+            {
+                var ticket = new IT_Ticket
+                {
+                    TicketType = model.ticket.TicketType,
+                    EmployeeID = model.ticket.EmployeeID,
+                    EmployeeName = model.ticket.EmployeeName,
+                    OfficialEmailID = model.ticket.OfficialEmailID,
+                    Subject = model.ticket.Subject,
+                    Description = model.ticket.Description,
+                    Priority = model.ticket.Priority,
+                    Status = "Open",
+                    Created_date = DateTime.Now
+                };
+
+                // Save uploaded file
+                if (AttatchimageFile != null && AttatchimageFile.ContentLength > 0)
+                {
+                    var fileName = Path.GetFileName(AttatchimageFile.FileName);
+                    var path = Path.Combine(Server.MapPath("~/Uploads/Tickets/"), fileName);
+                    AttatchimageFile.SaveAs(path);
+
+                    ticket.AttatchimageFile = "/Uploads/Tickets/" + fileName;
+                }
+
+                _dbContext.IT_Ticket.Add(ticket);
+                _dbContext.SaveChanges();
+
+                return Json(new { success = true, ticketNo = ticket.TicketNo });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
         public ActionResult ItTicketing()
         {
             var model = new TicketingModel();

@@ -15,4 +15,11 @@ namespace HRMS.Models
 
         public bool IsEditRecord = false;
     }
+
+    public class RaiseTicketingModel : SiteContextModel
+    {
+        public List<emp_info> Employees { get; set; } = new List<emp_info>();     
+
+       public IT_Ticket ticket { get; set; }
+    }
 }

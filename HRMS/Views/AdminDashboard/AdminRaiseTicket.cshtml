@@ -1,4 +1,4 @@
-﻿
+﻿@model HRMS.Models.RaiseTicketingModel
 @{
     ViewBag.Title = "AdminRaiseTicket";
 }
@@ -28,9 +28,10 @@
                                         <label for="raiseticketempname" class="empname_label">Select Employee*</label>
                                         <select class="form-control" id="raiseticketempname">
                                             <option selected disabled>Select Employee Name</option>
-                                            <option value="a1">A1</option>
-                                            <option value="a1">A2</option>
-                                            <option value="a1">A3</option>
+                                            @foreach (var emp in Model.Employees)
+                                            {
+                                                <option data-empemailid="@emp.OfficalEmailid" data-empname="@emp.EmployeeName" value="@emp.EmployeeID">@emp.EmployeeName @emp.EmployeeID</option>
+                                            }
                                         </select>
                                         <span class="error-message" id="raiseticketempname-error"></span>
                                     </div>
@@ -40,9 +41,8 @@
                                         <label for="raisetickettickettype" class="tickettype_label">Ticket Type*</label>
                                         <select class="form-control" id="raisetickettickettype">
                                             <option selected disabled>Select IT or HR</option>
-                                            <option value="a1">A1</option>
-                                            <option value="a1">A2</option>
-                                            <option value="a1">A3</option>
+                                            <option value="IT">IT</option>
+                                            <option value="HR">HR</option>                                            
                                         </select>
                                         <span class="error-message" id="raisetickettickettype-error"></span>
                                     </div>
@@ -79,16 +79,16 @@
                                         <label for="raiseticketpriority" class="priority_label">Priority*</label>
                                         <select class="form-control" id="raiseticketpriority">
                                             <option selected disabled>Select Priority</option>
-                                            <option value="a1">A1</option>
-                                            <option value="a1">A2</option>
-                                            <option value="a1">A3</option>
+                                            <option value="High">High</option>
+                                            <option value="Medium">Medium</option>
+                                            <option value="Low">Low</option>
                                         </select>
                                         <span class="error-message" id="raiseticketpriority-error"></span>
                                     </div>
                                 </div>
                                 <div class="apply-raiseticket-submit-block">
                                     <button type="button" class="btn btn-itsupport-raiseticket-cancel mb-4">Cancel</button>
-                                    <button type="submit" class="btn btn-primary btn-apply-itsupport-raiseticket-submit mb-4">Raise</button>
+                                    <button type="submit" class="btn btn-primary btn-apply-itsupport-raiseticket-submit admin-raiseticket mb-4">Raise</button>
                                 </div>
                             </form>
                         </div>
@@ -105,4 +105,48 @@
     $(document).ready(function () {
         $('#raiseticketempname, #raisetickettickettype, #raiseticketpriority').select2();
     });
+
+    $(document).ready(function () {
+
+        $(document).on("click", ".admin-raiseticket", function (e) {
+            e.preventDefault();
+
+            var formData = new FormData();
+
+            // Collect ticket fields
+            formData.append("ticket.EmployeeID", $("#raiseticketempname").val());
+            formData.append("ticket.EmployeeName", $("#raiseticketempname option:selected").data("empname"));
+            formData.append("ticket.OfficialEmailID", $("#raiseticketempname option:selected").data("empemailid"));
+            formData.append("ticket.TicketType", $("#raisetickettickettype").val());
+            formData.append("ticket.Subject", $("#raiseticketsubject").val());
+            formData.append("ticket.Description", $("#raiseticketdescription").val());
+            formData.append("ticket.Priority", $("#raiseticketpriority").val());
+
+            // File upload
+            var fileInput = $("#itsupport-raiseticket-attach-file-upload")[0];
+            if (fileInput.files.length > 0) {
+                formData.append("AttatchimageFile", fileInput.files[0]);
+            }
+
+            $.ajax({
+                url: '/AdminTicketing/SaveTicket',   // your controller action
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (res) {
+                    if (res.success) {
+                        alert("✅ Ticket raised successfully. Ticket No: " + res.ticketNo);
+                        $("#raiseTicketForm")[0].reset();
+                    } else {
+                        alert("❌ Error: " + res.message);
+                    }
+                },
+                error: function () {
+                    alert("⚠️ Something went wrong!");
+                }
+            });
+        });
+    });
+
 </script>
