@@ -4856,6 +4856,7 @@
     }
 
     /* admin leave import end */
+
 }
 /* Media Query for low resolution  Tablets, Ipads end */
 
@@ -7235,6 +7236,14 @@
     }
 
     /* admin timesheet end */
+
+    /* IT ticketing raise ticket start */
+
+    .tablet-view .res-itsupport-raiseticket .main-content.container-fluid {
+        width: 80% !important;
+    }
+
+    /* IT ticketing raise ticket end */
 
     .admin-dashboard-view .leave-request-Page {
         overflow-x: scroll;
@@ -10884,6 +10893,10 @@
     }
 
     #adminitticketlistingTable tbody td:nth-child(1) {
+        width: 10px !important;
+    }
+
+    #adminitticketlistingTable tbody td:nth-child(2) {
         width: 500px !important;
     }
 
@@ -10891,7 +10904,7 @@
         width: 460px !important;
     }
 
-    #adminitticketlistingTable tbody td:nth-child(2) {
+    #adminitticketlistingTable tbody td:nth-child(3) {
         width: 350px !important;
     }
 
@@ -11214,6 +11227,10 @@
     }
 
     #adminitticketlistingTable tbody td:nth-child(1) {
+        width: 10px !important;
+    }
+
+    #adminitticketlistingTable tbody td:nth-child(2) {
         width: 700px !important;
     }
 
@@ -11221,7 +11238,7 @@
         width: 700px !important;
     }
 
-    #adminitticketlistingTable tbody td:nth-child(2) {
+    #adminitticketlistingTable tbody td:nth-child(3) {
         width: 450px !important;
     }
 
@@ -11229,7 +11246,7 @@
         width: 450px !important;
     }
 
-    #adminitticketlistingTable tbody td:nth-child(3) {
+    #adminitticketlistingTable tbody td:nth-child(4) {
         width: 215px !important;
     }
 

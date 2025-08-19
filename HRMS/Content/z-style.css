@@ -6184,32 +6184,32 @@ input[type=checkbox], input[type=radio] {
     width: 80px;
 }
 
-#maintenancehistorytable thead th:nth-child(1) {
+/*#maintenancehistorytable thead th:nth-child(1) {
     width: 6px;
-}
+}*/
 
-#maintenancehistorytable thead th:nth-child(2) {
+#maintenancehistorytable thead th:nth-child(1) {
     width: 100px;
     text-align: center;
 }
 
-#maintenancehistorytable thead th:nth-child(3) {
+#maintenancehistorytable thead th:nth-child(2) {
     width: 130px;
 }
 
-#maintenancehistorytable thead th:nth-child(4) {
+#maintenancehistorytable thead th:nth-child(3) {
     width: 140px;
 }
 
-#maintenancehistorytable thead th:nth-child(5) {
+#maintenancehistorytable thead th:nth-child(4) {
     width: 150px;
 }
 
-#maintenancehistorytable thead th:nth-child(6) {
+#maintenancehistorytable thead th:nth-child(5) {
     width: 70px;
 }
 
-#maintenancehistorytable thead th:nth-child(7) {
+#maintenancehistorytable thead th:nth-child(6) {
     width: 200px;
 }
 
@@ -7604,6 +7604,10 @@ width: 100%;*/
 .res-itsupport-raiseticket #raiseTicketForm .btn-apply-itsupport-raiseticket-submit {
     padding: 5px 25px;
     border-radius: 20px;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .form-group .select2.select2-container {
+    width: 100% !important;
 }
 
 /* ItSupport raise ticket end */
