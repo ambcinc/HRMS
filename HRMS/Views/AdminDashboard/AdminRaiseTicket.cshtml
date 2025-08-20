@@ -30,7 +30,7 @@
                                             <option selected disabled>Select Employee Name</option>
                                             @foreach (var emp in Model.Employees)
                                             {
-                                                <option data-empemailid="@emp.OfficalEmailid" data-empname="@emp.EmployeeName" value="@emp.EmployeeID">@emp.EmployeeName @emp.EmployeeID</option>
+                                            <option data-empemailid="@emp.OfficalEmailid" data-empname="@emp.EmployeeName" value="@emp.EmployeeID">@emp.EmployeeName @emp.EmployeeID</option>
                                             }
                                         </select>
                                         <span class="error-message" id="raiseticketempname-error"></span>
@@ -42,9 +42,20 @@
                                         <select class="form-control" id="raisetickettickettype">
                                             <option selected disabled>Select IT or HR</option>
                                             <option value="IT">IT</option>
-                                            <option value="HR">HR</option>                                            
+                                            <option value="HR">HR</option>
                                         </select>
                                         <span class="error-message" id="raisetickettickettype-error"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="form-group div-raiseticket-category">
+                                        <label for="raiseticketcategory" class="category_label">Category*</label>
+                                        <select class="form-control" id="raiseticketcategory">
+                                            <option selected disabled>Category</option>
+                                            <option value="IT">IT</option>
+                                            <option value="HR">HR</option>
+                                        </select>
+                                        <span class="error-message" id="raiseticketcategory-error"></span>
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -65,7 +76,7 @@
                                                 <button type="button" class="btn itsupport-raiseticket-attach-label">Upload file</button>
                                                 <input type="file" id="itsupport-raiseticket-attach-file-upload" name="itsupport-raiseticket-attach-file-upload" accept="image/jpeg, image/png">
                                                 <span class="itsupport-raiseticket-file-name">
-                                                    
+
                                                 </span>
                                             </span>
                                             <div class="itsupport-raiseticket-attach-file-upload-size">Only JPEG, PNG with max size of 2MB</div>
