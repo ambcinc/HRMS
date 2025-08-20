@@ -50,13 +50,34 @@
                                 <div class="form-group">
                                     <div class="form-group div-raiseticket-category">
                                         <label for="raiseticketcategory" class="category_label">Category*</label>
-                                        <select class="form-control" id="raiseticketcategory">
-                                            <option selected disabled>Category</option>
-                                            <option value="IT">IT</option>
-                                            <option value="HR">HR</option>
-                                        </select>
+
+                                        <!-- IT Category -->
+                                        <div id="it-category-wrapper">
+                                            <select class="form-control" id="it-raiseticketcategory">
+                                                <option selected disabled>Select Category</option>
+                                                <option value="Hardware">Hardware</option>
+                                                <option value="Software">Software</option>
+                                                <option value="Network">Network</option>
+                                                <option value="Others">Others</option>
+                                            </select>
+                                        </div>
+
+                                        <!-- HR Category -->
+                                        <div id="hr-category-wrapper">
+                                            <select class="form-control" id="hr-raiseticketcategory">
+                                                <option selected disabled>Select Category</option>
+                                                <option value="Recruitment">Recruitment</option>
+                                                <option value="Payroll">Payroll</option>
+                                                <option value="Benefits">Benefits</option>
+                                                <option value="PF">PF</option>
+                                                <option value="Leaves">Leaves</option>
+                                                <option value="Others">Others</option>
+                                            </select>
+                                        </div>
+
                                         <span class="error-message" id="raiseticketcategory-error"></span>
                                     </div>
+
                                 </div>
                                 <div class="form-group">
                                     <label for="raiseticketsubject">Subject*</label>
@@ -117,6 +138,29 @@
         $('#raiseticketempname, #raisetickettickettype, #raiseticketpriority').select2();
     });
 
+    // Hide both category wrappers initially
+    $("#it-category-wrapper, #hr-category-wrapper").hide();
+
+    $("#raisetickettickettype").on("change", function () {
+        var selectedType = $(this).val();
+
+        if (selectedType === "IT") {
+            $("#it-category-wrapper").show();
+            $("#hr-category-wrapper").hide();
+            $("#hr-raiseticketcategory").val("");
+        }
+        else if (selectedType === "HR") {
+            $("#hr-category-wrapper").show();
+            $("#it-category-wrapper").hide();
+            $("#it-raiseticketcategory").val("");
+        }
+        else {
+            $("#it-category-wrapper, #hr-category-wrapper").hide();
+            $("#it-raiseticketcategory, #hr-raiseticketcategory").val("");
+        }
+    });
+
+
     $(document).ready(function () {
 
         $(document).on("click", ".admin-raiseticket", function (e) {
@@ -133,6 +177,14 @@
             formData.append("ticket.Description", $("#raiseticketdescription").val());
             formData.append("ticket.Priority", $("#raiseticketpriority").val());
 
+            // Append only the active category based on type
+            var selectedType = $("#raisetickettickettype").val();
+            if (selectedType === "IT") {
+                formData.append("ticket.Category", $("#it-raiseticketcategory").val());
+            } else if (selectedType === "HR") {
+                formData.append("ticket.Category", $("#hr-raiseticketcategory").val());
+            }
+
             // File upload
             var fileInput = $("#itsupport-raiseticket-attach-file-upload")[0];
             if (fileInput.files.length > 0) {
@@ -140,24 +192,67 @@
             }
 
             $.ajax({
-                url: '/AdminTicketing/SaveTicket',   // your controller action
+                url: '/AdminTicketing/SaveTicket',
                 type: 'POST',
                 data: formData,
                 processData: false,
                 contentType: false,
+                beforeSend: function () {
+                    $("#show-progress").show(); // show loader
+                },
                 success: function (res) {
+                    $(".show-progress").hide(); // hide loader
+
                     if (res.success) {
-                        alert("✅ Ticket raised successfully. Ticket No: " + res.ticketNo);
-                        $("#raiseTicketForm")[0].reset();
+                        showPopup("✅ Ticket raised successfully. Ticket No: " + res.ticketNo, true);
                     } else {
-                        alert("❌ Error: " + res.message);
+                        showPopup("❌ Error: " + res.message, false);
                     }
                 },
                 error: function () {
-                    alert("⚠️ Something went wrong!");
+                    $(".show-progress").hide(); // hide loader
+                    showPopup("⚠️ Something went wrong!", false);
                 }
             });
         });
+
+        // Function for popup message
+        function showPopup(message, isSuccess) {
+            var popup = $(`
+            <div id="ticket-popup" class="popup-message" 
+                 style="position:fixed; top:20px; right:20px; background:${isSuccess ? '#4CAF50' : '#f44336'}; color:white; padding:15px; border-radius:8px; z-index:9999; box-shadow:0 4px 8px rgba(0,0,0,0.3);">
+                ${message}
+                <span id="popup-close" style="margin-left:10px; cursor:pointer; font-weight:bold;">✖</span>
+            </div>
+        `);
+
+            $("body").append(popup);
+
+            // Auto close after 3 sec
+            setTimeout(function () {
+                $("#ticket-popup").fadeOut(400, function () {
+                    $(this).remove();
+                    if (isSuccess) {
+                        window.location.href = "/AdminTicketing/ITTicketing";
+                    }
+                });
+            }, 3000);
+
+            // Close button click
+            $(document).on("click", "#popup-close", function () {
+                $("#ticket-popup").remove();
+                if (isSuccess) {
+                    window.location.href = "/AdminTicketing/ITTicketing";
+                }
+            });
+        }
+    });
+
+
+
+
+    $(document).on("click", ".btn-itsupport-raiseticket-cancel", function () {       
+        window.location.href = "/AdminTicketing/ITTicketing";
     });
 
 </script>
