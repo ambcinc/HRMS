@@ -102,10 +102,14 @@ namespace HRMS.Controllers
                     Subject = model.ticket.Subject,
                     Description = model.ticket.Description,
                     Priority = model.ticket.Priority,
+                    Category = model.ticket.Category,
+                    Location = _dbContext.emp_info
+                  .Where(e => e.EmployeeID == model.ticket.EmployeeID)
+                  .Select(e => e.Location)
+                  .FirstOrDefault(),
                     Status = "Open",
                     Created_date = DateTime.Now
                 };
-
                 // Save uploaded file
                 if (AttatchimageFile != null && AttatchimageFile.ContentLength > 0)
                 {
