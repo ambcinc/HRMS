@@ -39,5 +39,16 @@ namespace HRMS
         public string ClosedByName { get; set; }
         public string ResolvedByName { get; set; }
         public string Comment { get; set; }
+        public Nullable<System.DateTime> InProcessDate { get; set; }
+        public string InProcessBy { get; set; }
+        public string InProcessByName { get; set; }
+        public Nullable<System.DateTime> OnHoldDate { get; set; }
+        public string OnHoldBy { get; set; }
+        public string OnHoldByName { get; set; }
+        public string OnHoldReason { get; set; }
+        public Nullable<System.DateTime> CancelledDate { get; set; }
+        public string CancelledBy { get; set; }
+        public string CancelledByName { get; set; }
+        public string CancelledReason { get; set; }
     }
 }

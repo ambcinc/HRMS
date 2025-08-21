@@ -76,7 +76,7 @@
             <PropertyRef Name="Sno" />
           </Key>
           <Property Name="Sno" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="ClientName" Type="varchar" MaxLength="1000" />
+          <Property Name="ClientName" Type="varchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="Compoff">
           <Key>
@@ -336,6 +336,17 @@
           <Property Name="ClosedByName" Type="varchar" MaxLength="500" />
           <Property Name="ResolvedByName" Type="varchar" MaxLength="500" />
           <Property Name="Comment" Type="varchar(max)" />
+          <Property Name="InProcessDate" Type="datetime" />
+          <Property Name="InProcessBy" Type="varchar" MaxLength="50" />
+          <Property Name="InProcessByName" Type="varchar" MaxLength="100" />
+          <Property Name="OnHoldDate" Type="datetime" />
+          <Property Name="OnHoldBy" Type="varchar" MaxLength="50" />
+          <Property Name="OnHoldByName" Type="varchar" MaxLength="100" />
+          <Property Name="OnHoldReason" Type="varchar(max)" />
+          <Property Name="CancelledDate" Type="datetime" />
+          <Property Name="CancelledBy" Type="varchar" MaxLength="50" />
+          <Property Name="CancelledByName" Type="varchar" MaxLength="100" />
+          <Property Name="CancelledReason" Type="varchar(max)" />
         </EntityType>
         <EntityType Name="JobDetails">
           <Key>
@@ -742,15 +753,15 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="EmployeeBasedClients" EntityType="HRMS_EntityModel.EmployeeBasedClient" />
           <EntitySet Name="HandBooks" EntityType="HRMS_EntityModel.HandBook" />
           <EntitySet Name="HRAnnouncements" EntityType="HRMS_EntityModel.HRAnnouncement" />
-          <EntitySet Name="IT_Ticket" EntityType="HRMS_EntityModel.IT_Ticket" />
           <EntitySet Name="LeaveBalances" EntityType="HRMS_EntityModel.LeaveBalance" />
+          <EntitySet Name="IT_Ticket" EntityType="HRMS_EntityModel.IT_Ticket" />
         </EntityContainer>
         <EntityType Name="Client">
           <Key>
             <PropertyRef Name="Sno" />
           </Key>
           <Property Name="Sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="ClientName" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="ClientName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="Department">
           <Key>
@@ -1308,6 +1319,26 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="UpdatedBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
         </EntityType>
+        <EntityType Name="LeaveBalance">
+          <Key>
+            <PropertyRef Name="Sno" />
+          </Key>
+          <Property Name="Sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmpID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeName" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Year" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Earned" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Emergency" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Sick" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Bereavement" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="HourlyPermission" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Marriage" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Maternity" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Paternity" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="CompOff" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+        </EntityType>
         <EntityType Name="IT_Ticket">
           <Key>
             <PropertyRef Name="TicketNo" />
@@ -1337,26 +1368,17 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="ClosedByName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="ResolvedByName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="LeaveBalance">
-          <Key>
-            <PropertyRef Name="Sno" />
-          </Key>
-          <Property Name="Sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="EmpID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="EmployeeName" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Year" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Earned" Type="Decimal" Precision="5" Scale="2" />
-          <Property Name="Emergency" Type="Decimal" Precision="5" Scale="2" />
-          <Property Name="Sick" Type="Decimal" Precision="5" Scale="2" />
-          <Property Name="Bereavement" Type="Decimal" Precision="5" Scale="2" />
-          <Property Name="HourlyPermission" Type="Decimal" Precision="5" Scale="2" />
-          <Property Name="Marriage" Type="Decimal" Precision="5" Scale="2" />
-          <Property Name="Maternity" Type="Decimal" Precision="5" Scale="2" />
-          <Property Name="Paternity" Type="Decimal" Precision="5" Scale="2" />
-          <Property Name="CompOff" Type="Decimal" Precision="5" Scale="2" />
-          <Property Name="UpdatedBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="InProcessDate" Type="DateTime" Precision="3" />
+          <Property Name="InProcessBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="InProcessByName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="OnHoldDate" Type="DateTime" Precision="3" />
+          <Property Name="OnHoldBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="OnHoldByName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="OnHoldReason" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="CancelledDate" Type="DateTime" Precision="3" />
+          <Property Name="CancelledBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CancelledByName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="CancelledReason" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -1969,9 +1991,41 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="LeaveBalances">
+            <EntityTypeMapping TypeName="HRMS_EntityModel.LeaveBalance">
+              <MappingFragment StoreEntitySet="LeaveBalance">
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="CompOff" ColumnName="CompOff" />
+                <ScalarProperty Name="Paternity" ColumnName="Paternity" />
+                <ScalarProperty Name="Maternity" ColumnName="Maternity" />
+                <ScalarProperty Name="Marriage" ColumnName="Marriage" />
+                <ScalarProperty Name="HourlyPermission" ColumnName="HourlyPermission" />
+                <ScalarProperty Name="Bereavement" ColumnName="Bereavement" />
+                <ScalarProperty Name="Sick" ColumnName="Sick" />
+                <ScalarProperty Name="Emergency" ColumnName="Emergency" />
+                <ScalarProperty Name="Earned" ColumnName="Earned" />
+                <ScalarProperty Name="Year" ColumnName="Year" />
+                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+                <ScalarProperty Name="EmpID" ColumnName="EmpID" />
+                <ScalarProperty Name="Sno" ColumnName="Sno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="IT_Ticket">
             <EntityTypeMapping TypeName="HRMS_EntityModel.IT_Ticket">
               <MappingFragment StoreEntitySet="IT_Ticket">
+                <ScalarProperty Name="CancelledReason" ColumnName="CancelledReason" />
+                <ScalarProperty Name="CancelledByName" ColumnName="CancelledByName" />
+                <ScalarProperty Name="CancelledBy" ColumnName="CancelledBy" />
+                <ScalarProperty Name="CancelledDate" ColumnName="CancelledDate" />
+                <ScalarProperty Name="OnHoldReason" ColumnName="OnHoldReason" />
+                <ScalarProperty Name="OnHoldByName" ColumnName="OnHoldByName" />
+                <ScalarProperty Name="OnHoldBy" ColumnName="OnHoldBy" />
+                <ScalarProperty Name="OnHoldDate" ColumnName="OnHoldDate" />
+                <ScalarProperty Name="InProcessByName" ColumnName="InProcessByName" />
+                <ScalarProperty Name="InProcessBy" ColumnName="InProcessBy" />
+                <ScalarProperty Name="InProcessDate" ColumnName="InProcessDate" />
                 <ScalarProperty Name="Comment" ColumnName="Comment" />
                 <ScalarProperty Name="ResolvedByName" ColumnName="ResolvedByName" />
                 <ScalarProperty Name="ClosedByName" ColumnName="ClosedByName" />
@@ -1997,27 +2051,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
                 <ScalarProperty Name="Category" ColumnName="Category" />
                 <ScalarProperty Name="TicketType" ColumnName="TicketType" />
                 <ScalarProperty Name="TicketNo" ColumnName="TicketNo" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="LeaveBalances">
-            <EntityTypeMapping TypeName="HRMS_EntityModel.LeaveBalance">
-              <MappingFragment StoreEntitySet="LeaveBalance">
-                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
-                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
-                <ScalarProperty Name="CompOff" ColumnName="CompOff" />
-                <ScalarProperty Name="Paternity" ColumnName="Paternity" />
-                <ScalarProperty Name="Maternity" ColumnName="Maternity" />
-                <ScalarProperty Name="Marriage" ColumnName="Marriage" />
-                <ScalarProperty Name="HourlyPermission" ColumnName="HourlyPermission" />
-                <ScalarProperty Name="Bereavement" ColumnName="Bereavement" />
-                <ScalarProperty Name="Sick" ColumnName="Sick" />
-                <ScalarProperty Name="Emergency" ColumnName="Emergency" />
-                <ScalarProperty Name="Earned" ColumnName="Earned" />
-                <ScalarProperty Name="Year" ColumnName="Year" />
-                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
-                <ScalarProperty Name="EmpID" ColumnName="EmpID" />
-                <ScalarProperty Name="Sno" ColumnName="Sno" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
