@@ -1728,11 +1728,11 @@
         margin: 0 5%;
     }
 
-    .mobile-view #adminitticketlistingTable tbody td:nth-child(3) {
+    .mobile-view #adminitticketlistingTable tbody td:nth-child(4) {
         width: 120px !important;
     }
 
-    .mobile-view #adminitticketlistingTable tbody td:nth-child(4) {
+    .mobile-view #adminitticketlistingTable tbody td:nth-child(5) {
         width: 100px !important;
     }
 
@@ -1744,8 +1744,9 @@
         padding: 20px 0;
     }
 
-    .AdminItTicketing-View .res-admin-it-ticketlisting-header-right {
+    .AdminItTicketing-View .res-admin-it-ticket-listing .res-admin-it-ticketlisting-header-right {
         margin-top: 10px;
+        justify-content: space-between;
     }
 
     /* admin it ticket end */
@@ -2917,18 +2918,22 @@
     }
 
     .tablet-view #adminitticketlistingTable tbody td:nth-child(1) {
-        width: 450px !important;
+        width: 10px !important;
     }
 
     .tablet-view #adminitticketlistingTable tbody td:nth-child(2) {
-        width: 400px !important;
+        width: 450px !important;
     }
 
     .tablet-view #adminitticketlistingTable tbody td:nth-child(3) {
-        width: 120px !important;
+        width: 400px !important;
     }
 
     .tablet-view #adminitticketlistingTable tbody td:nth-child(4) {
+        width: 120px !important;
+    }
+
+    .tablet-view #adminitticketlistingTable tbody td:nth-child(5) {
         width: 100px !important;
     }
 
@@ -6150,9 +6155,10 @@
     }
 
     .tablet-view .res-admin-it-ticket-listing .res-admin-it-ticketlisting-header-right {
-        max-width: 50%;
-        justify-content: right;
-        display: inline-block;
+        max-width: 100%;
+        justify-content: left;
+        display: inline-flex;
+        margin-top: 10px;
     }
 
     .tablet-view #adminitticketlistingfilter .res-admin-it-ticketlisting-filter-inside {
@@ -8509,9 +8515,10 @@
     }
 
     .tablet-view .res-admin-it-ticket-listing .res-admin-it-ticketlisting-header-right {
-        max-width: 50%;
-        justify-content: right;
-        display: inline-block;
+        max-width: 100%;
+        justify-content: left;
+        display: inline-flex;
+        margin-top: 10px;
     }
 
     .tablet-view #adminitticketlistingfilter .res-admin-it-ticketlisting-filter-inside {

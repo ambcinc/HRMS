@@ -2573,6 +2573,12 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     display: inline-flex;
     padding-top: 0px;
     justify-content: right;
+    margin-right: 40px;
+}
+
+.res-admin-it-ticket-listing .res-admin-it-ticketlisting-header-right {
+    display: inline-flex;
+    justify-content: right;
 }
 
 .res-admin-it-ticket-listing #adminitticketlistingTable .userIcon {
