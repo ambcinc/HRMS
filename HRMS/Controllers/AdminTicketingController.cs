@@ -311,13 +311,15 @@ namespace HRMS.Controllers
             var cuserContext = SiteContext.GetCurrentUserContext();
             var notificationFromID = "";
             var notificationFromName = "";
+
             try
             {
                 var ticket = _dbContext.IT_Ticket.FirstOrDefault(x => x.TicketNo == ticketModel.TicketNo);
                 if (ticket != null)
                 {
-                    ticket.Status = ticketModel.Status;                   
+                    ticket.Status = ticketModel.Status;
 
+                    // ===== RESOLVED =====
                     if (ticket.Status == "Resolved")
                     {
                         ticket.Resolved_by = ticketModel.Resolved_by;
@@ -333,14 +335,17 @@ namespace HRMS.Controllers
 
                         notificationFromID = ticketModel.Resolved_by;
                         notificationFromName = ticketModel.ResolvedByName;
-
                     }
+
+                    // ===== RE-OPEN =====
                     else if (ticket.Status == "Re-Open")
                     {
                         ticket.ReopenedDate = DateTime.Now;
                         ticket.ReopenedComments = ticketModel.ReopenedComments;
                         ticket.Comment = ticketModel.Comment;
                     }
+
+                    // ===== CLOSED =====
                     else if (ticket.Status == "Closed")
                     {
                         ticket.Closedby = ticketModel.Closedby;
@@ -353,39 +358,80 @@ namespace HRMS.Controllers
                         notificationFromName = ticketModel.ResolvedByName;
                     }
 
+                    // ===== IN PROCESS =====
+                    else if (ticket.Status == "In Process")
+                    {
+                        ticket.InProcessDate = DateTime.Now;
+                        ticket.InProcessBy = ticketModel.InProcessBy;
+                        ticket.InProcessByName = ticketModel.InProcessByName;
+                        ticket.Comment = ticketModel.Comment;
+
+                        notificationFromID = ticket.InProcessBy;
+                        notificationFromName = ticket.InProcessByName;
+                    }
+
+                    // ===== ON HOLD =====
+                    else if (ticket.Status == "On Hold")
+                    {
+                        ticket.OnHoldDate = DateTime.Now;
+                        ticket.OnHoldBy = ticketModel.OnHoldBy;
+                        ticket.OnHoldByName = ticketModel.OnHoldByName;
+                        ticket.OnHoldReason = ticketModel.Comment; // or bind from a specific field
+                        ticket.Comment = ticketModel.Comment;
+
+                        notificationFromID = ticket.OnHoldBy;
+                        notificationFromName = ticket.OnHoldByName;
+                    }
+
+                    // ===== CANCELLED =====
+                    else if (ticket.Status == "Cancelled")
+                    {
+                        ticket.CancelledDate = DateTime.Now;
+                        ticket.CancelledBy = ticketModel.CancelledBy;
+                        ticket.CancelledByName = ticketModel.CancelledByName;
+                        ticket.CancelledReason = ticketModel.Comment; // or bind from a specific field
+                        ticket.Comment = ticketModel.Comment;
+
+                        notificationFromID = ticket.CancelledBy;
+                        notificationFromName = ticket.CancelledByName;
+                    }
+
+                    // ===== Acknowledgement =====
                     else if (ticket.isacknowledge == "true")
                     {
                         ticket.Closedby = ticketModel.Closedby;
                         ticket.AcknowledgeComments = ticketModel.AcknowledgeComments;
 
-                        notificationFromID = cuserContext.EmpInfo.EmployeeName;
-                        notificationFromName = cuserContext.EmpInfo.EmployeeID;
+                        notificationFromID = cuserContext.EmpInfo.EmployeeID;
+                        notificationFromName = cuserContext.EmpInfo.EmployeeName;
                     }
-
 
                     _dbContext.SaveChanges();
 
+                    // Add notification except for "Re-Open"
                     if (ticket.Status != "Re-Open")
                     {
                         var newNotification = new Notification
                         {
                             NotificationDate = DateTime.Now,
-                            NotificationFromName = cuserContext.EmpInfo.EmployeeName,
-                            NotificationFromID = cuserContext.EmpInfo.EmployeeID,
+                            NotificationFromName = notificationFromName,   // ✅ now uses correct from person
+                            NotificationFromID = notificationFromID,
                             NotificationToName = ticket.EmployeeName,
                             NotificationToID = ticket.EmployeeID,
                             NotificationType = "Ticket",
                             Status = ticket.isacknowledge == "true" ? "Acknowledged" : ticket.Status,
                             ReferenceNumber = ticket.TicketNo.ToString(),
-                            Comments = "",
+                            Comments = ticket.Comment ?? "",
                             CreatedDate = DateTime.Now
                         };
+
                         _dbContext.Notifications.Add(newNotification);
                         _dbContext.SaveChanges();
                     }
 
                     TicketingHelper.SendTicketConfirmationEmail(ticket);
                 }
+
                 return Json(new { success = true });
             }
             catch (Exception ex)
@@ -397,6 +443,8 @@ namespace HRMS.Controllers
                 });
             }
         }
+
+
 
         //Admin IT Ticketing export and filter 
         public ActionResult ITExportToExcel(string fromDate, string toDate, string status, string location, string closedBy)
