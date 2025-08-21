@@ -299,59 +299,78 @@ $(document).on('click', '.clearhrticketing-filter', function (event) {
 $(document).on('click', '.btn-apply-admin-itticket-submit', function (event) {
     event.preventDefault();
 
-   
     $('.error-message').text('');
     $('.form-control').removeClass('is-invalid');
 
-   
     var resolvedBy = $('#admin-itticket-closedby').val();
+    var resolvedByName = $('#admin-itticket-closedby option:selected').text();
     var status = $('#admin-itticket-status').val();
     var date = $('#admin-itticketing-closeddate').val();
     var comments = $('#admin-itticket-comment').val();
     var isValid = true;
 
-  
     if (!resolvedBy) {
         $('#admin-itticket-closedby').addClass('is-invalid');
         $('#admin-itticket-closedby-error').text('Resolved By is required.');
         isValid = false;
     }
 
-   
     if (!status) {
         $('#admin-itticket-status').addClass('is-invalid');
         $('#admin-itticket-status-error').text('Status is required.');
         isValid = false;
     }
 
-   
     if (!date) {
         $('#admin-itticketing-closeddate').addClass('is-invalid');
         $('#admin-itticket-closeddate-error').text('Date is required.');
         isValid = false;
     }
-        
 
     if (isValid) {
         var ticketModel = {
             TicketNo: $(this).data('ticketnum'),
             Status: status,
-            Resolved_by: resolvedBy,
-            ResolvedByName: $('#admin-itticket-closedby option:selected').text(),
-            Closed_date: date,
-            ResolvedDate: date,
-            ReopenedDate: date,
-            Closedby: resolvedBy,
-            ClosedByName: $('#admin-itticket-closedby option:selected').text(),
             Comment: comments
         };
+
+        // Dynamically set fields depending on status
+        if (status === "Resolved") {
+            ticketModel.Resolved_by = resolvedBy;
+            ticketModel.ResolvedByName = resolvedByName;
+            ticketModel.ResolvedDate = date;
+        }
+        else if (status === "Closed") {
+            ticketModel.Closedby = resolvedBy;
+            ticketModel.ClosedByName = resolvedByName;
+            ticketModel.Closed_date = date;
+        }
+        else if (status === "Re-Open") {
+            ticketModel.ReopenedDate = date;
+            ticketModel.ReopenedComments = comments;
+        }
+        else if (status === "In Process") {
+            ticketModel.InProcessBy = resolvedBy;
+            ticketModel.InProcessByName = resolvedByName;
+            ticketModel.InProcessDate = date;
+        }
+        else if (status === "On Hold") {
+            ticketModel.OnHoldBy = resolvedBy;
+            ticketModel.OnHoldByName = resolvedByName;
+            ticketModel.OnHoldDate = date;
+            ticketModel.OnHoldReason = comments;
+        }
+        else if (status === "Cancelled") {
+            ticketModel.CancelledBy = resolvedBy;
+            ticketModel.CancelledByName = resolvedByName;
+            ticketModel.CancelledDate = date;
+            ticketModel.CancelledReason = comments;
+        }
 
         $.ajax({
             url: '/adminticketing/updateticketstatus',
             type: 'POST',
-            data: {
-                ticketModel: ticketModel
-            },
+            data: { ticketModel: ticketModel },
             dataType: 'json',
             beforeSend: function () {
                 $('.show-progress').show();
@@ -374,6 +393,7 @@ $(document).on('click', '.btn-apply-admin-itticket-submit', function (event) {
         });
     }
 });
+
 
 
 

@@ -93,9 +93,12 @@
 
                                     @{
                                         var ticketStatuses = new List<string>();
+                                        ticketStatuses.Add("In Process");
+                                        ticketStatuses.Add("On Hold");
                                         ticketStatuses.Add("Resolved");
                                         ticketStatuses.Add("Closed");
                                         ticketStatuses.Add("Re-Open");
+                                        ticketStatuses.Add("Cancelled");
                                     }
                                     @foreach (var item in ticketStatuses)
                                     {
