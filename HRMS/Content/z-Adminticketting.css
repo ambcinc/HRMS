@@ -1,47 +1,49 @@
-﻿/* Style for open status */
+﻿
+
 .ithrticket-status-open {
-    /*background: #C70000;
-    color: #fff;
-    border: 0px solid #C70000;*/
-    background: #FEDCDD;
-    color: #FA171B;
-    border: 1px solid #FA171B;
+    background: #ffe5e5;
+    color: #d93025;
+    border: 1px solid #d93025;
 }
 
-/* Style for closed status */
+
+.ticket-status-onhold {
+    background: #fff0e6; 
+    color: #e67e22; 
+    border: 1px solid #e67e22;
+}
+
+
+.ticket-status-inprocess {
+    background: #e6f0ff; 
+    color: #2563eb; 
+    border: 1px solid #2563eb;
+}
+
+
 .ithrticket-status-closed {
-    /*background: #2693F8;
-    color: #fff;
-    border: 0px solid #2693F8;*/
-    background: #DFEFFE;
-    color: #2693F8;
-    border: 1px solid #2693F8;
+    background: #e6faee;
+    color: #16a34a;
+    border: 1px solid #16a34a;
 }
 
-/* Style for resolved status */
 .ticket-status-pending {
-    /*background: #57257D;
-    color: #fff;
-    border: 0px solid #57257D;*/
-    background: #DFEFFE;
-    color: #2693F8;
-    border: 1px solid #2693F8;
+    background: #fffbe6; 
+    color: #b58900; 
+    border: 1px solid #b58900;
 }
 
-/* Style for re-open status */
+
 .ticket-status-re-open {
-    /*background: #B85F5F;
-    color: #fff;
-    border: 0px solid #B85F5F;*/
-    background: #FEDCDD;
-    color: #FA171B;
-    border: 1px solid #FA171B;
+    background: #f3e6ff; 
+    color: #7e22ce;
+    border: 1px solid #7e22ce;
 }
 
 .ticket-status-cancelled {
-    background: #ffe0cc;
-    color: #ff6600;
-    border: 0px solid #E40F36;
+    background: #ffe6ef; 
+    color: #cc0f35; 
+    border: 1px solid #cc0f35;
 }
 
 .ticket-status-acknowledge {
