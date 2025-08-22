@@ -135,7 +135,7 @@ namespace HRMS.Controllers
         {
             var model = new TicketingModel();
           
-            var statusOrder = new List<string> { "Open", "Re-Open", "Resolved", "Closed", "Cancelled" };
+            var statusOrder = new List<string> { "Open", "Re-Open", "In Process", "On Hold", "Resolved", "Closed", "Cancelled" };
            
             var employeeTickets = _dbContext.IT_Ticket
                 .Where(x => x.TicketType == "IT")
@@ -155,7 +155,7 @@ namespace HRMS.Controllers
         [HttpGet]
         public ActionResult FilterItTickets(DateTime? fromDate, DateTime? toDate, string status, string location, string closedBy)
         {
-            var statusOrder = new List<string> { "Open", "Re-Open", "Resolved", "Closed", "Cancelled" };
+            var statusOrder = new List<string> { "Open", "Re-Open", "In Process", "On Hold", "Resolved", "Closed", "Cancelled" };
 
             var query = _dbContext.IT_Ticket.Where(x => x.TicketType == "IT");
 
@@ -262,7 +262,7 @@ namespace HRMS.Controllers
         private List<IT_Ticket> GetTicketsFilter(string fromDate, string toDate, string status, string location, string closedBy, string type)
         {
            
-            var statusOrder = new List<string> { "Open", "Re-Open", "Resolved", "Closed", "Cancelled" };
+            var statusOrder = new List<string> { "Open", "Re-Open","In Process", "On Hold", "Resolved", "Closed", "Cancelled" };
 
             DateTime dateStart = !string.IsNullOrEmpty(fromDate) ? DateTime.Parse(fromDate) : DateTime.MinValue;
             DateTime dateEnd = !string.IsNullOrEmpty(toDate) ? DateTime.Parse(toDate) : DateTime.MaxValue;
@@ -345,20 +345,19 @@ namespace HRMS.Controllers
                         ticket.Comment = ticketModel.Comment;
                     }
 
-                    // ===== CLOSED =====
+                    
                     else if (ticket.Status == "Closed")
                     {
                         ticket.Closedby = ticketModel.Closedby;
                         ticket.AcknowledgeComments = ticketModel.AcknowledgeComments;
                         ticket.Closed_date = DateTime.Now;
-                        ticket.ClosedByName = ticketModel.ResolvedByName;
+                        ticket.ClosedByName = ticketModel.ClosedByName;
                         ticket.Comment = ticketModel.Comment;
 
                         notificationFromID = ticketModel.Closedby;
                         notificationFromName = ticketModel.ResolvedByName;
                     }
-
-                    // ===== IN PROCESS =====
+                   
                     else if (ticket.Status == "In Process")
                     {
                         ticket.InProcessDate = DateTime.Now;
@@ -369,14 +368,13 @@ namespace HRMS.Controllers
                         notificationFromID = ticket.InProcessBy;
                         notificationFromName = ticket.InProcessByName;
                     }
-
-                    // ===== ON HOLD =====
+                                        
                     else if (ticket.Status == "On Hold")
                     {
                         ticket.OnHoldDate = DateTime.Now;
                         ticket.OnHoldBy = ticketModel.OnHoldBy;
                         ticket.OnHoldByName = ticketModel.OnHoldByName;
-                        ticket.OnHoldReason = ticketModel.Comment; // or bind from a specific field
+                        ticket.OnHoldReason = ticketModel.Comment; 
                         ticket.Comment = ticketModel.Comment;
 
                         notificationFromID = ticket.OnHoldBy;
@@ -389,7 +387,7 @@ namespace HRMS.Controllers
                         ticket.CancelledDate = DateTime.Now;
                         ticket.CancelledBy = ticketModel.CancelledBy;
                         ticket.CancelledByName = ticketModel.CancelledByName;
-                        ticket.CancelledReason = ticketModel.Comment; // or bind from a specific field
+                        ticket.CancelledReason = ticketModel.Comment; 
                         ticket.Comment = ticketModel.Comment;
 
                         notificationFromID = ticket.CancelledBy;
@@ -407,14 +405,13 @@ namespace HRMS.Controllers
                     }
 
                     _dbContext.SaveChanges();
-
-                    // Add notification except for "Re-Open"
+                   
                     if (ticket.Status != "Re-Open")
                     {
                         var newNotification = new Notification
                         {
                             NotificationDate = DateTime.Now,
-                            NotificationFromName = notificationFromName,   // ✅ now uses correct from person
+                            NotificationFromName = notificationFromName,  
                             NotificationFromID = notificationFromID,
                             NotificationToName = ticket.EmployeeName,
                             NotificationToID = ticket.EmployeeID,
@@ -445,8 +442,6 @@ namespace HRMS.Controllers
         }
 
 
-
-        //Admin IT Ticketing export and filter 
         public ActionResult ITExportToExcel(string fromDate, string toDate, string status, string location, string closedBy)
         {
             List<IT_Ticket> ticketsList = GetTicketsFilter(fromDate, toDate, status, location, closedBy, "IT");

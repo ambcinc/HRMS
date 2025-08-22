@@ -133,6 +133,24 @@
     </div>
 </div>
 
+<div class="modal fade" id="TicketingmessageModal" tabindex="-1" role="dialog" aria-labelledby="messageModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="messageModalLabel">Message</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modalMessage">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-adminraiseclose">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
     $(document).ready(function () {
         $('#raiseticketempname, #raisetickettickettype, #raiseticketpriority').select2();
@@ -177,7 +195,7 @@
             formData.append("ticket.Description", $("#raiseticketdescription").val());
             formData.append("ticket.Priority", $("#raiseticketpriority").val());
 
-            // Append only the active category based on type
+           
             var selectedType = $("#raisetickettickettype").val();
             if (selectedType === "IT") {
                 formData.append("ticket.Category", $("#it-raiseticketcategory").val());
@@ -185,7 +203,7 @@
                 formData.append("ticket.Category", $("#hr-raiseticketcategory").val());
             }
 
-            // File upload
+            
             var fileInput = $("#itsupport-raiseticket-attach-file-upload")[0];
             if (fileInput.files.length > 0) {
                 formData.append("AttatchimageFile", fileInput.files[0]);
@@ -198,10 +216,10 @@
                 processData: false,
                 contentType: false,
                 beforeSend: function () {
-                    $("#show-progress").show(); // show loader
+                    $("#show-progress").show(); 
                 },
                 success: function (res) {
-                    $(".show-progress").hide(); // hide loader
+                    $("#show-progress").hide(); 
 
                     if (res.success) {
                         showPopup("✅ Ticket raised successfully. Ticket No: " + res.ticketNo, true);
@@ -210,46 +228,36 @@
                     }
                 },
                 error: function () {
-                    $(".show-progress").hide(); // hide loader
+                    $("#show-progress").hide(); 
                     showPopup("⚠️ Something went wrong!", false);
                 }
             });
         });
-
-        // Function for popup message
+                
         function showPopup(message, isSuccess) {
-            var popup = $(`
-            <div id="ticket-popup" class="popup-message" 
-                 style="position:fixed; top:20px; right:20px; background:${isSuccess ? '#4CAF50' : '#f44336'}; color:white; padding:15px; border-radius:8px; z-index:9999; box-shadow:0 4px 8px rgba(0,0,0,0.3);">
-                ${message}
-                <span id="popup-close" style="margin-left:10px; cursor:pointer; font-weight:bold;">✖</span>
-            </div>
-        `);
+            var $modal = $("#TicketingmessageModal");
+            var $message = $("#modalMessage");
+           
+            $message.html(message).css({
+                "color": isSuccess ? "#28A745" : "#DC3545"               
+            });
 
-            $("body").append(popup);
-
-            // Auto close after 3 sec
+            $modal.modal("show");
+           
             setTimeout(function () {
-                $("#ticket-popup").fadeOut(400, function () {
-                    $(this).remove();
-                    if (isSuccess) {
-                        window.location.href = "/AdminTicketing/ITTicketing";
-                    }
-                });
-            }, 3000);
-
-            // Close button click
-            $(document).on("click", "#popup-close", function () {
-                $("#ticket-popup").remove();
+                $modal.modal("hide");
                 if (isSuccess) {
                     window.location.href = "/AdminTicketing/ITTicketing";
                 }
-            });
+            }, 3000);
         }
+       
+        $(document).on("click", ".btn-adminraiseclose", function () {
+            $("#TicketingmessageModal").modal("hide");
+        });
+
+
     });
-
-
-
 
     $(document).on("click", ".btn-itsupport-raiseticket-cancel", function () {       
         window.location.href = "/AdminTicketing/ITTicketing";

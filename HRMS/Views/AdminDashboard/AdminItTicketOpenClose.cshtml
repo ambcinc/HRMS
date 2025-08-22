@@ -36,7 +36,7 @@
                                 {
                                     <a target="_blank" href="/ticketing/it/@Model.TicketViewModel.AttatchimageFile"><i class="fa-regular fa-image"></i></a>
                                 }
-                                </div>
+                            </div>
                         </div>
                         <div class="form-group col-12 p-0">
                             <label for="admin-itticket-description">Description*</label>
@@ -64,19 +64,40 @@
                         <div class="form-group div-admin-itticket-closedby col-12 p-0">
                             <label for="admin-itticket-closedby" class="admin-itticket-priority-label">Resolved By*</label>
                             <select class="form-control" id="admin-itticket-closedby" @isReadOnlyUser>
-                                <option selected disabled>Select Name</option>
+                                <option disabled selected>Select Name</option>
                                 @{
-                                    var selectedemp = Model.TicketViewModel.Resolved_by;
+                                    string selectedemp = "";
+                                    switch (Model.TicketViewModel.Status)
+                                    {
+                                        case "Resolved":
+                                            selectedemp = Model.TicketViewModel.Resolved_by;
+                                            break;
+                                        case "Closed":
+                                            selectedemp = Model.TicketViewModel.Closedby;
+                                            break;
+                                        case "In Process":
+                                            selectedemp = Model.TicketViewModel.InProcessBy;
+                                            break;
+                                        case "On Hold":
+                                            selectedemp = Model.TicketViewModel.OnHoldBy;
+                                            break;
+                                        case "Cancelled":
+                                            selectedemp = Model.TicketViewModel.CancelledBy;
+                                            break;
+                                        default:
+                                            selectedemp = ""; // For Open, Re-Open etc.
+                                            break;
+                                    }
                                 }
                                 @foreach (var itemp in Model.ITEmployees)
                                 {
                                     var selected = itemp.EmployeeID == selectedemp ? "selected" : "";
                                     <option @selected value="@itemp.EmployeeID">@itemp.EmployeeName</option>
-
                                 }
                             </select>
                             <span class="error-message" style="color: red" id="admin-itticket-closedby-error"></span>
                         </div>
+
                         <div class="form-group div-admin-itticket-comment col-12 p-0">
                             <label for="admin-itticket-comment" class="admin-itticket-priority-label">Comment*</label>
                             <textarea class="form-control" id="admin-itticket-comment">@Model.TicketViewModel.Comment</textarea>
@@ -112,6 +133,7 @@
                                 <label for="admin-itticket-closeddate" class="admin-itticket-closeddate-label" @isReadOnlyUser>Date*</label>
                                 @{
                                     string displayDate = "";
+
                                     if (Model.TicketViewModel.Status == "Resolved")
                                     {
                                         displayDate = Model.TicketViewModel.ResolvedDate?.ToString("yyyy-MM-dd");
@@ -124,7 +146,15 @@
                                     {
                                         displayDate = Model.TicketViewModel.ReopenedDate?.ToString("yyyy-MM-dd");
                                     }
-                                    else // default to current date if status is "Open" or other status
+                                    else if (Model.TicketViewModel.Status == "On Hold")
+                                    {
+                                        displayDate = Model.TicketViewModel.OnHoldDate?.ToString("yyyy-MM-dd");
+                                    }
+                                    else if (Model.TicketViewModel.Status == "In Process")
+                                    {
+                                        displayDate = Model.TicketViewModel.InProcessDate?.ToString("yyyy-MM-dd");
+                                    }
+                                    else
                                     {
                                         displayDate = DateTime.Now.ToString("yyyy-MM-dd");
                                     }
@@ -146,3 +176,10 @@
     </div>
 </div>
 @Html.Partial("CommonModalPopups")
+
+<script>
+    
+    $(document).on('click', '.btn-close-refreshpage', function () {
+        window.location.href = "/adminticketing/itticketing";
+    });
+</script>

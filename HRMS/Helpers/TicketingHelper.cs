@@ -39,6 +39,10 @@ namespace HRMS.Helpers
                     return "status-pending";
                 case "cancelled":
                     return "status-pending";
+                case "in process":
+                    return "status-inprocess";   
+                case "on hold":
+                    return "status-onhold";      
                 default:
                     return "";
             }
@@ -58,6 +62,10 @@ namespace HRMS.Helpers
                     return "status-pending";
                 case "cancelled":
                     return "status-pending";
+                case "in process":
+                    return "status-inprocess";   
+                case "on hold":
+                    return "status-onhold";
                 default:
                     return "";
             }
@@ -77,6 +85,10 @@ namespace HRMS.Helpers
                     return "ticket-status-re-open";
                 case "cancelled":
                     return "ticket-status-cancelled";
+                case "in process":
+                    return "ticket-status-inprocess";  
+                case "on hold":
+                    return "ticket-status-onhold";
                 default:
                     return "";
             }

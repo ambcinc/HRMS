@@ -2462,6 +2462,20 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     color: #FA171B;
 }
 
+
+    .emp-ticketing-horizon #empticketlistingTable .res-empticketlisting-status-level.status-inprocess .empticketing-satus {
+        border: 0.7px solid #004085;
+        background: #CCE5FF; /* light blue */
+        color: #004085;
+    }
+
+    .emp-ticketing-horizon #empticketlistingTable .res-empticketlisting-status-level.status-onhold .empticketing-satus {
+        border: 0.7px solid #FF9800;
+        background: #FFF3CD; /* light amber */
+        color: #FF9800;
+    }
+
+
 .emp-ticketing-horizon #empticketlistingTable .res-empticketlisting-status-level.status-resolved .empticketing-satus {
     border: 0.7px solid #2693F8;
     background: #2693F826;
