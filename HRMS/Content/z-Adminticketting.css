@@ -1,49 +1,49 @@
 ﻿
 
 .ithrticket-status-open {
-    background: #ffe5e5;
-    color: #d93025;
-    border: 1px solid #d93025;
+    background: #AEC6CF;
+    color: #2F4F4F;
+    border: 1px solid #4A6D78;
 }
 
 
 .ticket-status-onhold {
-    background: #fff0e6; 
-    color: #e67e22; 
-    border: 1px solid #e67e22;
+    background: #FFDAB9;
+    color: #8B4513;
+    border: 1px solid #CC7A29;
 }
 
 
 .ticket-status-inprocess {
-    background: #e6f0ff; 
-    color: #2563eb; 
-    border: 1px solid #2563eb;
+    background: #CBAACB;
+    color: #4B2C4B;
+    border: 1px solid #6C3F6C;
 }
 
 
 .ithrticket-status-closed {
-    background: #e6faee;
-    color: #16a34a;
-    border: 1px solid #16a34a;
+    background: #D3D3D3;
+    color: #333333;
+    border: 1px solid #696969;
 }
 
 .ticket-status-pending {
-    background: #fffbe6; 
-    color: #b58900; 
-    border: 1px solid #b58900;
+    background: #B5EAD7;
+    color: #1E5631;
+    border: 1px solid #2E8B57;
 }
 
 
 .ticket-status-re-open {
-    background: #f3e6ff; 
-    color: #7e22ce;
-    border: 1px solid #7e22ce;
+    background: #FFFACD;
+    color: #8B8000;
+    border: 1px solid #C0A000;
 }
 
 .ticket-status-cancelled {
-    background: #ffe6ef; 
-    color: #cc0f35; 
-    border: 1px solid #cc0f35;
+    background: #FFB3B3;
+    color: #8B0000;
+    border: 1px solid #B22222;
 }
 
 .ticket-status-acknowledge {
