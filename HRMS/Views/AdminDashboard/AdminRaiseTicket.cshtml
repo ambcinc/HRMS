@@ -23,7 +23,7 @@
                     <div class="row">
                         <div class="col-lg-5 col-md-11 popup-form">
                             <form id="raiseTicketForm">
-                                <div class="form-group">
+                                <div class="col-lg-9 form-group">
                                     <div class="form-group div-raiseticket-empname">
                                         <label for="raiseticketempname" class="empname_label">Select Employee*</label>
                                         <select class="form-control" id="raiseticketempname">
@@ -36,7 +36,7 @@
                                         <span class="error-message" id="raiseticketempname-error"></span>
                                     </div>
                                 </div>
-                                <div class="form-group">
+                                <div class="col-lg-9 form-group">
                                     <div class="form-group div-raiseticket-tickettype">
                                         <label for="raisetickettickettype" class="tickettype_label">Ticket Type*</label>
                                         <select class="form-control" id="raisetickettickettype">
@@ -47,7 +47,7 @@
                                         <span class="error-message" id="raisetickettickettype-error"></span>
                                     </div>
                                 </div>
-                                <div class="form-group">
+                                <div class="col-lg-9 form-group">
                                     <div class="form-group div-raiseticket-category">
                                         <label for="raiseticketcategory" class="category_label">Category*</label>
 
@@ -79,25 +79,25 @@
                                     </div>
 
                                 </div>
-                                <div class="form-group">
+                                <div class="col-lg-9 form-group">
                                     <label for="raiseticketsubject">Subject*</label>
                                     <input type="text" class="form-control" id="raiseticketsubject" value="" placeholder="Enter Subject">
                                     <span class="error-message" id="raiseticketsubject-error"></span>
                                 </div>
-                                <div class="form-group">
+                                <div class="col-lg-9 form-group">
                                     <label for="raiseticketdescription">Description*</label>
                                     <textarea class="form-control" id="raiseticketdescription"></textarea>
                                     <span class="error-message" id="raiseticketdescription-error"></span>
                                 </div>
-                                <div class="form-group itsupport-raiseticketing-upload-field">
-                                    <div class="col-lg-12 itsupport-raiseticketing-upload-left pointer">
+                                <div class="col-lg-12 form-group itsupport-raiseticketing-upload-field">
+                                    <div class="col-lg-9 itsupport-raiseticketing-upload-left pointer">
                                         <span class="itsupport-raiseticketing-upload-icon"><img src="~/Assets/upload-icon.png"></span>
                                         <span class="itsupport-raiseticketing-upload-btn">
                                             <span class="itsupport-raiseticket-attach-upload-btn-wrapper">
                                                 <button type="button" class="btn itsupport-raiseticket-attach-label">Upload file</button>
                                                 <input type="file" id="itsupport-raiseticket-attach-file-upload" name="itsupport-raiseticket-attach-file-upload" accept="image/jpeg, image/png">
                                                 <span class="itsupport-raiseticket-file-name">
-
+                                                    @*<a class="ticketing_filepath" href="~/Assets/Approve.png" target="_blank">Approve.png</a>*@
                                                 </span>
                                             </span>
                                             <div class="itsupport-raiseticket-attach-file-upload-size">Only JPEG, PNG with max size of 2MB</div>
@@ -106,7 +106,7 @@
                                     </div>
                                     <div class="col-lg-3 col-md-2 itsupport-raiseticketing-upload-right"></div>
                                 </div>
-                                <div class="form-group">
+                                <div class="col-lg-9 form-group" style="display: inline-block;">
                                     <div class="form-group div-raiseticket-priority">
                                         <label for="raiseticketpriority" class="priority_label">Priority*</label>
                                         <select class="form-control" id="raiseticketpriority">
@@ -154,6 +154,27 @@
 <script>
     $(document).ready(function () {
         $('#raiseticketempname, #raisetickettickettype, #raiseticketpriority').select2();
+
+        $("#itsupport-raiseticket-attach-file-upload").change(function (e) {
+            $('#raiseTicketForm .itsupport-raiseticketing-upload-right').empty();
+            for (var i = 0; i < e.originalEvent.srcElement.files.length; i++) {
+                var file = e.originalEvent.srcElement.files[i];
+                var img = document.createElement("img");
+                var reader = new FileReader();
+                reader.onloadend = function () {
+                    img.src = reader.result;
+                }
+                reader.readAsDataURL(file);
+                $("#raiseTicketForm .itsupport-raiseticketing-upload-right").append(img);
+                $("#raiseTicketForm .itsupport-raiseticketing-upload-right").append("<span class='itsupport-raiseticket-uploaded-image-close'><i class='fa fa-times-circle' aria-hidden='true'></i></span>");
+            }
+        });
+
+        $(document).on("click", ".itsupport-raiseticket-uploaded-image-close", function () {
+            $('#raiseTicketForm .itsupport-raiseticket-file-name').empty();
+            $('#raiseTicketForm .itsupport-raiseticketing-upload-right').empty();
+        });
+
     });
 
     // Hide both category wrappers initially
@@ -222,14 +243,14 @@
                     $("#show-progress").hide(); 
 
                     if (res.success) {
-                        showPopup("✅ Ticket raised successfully. Ticket No: " + res.ticketNo, true);
+                        showPopup("Ticket raised successfully. Ticket No: " + res.ticketNo, true);
                     } else {
-                        showPopup("❌ Error: " + res.message, false);
+                        showPopup("Error: " + res.message, false);
                     }
                 },
                 error: function () {
                     $("#show-progress").hide(); 
-                    showPopup("⚠️ Something went wrong!", false);
+                    showPopup("Something went wrong!", false);
                 }
             });
         });

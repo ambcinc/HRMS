@@ -7529,6 +7529,7 @@ width: 100%;*/
 
 .res-itsupport-raiseticket #raiseTicketForm .apply-raiseticket-submit-block {
     float: right;
+    margin-right: 120px;
 }
 
 .res-itsupport-raiseticket #raiseTicketForm .form-group {
@@ -7540,6 +7541,7 @@ width: 100%;*/
     border: 1px solid #ced4da;
     padding: 10px 10px;
     border-radius: 3px;
+    max-width: 74%;
 }
 
 .res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-icon {
@@ -7603,8 +7605,24 @@ width: 100%;*/
     display: inline-block;
 }
 
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-right img {
+    height: 50px;
+    width: auto;
+}
+
+.res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-right .itsupport-raiseticket-uploaded-image-close {
+    font-size: 10px;
+    cursor: pointer;
+    position: absolute;
+    color: #F8284A;
+    margin-left: -5px;
+    margin-top: -5px;
+    top: 0;
+}
+
 .res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-field {
-    margin-bottom: 0;
+    margin-bottom: 10px;
+    display: inline-block;
 }
 
 .res-itsupport-raiseticket #raiseTicketForm .btn-apply-itsupport-raiseticket-submit {
