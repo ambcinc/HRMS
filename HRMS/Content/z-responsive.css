@@ -2777,6 +2777,24 @@
 
     /* admin job import end */
 
+    /* ITSupport raise ticket start */
+
+    .mobile-view .itsupport-raiseticket-View {
+        width: 98% !important;
+        margin-top: 70px !important;
+        margin-left: 25px !important;
+    }
+
+    .res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-right {
+        width: auto !important;
+    }
+
+    .res-itsupport-raiseticket #raiseTicketForm .apply-raiseticket-submit-block {
+        margin-right: 5% !important;
+    }
+
+    /* ITSupport raise ticket end */
+
 }
 
 @media only screen and (min-width:360px) and (max-width:740px) and (orientation: landscape) {
@@ -4036,6 +4054,24 @@
     }
 
     /* admin left menu end */
+
+    /* ITSupport raise ticket start */
+
+    .res-itsupport-raiseticket .itsupport-raiseticket-View {
+        width: 98% !important;
+        margin-top: 70px !important;
+        margin-left: 25px !important;
+    }
+
+    .res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-right {
+        width: auto !important;
+    }
+
+    .res-itsupport-raiseticket #raiseTicketForm .apply-raiseticket-submit-block {
+        margin-right: 3% !important;
+    }
+
+    /* ITSupport raise ticket end */
 
 }
 
@@ -7249,6 +7285,10 @@
         width: 80% !important;
     }
 
+    .res-itsupport-raiseticket #raiseTicketForm .apply-raiseticket-submit-block {
+        margin-right: 4% !important;
+    }
+
     /* IT ticketing raise ticket end */
 
     .admin-dashboard-view .leave-request-Page {
@@ -9453,6 +9493,18 @@
 
     /* admin timesheet end */
 
+    /* ITSupport raise ticket start */
+
+     .res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-right {
+        width: auto !important;
+    }
+
+    .res-itsupport-raiseticket #raiseTicketForm .apply-raiseticket-submit-block {
+        margin-right: 3% !important;
+    }
+
+    /* ITSupport raise ticket end */
+
 }
 
 /* iPad Air (Portrait) start */
@@ -9711,6 +9763,18 @@
     }
 
     /* maintenance end */
+
+    /* ITSupport raise ticket start */
+
+    .res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-right {
+        width: auto !important;
+    }
+
+    .res-itsupport-raiseticket #raiseTicketForm .apply-raiseticket-submit-block {
+        margin-right: 3% !important;
+    }
+
+    /* ITSupport raise ticket end */
 
 }
 
@@ -10176,6 +10240,10 @@
 
     /* admin maintenance acknowledge end */
 
+    /* ITSupport raise ticket start */
+
+    /* ITSupport raise ticket end */
+
 }
 
 /* iPad Pro (Portrait) */
@@ -10364,6 +10432,18 @@
     }
 
     /* admin selfservice end */
+
+    /* ITSupport raise ticket start */
+
+    .res-itsupport-raiseticket #raiseTicketForm .itsupport-raiseticketing-upload-right {
+        width: auto !important;
+    }
+
+    .res-itsupport-raiseticket #raiseTicketForm .apply-raiseticket-submit-block {
+        margin-right: 27% !important;
+    }
+
+    /* ITSupport raise ticket end */
 }
 
 /* iPad Pro (Landscape) */
