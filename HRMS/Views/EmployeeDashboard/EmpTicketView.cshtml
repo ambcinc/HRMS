@@ -11,8 +11,15 @@
     .form-control.error {
         border-color: red;
     }
+
+    /* Make the image fully responsive */
+    .carousel-inner img {
+        width: 100%;
+        height: 100%;
+    }
 </style>
 @Html.Partial("_EmployeeNavbar")
+
 
 <div class="container-fluid emp-ticketing-raise-horizon emp-ticketing-view-horizon">
     <div class="main-content container-fluid">
@@ -80,7 +87,7 @@
                                 <label for="emp-raiseticket-description">Description*</label>
                                 <textarea class="form-control" id="emp-raiseticket-description" name="Description" readonly>@Model.ticketinfo.Description</textarea>
                                 <span class="error-message" id="emp-raiseticket-description-error"></span>
-                            </div>                           
+                            </div>
                             <!-- File Upload (Display file name if any) -->
                             <div class="col-lg-12 form-group emp-raiseticketing-upload-field">
                                 <div class="col-lg-9 emp-raiseticketing-upload-left">
@@ -102,7 +109,7 @@
                                     </span>
                                     <span class="error-message" id="emp-raiseticket-attach-error"></span>
                                 </div>
-                                <div class="col-lg-3 emp-raiseticketing-upload-right"></div>                               
+                                <div class="col-lg-3 emp-raiseticketing-upload-right"></div>
                             </div>
                             <!-- Priority -->
                             <div class="col-lg-9 form-group div-emp-raiseticket-priority">
@@ -149,7 +156,7 @@
                         </div>
                         <span class="col-lg-7 col-md-7 col-sm-5 admin-it-ticketing-commentbox-mid">
                             <div class="admin-it-ticketing-commentbox-userinfo">@Model.ticketinfo.EmployeeID @Model.ticketinfo.EmployeeName</div>
-                            <div class="admin-it-ticketing-commentbox-status">Open</div>
+                            <div class="admin-it-ticketing-commentbox-status"><span>Open</span><span class="emp-it-ticketing-commentbox-image"><i class="fa-regular fa-image"></i><span class="emp-it-ticketing-commentbox-image-count">3</span></span></div>
                             <div class="admin-it-ticketing-commentbox-desc" title="@Model.ticketinfo.Description">@Model.ticketinfo.Description</div>
                         </span>
                         <span class="col-lg-2 col-md-2 col-sm-3 admin-it-ticketing-commentbox-right">
@@ -222,43 +229,43 @@
 
                     @if (!string.IsNullOrWhiteSpace(Model.ticketinfo.Closedby))
                     {
-                <div class="admin-it-ticketing-commentbox-list">
-                    <div class="col-lg-1 col-md-1 col-sm-2 admin-it-ticketing-commentbox-left">
+                        <div class="admin-it-ticketing-commentbox-list">
+                            <div class="col-lg-1 col-md-1 col-sm-2 admin-it-ticketing-commentbox-left">
 
-                        @{
-                            var empResopenedDisplay = EmployeeHelper.GetEmployeeDisplayInfo(@Model.ticketinfo.Closedby);
-                        }
+                                @{
+                                    var empResopenedDisplay = EmployeeHelper.GetEmployeeDisplayInfo(@Model.ticketinfo.Closedby);
+                                }
 
-                        @if (!string.IsNullOrWhiteSpace(empResopenedDisplay.ImageSrc))
-                        {
-                            <div class="userIcon"><img src="@empResopenedDisplay.ImageSrc" alt="Image"></div>
-                        }
-                        else
-                        {
-                            <div class="emp-dash-modal-navbar">@empResopenedDisplay.EmpShortName</div>
-                        }
-                        <div class="vl"></div>
-                    </div>
+                                @if (!string.IsNullOrWhiteSpace(empResopenedDisplay.ImageSrc))
+                                {
+                                    <div class="userIcon"><img src="@empResopenedDisplay.ImageSrc" alt="Image"></div>
+                                }
+                                else
+                                {
+                                    <div class="emp-dash-modal-navbar">@empResopenedDisplay.EmpShortName</div>
+                                }
+                                <div class="vl"></div>
+                            </div>
 
-                   
-                    <span class="col-lg-7 col-md-7 col-sm-5 admin-it-ticketing-commentbox-mid">
-                        <div class="admin-it-ticketing-commentbox-userinfo">@Model.ticketinfo.Closedby @Model.ticketinfo.ClosedByName</div>
-                        <div style="display: flex; align-items: center;">
-                            @if (Model.ticketinfo.isacknowledge == "true")
-                            {
-                                <img src="~/Assets/resolved.png" alt="Resolved" style="margin-right: 10px;">}
-                            <div class="admin-it-ticketing-commentbox-status mt-3">Closed</div>
 
+                            <span class="col-lg-7 col-md-7 col-sm-5 admin-it-ticketing-commentbox-mid">
+                                <div class="admin-it-ticketing-commentbox-userinfo">@Model.ticketinfo.Closedby @Model.ticketinfo.ClosedByName</div>
+                                <div style="display: flex; align-items: center;">
+                                    @if (Model.ticketinfo.isacknowledge == "true")
+                                    {
+                                        <img src="~/Assets/resolved.png" alt="Resolved" style="margin-right: 10px;">}
+                                    <div class="admin-it-ticketing-commentbox-status mt-3">Closed</div>
+
+                                </div>
+                                <div class="admin-it-ticketing-commentbox-comments mt-3">@Model.ticketinfo.Comment</div>
+                                <div class="admin-it-ticketing-commentbox-desc" title="@Model.ticketinfo.AcknowledgeComments">@Model.ticketinfo.AcknowledgeComments</div>
+                            </span>
+
+
+                            <span class="col-lg-2 col-md-2 col-sm-3 admin-it-ticketing-commentbox-right">
+                                <div class="admin-it-ticketing-commentbox-date">  @(Model.ticketinfo.Closed_date?.ToString("dd MMM yyyy") ?? "No date available")</div>
+                            </span>
                         </div>
-                        <div class="admin-it-ticketing-commentbox-comments mt-3">@Model.ticketinfo.Comment</div>
-                        <div class="admin-it-ticketing-commentbox-desc" title="@Model.ticketinfo.AcknowledgeComments">@Model.ticketinfo.AcknowledgeComments</div>
-                    </span>
-
-
-                    <span class="col-lg-2 col-md-2 col-sm-3 admin-it-ticketing-commentbox-right">
-                        <div class="admin-it-ticketing-commentbox-date">  @(Model.ticketinfo.Closed_date?.ToString("dd MMM yyyy") ?? "No date available")</div>
-                    </span>
-                </div>
                     }
 
                 </div>
@@ -270,6 +277,51 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="global-modal" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <!--Modal Content-->
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <div id="demo" class="carousel slide" data-ride="carousel">
+
+                    <!-- The slideshow -->
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="https://www.w3schools.com/bootstrap/ny.jpg" alt="">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://www.w3schools.com/bootstrap/ny.jpg" alt="">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="https://www.w3schools.com/bootstrap/ny.jpg" alt="">
+                        </div>
+                    </div>
+
+                    <!-- Left and right controls -->
+                    <a class="carousel-control-prev" href="#demo" data-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </a>
+                    <a class="carousel-control-next" href="#demo" data-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </a>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {        
+        $(document).on("click", ".emp-it-ticketing-commentbox-image", function () {
+            $('#global-modal').modal('show');
+        });
+    });
+</script>
+
 @Html.Partial("EmployeeFooter")
 
 

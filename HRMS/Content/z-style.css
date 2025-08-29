@@ -426,6 +426,16 @@ div.main-content {
     position: relative;
 }
 
+.sidebar .sidebar-dropdown .sidebar-submenu .menu-bar-design-lightcyan {
+    width: 5px;
+    background-color: #44CFCF;
+    display: inline-block;
+    height: 20px;
+    border-radius: 5px 0px 0px 5px;
+    margin-right: 10px;
+    position: relative;
+}
+
 .sidebar .sidebar-submenu ul {
     padding-left: 0px;
     cursor: pointer;
@@ -437,6 +447,14 @@ div.main-content {
 
 .sidebar .sidebar-dropdown.active div.sidebar-submenu {
     display: block;
+}
+
+.submenu-sidebar-dropdown .sidebar-submenu li a {
+    padding-left: 40px;
+}
+
+.admin-itsupport-main-menu .submenu-sidebar-dropdown .side-menubar-updown {
+    width: 50%;
 }
 
 .pink-effect {
@@ -2841,6 +2859,97 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     scrollbar-width: none;
 }
 
+#admin-ticket-it-Form .admin-raiseticketing-upload-field {
+    margin-bottom: 0px;
+    display: inline-block;
+    width: 100%;
+}
+
+#admin-ticket-it-Form .admin-it-upload-left {
+    float: left;
+    border: 1px solid #ced4da;
+    padding: 10px 10px;
+    border-radius: 3px;
+    max-width: 74%;
+}
+
+#admin-ticket-it-Form .admin-it-upload-icon {
+    display: inline-block;
+    width: 15%;
+    vertical-align: top;
+}
+
+#admin-ticket-it-Form .admin-it-upload-icon img {
+    width: 55px;
+}
+
+#admin-ticket-it-Form .admin-it-upload-btn {
+    display: inline-block;
+    width: 80%;
+    vertical-align: text-top;
+    margin-left: 10px;
+}
+
+#admin-ticket-it-Form .admin-it-attach-upload-btn-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+}
+
+#admin-ticket-it-Form .admin-it-attach-label {
+    border: 0px solid #b3b3b3;
+    color: #0066B1;
+    background-color: transparent;
+    font-size: 12px;
+    padding: 0;
+    text-decoration: underline;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+#admin-ticket-it-Form .admin-it-attach-upload-btn-wrapper input[type=file] {
+    font-size: 100px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    width: 31%;
+    height: 30px;
+    cursor: pointer;
+}
+
+#admin-ticket-it-Form .admin-it-file-name {
+    margin-left: 10px;
+    font-size: 12px;
+}
+
+#admin-ticket-it-Form .admin-it-attach-file-upload-size {
+    font-size: 12px;
+    margin-top: -6px;
+    color: #6B6B6B;
+}
+
+#admin-ticket-it-Form .admin-it-upload-right {
+    display: inline-block;
+    position: absolute;
+}
+
+#admin-ticket-it-Form .admin-it-upload-right img {
+    height: 50px;
+    width: auto;
+}
+
+#admin-ticket-it-Form .admin-it-upload-right .admin-it-uploaded-image-close {
+    font-size: 10px;
+    cursor: pointer;
+    position: absolute;
+    color: #F8284A;
+    margin-left: -5px;
+    margin-top: -5px;
+    top: 0;
+}
+
 /* admin it ticket form end */
 
 /* admin it ticket comment popup start */
@@ -2902,6 +3011,16 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
 
 .admin-it-ticketing-commentbox-list .admin-it-ticketing-commentbox-right {
     padding: 0;
+}
+
+.admin-it-ticketing-commentbox-list .admin-it-ticketing-commentbox-mid .admin-it-ticketing-commentbox-status .emp-it-ticketing-commentbox-image {
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.admin-it-ticketing-commentbox-list .admin-it-ticketing-commentbox-mid .admin-it-ticketing-commentbox-status .emp-it-ticketing-commentbox-image .emp-it-ticketing-commentbox-image-count {
+    margin-left: 5px;
+    text-decoration: underline;
 }
 
 /* admin it ticket comment popup end */

@@ -186,6 +186,10 @@
         width: 36%;
     }
 
+    #left-side-menu .admin-itsupport-main-menu .submenu-sidebar-dropdown .side-menubar-updown {
+        width: 56%;
+    }
+
     .normal-design .res-header-notification {
         display: inline-block !important;
     }
