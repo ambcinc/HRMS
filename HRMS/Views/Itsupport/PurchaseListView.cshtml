@@ -83,11 +83,21 @@
                                     <td class="itprequestno" data-purchaseid="@purchserequest.PurchaseRequestID">@purchserequest.PRNumber</td>
                                     <td class="itpassettype">@purchserequest.AssetType</td>
                                     <td>@purchserequest.RequestedBy</td>
+
+                                    <!-- Vendor 1 -->
                                     <td class="itpvendor1 table-itp-vendor-info">
                                         <div style="display: flex; align-items: center;">
                                             <span style="margin-top: 0px; margin-right: 10px; line-height:1rem">
                                                 @purchserequest.VendorName1<br>
-                                                <a class="itp_filepath" href="/@System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]/@Model.PurchasRequestFolderPath/@purchserequest.AttachFile1" target="_blank">@purchserequest.AttachFile1</a><br />
+
+                                                @if (!string.IsNullOrWhiteSpace(purchserequest.AttachFile1))
+                                                {
+                                                    <a class="itp_filepath" href="/@System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]/@Model.PurchasRequestFolderPath/@purchserequest.AttachFile1" target="_blank">@purchserequest.AttachFile1</a><br />
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">No file available</span><br />
+                                                }
 
                                                 @{
                                                     var vendor1Status = purchserequest.Vendor1Status;
@@ -99,15 +109,21 @@
                                         </div>
                                     </td>
 
+                                    <!-- Vendor 2 -->
                                     @if (purchserequest.VendorID2 != 0)
                                     {
                                         <td class="itpvendor2 table-itp-vendor-info">
                                             <div style="display: flex; align-items: center;">
                                                 <span style="margin-top: 0px; margin-right: 10px; line-height: 1rem">
                                                     @purchserequest.VendorName2<br>
-                                                    @if (!string.IsNullOrWhiteSpace(@purchserequest.AttachFile2))
+
+                                                    @if (!string.IsNullOrWhiteSpace(purchserequest.AttachFile2))
                                                     {
                                                         <a class="itp_filepath" href="/@System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]/@Model.PurchasRequestFolderPath/@purchserequest.AttachFile2" target="_blank">@purchserequest.AttachFile2</a><br />
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="text-muted">No file available</span><br />
                                                     }
 
                                                     @{
@@ -115,7 +131,6 @@
                                                         var status2Class = string.IsNullOrEmpty(vendor2Status) ? "pending" : vendor2Status.ToLowerInvariant();
                                                         var status2Name = string.IsNullOrEmpty(vendor2Status) ? "Pending" : vendor2Status;
                                                     }
-
                                                     <span class="@status2Class">@status2Name</span>
                                                 </span>
                                             </div>
@@ -125,18 +140,26 @@
                                     {
                                         <td>N/A</td>
                                     }
+
+                                    <!-- Vendor 3 -->
                                     @if (purchserequest.VendorID3 != 0)
                                     {
                                         <td class="itpvendor3 table-itp-vendor-info">
                                             <div style="display: flex; align-items: center;">
                                                 <span style="margin-top: 0px; margin-right: 10px; line-height: 1rem">
                                                     @purchserequest.VendorName3<br>
-                                                    @if (!string.IsNullOrWhiteSpace(@purchserequest.AttachFile3))
+
+                                                    @if (!string.IsNullOrWhiteSpace(purchserequest.AttachFile3))
                                                     {
                                                         <a class="itp_filepath" href="/@System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]/@Model.PurchasRequestFolderPath/@purchserequest.AttachFile3" target="_blank">@purchserequest.AttachFile3</a><br />
                                                     }
+                                                    else
+                                                    {
+                                                        <span class="text-muted">No file available</span><br />
+                                                    }
+
                                                     @{
-                                                        var vendor3Status = @purchserequest.Vendor3Status;
+                                                        var vendor3Status = purchserequest.Vendor3Status;
                                                         var status3Class = string.IsNullOrEmpty(vendor3Status) ? "pending" : vendor3Status.ToLowerInvariant();
                                                         var status3Name = string.IsNullOrEmpty(vendor3Status) ? "Pending" : vendor3Status;
                                                     }
@@ -149,6 +172,8 @@
                                     {
                                         <td>N/A</td>
                                     }
+
+                                    <!-- Edit option -->
                                     <td style="text-align:center;">
                                         @if (purchserequest.FinalStatus != "Approved" && purchserequest.FinalStatus != "Rejected")
                                         {
@@ -159,8 +184,8 @@
                                     </td>
                                 </tr>
                             }
-
                         </tbody>
+
                     </table>
                 </div>
 

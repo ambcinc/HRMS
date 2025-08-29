@@ -307,6 +307,7 @@ $(document).on('click', '.btn-apply-admin-itticket-submit', function (event) {
     var status = $('#admin-itticket-status').val();
     var date = $('#admin-itticketing-closeddate').val();
     var comments = $('#admin-itticket-comment').val();
+    var fileInput = $('#admin-it-attach-file-upload')[0].files[0]; // ✅ new file input
     var isValid = true;
 
     if (!resolvedBy) {
@@ -328,50 +329,45 @@ $(document).on('click', '.btn-apply-admin-itticket-submit', function (event) {
     }
 
     if (isValid) {
-        var ticketModel = {
-            TicketNo: $(this).data('ticketnum'),
-            Status: status,
-            Comment: comments
-        };
+        var formData = new FormData();
+        formData.append("TicketNo", $(this).data('ticketnum'));
+        formData.append("Status", status);
+        formData.append("Comment", comments);
+        formData.append("TicketcloseImage", $('#admin-it-attach-file-upload')[0].files[0]);
 
-        // Dynamically set fields depending on status
+        // Add dynamic fields based on status
         if (status === "Resolved") {
-            ticketModel.Resolved_by = resolvedBy;
-            ticketModel.ResolvedByName = resolvedByName;
-            ticketModel.ResolvedDate = date;
+            formData.append("Resolved_by", resolvedBy);
+            formData.append("ResolvedByName", resolvedByName);
         }
         else if (status === "Closed") {
-            ticketModel.Closedby = resolvedBy;
-            ticketModel.ClosedByName = resolvedByName;
-            ticketModel.Closed_date = date;
+            formData.append("Closedby", resolvedBy);
+            formData.append("ClosedByName", resolvedByName);
         }
         else if (status === "Re-Open") {
-            ticketModel.ReopenedDate = date;
-            ticketModel.ReopenedComments = comments;
+            formData.append("ReopenedComments", comments);
         }
         else if (status === "In Process") {
-            ticketModel.InProcessBy = resolvedBy;
-            ticketModel.InProcessByName = resolvedByName;
-            ticketModel.InProcessDate = date;
+            formData.append("InProcessBy", resolvedBy);
+            formData.append("InProcessByName", resolvedByName);
         }
         else if (status === "On Hold") {
-            ticketModel.OnHoldBy = resolvedBy;
-            ticketModel.OnHoldByName = resolvedByName;
-            ticketModel.OnHoldDate = date;
-            ticketModel.OnHoldReason = comments;
+            formData.append("OnHoldBy", resolvedBy);
+            formData.append("OnHoldByName", resolvedByName);
+            formData.append("OnHoldReason", comments);
         }
         else if (status === "Cancelled") {
-            ticketModel.CancelledBy = resolvedBy;
-            ticketModel.CancelledByName = resolvedByName;
-            ticketModel.CancelledDate = date;
-            ticketModel.CancelledReason = comments;
+            formData.append("CancelledBy", resolvedBy);
+            formData.append("CancelledByName", resolvedByName);
+            formData.append("CancelledReason", comments);
         }
 
         $.ajax({
-            url: '/adminticketing/updateticketstatus',
+            url: '/adminticketing/UpdateITTicketStatus',
             type: 'POST',
-            data: { ticketModel: ticketModel },
-            dataType: 'json',
+            data: formData,
+            processData: false,
+            contentType: false,
             beforeSend: function () {
                 $('.show-progress').show();
             },
@@ -392,6 +388,7 @@ $(document).on('click', '.btn-apply-admin-itticket-submit', function (event) {
             }
         });
     }
+
 });
 
 
@@ -749,7 +746,7 @@ function populateModal(ticketdata, modalBody) {
             </span>
         </div>
     `;
-    }
+    }s
 
 
     modalBody.append(html);

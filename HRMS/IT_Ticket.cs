@@ -50,5 +50,6 @@ namespace HRMS
         public string CancelledBy { get; set; }
         public string CancelledByName { get; set; }
         public string CancelledReason { get; set; }
+        public string TicketcloseImage { get; set; }
     }
 }

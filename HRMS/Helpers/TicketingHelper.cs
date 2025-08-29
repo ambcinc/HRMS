@@ -24,7 +24,7 @@ namespace HRMS.Helpers
                 default:
                     return ""; // Default or unknown priority
             }
-        }                 
+        }
         public static string GetTicketStatusEmpClass(string status)
         {
             switch (status.ToLower())
@@ -40,9 +40,9 @@ namespace HRMS.Helpers
                 case "cancelled":
                     return "status-pending";
                 case "in process":
-                    return "status-inprocess";   
+                    return "status-inprocess";
                 case "on hold":
-                    return "status-onhold";      
+                    return "status-onhold";
                 default:
                     return "";
             }
@@ -63,7 +63,7 @@ namespace HRMS.Helpers
                 case "cancelled":
                     return "status-pending";
                 case "in process":
-                    return "status-inprocess";   
+                    return "status-inprocess";
                 case "on hold":
                     return "status-onhold";
                 default:
@@ -86,7 +86,7 @@ namespace HRMS.Helpers
                 case "cancelled":
                     return "ticket-status-cancelled";
                 case "in process":
-                    return "ticket-status-inprocess";  
+                    return "ticket-status-inprocess";
                 case "on hold":
                     return "ticket-status-onhold";
                 default:
@@ -135,110 +135,64 @@ namespace HRMS.Helpers
             var logoURL = siteURL + "/Assets/AMBC_Logo.png";
 
             string body = $@"
-<html>
-<head>
-    <style>
-        .email-body {{
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #f4f4f4;
-        }}
-        .email-content {{
-            background-color: #ffffff;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            position: relative;
-        }}
-        .email-header {{
-            display: flex;
-            align-items: flex-start;
-        }}
-       
- .email-logo img {{
-            display: block;
-        }}
-        .email-header .email-logo {{
-            margin-left: auto;
-            margin-bottom: 10px;
-        }}
-        .email-footer {{
-            margin-top: 20px;
-            text-align: center;
-            font-size: 12px;
-            color: #888888;
-        }}
-        .email-table {{
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }}
-        .email-table th, .email-table td {{
-            border: 1px solid #dddddd;
-            text-align: left;
-            padding: 8px;
-        }}
-        .email-table th {{
-            background-color: #f2f2f2;
-        }}
-    </style>
-</head>
-<body>
-    <div class='email-body'>
-        <div class='email-content'>
-            <div class='email-header'>
-                <div style='flex:1;'>
-                    <h2>Hi Team,</h2>
-                    <p>Employee <strong>{ticket.EmployeeName}</strong> with ID <strong>{ticket.EmployeeID}</strong> has raised a ticket no #<strong>{ticket.TicketNo}</strong>.</p>
-                    <p><strong>Category:</strong> {ticket.Category}</p>
-                    <p><strong>Subject:</strong> {ticket.Subject}</p>
-                    <p><strong>Status:</strong> {ticket.Status}</p>
-                    <p><strong>Date:</strong> {System.DateTime.Now.ToString("dd/MM/yyyy hh:mm tt")}</p>
-                </div>
-                <div class='email-logo'>
-                    <img src='{logoURL}' alt='Company Logo' width='70'>
-                </div>
-            </div>
-            <table class='email-table'>
+             <html>
+    <body style='margin:0; padding:20px; font-family: Arial, sans-serif; background-color:#f4f4f4;'>
+        <div style='background-color:#ffffff; padding:20px; border:1px solid #dddddd;'>
+            <table width='100%' cellpadding='0' cellspacing='0' style='margin-bottom:20px;'>
                 <tr>
-                    <th>Field</th>
-                    <th>Details</th>
-                </tr>
-                <tr>
-                    <td>Ticket Type</td>
-                    <td>{ticket.TicketType}</td>
-                </tr>
-                <tr>
-                    <td>Category</td>
-                    <td>{ticket.Category}</td>
-                </tr>
-                <tr>
-                    <td>Subject</td>
-                    <td>{ticket.Subject}</td>
-                </tr>
-                <tr>
-                    <td>Description</td>
-                    <td>{ticket.Description}</td>
-                </tr>
-                <tr>
-                    <td>Priority</td>
-                    <td>{ticket.Priority}</td>
-                </tr>                    
-                <tr>
-                    <td>Location</td>
-                    <td>{ticket.Location}</td>
+                    <td style='vertical-align:top;'>
+                        <h2 style='margin:0; padding:0; font-size:18px; color:#333;'>Hi Team,</h2>
+                        <p style='margin:5px 0;'>Employee <strong>{ticket.EmployeeName}</strong> with ID <strong>{ticket.EmployeeID}</strong> has raised a ticket no #<strong>{ticket.TicketNo}</strong>.</p>
+                        <p style='margin:5px 0;'><strong>Category:</strong> {ticket.Category}</p>
+                        <p style='margin:5px 0;'><strong>Subject:</strong> {ticket.Subject}</p>
+                        <p style='margin:5px 0;'><strong>Status:</strong> {ticket.Status}</p>
+                        <p style='margin:5px 0;'><strong>Date:</strong> {System.DateTime.Now:dd/MM/yyyy hh:mm tt}</p>
+                    </td>
+                    <td style='text-align:right;'>
+                        <img src='{logoURL}' alt='Company Logo' width='70' style='display:block;'>
+                    </td>
                 </tr>
             </table>
-        </div>
-        <div class='email-footer'>
-            <p>This is an automated email, please do not reply.</p>
-            <p>Automated mail from <a href='{siteURL}'>{siteURL}</a></p>
-        </div>
-    </div>
-</body>
-</html>";
 
+            <table cellpadding='0' cellspacing='0' border='1' width='100%' 
+                   style='border-collapse:collapse; border:1px solid #dddddd;'>
+                <tr>
+                    <th style='background-color:#f2f2f2; padding:8px; text-align:left; border:1px solid #dddddd;'>Field</th>
+                    <th style='background-color:#f2f2f2; padding:8px; text-align:left; border:1px solid #dddddd;'>Details</th>
+                </tr>
+                <tr>
+                    <td style='padding:8px; border:1px solid #dddddd;'>Ticket Type</td>
+                    <td style='padding:8px; border:1px solid #dddddd;'>{ticket.TicketType}</td>
+                </tr>
+                <tr>
+                    <td style='padding:8px; border:1px solid #dddddd;'>Category</td>
+                    <td style='padding:8px; border:1px solid #dddddd;'>{ticket.Category}</td>
+                </tr>
+                <tr>
+                    <td style='padding:8px; border:1px solid #dddddd;'>Subject</td>
+                    <td style='padding:8px; border:1px solid #dddddd;'>{ticket.Subject}</td>
+                </tr>
+                <tr>
+                    <td style='padding:8px; border:1px solid #dddddd;'>Description</td>
+                    <td style='padding:8px; border:1px solid #dddddd;'>{ticket.Description}</td>
+                </tr>
+                <tr>
+                    <td style='padding:8px; border:1px solid #dddddd;'>Priority</td>
+                    <td style='padding:8px; border:1px solid #dddddd;'>{ticket.Priority}</td>
+                </tr>
+                <tr>
+                    <td style='padding:8px; border:1px solid #dddddd;'>Location</td>
+                    <td style='padding:8px; border:1px solid #dddddd;'>{ticket.Location}</td>
+                </tr>
+            </table>
+
+            <div style='margin-top:20px; text-align:center; font-size:12px; color:#888888;'>
+                <p style='margin:5px 0;'>This is an automated email, please do not reply.</p>
+                <p style='margin:5px 0;'>Automated mail from <a href='{siteURL}' style='color:#0066cc; text-decoration:none;'>{siteURL}</a></p>
+            </div>
+        </div>
+    </body>
+    </html>";
 
             // Determine the recipient email based on ticket type
             string recipientEmail;
@@ -260,8 +214,8 @@ namespace HRMS.Helpers
                 CCEmail = ticket.OfficialEmailID
             };
 
-
             EMailHelper.SendEmail(emailRequest);
         }
     }
+
 }
