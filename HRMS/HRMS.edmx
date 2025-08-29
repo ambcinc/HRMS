@@ -347,6 +347,7 @@
           <Property Name="CancelledBy" Type="varchar" MaxLength="50" />
           <Property Name="CancelledByName" Type="varchar" MaxLength="100" />
           <Property Name="CancelledReason" Type="varchar(max)" />
+          <Property Name="TicketcloseImage" Type="varchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="JobDetails">
           <Key>
@@ -1379,6 +1380,7 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="CancelledBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="CancelledByName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="CancelledReason" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="TicketcloseImage" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2015,6 +2017,7 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySetMapping Name="IT_Ticket">
             <EntityTypeMapping TypeName="HRMS_EntityModel.IT_Ticket">
               <MappingFragment StoreEntitySet="IT_Ticket">
+                <ScalarProperty Name="TicketcloseImage" ColumnName="TicketcloseImage" />
                 <ScalarProperty Name="CancelledReason" ColumnName="CancelledReason" />
                 <ScalarProperty Name="CancelledByName" ColumnName="CancelledByName" />
                 <ScalarProperty Name="CancelledBy" ColumnName="CancelledBy" />

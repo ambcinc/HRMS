@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using OfficeOpenXml;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data.Entity;
 using System.Drawing;
 using System.IO;
@@ -114,10 +115,21 @@ namespace HRMS.Controllers
                 if (AttatchimageFile != null && AttatchimageFile.ContentLength > 0)
                 {
                     var fileName = Path.GetFileName(AttatchimageFile.FileName);
-                    var path = Path.Combine(Server.MapPath("~/Uploads/Tickets/"), fileName);
-                    AttatchimageFile.SaveAs(path);
-
-                    ticket.AttatchimageFile = "/Uploads/Tickets/" + fileName;
+                   
+                    var ticketingFolderPath = ConfigurationManager.AppSettings["TicketingFolderPath"];
+                    
+                    ticketingFolderPath = Path.Combine(ticketingFolderPath, ticket.TicketType.ToString());
+                   
+                    if (!Directory.Exists(ticketingFolderPath))
+                    {
+                        Directory.CreateDirectory(ticketingFolderPath);
+                    }
+                                        
+                    var filePath = Path.Combine(ticketingFolderPath, fileName);
+                                        
+                    AttatchimageFile.SaveAs(filePath);
+                   
+                    ticket.AttatchimageFile = "/Uploads/Tickets/" + ticket.TicketType + "/" + fileName;
                 }
 
                 _dbContext.IT_Ticket.Add(ticket);
@@ -311,6 +323,99 @@ namespace HRMS.Controllers
             var cuserContext = SiteContext.GetCurrentUserContext();
             var notificationFromID = "";
             var notificationFromName = "";
+            try
+            {
+                var ticket = _dbContext.IT_Ticket.FirstOrDefault(x => x.TicketNo == ticketModel.TicketNo);
+                if (ticket != null)
+                {
+                    ticket.Status = ticketModel.Status;
+
+                    if (ticket.Status == "Resolved")
+                    {
+                        ticket.Resolved_by = ticketModel.Resolved_by;
+                        ticket.ResolvedByName = ticketModel.ResolvedByName;
+                        ticket.ResolvedDate = DateTime.Now;
+                        ticket.Comment = ticketModel.Comment;
+
+                        if (ticket.Created_date.HasValue)
+                        {
+                            TimeSpan timeDifference = ticket.ResolvedDate.Value - ticket.Created_date.Value;
+                            ticket.ResponseTime = (long)timeDifference.TotalSeconds;
+                        }
+
+                        notificationFromID = ticketModel.Resolved_by;
+                        notificationFromName = ticketModel.ResolvedByName;
+
+                    }
+                    else if (ticket.Status == "Re-Open")
+                    {
+                        ticket.ReopenedDate = DateTime.Now;
+                        ticket.ReopenedComments = ticketModel.ReopenedComments;
+                        ticket.Comment = ticketModel.Comment;
+                    }
+                    else if (ticket.Status == "Closed")
+                    {
+                        ticket.Closedby = ticketModel.Closedby;
+                        ticket.AcknowledgeComments = ticketModel.AcknowledgeComments;
+                        ticket.Closed_date = DateTime.Now;
+                        ticket.ClosedByName = ticketModel.ResolvedByName;
+                        ticket.Comment = ticketModel.Comment;
+
+                        notificationFromID = ticketModel.Closedby;
+                        notificationFromName = ticketModel.ResolvedByName;
+                    }
+
+                    else if (ticket.isacknowledge == "true")
+                    {
+                        ticket.Closedby = ticketModel.Closedby;
+                        ticket.AcknowledgeComments = ticketModel.AcknowledgeComments;
+
+                        notificationFromID = cuserContext.EmpInfo.EmployeeName;
+                        notificationFromName = cuserContext.EmpInfo.EmployeeID;
+                    }
+
+
+                    _dbContext.SaveChanges();
+
+                    if (ticket.Status != "Re-Open")
+                    {
+                        var newNotification = new Notification
+                        {
+                            NotificationDate = DateTime.Now,
+                            NotificationFromName = cuserContext.EmpInfo.EmployeeName,
+                            NotificationFromID = cuserContext.EmpInfo.EmployeeID,
+                            NotificationToName = ticket.EmployeeName,
+                            NotificationToID = ticket.EmployeeID,
+                            NotificationType = "Ticket",
+                            Status = ticket.isacknowledge == "true" ? "Acknowledged" : ticket.Status,
+                            ReferenceNumber = ticket.TicketNo.ToString(),
+                            Comments = "",
+                            CreatedDate = DateTime.Now
+                        };
+                        _dbContext.Notifications.Add(newNotification);
+                        _dbContext.SaveChanges();
+                    }
+
+                    TicketingHelper.SendTicketConfirmationEmail(ticket);
+                }
+                return Json(new { success = true });
+            }
+            catch (Exception ex)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = ex.Message
+                });
+            }
+        }
+
+        [HttpPost]
+        public JsonResult UpdateITTicketStatus(IT_Ticket ticketModel, HttpPostedFileBase TicketcloseImage)
+        {
+            var cuserContext = SiteContext.GetCurrentUserContext();
+            var notificationFromID = "";
+            var notificationFromName = "";
 
             try
             {
@@ -318,6 +423,24 @@ namespace HRMS.Controllers
                 if (ticket != null)
                 {
                     ticket.Status = ticketModel.Status;
+
+                    // ===== handle uploaded file =====
+                    if (TicketcloseImage != null && TicketcloseImage.ContentLength > 0)                    {
+                        
+                        var fileName = Path.GetFileName(TicketcloseImage.FileName);
+                        
+                        var ticketingFolderPath = ConfigurationManager.AppSettings["TicketingFolderPath"];
+                        
+                        ticketingFolderPath = Path.Combine(ticketingFolderPath, ticket.TicketType);
+                                             
+                        var filePath = Path.Combine(ticketingFolderPath, fileName);
+                        
+                        TicketcloseImage.SaveAs(filePath);
+                        
+                        ticketModel.TicketcloseImage = filePath;
+                    }
+
+
 
                     // ===== RESOLVED =====
                     if (ticket.Status == "Resolved")
@@ -345,7 +468,6 @@ namespace HRMS.Controllers
                         ticket.Comment = ticketModel.Comment;
                     }
 
-                    
                     else if (ticket.Status == "Closed")
                     {
                         ticket.Closedby = ticketModel.Closedby;
@@ -355,9 +477,9 @@ namespace HRMS.Controllers
                         ticket.Comment = ticketModel.Comment;
 
                         notificationFromID = ticketModel.Closedby;
-                        notificationFromName = ticketModel.ResolvedByName;
+                        notificationFromName = ticketModel.ClosedByName; // fixed wrong assignment
                     }
-                   
+
                     else if (ticket.Status == "In Process")
                     {
                         ticket.InProcessDate = DateTime.Now;
@@ -368,26 +490,25 @@ namespace HRMS.Controllers
                         notificationFromID = ticket.InProcessBy;
                         notificationFromName = ticket.InProcessByName;
                     }
-                                        
+
                     else if (ticket.Status == "On Hold")
                     {
                         ticket.OnHoldDate = DateTime.Now;
                         ticket.OnHoldBy = ticketModel.OnHoldBy;
                         ticket.OnHoldByName = ticketModel.OnHoldByName;
-                        ticket.OnHoldReason = ticketModel.Comment; 
+                        ticket.OnHoldReason = ticketModel.Comment;
                         ticket.Comment = ticketModel.Comment;
 
                         notificationFromID = ticket.OnHoldBy;
                         notificationFromName = ticket.OnHoldByName;
                     }
 
-                    // ===== CANCELLED =====
                     else if (ticket.Status == "Cancelled")
                     {
                         ticket.CancelledDate = DateTime.Now;
                         ticket.CancelledBy = ticketModel.CancelledBy;
                         ticket.CancelledByName = ticketModel.CancelledByName;
-                        ticket.CancelledReason = ticketModel.Comment; 
+                        ticket.CancelledReason = ticketModel.Comment;
                         ticket.Comment = ticketModel.Comment;
 
                         notificationFromID = ticket.CancelledBy;
@@ -405,13 +526,13 @@ namespace HRMS.Controllers
                     }
 
                     _dbContext.SaveChanges();
-                   
+
                     if (ticket.Status != "Re-Open")
                     {
                         var newNotification = new Notification
                         {
                             NotificationDate = DateTime.Now,
-                            NotificationFromName = notificationFromName,  
+                            NotificationFromName = notificationFromName,
                             NotificationFromID = notificationFromID,
                             NotificationToName = ticket.EmployeeName,
                             NotificationToID = ticket.EmployeeID,
@@ -440,6 +561,7 @@ namespace HRMS.Controllers
                 });
             }
         }
+
 
 
         public ActionResult ITExportToExcel(string fromDate, string toDate, string status, string location, string closedBy)

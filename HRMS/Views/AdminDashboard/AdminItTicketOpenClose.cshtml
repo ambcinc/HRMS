@@ -69,17 +69,29 @@
                                     <span class="admin-it-attach-upload-btn-wrapper">
                                         <button type="button" class="btn admin-it-attach-label">Upload file</button>
                                         <input type="file" id="admin-it-attach-file-upload" name="admin-it-attach-file-upload" accept="image/jpeg, image/png">
-                                        <span class="admin-it-file-name">
-
-                                        </span>
+                                        <span class="admin-it-file-name"></span>
                                     </span>
                                     <div class="admin-it-attach-file-upload-size">Only JPEG, PNG with max size of 2MB</div>
                                 </span>
                                 <span class="error-message" id="admin-it-attach-error"></span>
                             </div>
-                            <div class="col-lg-3 col-md-2 admin-it-upload-right"></div>
+
+                            <div class="col-lg-3 col-md-2 admin-it-upload-right">
+                                @if (!string.IsNullOrEmpty(Model.TicketViewModel?.TicketcloseImage))
+                                {
+                                    var imagePath = Url.Content("~/ticketing/it/" + Model.TicketViewModel.TicketcloseImage);
+
+                                    <a href="@imagePath" target="_blank">
+                                        <img src="@imagePath" class="uploaded-ticket-img" />
+                                    </a>
+                                    <span class="admin-it-uploaded-image-close">
+                                        <i class="fa fa-times-circle" aria-hidden="true"></i>
+                                    </span>
+                                }
+                            </div>
 
                         </div>
+
 
                         <div class="form-group div-admin-itticket-closedby col-12 p-0">
                             <label for="admin-itticket-closedby" class="admin-itticket-priority-label">Resolved By*</label>
@@ -183,7 +195,7 @@
                             </div>
                         </div>
                         <div class="admin-itticket-submit">
-                            <button type="button" class="btn btn-secondary mb-4">Back</button>
+                            <button type="button" class="btn btn-secondary mb-4 admin-it-ticket-back">Back</button>
                             @if (Model.TicketViewModel.Status != "Cancelled" && Model.TicketViewModel.Status != "Closed")
                             {
                                 <button @IsReadonlyButtonDisabled type="button" class="btn btn-primary btn-apply-admin-itticket-submit mb-4" data-ticketnum="@Model.TicketViewModel.TicketNo">Submit</button>
@@ -199,30 +211,42 @@
 
 <script>
     
-    $(document).on('click', '.btn-close-refreshpage', function () {
+    $(document).on("click", ".btn-close-refreshpage", function (e) {
+        e.preventDefault();
+        window.location.replace("/adminticketing/itticketing");
+    });
+
+    $(document).on('click', '.admin-it-ticket-back', function () {
         window.location.href = "/adminticketing/itticketing";
     });
 
     $(document).ready(function () {
+        // Preview uploaded image
         $("#admin-it-attach-file-upload").change(function (e) {
             $('#admin-ticket-it-Form .admin-it-upload-right').empty();
+
             for (var i = 0; i < e.originalEvent.srcElement.files.length; i++) {
                 var file = e.originalEvent.srcElement.files[i];
                 var img = document.createElement("img");
+                img.className = "uploaded-ticket-img";
+
                 var reader = new FileReader();
                 reader.onloadend = function () {
                     img.src = reader.result;
                 }
                 reader.readAsDataURL(file);
+
                 $("#admin-ticket-it-Form .admin-it-upload-right").append(img);
                 $("#admin-ticket-it-Form .admin-it-upload-right").append("<span class='admin-it-uploaded-image-close'><i class='fa fa-times-circle' aria-hidden='true'></i></span>");
             }
         });
 
+        // Remove uploaded or existing image
         $(document).on("click", ".admin-it-uploaded-image-close", function () {
             $('#admin-ticket-it-Form .admin-it-file-name').empty();
             $('#admin-ticket-it-Form .admin-it-upload-right').empty();
         });
+
 
     });
 </script>
