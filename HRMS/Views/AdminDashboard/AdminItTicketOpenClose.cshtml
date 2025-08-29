@@ -61,6 +61,26 @@
                             <input type="text" class="form-control" id="admin-itticket-raisedon" value="@Model.TicketViewModel.Priority" readonly>
 
                         </div>
+
+                        <div class="form-group admin-raiseticketing-upload-field">
+                            <div class="col-lg-12 admin-it-upload-left pointer">
+                                <span class="admin-it-upload-icon"><img src="~/Assets/upload-icon.png"></span>
+                                <span class="admin-it-upload-btn">
+                                    <span class="admin-it-attach-upload-btn-wrapper">
+                                        <button type="button" class="btn admin-it-attach-label">Upload file</button>
+                                        <input type="file" id="admin-it-attach-file-upload" name="admin-it-attach-file-upload" accept="image/jpeg, image/png">
+                                        <span class="admin-it-file-name">
+
+                                        </span>
+                                    </span>
+                                    <div class="admin-it-attach-file-upload-size">Only JPEG, PNG with max size of 2MB</div>
+                                </span>
+                                <span class="error-message" id="admin-it-attach-error"></span>
+                            </div>
+                            <div class="col-lg-3 col-md-2 admin-it-upload-right"></div>
+
+                        </div>
+
                         <div class="form-group div-admin-itticket-closedby col-12 p-0">
                             <label for="admin-itticket-closedby" class="admin-itticket-priority-label">Resolved By*</label>
                             <select class="form-control" id="admin-itticket-closedby" @isReadOnlyUser>
@@ -181,5 +201,28 @@
     
     $(document).on('click', '.btn-close-refreshpage', function () {
         window.location.href = "/adminticketing/itticketing";
+    });
+
+    $(document).ready(function () {
+        $("#admin-it-attach-file-upload").change(function (e) {
+            $('#admin-ticket-it-Form .admin-it-upload-right').empty();
+            for (var i = 0; i < e.originalEvent.srcElement.files.length; i++) {
+                var file = e.originalEvent.srcElement.files[i];
+                var img = document.createElement("img");
+                var reader = new FileReader();
+                reader.onloadend = function () {
+                    img.src = reader.result;
+                }
+                reader.readAsDataURL(file);
+                $("#admin-ticket-it-Form .admin-it-upload-right").append(img);
+                $("#admin-ticket-it-Form .admin-it-upload-right").append("<span class='admin-it-uploaded-image-close'><i class='fa fa-times-circle' aria-hidden='true'></i></span>");
+            }
+        });
+
+        $(document).on("click", ".admin-it-uploaded-image-close", function () {
+            $('#admin-ticket-it-Form .admin-it-file-name').empty();
+            $('#admin-ticket-it-Form .admin-it-upload-right').empty();
+        });
+
     });
 </script>
