@@ -11,7 +11,7 @@ namespace HRMS.Controllers
         // GET: PeripheralAsset
         public ActionResult Index()
         {
-            return View("~/Views/Itsupport/PeripheralAssetView.cshtml");
+            return View("~/Views/Itsupport/PeripheralAssetList.cshtml");
         }
 
         public ActionResult AddAsset()

@@ -8,13 +8,14 @@ namespace HRMS.Models
     public class TicketingModel : SiteContextModel
     {
         public List<IT_Ticket> empTickets { get; set; } = new List<IT_Ticket>();
-
         public List<emp_info> itEmployees { get; set; } = new List<emp_info>();
+        public IT_Ticket ticketinfo { get; set; } = new IT_Ticket();
+        public bool IsEditRecord { get; set; } = false;
 
-        public IT_Ticket ticketinfo = new IT_Ticket();
-
-        public bool IsEditRecord = false;
+        // New property for resolved images
+        public List<string> TicketImages { get; set; } = new List<string>();
     }
+
 
     public class RaiseTicketingModel : SiteContextModel
     {

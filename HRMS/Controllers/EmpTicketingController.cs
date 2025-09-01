@@ -55,12 +55,30 @@ namespace HRMS.Controllers
 
         public ActionResult EmpTicketView(int ticketNumber)
         {
-            var model = new TicketingModel(); // Instantiate the model
-            var cuserContext = SiteContext.GetCurrentUserContext();  
+            var model = new TicketingModel();
             model.ticketinfo = _dbContext.IT_Ticket
-                                    .Where(t => t.TicketNo == ticketNumber).FirstOrDefault();
+                                        .Where(t => t.TicketNo == ticketNumber)
+                                        .FirstOrDefault();
+
+            if (model.ticketinfo != null)
+            {
+                if (!string.IsNullOrWhiteSpace(model.ticketinfo.TicketcloseImage))
+                    model.TicketImages.Add(model.ticketinfo.TicketcloseImage);
+
+                if (!string.IsNullOrWhiteSpace(model.ticketinfo.TicketcloseImage1))
+                    model.TicketImages.Add(model.ticketinfo.TicketcloseImage1);
+
+                if (!string.IsNullOrWhiteSpace(model.ticketinfo.TicketcloseImage2))
+                    model.TicketImages.Add(model.ticketinfo.TicketcloseImage2);
+
+                if (!string.IsNullOrWhiteSpace(model.ticketinfo.TicketcloseImage3))
+                    model.TicketImages.Add(model.ticketinfo.TicketcloseImage3);
+            }
+
             return View("~/Views/EmployeeDashboard/EmpTicketView.cshtml", model);
         }
+
+
 
         [HttpPost]
         public JsonResult RaiseTicket()

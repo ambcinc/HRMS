@@ -688,7 +688,8 @@
     <Content Include="Views\AdminDashboard\AdminRaiseTicket.cshtml" />
     <Content Include="Views\AdminDashboard\_ItTicketingTable.cshtml" />
     <Content Include="Views\Itsupport\_EmpMaintananceHistoryPartial.cshtml" />
-    <Content Include="Views\Itsupport\PeripheralAssetView.cshtml" />
+    <Content Include="Views\Itsupport\PeripheralAssetAdd.cshtml" />
+    <Content Include="Views\Itsupport\PeripheralAssetList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
