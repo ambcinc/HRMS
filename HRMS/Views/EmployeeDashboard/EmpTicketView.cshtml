@@ -156,7 +156,9 @@
                         </div>
                         <span class="col-lg-7 col-md-7 col-sm-5 admin-it-ticketing-commentbox-mid">
                             <div class="admin-it-ticketing-commentbox-userinfo">@Model.ticketinfo.EmployeeID @Model.ticketinfo.EmployeeName</div>
-                            <div class="admin-it-ticketing-commentbox-status"><span>Open</span><span class="emp-it-ticketing-commentbox-image"><i class="fa-regular fa-image"></i><span class="emp-it-ticketing-commentbox-image-count">3</span></span></div>
+                            <div class="admin-it-ticketing-commentbox-status">
+                                <span>Open</span>
+                            </div>
                             <div class="admin-it-ticketing-commentbox-desc" title="@Model.ticketinfo.Description">@Model.ticketinfo.Description</div>
                         </span>
                         <span class="col-lg-2 col-md-2 col-sm-3 admin-it-ticketing-commentbox-right">
@@ -187,7 +189,12 @@
                             </div>
                             <span class="col-lg-7 col-md-7 col-sm-5 admin-it-ticketing-commentbox-mid">
                                 <div class="admin-it-ticketing-commentbox-userinfo">@Model.ticketinfo.Resolved_by @Model.ticketinfo.ResolvedByName</div>
-                                <div class="admin-it-ticketing-commentbox-status">Resolved</div>
+                                <div class="admin-it-ticketing-commentbox-status">
+                                    Resolved<span class="emp-it-ticketing-commentbox-image">
+                                        <i class="fa-regular fa-image"></i>
+                                        <span class="emp-it-ticketing-commentbox-image-count">@Model.TicketImages.Count</span>
+                                    </span>
+                                </div>
                                 <div class="admin-it-ticketing-commentbox-comments mt-3">@Model.ticketinfo.Comment</div>
                                 @*<div class="admin-it-ticketing-commentbox-desc" title="This is to acknowledge, that my tickets has been solved. Thanks for quick time support.">@Model.ticketinfo</div>*@
                             </span>
@@ -280,34 +287,42 @@
 
 <div class="modal fade" id="global-modal" role="dialog">
     <div class="modal-dialog modal-lg">
-        <!--Modal Content-->
         <div class="modal-content">
-            <div class="modal-header">
+            <div class="modal-body">
 
-                <div id="demo" class="carousel slide" data-ride="carousel">
+                @if (Model.TicketImages != null && Model.TicketImages.Count > 0)
+                {
+                    if (Model.TicketImages.Count == 1)
+                    {
+                        <!-- Single image (no carousel) -->
+                        <img src="@Model.TicketImages[0]" class="img-fluid w-100" alt="Ticket Image" />
+                    }
+                    else
+                    {
+                        <!-- Carousel for multiple images -->
+                        <div id="ticket-carousel" class="carousel slide" data-ride="carousel">
+                            <div class="carousel-inner">
+                                @for (int i = 0; i < Model.TicketImages.Count; i++)
+                                {
+                                    <div class="carousel-item @(i == 0 ? "active" : "")">
+                                        <img src="@Model.TicketImages[i]" class="d-block w-100" alt="Ticket Image @(i+1)" />
+                                    </div>
+                                }
+                            </div>
 
-                    <!-- The slideshow -->
-                    <div class="carousel-inner">
-                        <div class="carousel-item active">
-                            <img src="https://www.w3schools.com/bootstrap/ny.jpg" alt="">
+                            <a class="carousel-control-prev" href="#ticket-carousel" role="button" data-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                            </a>
+                            <a class="carousel-control-next" href="#ticket-carousel" role="button" data-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                            </a>
                         </div>
-                        <div class="carousel-item">
-                            <img src="https://www.w3schools.com/bootstrap/ny.jpg" alt="">
-                        </div>
-                        <div class="carousel-item">
-                            <img src="https://www.w3schools.com/bootstrap/ny.jpg" alt="">
-                        </div>
-                    </div>
-
-                    <!-- Left and right controls -->
-                    <a class="carousel-control-prev" href="#demo" data-slide="prev">
-                        <span class="carousel-control-prev-icon"></span>
-                    </a>
-                    <a class="carousel-control-next" href="#demo" data-slide="next">
-                        <span class="carousel-control-next-icon"></span>
-                    </a>
-                </div>
-
+                    }
+                }
+                else
+                {
+                    <p>No images available</p>
+                }
 
             </div>
         </div>
@@ -315,7 +330,7 @@
 </div>
 
 <script>
-    $(document).ready(function () {        
+    $(document).ready(function () {
         $(document).on("click", ".emp-it-ticketing-commentbox-image", function () {
             $('#global-modal').modal('show');
         });

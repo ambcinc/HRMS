@@ -348,6 +348,9 @@
           <Property Name="CancelledByName" Type="varchar" MaxLength="100" />
           <Property Name="CancelledReason" Type="varchar(max)" />
           <Property Name="TicketcloseImage" Type="varchar" MaxLength="255" />
+          <Property Name="TicketcloseImage1" Type="varchar" MaxLength="255" />
+          <Property Name="TicketcloseImage2" Type="varchar" MaxLength="255" />
+          <Property Name="TicketcloseImage3" Type="varchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="JobDetails">
           <Key>
@@ -1381,6 +1384,9 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="CancelledByName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="CancelledReason" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="TicketcloseImage" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="TicketcloseImage1" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="TicketcloseImage2" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="TicketcloseImage3" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2017,6 +2023,9 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySetMapping Name="IT_Ticket">
             <EntityTypeMapping TypeName="HRMS_EntityModel.IT_Ticket">
               <MappingFragment StoreEntitySet="IT_Ticket">
+                <ScalarProperty Name="TicketcloseImage3" ColumnName="TicketcloseImage3" />
+                <ScalarProperty Name="TicketcloseImage2" ColumnName="TicketcloseImage2" />
+                <ScalarProperty Name="TicketcloseImage1" ColumnName="TicketcloseImage1" />
                 <ScalarProperty Name="TicketcloseImage" ColumnName="TicketcloseImage" />
                 <ScalarProperty Name="CancelledReason" ColumnName="CancelledReason" />
                 <ScalarProperty Name="CancelledByName" ColumnName="CancelledByName" />
