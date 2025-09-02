@@ -2943,11 +2943,16 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
 #admin-ticket-it-Form .admin-it-upload-right .admin-it-uploaded-image-close {
     font-size: 10px;
     cursor: pointer;
-    position: absolute;
+    /*position: absolute;*/
     color: #F8284A;
     margin-left: -5px;
     margin-top: -5px;
     top: 0;
+}
+
+#admin-ticket-it-Form .admin-it-upload-right .admin-it-upload-preview {
+    display: inline-flex;
+    margin-right: 15px;
 }
 
 /* admin it ticket form end */
@@ -5865,6 +5870,369 @@ input[type=checkbox], input[type=radio] {
 }
 
 /*  asset transfer end */
+
+/* other asset add start */
+
+.res-admin-otherassetadd-tabs li a {
+    border: none !important;
+}
+
+    .res-admin-otherassetadd-tabs li a.active {
+        border-bottom: 2px solid !important;
+    }
+
+.admin-otherasset-add .otherassetadd-tabs label {
+    font-size: 13px;
+    margin-bottom: 0px;
+}
+
+.admin-otherasset-add .upload-btn-wrapper {
+    /*position: relative;
+    overflow: hidden;*/
+    /*display: inline-block;*/
+    width: 70%;
+    top: 13px;
+    position: initial;
+}
+
+.admin-otherasset-add .otherasset-upload-btn {
+    border: 1px solid deepskyblue;
+    color: white;
+    background-color: deepskyblue;
+    border-radius: 3px;
+    font-size: 14px;
+    width: 100%;
+    padding: 8px 0px;
+    cursor: pointer;
+}
+
+.admin-otherasset-add .upload-btn-wrapper input[type=file] {
+    font-size: 100px;
+    /*position: absolute;*/
+    left: 0;
+    top: 0;
+    opacity: 0;
+    float: left;
+    position: inherit;
+    margin-top: -40px;
+    height: 40px;
+}
+
+.admin-otherasset-add .add-otherasset-block {
+    margin-top: 10px;
+    font-size: 17px;
+}
+
+.admin-otherasset-add .upload-btn-wrapper a {
+    float: left;
+    position: absolute;
+}
+
+.admin-otherasset-add .upload-btn-wrapper img {
+    /*position: fixed;*/
+    margin-left: 20px;
+    height: 37px;
+    width: 37px;
+    border: 1px solid #ced4da;
+    padding: 5px;
+    position: absolute;
+    left: auto;
+}
+
+.admin-otherasset-add #otherassetadd-form .upload-btn-wrapper .uploaded-image-close {
+    /*position: fixed;*/
+    margin-left: 52px;
+    margin-top: -5px;
+    font-size: 10px;
+    cursor: pointer;
+    position: absolute;
+}
+
+#otherassetadd-form,
+#otherassetadd-purchaseinfo-form,
+#otherassetadd-allocateinfo-form {
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+    #otherassetadd-form .otherassetadd-main-left-block {
+        padding: 0;
+    }
+
+.otherassetadd-left-block {
+    display: inline-block;
+}
+
+.otherassetadd-right-block {
+    display: inline-block;
+}
+
+#otherassetadd-form #otherassetadd-file-upload-input-label {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.otherasset-upload-btn i {
+    color: #fff;
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+.admin-otherasset-add .otherassetadd-purchaseinfo-tabs label {
+    font-size: 13px;
+    margin-bottom: 0px;
+}
+
+.otherassetadd-left-block-main {
+    display: inline-block;
+    padding: 0;
+}
+
+.otherassetadd-purchaseinfo-left-block-main {
+    display: inline-block;
+    padding: 0;
+}
+
+.otherassetadd-allocateinfo-left-block-main {
+    display: inline-block;
+    padding: 0;
+}
+
+.otherassetadd-allocate-left-block {
+    padding: 0;
+}
+
+.admin-otherasset-add .otherassetadd-allocateinfo-tabs label {
+    font-size: 13px;
+    margin-bottom: 0px;
+}
+
+.otherassetadd-allocate-left-block {
+    display: inline-block;
+}
+
+.otherassetadd-allocate-right-block {
+    display: inline-block;
+    font-size: 14px;
+}
+
+    .otherassetadd-allocate-right-block input {
+        display: inline-block;
+        width: 13px;
+        vertical-align: middle;
+        margin-right: 5px;
+        outline: none;
+    }
+
+    .otherassetadd-allocate-right-block span.otherAssetAllocate-AcknowledgeEmail {
+        display: inline-block;
+    }
+
+.otherassetadd-allocate-employee-field .select2.select2-container {
+    width: 100% !important;
+}
+
+#otherassetadd-form .container {
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+/* other asset add end */
+
+/* other asset list start*/
+
+.admin-otherassetinfo-container {
+    margin-top: 0px;
+}
+
+.admin-otherassetinfoview {
+    width: 100%;
+    height: 65px;
+}
+
+.admin-otherassetinfo {
+    width: 100%;
+    height: 65px;
+}
+
+.admin-otherassetinforadd .navbar {
+    padding-left: 30px;
+}
+
+.admin-otherassetinfoadd {
+    padding-left: 0px;
+}
+
+.assetinfo-tab {
+    padding-left: 5px;
+}
+
+.admin-otherassetinfo-view .res-admin-title {
+    padding: 0 0 0 3px;
+}
+
+.admin-otherassetinfo-view .res-admin-otherassetinfo-export {
+    justify-content: end;
+    display: inline-block;
+    margin-top: 0px;
+}
+
+.admin-otherassetinfo-view .res-admin-otherassetinfo-add {
+    display: inline-block;
+}
+
+.addingotherassetinfo {
+    margin: 0px;
+    padding: 0px;
+}
+
+#adminotherassetinfotable_length {
+    margin-bottom: 0px !important;
+    font-size: 13px;
+    text-align: start;
+    width: 100%;
+}
+
+#adminotherassetinfotable_filter {
+    display: none;
+}
+
+#adminotherassetinfotable thead th {
+    font-size: 14px;
+    color: white;
+    font-weight: 100;
+}
+
+.admin-otherassetinfo-view .res-admin-otherassetinfo-header-right {
+    justify-content: end;
+    display: flex;
+    padding-right: 0;
+    padding-top: 20px;
+}
+
+.res-otherassetinfo {
+    padding: 0 1.5rem;
+}
+
+#otherassetinfo-status-dropdown {
+    padding-left: 5px;
+    border: none;
+    padding: 0px;
+    font-size: 16px;
+    width: 135px;
+    padding: 0px;
+}
+
+#otherassetinfo-type-dropdown {
+    border: 1px solid transparent;
+    width: 125px;
+    padding: 0px;
+    margin-right: 10px;
+}
+
+#exportotherAssetinfo img {
+    height: 30px;
+}
+
+#adminotherassetinfotable tbody tr:nth-child(odd) {
+    /*background-color: #f9f9f9 !important;*/
+}
+
+.otherasset-list-header .otherassetlist_cardset {
+    padding: 10px;
+    max-width: 18%;
+    flex: 0 0 18%;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    margin: 0 10px;
+}
+
+.otherasset-list-header .otherassetlist_cardset:nth-child(1) {
+    margin-left: 0px;
+}
+
+.otherasset-list-header .card {
+    border: none;
+}
+
+.otherasset-list-header .otherassetlist_cardset .otherasset_totallist {
+    font-size: 26px;
+    /*margin-top: 5px;*/
+    margin-bottom: 8px;
+}
+
+.admin-otherassetinfo-container .otherassetinfo-list-edit i.otherasset-edit-dropdown {
+    padding: 3px 6px;
+    border-radius: 2px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.admin-otherassetinfo-container .otherassetinfo-list-edit .otherasset-options {
+    position: absolute;
+    background: white;
+    box-shadow: 0px 1px 3px 1px #ccc;
+    text-align: left;
+    right: 20px;
+    cursor: pointer;
+    padding: 3px 0;
+    z-index: 1;
+}
+
+.admin-otherassetinfo-container .otherassetinfo-list-edit .otherasset-options a {
+    padding: 3px 10px;
+    color: #8693a1;
+}
+
+.admin-otherassetinfo-container .otherassetinfo-list-edit .otherasset-options i {
+    margin-right: 10px;
+    font-size: 10px;
+}
+
+.admin-otherassetinfo-container .otherasset_listdetails_card {
+    line-height: 1.5rem;
+}
+
+.admin-otherassetinfo-container .icon_otherassetlist {
+    border: 1px solid transparent;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    align-content: center;
+    margin: 0px 10px;
+}
+
+.admin-otherassetinfo-container .icon_otherassetlist img {
+    width: 50px;
+    height: 50px;
+}
+
+#adminotherassetinfotable tbody {
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+#adminotherassetinfotable tbody tr {
+    background-color: #ffffff;
+    border-bottom: 1px solid #ccc;
+}
+
+.admin-otherassetinfo-view .card {
+    padding-right: 0px;
+    padding-left: 20px;
+    margin-top: 40px;
+    margin-bottom: 0px;
+}
+
+.otherasset_itemslist {
+    font-size: 15px;
+    margin-bottom: 0px;
+}
+
+/* other asset list end */
 
 /* monthly maintenance start */
 
