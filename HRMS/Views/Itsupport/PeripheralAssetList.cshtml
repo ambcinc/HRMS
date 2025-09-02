@@ -3,5 +3,540 @@
     ViewBag.Title = "PeripheralAssetList";
 }
 
-<h2>PeripheralAssetList</h2>
+@Html.Partial("_NavBar")
+
+
+<style>
+</style>
+<div class="container-fluid">
+    <div class="hiddenadmindashboard" style="display: none"></div>
+    @Html.Partial("_adminsidemenu")
+    <div class="main-content container-fluid otherassetinfo-tab" style="width: 84%">
+        <div class="content admin-otherassetinfo-container" style="margin-left: -10px; ">
+            <div class="admin-otherassetinfo-view">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-12 col-md-6 col-12 pl-3 otherasset-list-header">
+                            <div class="card">
+                                <div class="row">
+                                    <div class="col-lg-2 d-flex otherassetlist_cardset">
+                                        <div class="icon_otherassetlist icon1">
+                                            @*<i class="fa-solid fa-laptop" style="font-size:17px;"></i>*@
+                                            <img src="~/Assets/asset-icon-1.png">
+                                        </div>
+                                        <div class="otherasset_listdetails_card">
+                                            <p class="otherasset_itemslist">Total Asset</p>
+                                            <p class="otherasset_totallist">23</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 d-flex otherassetlist_cardset">
+                                        <div class="icon_otherassetlist icon2">
+                                            @*<i class="fa-solid fa-laptop" style="font-size:17px;"></i>*@
+                                            <img src="~/Assets/asset-icon-2.png">
+                                        </div>
+                                        <div class="otherasset_listdetails_card">
+                                            <p class="otherasset_itemslist">Asset In Use</p>
+                                            <p class="otherasset_totallist">45</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 d-flex otherassetlist_cardset">
+                                        <div class="icon_otherassetlist icon3">
+                                            @*<i class="fa-solid fa-laptop" style="font-size:17px;"></i>*@
+                                            <img src="~/Assets/asset-icon-3.png">
+                                        </div>
+                                        <div class="otherasset_listdetails_card">
+                                            <p class="otherasset_itemslist"> Asset In Scrap</p>
+                                            <p class="otherasset_totallist">21</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 d-flex otherassetlist_cardset">
+                                        <div class="icon_otherassetlist icon4">
+                                            @*<i class="fa-solid fa-laptop" style="font-size:17px;"></i>*@
+                                            <img src="~/Assets/asset-icon-4.png">
+                                        </div>
+                                        <div class="otherasset_listdetails_card">
+                                            <p class="otherasset_itemslist">Hyd Asset</p>
+                                            <p class="otherasset_totallist">11</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 d-flex otherassetlist_cardset">
+                                        <div class="icon_otherassetlist icon4">
+                                            @*<i class="fa-solid fa-laptop" style="font-size:17px;"></i>*@
+                                            <img src="~/Assets/asset-icon-5.png">
+                                        </div>
+                                        <div class="otherasset_listdetails_card">
+                                            <p class="otherasset_itemslist">Mdu Asset</p>
+                                            <p class="otherasset_totallist">10</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="container-fluid top admin-otherassetinfoview">
+                    <div class="row navbar align-items-center">
+                        <!-- asset column -->
+                        <div class="col-lg-2 col-md-5 topic d-flex res-admin-title">
+                            <h4 class="header mb-0 text-right">Other Asset List</h4>
+                        </div>
+                        <!-- Search box -->
+                        <div class="col-xl-4 col-lg-6 navbarl1 col-sm-12 col-md-7 res-admin-otherassetinfo-search">
+                            <div class="search-container">
+                                <div class="input-group" style="border-radius: 20px;">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="background-color: transparent; border-right: none; border-radius: 5px 0 0 5px; height: 35px;"><i class="fas fa-search" style="color: #369479"></i></span>
+                                    </div>
+                                    <input type="text" placeholder="Search By Keyword" class="otherassetinfo-advancesearch form-control" aria-label="Search By Keyword" style="border-radius: 0 5px 5px 0; height: 35px; font-size: 14px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-5 col-lg-5 navbarl1 col-sm-12 col-md-8 res-admin-otherassetinfo-header-right">
+                            <div class="col-xl-4 col-lg-4 navbarl1 col-sm-5 col-xs-12 col-md-4 res-admin-otherassetinfo-status p-0">
+                                <div class="form-group res-otherassetinfo p-0">
+                                    <select class="form-control form-select" name="otherassetinfostatus" id="otherassetinfo-status-dropdown">
+                                        <option value="" disabled selected>Allocate Status</option>
+                                        <option value="Assigned">Assigned</option>
+                                        <option value="Unassigned">Unassigned</option> <!-- Make sure this matches exactly -->
+                                        <option value="Scrap">Scrap</option>
+                                        <option value="">All</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-2  navbarl1 col-sm-1 col-md-2 res-admin-otherassetinfo-export p-0 text-right" style="display:none">
+                                <div class="adminotherassetinfo-export" style="">
+                                    <button type="button" class="btn otherassetinfo-export-btn pt-0" id="exportotherAssetinfo" onclick="exportotherAssetinfo()">
+                                        <span class="otherassetinfo-export"><img src="/assets/Export.png" alt="Export" style=""></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Add asset dropdown -->
+                            <div class="col-lg-5 navbarl1 col-sm-6 col-md-6 res-admin-otherassetinfo-add text-right">
+                                <div class="addingotherassetinfo form-group">
+                                    <select name="addotherasset" class="addotherasset form-control form-select" id="addotherassetinfo">
+                                        <option value="" disabled="" selected="" hidden="">Add Asset</option>
+                                        <option value="Addmanually" class="otherassetManually">+ Manually</option>
+                                        <option value="BulkAsset" class="otherassetBulk">+ Bulk</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-otherassetinfo-action-block">
+                    <select class="form-control ml-2" name="action" id="action" style="display: none;">
+                        <option value="" selected>Action</option>
+                        <option value="export">Export</option>
+                    </select>
+                </div>
+
+                <div class="res-admin-otherassetinfo-table table-responsive">
+                    <table id="adminotherassetinfotable" class="display" style="width: 100%;">
+                        <thead style="background-color: #3E78CF; border-radius: 10px;">
+                            <tr>
+                                <th><input type="checkbox" id="Assetlist-selectAll"></th>
+                                <th>Asset ID</th>
+                                <th>Allocated To</th>
+                                <th>Location</th>
+                                <th>Allocate Status</th>
+                                <th>Assigned By</th>
+                                <th>Assigned Date</th>
+                                <th style="text-align:center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr class="">
+                                <td><input type="checkbox" class="otherAssetlist-check" data-assetid="1"></td>
+                                <td class="tdassetid"><span class="otherassetinfo-image-btn"><img src="~/Assets/image8.png" alt="1" style="width:25px"></span><span class="Asset-id-select" data-assetid="1" style="margin-left: 5px; color: #3E78CF;cursor:pointer;">1</span></td>
+                                <td>Tetst</td>
+                                <td class="tdotherassetlocation">
+                                    Location new
+                                </td>
+
+                                <td>Assigned</td>
+                                <td>
+                                    Tester A
+                                </td>
+                                <td>2025-02-02</td>
+                                <td style="text-align:center;">
+                                    <span class="otherassetinfo-list-edit">
+                                        <i class="fas fa-ellipsis-v otherasset-edit-dropdown" onclick="toggleotherAssetActionOptions(this)"></i>
+                                        <div class="otherasset-options" style="display:none">
+                                            <a class="dropdown-item emp-leave-edit otherasset-info-view" data-assetid="1">View</a>
+                                            <a class="dropdown-item emp-leave-edit otherasset-info-edit" data-assetid="1">Edit</a>
+                                            <a class="dropdown-item emp-leave-cancel otherasset-info-transfer" data-toggle="modal" data-target="#otherassettransfer-popup" data-assetid="1">Asset Transfer</a>
+                                            <a class="dropdown-item emp-leave-cancel otherasset-info-delete" data-assetid="1" data-assetname="1">Delete</a>
+                                        </div>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="">
+                                <td><input type="checkbox" class="otherAssetlist-check" data-assetid="1"></td>
+                                <td class="tdassetid"><span class="otherassetinfo-image-btn"><img src="~/Assets/image8.png" alt="1" style="width:25px"></span><span class="Asset-id-select" data-assetid="1" style="margin-left: 5px; color: #3E78CF;cursor:pointer;">1</span></td>
+                                <td>Tetst</td>
+                                <td class="tdotherassetlocation">
+                                    Location new
+                                </td>
+
+                                <td>Assigned</td>
+                                <td>
+                                    Tester A
+                                </td>
+                                <td>2025-02-02</td>
+                                <td style="text-align:center;">
+                                    <span class="otherassetinfo-list-edit">
+                                        <i class="fas fa-ellipsis-v otherasset-edit-dropdown" onclick="toggleotherAssetActionOptions(this)"></i>
+                                        <div class="otherasset-options" style="display:none">
+                                            <a class="dropdown-item emp-leave-edit otherasset-info-view" data-assetid="1">View</a>
+                                            <a class="dropdown-item emp-leave-edit otherasset-info-edit" data-assetid="1">Edit</a>
+                                            <a class="dropdown-item emp-leave-cancel otherasset-info-transfer" data-toggle="modal" data-target="#otherassettransfer-popup" data-assetid="1">Asset Transfer</a>
+                                            <a class="dropdown-item emp-leave-cancel otherasset-info-delete" data-assetid="1" data-assetname="1">Delete</a>
+                                        </div>
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr class="">
+                                <td><input type="checkbox" class="otherAssetlist-check" data-assetid="1"></td>
+                                <td class="tdassetid"><span class="otherassetinfo-image-btn"><img src="~/Assets/image8.png" alt="1" style="width:25px"></span><span class="Asset-id-select" data-assetid="1" style="margin-left: 5px; color: #3E78CF;cursor:pointer;">1</span></td>
+                                <td>Tetst</td>
+                                <td class="tdotherassetlocation">
+                                    Location new
+                                </td>
+
+                                <td>Assigned</td>
+                                <td>
+                                    Tester A
+                                </td>
+                                <td>2025-02-02</td>
+                                <td style="text-align:center;">
+                                    <span class="otherassetinfo-list-edit">
+                                        <i class="fas fa-ellipsis-v otherasset-edit-dropdown" onclick="toggleotherAssetActionOptions(this)"></i>
+                                        <div class="otherasset-options" style="display:none">
+                                            <a class="dropdown-item emp-leave-edit otherasset-info-view" data-assetid="1">View</a>
+                                            <a class="dropdown-item emp-leave-edit otherasset-info-edit" data-assetid="1">Edit</a>
+                                            <a class="dropdown-item emp-leave-cancel otherasset-info-transfer" data-toggle="modal" data-target="#otherassettransfer-popup" data-assetid="1">Asset Transfer</a>
+                                            <a class="dropdown-item emp-leave-cancel otherasset-info-delete" data-assetid="1" data-assetname="1">Delete</a>
+                                        </div>
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="otherassettransfer-popup" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <div class="otherasset-transfer-popup-details">
+                    <div class="otherasset-transfer-popup-title otherasset-transer-asseid"></div>
+                    <div class="otherasset-transer-assesno" style="display : none"></div>
+                    <div class="otherasset-transfer-popup-info">
+                        <div class="row">
+                            <div class="col-lg-1 col-md-1 profile-pic">
+                                <div class="form-group otherassetview-assettransfer-tabs">
+                                    <img src="" class="otherasseet-transfer-image">
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-3">
+                                <div class="form-group otherassetview-assettransfer-tabs">
+                                    <label for="otherAssetTransfer-PONumber" class="otherasseettrasfer-assign-name"></label>
+                                    <div class="otherasseettrasfer-assign-designation"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-3">
+                                <div class="form-group otherassetview-assettransfer-tabs">
+                                    <label for="otherAssetTransfer-PONumber">Location</label>
+                                    <div class="otherasseettrasfer-assign-location"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-3">
+                                <div class="form-group otherassetview-assettransfer-tabs">
+                                    <label for="otherAssetTransfer-PONumber">Assigned Date</label>
+                                    <div class="otherasseettrasfer-assign-olddate"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-3">
+                                <div class="form-group otherassetview-assettransfer-tabs">
+                                    <label for="otherAssetTransfer-PONumber">Assigned By</label>
+                                    <div class="otherasseettrasfer-assign-oldassignby"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <form id="otherassettransfer-form" class="admin-otherassettransfer needs-validation" novalidate>
+                        <div class="otherasset-transfer-popup-subtitle">Asset Transfer To</div>
+                        <div class="container" style="margin-left: 5px">
+                            <div class="row">
+                                <div class="col-lg-9 col-md-6 otherassettransfer-left-block-main">
+                                    <div class="col-lg-12 col-md-12 otherassettransfer-field-info">
+                                        <div class="col-lg-6 col-md-12 otherassettransfer-left-block">
+                                            <div class="form-group otherassettransfer-tabs">
+                                                <label for="otherAssetTransfer-Location">Location</label>
+                                                <select name="otherAssetTransfer-Location" class="otherAssetTransfer-Location form-control form-select" id="otherAssetTransfer-Location">
+                                                    <option value="" disabled selected>Select Location</option>
+                                                    <option value="SASA">SASA</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 otherassettransfer-field-info otherassettransfer-employee-field">
+                                        <div class="col-lg-6 col-md-12 otherassettransfer-left-block">
+                                            <div class="form-group otherassettransfer-tabs">
+                                                <label for="otherAssetTransfer-Employee">Employee</label>
+                                                <select name="otherAssetTransfer-Employee" class="otherAssetTransfer-Employee form-control form-select" id="otherAssetTransfer-Employee">
+                                                    <option value="" disabled selected>Select Employee</option>
+                                                    <option value="AAAA">AAAAA</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-5 col-md-12 otherassettransfer-right-block">
+                                            <input type="checkbox" class="form-control" name="otherAssetTransfer-AcknowledgeEmail" id="otherAssetTransfer-AcknowledgeEmail" value="Send Acknowledge Email">
+                                            <span class="otherAssetTransfer-AcknowledgeEmail">Send Acknowledge Email</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 otherassettransfer-field-info">
+                                        <div class="col-lg-6 col-md-12 otherassettransfer-left-block">
+                                            <div class="form-group otherassettransfer-tabs">
+                                                <label for="otherAssetTransfer-AssignedBy">Transfer By</label>
+                                                <select name="otherAssetTransfer-AssignedBy" class="otherAssetTransfer-AssignedBy form-control form-select" id="AssetTransfer-AssignedBy">
+                                                    <option value="" disabled selected hidden>Select Name</option>
+                                                    <option value="AWAW">AWAW</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 col-md-12 otherassettransfer-field-info">
+                                        <div class="col-lg-6 col-md-12 otherassettransfer-left-block">
+                                            <div class="form-group otherassettransfer-tabs">
+                                                <label for="otherAssetTransfer-AssignedDate">Transfer Date</label>
+                                                <input type="date" class="form-control" id="otherAssetTransfer-TransferDate" value="">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 otherassettransfer-right-block-main" style="display: none">
+                                    <div class="otherassettransfer-file-upload" id="otherassettransfer-file-upload-area" style="border: 1px solid #ced4da; padding: 20px; text-align: center; border-radius: 5px; margin-top: 23px;">
+                                        <label for="otherassettransfer-file-upload-input" id="otherassettransfer-file-upload-label" style="cursor: pointer;">
+                                            <i class="fas fa-cloud-upload-alt fa-3x" style="color: #ced4da; "></i>
+                                        </label>
+                                        <input type="file" id="otherassettransfer-file-upload-input" accept=".jpeg,.png,.jpg" onchange="handleotherAssetTransferFileUpload(this)" style="display: none;">
+                                        <div class="invalid-feedback">required.</div>
+                                    </div>
+                                    <div class="otherassettransfer-file-upload-input-label" id="otherassettransfer-file-upload-input-label">
+                                        <label for="otherassettransfer-file-upload-input-label">Upload File*</label>
+                                    </div>
+                                    <div class="otherassettransfer-uploaded-file" id="otherassettransfer-uploaded-file-info" style="display: none;">
+                                        <p style="color: green; font-size: 13px;" id="otherassettransfer-uploaded-file-text"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12 text-right">
+                                        <button type="button" class="btn otherassettransfer-purchaseinfo-Cancel" data-dismiss="modal">Cancel</button>
+                                        <button type="button" class="btn btn-primary otherassettransfer-Transfer">Transfer</button>
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="row mt-3">
+                                    <div class="col-lg-12 col-md-12">
+                                        <div id="otherassettransfer-message" class="text-center"></div>
+                                        <div class="isotherassettransferred" style="display: none"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteotherAssetModal" tabindex="-1" role="dialog" aria-labelledby="deleteotherAssetModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteotherAssetModalLabel">Delete Asset</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this asset?</p>
+                <p><strong>Asset ID:</strong> <span id="otherassetNameToDelete"></span></p>
+            </div>
+            <div class="modal-footer">
+
+                <!-- Success and Failure message area -->
+                <div id="deleteMessage" style="display:none;" class="alert"></div>
+                <div id="isotherAssetDeleted" style="display:none;"></div>
+
+                <button type="button" class="btn btn-secondary otherasset-delete-refresh" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteotherAsset">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteConfirmationotherAssetList" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmationModalotherAssetList" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteConfirmationModalLabel">Delete Asset List</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="delete-message">Are you sure you want to delete selected entries?</p>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary refresh-emptablist" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger delete-otherAssetList">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/z-AssetScript.js"></script>
+<script>
+    $(document).ready(function () {
+        //$('#AssetTransfer-Employee').select2();
+        // Initialize DataTable if not already initialized
+        if (!$.fn.DataTable.isDataTable('#adminotherassetinfotable')) {
+            var table = $('#adminotherassetinfotable').DataTable({
+                "responsive": true,
+                "paging": true,
+                "searching": true,
+                "ordering": false,
+                "info": true,
+                "autoWidth": false,
+                "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
+            });
+            $('.otherassetinfo-advancesearch').on('keyup', function () {
+                table.search(this.value).draw(); // Perform global search on all columns
+            });
+
+
+            $(document).on('change', '#otherassetinfo-status-dropdown', function () {
+                var value = $(this).val(); // Get the selected value
+                var columnIndex = 4; // The index of the Allocate Status column (zero-based)
+
+                console.log('Selected value for filtering:', value); // Debugging statement
+
+                // Use regular expression for exact match
+                if (value === '') {
+                    table.column(columnIndex).search('').draw(); // Show all rows
+                } else {
+                    console.log('Current data in Allocate Status column:', table.column(columnIndex).data()); // Debugging statement for current data in the column
+
+                    // Regular expression for exact match
+                    table.column(columnIndex).search('^' + value + '$', true, false).draw();
+                }
+            });
+
+        }
+
+
+        $('.dataTables_length').append(`
+            <select id="otherAssetAction" style="display:inline-block; margin-left:10px; padding:4px;">
+                <option value="" disabled selected>Action</option>
+                <option value="export">Export</option>
+                <option value="delete">Delete</option>
+            </select>
+        `);
+
+        $('#otherAssetAction').on('change', function () {
+            let action = $(this).val();
+
+            if (action === 'export') {
+                exportAssetinfo();
+            }
+            else if (action === 'delete') {
+                var myModal = new bootstrap.Modal(document.getElementById('deleteConfirmationotherAssetList'));
+                $('.delete-message').text("Are you sure you want to delete selected entries?");
+
+                myModal.show();
+            }
+            setTimeout(() => {
+                $(this).prop('selectedIndex', 0); // 0 = "Action"
+            }, 0);
+        });
+
+        // Handle click
+        $(document).on('change', '#selectAll', function () {
+            let checked = $(this).is(':checked');
+            $('#adminotherassetinfotable #otherAssetlist-selectAll').prop('checked', checked);
+            $('#adminotherassetinfotable tbody .Assetlist-check').prop('checked', checked);
+        });
+    });
+
+    function toggleotherAssetActionOptions(iconElement) {
+        const optionsMenu = $(iconElement).next('.otherasset-options');
+        $('.otherasset-options').not(optionsMenu).hide();
+        optionsMenu.toggle();
+    }
+
+    function handleotherAssetTransferFileUpload(input) {
+        var fileName = input.files[0].name;
+        $('#otherassettransfer-uploaded-file-info').show();
+        $('#otherassettransfer-uploaded-file-text').text(fileName);
+    }
+
+    $('#otherAssetlist-selectAll').click(function () {
+        $('.otherAssetlist-check').prop('checked', this.checked);
+    });
+
+    function exportAssetinfo() {
+        var selectedAssetIds = [];
+        $(".otherAssetlist-check:checked").each(function () {
+            selectedAssetIds.push($(this).data("otherassetid"));
+        });
+
+        if (selectedAssetIds.length === 0) {
+            alert("Please select at least one asset.");
+            return;
+        }
+
+    }
+    $(document).on('click', '.delete-otherAssetList', function () {
+        var selectedIds = [];
+
+        // Gather selected asset IDs
+        $('#adminotherassetinfotable').find('.otherAssetlist-check:checked').each(function () {
+            var id = $(this).data('otherassetid'); // assumes you set data-id on checkbox
+            selectedIds.push(id);
+        });
+
+        if (selectedIds.length === 0) {
+            // Show message if nothing selected
+            $('.delete-message').text("Please select at least one to delete.");
+            return;
+        }
+
+    });
+
+    $(document).on('click', '.refresh-emptablist', function () {
+        location.reload();
+    });
+
+</script>
+
+
+
 

@@ -39,16 +39,16 @@
 <div class="container-fluid">
     <div class="hiddenadmindashboard" style="display: none"></div>
     @Html.Partial("_adminsidemenu")
-    <div class="main-content container-fluid assetAdding-tab" style="width: 84%">
-        <div class="content admin-assetadd-container">
-            <div class="admin-asset-add">
-                <div class="container-fluid top admin-assetadd">
+    <div class="main-content container-fluid otherassetAdding-tab" style="width: 84%">
+        <div class="content admin-otherassetadd-container">
+            <div class="admin-otherasset-add">
+                <div class="container-fluid top admin-otherassetadd">
                     <div class="row navbar align-items-center mt-2">
-                        <h4 class="header mb-0 text-right">Add Assets</h4>
+                        <h4 class="header mb-0 text-right">Add Other Assets</h4>
                     </div>
 
-                    <div class="assetadd-tab-info">
-                        <ul class="nav nav-tabs res-admin-assetadd-tabs responsive-tabs" id="assetaddTab" role="tablist" style="font-size: 15px; width: 100%;">
+                    <div class="otherassetadd-tab-info">
+                        <ul class="nav nav-tabs res-admin-otherassetadd-tabs responsive-tabs" id="otherassetaddTab" role="tablist" style="font-size: 15px; width: 100%;">
                             <li class="nav-item active" role="presentation">
                                 <a class="nav-link active" id="tab1-link" data-toggle="tab" href="#tab1" role="tab" aria-controls="tab1" aria-selected="true"><b>Asset Information</b></a>
                             </li>
@@ -64,23 +64,23 @@
                     </div>
 
 
-                    <div class="tab-content" id="assetadd-TabContent">
+                    <div class="tab-content" id="otherassetadd-TabContent">
                         <!-- Asset Info Tab -->
-                        <div class="tab-pane fade assetadd-details show active" id="tab1" role="tabpanel" aria-labelledby="tab1-link">
+                        <div class="tab-pane fade otherassetadd-details show active" id="tab1" role="tabpanel" aria-labelledby="tab1-link">
                             <!-- Basic HTML Form -->
-                            <form id="assetadd-form" class="admin-assetform">
+                            <form id="otherassetadd-form" class="admin-otherassetform">
                                 <div class="container" style="margin-left: 5px">
                                     <div class="row">
-                                        <div class="col-lg-6 col-md-12 assetadd-main-left-block">
-                                            <div class="assetserailnumber" style="display: none">1</div>
+                                        <div class="col-lg-6 col-md-12 otherassetadd-main-left-block">
+                                            <div class="otherassetserailnumber" style="display: none">1</div>
                                             <div class="col-lg-12 col-md-12 AssetID" style="padding-left:0px;">
                                                 <div class="col-lg-7 col-md-7">
-                                                    <div class="form-group assetadd-tabs">
-                                                        <label for="AssetID">Asset ID*</label>
+                                                    <div class="form-group otherassetadd-tabs">
+                                                        <label for="otherAssetID">Asset ID*</label>
                                                         <input type="text" class="form-control"
                                                                value=""
-                                                               name="AssetID"
-                                                               id="AssetID"
+                                                               name="otherAssetID"
+                                                               id="otherAssetID"
                                                                placeholder="Enter Asset ID"
                                                                required     />                                                          
                                                         <div class="invalid-feedback">Asset ID is required.</div>
@@ -89,25 +89,25 @@
                                                 <div class="col-lg-4 col-md-4">
                                                 </div>
                                             </div>
-                                            <div class="col-lg-12 col-md-12 AssetType-block" style="padding-left:0px;">
-                                                <div class="col-lg-7 col-md-7 assetadd-left-block">
-                                                    <div class="form-group assetadd-tabs assetadd-type-main">
-                                                        <label for="AssetType">Asset Type* </label>
-                                                        <select name="AssetType" class="AssetType form-control form-select" id="AssetType" required>
+                                            <div class="col-lg-12 col-md-12 otherAssetType-block" style="padding-left:0px;">
+                                                <div class="col-lg-7 col-md-7 otherassetadd-left-block">
+                                                    <div class="form-group otherassetadd-tabs otherassetadd-type-main">
+                                                        <label for="otherAssetType">Asset Type* </label>
+                                                        <select name="otherAssetType" class="otherAssetType form-control form-select" id="otherAssetType" required>
                                                             <option value="" disabled selected hidden>Select Type</option>                                                            
                                                             <option value="asa" >ASAS</option>                                                            
                                                         </select>
                                                         <div class="invalid-feedback">Asset Type is required.</div>
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-4 col-md-4 assetadd-right-block">
-                                                    <div class="form-group assetadd-tabs">
+                                                <div class="col-lg-4 col-md-4 otherassetadd-right-block">
+                                                    <div class="form-group otherassetadd-tabs">
                                                         <div class="upload-btn-wrapper attach1wrapper">
-                                                            <button class="btn asset-upload-btn"><i class="fas fa-upload"></i>Upload</button>
+                                                            <button class="btn otherasset-upload-btn"><i class="fas fa-upload"></i>Upload</button>
                                                             <input type="file"
                                                                    class="form-control"
-                                                                   name="AssetImage"
-                                                                   id="AssetImage"
+                                                                   name="otherAssetImage"
+                                                                   id="otherAssetImage"
                                                                    required
                                                                    accept=".jpeg,.png,.jpg" data-existingfile="">
                                                             
@@ -117,8 +117,8 @@
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-7 col-md-7">
-                                                    <div class="form-group assetadd-tabs">
-                                                        <input type="text" class="form-control" value="" name="AssetSerialNumber" id="AssetSerialNumber" placeholder="Enter Serial Number" required>
+                                                    <div class="form-group otherassetadd-tabs">
+                                                        <input type="text" class="form-control" value="" name="otherAssetSerialNumber" id="otherAssetSerialNumber" placeholder="Enter Serial Number" required>
                                                         <div class="invalid-feedback">Serial Number is required.</div>
                                                     </div>
                                                 </div>
@@ -128,72 +128,60 @@
 
                                         </div>
 
-                                        <div class="col-lg-4 col-md-7 assetadd-main-mid-block">
+                                        <div class="col-lg-4 col-md-7 otherassetadd-main-mid-block">
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="form-group assetadd-tabs">
-                                                    <label for="AssetManufacture">Manufacture*</label>
-                                                    <input type="text" class="form-control" value="" name="AssetManufacture" id="AssetManufacture" placeholder="Enter Manufacture" required>
+                                                <div class="form-group otherassetadd-tabs">
+                                                    <label for="otherAssetManufacture">Manufacture*</label>
+                                                    <input type="text" class="form-control" value="" name="otherAssetManufacture" id="otherAssetManufacture" placeholder="Enter Manufacture" required>
                                                     <div class="invalid-feedback">Manufacture is required.</div>
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="form-group assetadd-tabs">
-                                                    <label for="AssetModel">Model*</label>
-                                                    <input type="text" class="form-control" value="" name="AssetModel" id="AssetModel" placeholder="Enter Model" required>
+                                                <div class="form-group otherassetadd-tabs">
+                                                    <label for="otherAssetModel">Model*</label>
+                                                    <input type="text" class="form-control" value="" name="otherAssetModel" id="otherAssetModel" placeholder="Enter Model" required>
                                                     <div class="invalid-feedback">Model is required.</div>
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="form-group assetadd-tabs">
-                                                    <label for="AssetBarcode">Barcode</label>
-                                                    <input type="text" class="form-control" value="" name="AssetBarcode" id="AssetBarcode" placeholder="Enter Barcode">
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-12 col-md-12">
-                                                <div class="form-group assetadd-tabs">
-                                                    <label for="AssetRAM">RAM</label>
-                                                    <input type="text" class="form-control" value="" name="AssetRAM" id="AssetRAM" placeholder="Enter RAM">
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-12 col-md-12">
-                                                <div class="form-group assetadd-tabs">
-                                                    <label for="AssetWarrentyStartDate">Warrenty Start Date*</label>                                                    
-                                                        <input type="date" class="form-control" id="AssetWarrentyStartDate" value="">
+                                                <div class="form-group otherassetadd-tabs">
+                                                    <label for="otherAssetWarrentyStartDate">Warrenty Start Date*</label>                                                    
+                                                        <input type="date" class="form-control" id="otherAssetWarrentyStartDate" value="">
                                                     <div class="invalid-feedback">Warrenty Start Date is required.</div>
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="form-group assetadd-tabs">
-                                                    <label for="AssetWarrentyEndDate">Warrenty End Date*</label>                                                    
-                                                    <input type="date" class="form-control" id="AssetWarrentyEndDate" value="">
+                                                <div class="form-group otherassetadd-tabs">
+                                                    <label for="otherAssetWarrentyEndDate">Warrenty End Date*</label>                                                    
+                                                    <input type="date" class="form-control" id="otherAssetWarrentyEndDate" value="">
                                                     <div class="invalid-feedback">Warrenty End Date is required.</div>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <div class="col-lg-2 col-md-4 assetadd-main-right-block">
-                                            <div class="assetadd-file-upload" id="assetadd-file-upload-area" style="border: 1px solid #ced4da; padding: 20px; text-align: center; border-radius: 5px; margin-top: 23px;">
-                                                <label for="assetadd-file-upload-input" id="assetadd-file-upload-label" style="cursor: pointer;">
+                                        <div class="col-lg-2 col-md-4 otherassetadd-main-right-block">
+                                            <div class="otherassetadd-file-upload" id="otherassetadd-file-upload-area" style="border: 1px solid #ced4da; padding: 20px; text-align: center; border-radius: 5px; margin-top: 23px;">
+                                                <label for="otherassetadd-file-upload-input" id="otherassetadd-file-upload-label" style="cursor: pointer;">
                                                     <i class="fas fa-cloud-upload-alt fa-3x" style="color: #ced4da; "></i>
                                                 </label>
-                                                <input type="file" id="assetadd-file-upload-input" accept=".jpeg,.png,.jpg" onchange="handleAssetFileUpload(this)" style="display: none;">
+                                                <input type="file" id="otherassetadd-file-upload-input" accept=".jpeg,.png,.jpg" onchange="handleAssetFileUpload(this)" style="display: none;">
 
                                                 <div class="invalid-feedback">required.</div>
                                             </div>
-                                            <div class="assetadd-file-upload-input-label" id="assetadd-file-upload-input-label">
-                                                <label for="assetadd-file-upload-input-label">Upload File*</label>
+                                            <div class="otherassetadd-file-upload-input-label" id="otherassetadd-file-upload-input-label">
+                                                <label for="otherassetadd-file-upload-input-label">Upload File*</label>
                                             </div>
                                             
-                                            <div class="assetadd-uploaded-file" id="assetadd-uploaded-file-info" style="display: none;">
-                                                <p style="color: green; font-size: 13px;" id="assetadd-uploaded-file-text"></p>
+                                            <div class="otherassetadd-uploaded-file" id="otherassetadd-uploaded-file-info" style="display: none;">
+                                                <p style="color: green; font-size: 13px;" id="otherassetadd-uploaded-file-text"></p>
                                             </div>
 
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-12 col-md-12 text-right">
-                                            <button type="button" class="btn assetadd-Cancel">Cancel</button>
-                                            <button type="button" class="btn btn-primary assetadd-Update saveandnext">Save and Next</button>
+                                            <button type="button" class="btn otherassetadd-Cancel">Cancel</button>
+                                            <button type="button" class="btn btn-primary otherassetadd-Update saveandnext">Save and Next</button>
                                         </div>
                                     </div>
                                 </div>
@@ -202,64 +190,64 @@
 
 
                         <!-- Purchase Info Tab -->
-                        <div class="tab-pane fade assetadd-purchaseinfo-details" id="tab2" role="tabpanel" aria-labelledby="tab2-link">
+                        <div class="tab-pane fade otherassetadd-purchaseinfo-details" id="tab2" role="tabpanel" aria-labelledby="tab2-link">
                             <!-- Basic HTML Form -->
-                            <form id="assetadd-purchaseinfo-form" class="admin-assetadd-purchaseinfo needs-validation" novalidate>
+                            <form id="otherassetadd-purchaseinfo-form" class="admin-otherassetadd-purchaseinfo needs-validation" novalidate>
                                 <div class="container" style="margin-left: 5px">
                                     <div class="row">
-                                        <div class="col-lg-5 col-md-5 assetadd-purchaseinfo-left-block-main">
+                                        <div class="col-lg-5 col-md-5 otherassetadd-purchaseinfo-left-block-main">
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="form-group assetadd-purchaseinfo-tabs">
-                                                    <label for="AssetPurchase-Vendorname">Vendor Name</label>
-                                                    <select name="AssetPurchase-Vendorname" class="AssetPurchase-Vendorname form-control form-select" id="AssetPurchase-Vendorname">
+                                                <div class="form-group otherassetadd-purchaseinfo-tabs">
+                                                    <label for="otherAssetPurchase-Vendorname">Vendor Name</label>
+                                                    <select name="otherAssetPurchase-Vendorname" class="otherAssetPurchase-Vendorname form-control form-select" id="otherAssetPurchase-Vendorname">
                                                         <option value="" disabled selected hidden>Select Vendor</option>
                                                         <option value="1" >AAAA - 1111</option>
                                                     </select>
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="form-group assetadd-purchaseinfo-tabs">
-                                                    <label for="AssetPurchase-PONumber">PO Number</label>
-                                                    <input type="text" class="form-control" value="" name="AssetPurchase-PONumber" id="AssetPurchase-PONumber" placeholder="Enter PO Number">
+                                                <div class="form-group otherassetadd-purchaseinfo-tabs">
+                                                    <label for="otherAssetPurchase-PONumber">PO Number</label>
+                                                    <input type="text" class="form-control" value="" name="otherAssetPurchase-PONumber" id="otherAssetPurchase-PONumber" placeholder="Enter PO Number">
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="form-group assetadd-purchaseinfo-tabs">
-                                                    <label for="AssetPurchase-PurchaseDate">Purchase Date</label>
-                                                    <input type="date" class="form-control" id="AssetPurchase-PurchaseDate" value="">
+                                                <div class="form-group otherassetadd-purchaseinfo-tabs">
+                                                    <label for="otherAssetPurchase-PurchaseDate">Purchase Date</label>
+                                                    <input type="date" class="form-control" id="otherAssetPurchase-PurchaseDate" value="">
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="form-group assetadd-purchaseinfo-tabs">
-                                                    <label for="AssetPurchase-InvoiceDate">Invoice Date</label>
-                                                    <input type="date" class="form-control" id="AssetPurchase-InvoiceDate" value="">
+                                                <div class="form-group otherassetadd-purchaseinfo-tabs">
+                                                    <label for="otherAssetPurchase-InvoiceDate">Invoice Date</label>
+                                                    <input type="date" class="form-control" id="otherAssetPurchase-InvoiceDate" value="">
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-12 col-md-12 text-right">
-                                            <button type="button" class="btn assetadd-purchaseinfo-Cancel">Cancel</button>
-                                            <button type="button" class="btn btn-primary assetadd-purchaseinfo-Update saveandnext">Save and Next</button>
+                                            <button type="button" class="btn otherassetadd-purchaseinfo-Cancel">Cancel</button>
+                                            <button type="button" class="btn btn-primary otherassetadd-purchaseinfo-Update saveandnext">Save and Next</button>
                                         </div>
                                     </div>
                                 </div>
                             </form>
                         </div>
 
-                        <div class="tab-pane fade assetadd-allocateinfo-details" id="tab3" role="tabpanel" aria-labelledby="tab3-link">
+                        <div class="tab-pane fade otherassetadd-allocateinfo-details" id="tab3" role="tabpanel" aria-labelledby="tab3-link">
                             <!-- Basic HTML Form -->
-                            <form id="assetadd-allocateinfo-form" class="admin-assetadd-allocateinfo needs-validation" novalidate>
+                            <form id="otherassetadd-allocateinfo-form" class="admin-otherassetadd-allocateinfo needs-validation" novalidate>
                                 <div class="container" style="margin-left: 5px">
                                     <div class="row">
-                                        <div class="col-lg-8 col-md-6 assetadd-allocateinfo-left-block-main">
+                                        <div class="col-lg-8 col-md-6 otherassetadd-allocateinfo-left-block-main">
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="col-lg-6 col-md-12 assetadd-allocate-left-block">
-                                                    <div class="form-group assetadd-allocateinfo-tabs">
-                                                        <label for="AssetAllocate-Location">Location</label>
-                                                        <select name="AssetAllocate-Location"
-                                                                class="AssetAllocate-Location form-control form-select"
-                                                                id="AssetAllocate-Location"
+                                                <div class="col-lg-6 col-md-12 otherassetadd-allocate-left-block">
+                                                    <div class="form-group otherassetadd-allocateinfo-tabs">
+                                                        <label for="otherAssetAllocate-Location">Location</label>
+                                                        <select name="otherAssetAllocate-Location"
+                                                                class="otherAssetAllocate-Location form-control form-select"
+                                                                id="otherAssetAllocate-Location"
                                                                 onchange="fetchEmployeesByLocation(this.value)">
                                                             <option value="" disabled selected hidden>Select Location</option>
                                                             <option value="aa">aa</option>
@@ -268,27 +256,27 @@
 
                                                 </div>
                                             </div>
-                                            <div class="col-lg-12 col-md-12 assetadd-allocate-employee-field">
-                                                <div class="col-lg-6 col-md-12 assetadd-allocate-left-block">
-                                                    <div class="form-group assetadd-allocateinfo-tabs">
-                                                        <label for="AssetAllocate-Employee">Employee</label>
-                                                        <select name="AssetAllocate-Employee" class="AssetAllocate-Employee form-control form-select" id="AssetAllocate-Employee">
+                                            <div class="col-lg-12 col-md-12 otherassetadd-allocate-employee-field">
+                                                <div class="col-lg-6 col-md-12 otherassetadd-allocate-left-block">
+                                                    <div class="form-group otherassetadd-allocateinfo-tabs">
+                                                        <label for="otherAssetAllocate-Employee">Employee</label>
+                                                        <select name="otherAssetAllocate-Employee" class="otherAssetAllocate-Employee form-control form-select" id="otherAssetAllocate-Employee">
                                                             <option value="" disabled selected hidden>Select Employee</option>
                                                             <option value="1">ASA</option>
                                                             <option value="222">dfds</option>
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div class="col-lg-5 col-md-12 assetadd-allocate-right-block">
-                                                    <input type="checkbox" class="form-control" name="AssetAllocate-AcknowledgeEmail" id="AssetAllocate-AcknowledgeEmail" value="Send Acknowledge Email">
-                                                    <span class="AssetAllocate-AcknowledgeEmail">Send Acknowledge Email</span>
+                                                <div class="col-lg-5 col-md-12 otherassetadd-allocate-right-block">
+                                                    <input type="checkbox" class="form-control" name="otherAssetAllocate-AcknowledgeEmail" id="otherAssetAllocate-AcknowledgeEmail" value="Send Acknowledge Email">
+                                                    <span class="otherAssetAllocate-AcknowledgeEmail">Send Acknowledge Email</span>
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="col-lg-6 col-md-12 assetadd-allocate-left-block">
-                                                    <div class="form-group assetadd-allocateinfo-tabs">
-                                                        <label for="AssetAllocate-AssignedBy">Allocated By</label>
-                                                        <select name="AssetAllocate-AssignedBy" class="AssetAllocate-AssignedBy form-control form-select" id="AssetAllocate-AssignedBy">
+                                                <div class="col-lg-6 col-md-12 otherassetadd-allocate-left-block">
+                                                    <div class="form-group otherassetadd-allocateinfo-tabs">
+                                                        <label for="otherAssetAllocate-AssignedBy">Allocated By</label>
+                                                        <select name="otherAssetAllocate-AssignedBy" class="otherAssetAllocate-AssignedBy form-control form-select" id="otherAssetAllocate-AssignedBy">
                                                             <option value="" disabled selected hidden>Select Name</option>
                                                             <option value="222">dfds</option>
                                                         </select>
@@ -296,18 +284,18 @@
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="col-lg-6 col-md-12 assetadd-allocate-left-block">
-                                                    <div class="form-group assetadd-allocateinfo-tabs">
-                                                        <label for="AssetAllocate-AssignedDate">Allocated Date</label>
-                                                        <input type="date" class="form-control" id="AssetAllocate-AssignedDate" value="">
+                                                <div class="col-lg-6 col-md-12 otherassetadd-allocate-left-block">
+                                                    <div class="form-group otherassetadd-allocateinfo-tabs">
+                                                        <label for="otherAssetAllocate-AssignedDate">Allocated Date</label>
+                                                        <input type="date" class="form-control" id="otherAssetAllocate-AssignedDate" value="">
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="col-lg-6 col-md-12 assetadd-allocate-left-block">
-                                                    <div class="form-group assetadd-allocateinfo-tabs">
-                                                        <label for="AssetAllocate-AllocateStatus">Allocate Status</label>
-                                                        <select name="AssetAllocate-AllocateStatus" class="AssetAllocate-AllocateStatus form-control form-select" id="AssetAllocate-AllocateStatus">
+                                                <div class="col-lg-6 col-md-12 otherassetadd-allocate-left-block">
+                                                    <div class="form-group otherassetadd-allocateinfo-tabs">
+                                                        <label for="otherAssetAllocate-AllocateStatus">Allocate Status</label>
+                                                        <select name="otherAssetAllocate-AllocateStatus" class="otherAssetAllocate-AllocateStatus form-control form-select" id="otherAssetAllocate-AllocateStatus">
                                                             <option value="" disabled selected hidden>Select Status</option>
                                                             <option value="aa">ASA</option>
 
@@ -317,10 +305,10 @@
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
-                                                <div class="col-lg-6 col-md-12 assetadd-allocate-left-block">
-                                                    <div class="form-group assetadd-allocateinfo-tabs">
-                                                        <label for="AssetAllocate-Remarks">Remarks</label>
-                                                        <textarea rows="1" class="form-control" id="AssetAllocate-Remarks" AssetAllocate-Remarks" name="AssetAllocate-Remarks"></textarea>
+                                                <div class="col-lg-6 col-md-12 otherassetadd-allocate-left-block">
+                                                    <div class="form-group otherassetadd-allocateinfo-tabs">
+                                                        <label for="otherAssetAllocate-Remarks">Remarks</label>
+                                                        <textarea rows="1" class="form-control" id="otherAssetAllocate-Remarks" AssetAllocate-Remarks" name="otherAssetAllocate-Remarks"></textarea>
                                                     </div>
                                                 </div>
                                             </div>
@@ -328,8 +316,8 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-12 col-md-12 text-right">
-                                            <button type="button" class="btn assetadd-purchaseinfo-Cancel">Cancel</button>
-                                            <button type="button" class="btn btn-primary assetadd-Update-final">Submit</button>
+                                            <button type="button" class="btn otherassetadd-purchaseinfo-Cancel">Cancel</button>
+                                            <button type="button" class="btn btn-primary otherassetadd-Update-final">Submit</button>
                                         </div>
                                     </div>
                                 </div>
@@ -344,26 +332,52 @@
 </div>
 
 
-<div class="modal fade" id="AssetmessageModal" tabindex="-1" role="dialog" aria-labelledby="assetmessageModalLabel" aria-hidden="true">
+<div class="modal fade" id="otherAssetmessageModal" tabindex="-1" role="dialog" aria-labelledby="otherassetmessageModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="assetmessageModalLabel">Add/Update Asset</h5>
+                <h5 class="modal-title" id="otherassetmessageModalLabel">Add/Update Asset</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <div class="modal-body" id="assetmodalMessage">
+            <div class="modal-body" id="otherassetmodalMessage">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-asset-refreshpage">Close</button>
+                <button type="button" class="btn btn-secondary btn-otherasset-refreshpage">Close</button>
             </div>
         </div>
     </div>
 </div>
     
 
-<script src="~/Scripts/z-AssetScript.js"></script>
-<script src="~/Scripts/z-AssetAddScript.js"></script>
+@*<script src="~/Scripts/z-AssetScript.js"></script>
+<script src="~/Scripts/z-AssetAddScript.js"></script>*@
 
 
+<script>
+    function handleAssetFileUpload(input) {
+        $('.edit-otherAssetmainImage').hide();
+        var fileName = input.files[0].name;
+        $('#otherassetadd-uploaded-file-info').show();
+        $('#otherassetadd-uploaded-file-text').text(fileName);
+    }
+
+    $(document).ready(function () {
+        $('#otherAssetAllocate-Employee').select2();
+        $("#otherAssetImage").change(function (e) {
+            $('.edit-otherAssetType1Image').hide();
+            for (var i = 0; i < e.originalEvent.srcElement.files.length; i++) {
+                var file = e.originalEvent.srcElement.files[i];
+                var img = document.createElement("img");
+                var reader = new FileReader();
+                reader.onloadend = function () {
+                    img.src = reader.result;
+                }
+                reader.readAsDataURL(file);
+                $("#otherAssetImage").after(img);
+                $(".admin-otherasset-add .otherAssetType-block .upload-btn-wrapper img").after("<span class='uploaded-image-close'><i class='fa fa-times-circle' aria-hidden='true'></i></span>");
+            }
+        });
+    });
+</script>

@@ -16,7 +16,7 @@ namespace HRMS.Controllers
 
         public ActionResult AddAsset()
         {
-            return View("~/Views/Itsupport/PeripheralAssetView.cshtml");
+            return View("~/Views/Itsupport/PeripheralAssetAdd.cshtml");
         }
 
     }
