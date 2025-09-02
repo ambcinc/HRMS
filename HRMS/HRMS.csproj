@@ -690,6 +690,7 @@
     <Content Include="Views\Itsupport\_EmpMaintananceHistoryPartial.cshtml" />
     <Content Include="Views\Itsupport\PeripheralAssetAdd.cshtml" />
     <Content Include="Views\Itsupport\PeripheralAssetList.cshtml" />
+    <Content Include="Views\Itsupport\PeripheralAssetView.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
