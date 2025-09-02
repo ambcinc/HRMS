@@ -18,6 +18,10 @@ namespace HRMS.Controllers
         {
             return View("~/Views/Itsupport/PeripheralAssetAdd.cshtml");
         }
+        public ActionResult AssetView()
+        {
+            return View("~/Views/Itsupport/PeripheralAssetView.cshtml");
+        }
 
     }
 }
