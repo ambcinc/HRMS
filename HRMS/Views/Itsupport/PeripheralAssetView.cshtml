@@ -3,5 +3,515 @@
     ViewBag.Title = "PeripheralAssetView";
 }
 
-<h2>PeripheralAssetView</h2>
+<style>
+
+    .person {
+        border: 1px solid #ccc;
+        padding: 10px;
+        min-width: 150px;
+        background-color: #FFFFFF;
+        display: inline-block;
+    }
+
+    .person.female {
+        @*border-color: #F45B69;*@
+    }
+
+    .person.male {
+        @*border-color: #456990;*@
+    }
+
+    .person div {
+        text-align: center;
+    }
+
+    .person .name {
+        font-size: 10px;
+    }
+
+    .person .parentDrop, .person .spouseDrop, .person .childDrop {
+        border: 1px dashed #000000;
+        width: auto;
+        min-width: 80px;
+        min-height: 80px;
+        display: inline-block;
+        vertical-align: top;
+        position: relative;
+        padding-top: 15px;
+    }
+
+    .person .parentDrop > span,
+    .person .spouseDrop > span,
+    .person .childDrop > span {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        font-weight: bold;
+    }
+
+    .parentDrop > .person,
+    .spouseDrop > .person,
+    .childDrop > .person {
+        margin-top: 20px;
+    }
+
+    /* Tree */
+    .tree ul {
+        padding-top: 20px;
+        position: relative;
+        transition: all 0.5s;
+        -webkit-transition: all 0.5s;
+        -moz-transition: all 0.5s;
+        padding: 20px 0px 0px 0px;
+    }
+
+    .tree li {
+        display: table-cell;
+        text-align: center;
+        list-style-type: none;
+        position: relative;
+        padding: 20px 5px 0 5px;
+        transition: all 0.5s;
+        -webkit-transition: all 0.5s;
+        -moz-transition: all 0.5s;
+    }
+
+    /*We will use ::before and ::after to draw the connectors*/
+    .tree li::before, .tree li::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 50%;
+        border-top: 1px solid #ccc;
+        width: 50%;
+        height: 20px;
+    }
+
+    .tree li::after {
+        right: auto;
+        left: 50%;
+        border-left: 1px solid #ccc;
+    }
+
+    .tree li:only-child::after, .tree li:only-child::before {
+        display: none;
+    }
+
+    .tree li:only-child {
+        padding-top: 0;
+    }
+
+    .tree li:first-child::before, .tree li:last-child::after {
+        border: 0 none;
+    }
+    /*Adding back the vertical connector to the last nodes*/
+    .tree li:last-child::before {
+        border-right: 1px solid #ccc;
+        border-radius: 0 5px 0 0;
+        -webkit-border-radius: 0 5px 0 0;
+        -moz-border-radius: 0 5px 0 0;
+    }
+
+    .tree li:first-child::after {
+        border-radius: 5px 0 0 0;
+        -webkit-border-radius: 5px 0 0 0;
+        -moz-border-radius: 5px 0 0 0;
+    }
+
+    /*Time to add downward connectors from parents*/
+    .tree ul ul::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        border-left: 1px solid #ccc;
+        width: 0;
+        height: 20px;
+    }
+
+    .tree li .parent {
+        transition: all 0.5s;
+        -webkit-transition: all 0.5s;
+        -moz-transition: all 0.5s;
+        margin-top: 10px;
+    }
+
+    .tree li .parent::before {
+        content: '';
+        position: absolute;
+        top: 40px;
+        left: 50%;
+        @*border-left: 1px solid #ccc;
+        border-right: 1px solid #ccc;*@
+        width: 3px;
+        height: 10px;
+    }
+
+    .tree li .family {
+        position: relative;
+    }
+
+    .tree li .family .spouse {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        margin-left: 95px;
+    }
+
+    .tree li .family .spouse::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -10px;
+        border-top: 1px solid #ccc;
+        border-bottom: 1px solid #ccc;
+        width: 10px;
+        height: 3px;
+    }
+
+
+    .tree li .child:hover,
+    .tree li .child:hover + .parent .person,
+    .tree li .parent .person:hover,
+    .tree li .child:hover + .parent .person + ul li .child,
+    .tree li .parent .person:hover + ul li .child,
+    .tree li .child:hover + .parent .person + ul li .parent .person,
+    .tree li .parent .person:hover + ul li .parent .person {
+        @*background: #c8e4f8;
+        color: #000;
+        border: 1px solid #94a0b4;*@
+    }
+    /*Connector styles on hover*/
+    .tree li .child:hover + .parent::before,
+    .tree li .child:hover + .parent .person + ul li::after,
+    .tree li .parent .person:hover + ul li::after,
+    .tree li .child:hover + .parent .person + ul li::before,
+    .tree li .parent .person:hover + ul li::before,
+    .tree li .child:hover + .parent .person + ul::before,
+    .tree li .parent .person:hover + ul::before,
+    .tree li .child:hover + .parent .person + ul ul::before,
+    .tree li .parent .person:hover + ul ul::before {
+        @*border-color: #94a0b4;*@
+    }
+</style>
+@Html.Partial("_NavBar")
+<div class="container-fluid">
+    <div class="hiddenadmindashboard" style="display: none"></div>
+    @Html.Partial("_adminsidemenu")
+    <div class="main-content container-fluid otherassetView-tab" style="width: 84%">
+        <div class="content admin-otherassetview-container">
+            <div class="admin-otherasset-view">
+                <div class="container-fluid top admin-otherassetview">
+                    <div class="row navbar align-items-center mt-2">
+                        <h4 class="header mb-0 text-right">AMBC/MDU/#0224</h4>
+                    </div>
+
+                    <div class="otherassetview-tab-info">
+                        <ul class="nav nav-tabs res-admin-otherassetview-tabs responsive-tabs" id="otherassetviewTab" role="tablist" style="font-size: 15px; width: 100%;">
+                            <li class="nav-item active" role="presentation">
+                                <a class="nav-link active" id="tab1-link" data-toggle="tab" href="#tab1" role="tab" aria-controls="tab1" aria-selected="true"><b>Asset Information</b></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="tab2-link" data-toggle="tab" href="#tab2" role="tab" aria-controls="tab2" aria-selected="false"><b>Purchase Information</b></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="tab3-link" data-toggle="tab" href="#tab3" role="tab" aria-controls="tab3" aria-selected="false"><b>Allocate Information</b></a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="tab4-link" data-toggle="tab" href="#tab4" role="tab" aria-controls="tab4" aria-selected="false"><b>Asset Transfer</b></a>
+                            </li>
+                            <i class="fa fa-caret-up"></i>
+                            <i class="fa fa-caret-down"></i>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" id="otherassetview-TabContent">
+                        <!-- Asset Info Tab -->
+                        <div class="tab-pane fade otherassetview-assetinformation show active" id="tab1" role="tabpanel" aria-labelledby="tab1-link">
+                            <div class="container" style="margin-left: 5px">
+                                <div class="row">
+                                    <div class="col-lg-12 col-md-12">
+                                        <div class="form-group otherassetview-assetinformation-tabs">
+                                            <label for="otherAssetInformation-AssetType">Asset Type</label>
+                                            <div>
+                                                Laptop : AMBCMDU0224, Mouse : 7CH2154PRX, Headset : S/N:2315ALA01ZP9, Charger : CT:WHGRK0CGCFHEBO, Keyboard : NA, Monitor : NA,
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-2 col-md-3">
+                                        <div class="form-group otherassetview-assetinformation-tabs">
+                                            <label for="otherAssetInformation-Manufacture">Manufacture</label>
+                                            <div>Manufacturer</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3">
+                                        <div class="form-group otherassetview-assetinformation-tabs">
+                                            <label for="otherAssetInformation-Model">Model</label>
+                                            <div>Model</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3">
+                                        <div class="form-group otherassetview-assetinformation-tabs">
+                                            <label for="otherAssetInformation-BarCode">BarCode</label>
+                                            <div>BarCode</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3">
+                                        <div class="form-group otherassetview-assetinformation-tabs">
+                                            <label for="otherAssetInformation-RAM">RAM</label>
+                                            <div>RAM</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3">
+                                        <div class="form-group otherassetview-assetinformation-tabs">
+                                            <label for="otherAssetInformation-WarrentyStartDate">Warrenty Start Date</label>
+                                            <div>23-3-2025</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3">
+                                        <div class="form-group otherassetview-assetinformation-tabs">
+                                            <label for="otherAssetInformation-WarrentyEndDate">Warrenty End Date</label>
+                                            <div>23-3-2026</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Purchase Info Tab -->
+                        <div class="tab-pane fade otherassetview-purchaseinfo-details" id="tab2" role="tabpanel" aria-labelledby="tab2-link">
+                            <div class="container" style="margin-left: 5px">
+                                <div class="row">
+                                    <div class="col-lg-2 col-md-3">
+                                        <div class="form-group otherassetview-purchaseinfo-tabs">
+                                            <label for="otherAssetPurchase-VendorName">Vendor Name</label>                                            
+                                            <div>VendorName</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3">
+                                        <div class="form-group otherassetview-purchaseinfo-tabs">
+                                            <label for="otherAssetPurchase-PONumber">PO Number</label>
+                                            <div>PONumber</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3">
+                                        <div class="form-group otherassetview-purchaseinfo-tabs">
+                                            <label for="otherAssetPurchase-PurcahseDate">Purchase Date</label>                                            
+                                            <div>N/A</div>                                            
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3">
+                                        <div class="form-group otherassetview-purchaseinfo-tabs">
+                                            <label for="otherAssetPurchase-InvoiceDate">Invoice Date</label>                                            
+                                             <div>N/A</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade otherassetview-allocateinfo-details" id="tab3" role="tabpanel" aria-labelledby="tab3-link">
+                            <div class="container" style="margin-left: 5px">
+                                <div class="tree-structure">
+
+                                    
+                                        <div class="tree">
+                                            <ul>
+                                                <li>
+                                                    <div class="family">
+                                                        <div class="parent">
+                                                            <div class="person female" style="border: none;">
+                                                                <div class="name allocate-details tree-root">
+
+                                                                    <img src="~/assets/empimages/1155.jpeg">
+                                                                    <div class="user-info">
+                                                                        <div class="user-name">EmployeeName EmployeeID</div>
+                                                                        <div class="user-designation">Designation</div>
+                                                                        <div class="user-location">Location: Location</div>
+                                                                    </div>
+
+
+                                                                </div>
+                                                            </div>
+                                                            <ul>
+
+                                                                
+                                                                    <li>
+                                                                        <div class="family" style="width: 172px">
+                                                                            <div class="person child male">
+                                                                                <div class="name allocate-details tree-child">
+                                                                                    <img src="~/Assets/EmpImages/1108.jpeg" alt="Asset Image">
+                                                                                    <div class="allocate-info">
+                                                                                        <div class="model"><span>Type</span> <div class="model-item">AssetType1</div> <div class="model-no">AssetSerialNo1</div></div>
+                                                                                        <div class="allocatedby"><span>Allocated By</span> AssignedBy</div>
+                                                                                        <div class="allocateddate">
+                                                                                            <span>Allocated Date</span>
+                                                                                            11-3-2025
+                                                                                        </div>
+
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                
+
+                                                                
+                                                                    <li>
+                                                                        <div class="family" style="width: 172px">
+                                                                            <div class="person child female">
+                                                                                <div class="name allocate-details tree-child">
+                                                                                    <img src="~/Assets/Purchase/POApproved.png" alt="Asset Image">
+                                                                                    <div class="allocate-info">
+                                                                                        <div class="model"><span>Type</span> <div class="model-item">AssetType2</div> <div class="model-no">AssetSerialNo2</div></div>
+                                                                                        <div class="allocatedby"><span>Allocated By</span> AssignedBy</div>
+                                                                                        <div class="allocateddate"><span>Allocated Date</span> 10-5-2025</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                
+                                                                
+                                                                    <li>
+                                                                        <div class="family" style="width: 172px">
+                                                                            <div class="person child female">
+                                                                                <div class="name allocate-details tree-child">
+                                                                                    
+                                                                                    <img src="~/Assets/EmpImages/1108.jpeg" alt="Asset Image">
+                                                                                    <div class="allocate-info">
+                                                                                        <div class="model"><span>Type</span> <div class="model-item">AssetType3</div> <div class="model-no">AssetSerialNo3</div></div>
+                                                                                        <div class="allocatedby"><span>Allocated By</span> AssignedBy</div>
+                                                                                        <div class="allocateddate"><span>Allocated Date</span> 10-4-2025</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                
+                                                                
+                                                                    <li>
+                                                                        <div class="family" style="width: 172px">
+                                                                            <div class="person child female">
+                                                                                <div class="name allocate-details tree-child">
+                                                                                    <img src="~/Assets/EmpImages/1108.jpeg" alt="Asset Image">
+                                                                                    <div class="allocate-info">
+                                                                                        <div class="model"><span>Type</span> <div class="model-item">AssetType4</div> <div class="model-no">AssetSerialNo4</div></div>
+                                                                                        <div class="allocatedby"><span>Allocated By</span> AssignedBy</div>
+                                                                                        <div class="allocateddate"><span>Allocated Date</span>  30-12-2025</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                
+                                                                
+                                                                    <li>
+                                                                        <div class="family" style="width: 172px">
+                                                                            <div class="person child female">
+                                                                                <div class="name allocate-details tree-child">
+                                                                                    <img src="~/Assets/EmpImages/1108.jpeg" alt="Asset Image">
+                                                                                    <div class="allocate-info">
+                                                                                        <div class="model"><span>Type</span> <div class="model-item">AssetType5</div> <div class="model-no">AssetSerialNo5</div></div>
+                                                                                        <div class="allocatedby"><span>Allocated By</span> AssignedBy</div>
+                                                                                        <div class="allocateddate"><span>Allocated Date</span>  12-6-2025</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>                                                              
+
+                                                                
+                                                                    <li>
+                                                                        <div class="family" style="width: 172px">
+                                                                            <div class="person child female">
+                                                                                <div class="name allocate-details tree-child">                                                                                    
+                                                                                    <img src="~/Assets/EmpImages/1108.jpeg" alt="Asset Image">
+                                                                                    <div class="allocate-info">
+                                                                                        <div class="model"><span>Type</span> <div class="model-item">AssetType6</div> <div class="model-no">AssetSerialNo6</div></div>
+                                                                                        <div class="allocatedby"><span>Allocated By</span> AssignedBy</div>
+                                                                                        <div class="allocateddate"><span>Allocated Date</span>  23-5-2025</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                
+
+                                                                
+                                                                    <li>
+                                                                        <div class="family" style="width: 172px">
+                                                                            <div class="person child female">
+                                                                                <div class="name allocate-details tree-child">
+                                                                                    <img src="~/Assets/EmpImages/1108.jpeg" alt="Asset Image">
+                                                                                    <div class="allocate-info">
+                                                                                        <div class="model"><span>Type</span> <div class="model-item">AssetType7</div> <div class="model-no">AssetSerialNo7</div></div>
+                                                                                        <div class="allocatedby"><span>Allocated By</span> AssignedBy</div>
+                                                                                        <div class="allocateddate"><span>Allocated Date</span>  4-6-2025</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    
+                                        @*<div class="no-allocation-message">
+                                            <p style="font-weight: bold; color: #ff0000;">Not allocated this asset to anyone</p>
+                                        </div>*@
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Asset Transfer Tab -->
+                        <div class="tab-pane fade otherassetview-assettransfer-details" id="tab4" role="tabpanel" aria-labelledby="tab4-link">
+                            <div class="container" style="margin-left: 5px">                                
+                                    <div class="row">
+                                        <div class="col-lg-1 col-md-1 profile-pic">
+                                            <div class="form-group otherassetview-assettransfer-tabs">
+                                                <img src="~/Assets/EmpImages/1075.jpeg">
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3">
+                                            <div class="form-group otherassetview-assettransfer-tabs">
+                                                <label for="AssetTransfer-PONumber">AllocatedEmpName</label>
+                                                <div>Designation</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2 col-md-3">
+                                            <div class="form-group otherassetview-assettransfer-tabs">
+                                                <label for="AssetTransfer-PONumber">Location</label>
+                                                <div>Location</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2 col-md-3">
+                                            <div class="form-group otherassetview-assettransfer-tabs">
+                                                <label for="AssetTransfer-PONumber">Assigned Date</label>
+                                                <div>14-6-2025</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2 col-md-3">
+                                            <div class="form-group otherassetview-assettransfer-tabs">
+                                                <label for="AssetTransfer-PONumber">Assigned By</label>
+                                                <div>AssignedByName</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @*<div class="vertical-line"></div>*@
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 
