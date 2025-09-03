@@ -411,7 +411,11 @@ namespace HRMS.Controllers
         }
 
         [HttpPost]
-        public JsonResult UpdateITTicketStatus(IT_Ticket ticketModel, HttpPostedFileBase TicketcloseImage)
+        public JsonResult UpdateITTicketStatus(IT_Ticket ticketModel,
+    HttpPostedFileBase TicketcloseImage,
+    HttpPostedFileBase TicketcloseImage1,
+    HttpPostedFileBase TicketcloseImage2,
+    HttpPostedFileBase TicketcloseImage3)
         {
             var cuserContext = SiteContext.GetCurrentUserContext();
             var notificationFromID = "";
@@ -424,23 +428,43 @@ namespace HRMS.Controllers
                 {
                     ticket.Status = ticketModel.Status;
 
-                    // ===== handle uploaded file =====
-                    if (TicketcloseImage != null && TicketcloseImage.ContentLength > 0)                    {
-                        
-                        var fileName = Path.GetFileName(TicketcloseImage.FileName);
-                        
-                        var ticketingFolderPath = ConfigurationManager.AppSettings["TicketingFolderPath"];
-                        
-                        ticketingFolderPath = Path.Combine(ticketingFolderPath, ticket.TicketType);
-                                             
-                        var filePath = Path.Combine(ticketingFolderPath, fileName);
-                        
+                    string ticketingFolderPath = ConfigurationManager.AppSettings["TicketingFolderPath"];
+                    ticketingFolderPath = Path.Combine(ticketingFolderPath, ticket.TicketType);
+                    if (!Directory.Exists(ticketingFolderPath))
+                        Directory.CreateDirectory(ticketingFolderPath);
+
+                    // ✅ Save up to 4 images
+                    if (TicketcloseImage != null && TicketcloseImage.ContentLength > 0)
+                    {
+                        string fileName = Path.GetFileName(TicketcloseImage.FileName);
+                        string filePath = Path.Combine(ticketingFolderPath, fileName);
                         TicketcloseImage.SaveAs(filePath);
-                        
-                        ticketModel.TicketcloseImage = filePath;
+                        ticket.TicketcloseImage = fileName;
                     }
 
+                    if (TicketcloseImage1 != null && TicketcloseImage1.ContentLength > 0)
+                    {
+                        string fileName = Path.GetFileName(TicketcloseImage1.FileName);
+                        string filePath = Path.Combine(ticketingFolderPath, fileName);
+                        TicketcloseImage1.SaveAs(filePath);
+                        ticket.TicketcloseImage1 = fileName;
+                    }
 
+                    if (TicketcloseImage2 != null && TicketcloseImage2.ContentLength > 0)
+                    {
+                        string fileName = Path.GetFileName(TicketcloseImage2.FileName);
+                        string filePath = Path.Combine(ticketingFolderPath, fileName);
+                        TicketcloseImage2.SaveAs(filePath);
+                        ticket.TicketcloseImage2 = fileName;
+                    }
+
+                    if (TicketcloseImage3 != null && TicketcloseImage3.ContentLength > 0)
+                    {
+                        string fileName = Path.GetFileName(TicketcloseImage3.FileName);
+                        string filePath = Path.Combine(ticketingFolderPath, fileName);
+                        TicketcloseImage3.SaveAs(filePath);
+                        ticket.TicketcloseImage3 = fileName;
+                    }
 
                     // ===== RESOLVED =====
                     if (ticket.Status == "Resolved")
@@ -458,8 +482,7 @@ namespace HRMS.Controllers
 
                         notificationFromID = ticketModel.Resolved_by;
                         notificationFromName = ticketModel.ResolvedByName;
-                    }
-
+                    }                   
                     // ===== RE-OPEN =====
                     else if (ticket.Status == "Re-Open")
                     {
@@ -554,13 +577,10 @@ namespace HRMS.Controllers
             }
             catch (Exception ex)
             {
-                return Json(new
-                {
-                    success = false,
-                    message = ex.Message
-                });
+                return Json(new { success = false, message = ex.Message });
             }
         }
+
 
 
 

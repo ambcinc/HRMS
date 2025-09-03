@@ -227,6 +227,7 @@
     <Compile Include="Models\Graph.cs" />
     <Compile Include="Models\ITsupport\AssetViewModel.cs" />
     <Compile Include="Models\ITsupport\MaintananceModel.cs" />
+    <Compile Include="Models\ITsupport\PeripheralAssetModel.cs" />
     <Compile Include="Models\ITsupport\PurchaseModel.cs" />
     <Compile Include="Models\ITsupport\SubscriptionModel.cs" />
     <Compile Include="Models\ITsupport\VendorModel.cs" />
@@ -244,6 +245,9 @@
     <Compile Include="Models\TimerModel.cs" />
     <Compile Include="Models\Timesheet.cs" />
     <Compile Include="Notification.cs">
+      <DependentUpon>HRMS.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OtherAsset.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
     <Compile Include="PurchaseRequest.cs">
@@ -385,6 +389,7 @@
     <Content Include="Content\z-style.css" />
     <Content Include="Content\Z-Vendor.css" />
     <Content Include="Scripts\4.5.2bootstrap.min.js" />
+    <Content Include="Scripts\PeripheralAssetScript.js" />
     <Content Include="Scripts\z-AdminLeavehistoryscript.js" />
     <Content Include="Scripts\ajax.umdpopper.min.js" />
     <Content Include="Scripts\jquery.dataTables.js" />

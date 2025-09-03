@@ -307,7 +307,9 @@ $(document).on('click', '.btn-apply-admin-itticket-submit', function (event) {
     var status = $('#admin-itticket-status').val();
     var date = $('#admin-itticketing-closeddate').val();
     var comments = $('#admin-itticket-comment').val();
-    var fileInput = $('#admin-it-attach-file-upload')[0].files[0]; // ✅ new file input
+
+    var files = selectedFiles; // ✅ now works correctly
+
     var isValid = true;
 
     if (!resolvedBy) {
@@ -333,30 +335,30 @@ $(document).on('click', '.btn-apply-admin-itticket-submit', function (event) {
         formData.append("TicketNo", $(this).data('ticketnum'));
         formData.append("Status", status);
         formData.append("Comment", comments);
-        formData.append("TicketcloseImage", $('#admin-it-attach-file-upload')[0].files[0]);
 
-        // Add dynamic fields based on status
+        // ✅ append up to 4 images
+        for (var i = 0; i < files.length && i < 4; i++) {
+            let key = i === 0 ? "TicketcloseImage" : "TicketcloseImage" + i;
+            formData.append(key, files[i], files[i].name);
+        }
+
+        // add dynamic fields (same as before)...
         if (status === "Resolved") {
             formData.append("Resolved_by", resolvedBy);
             formData.append("ResolvedByName", resolvedByName);
-        }
-        else if (status === "Closed") {
+        } else if (status === "Closed") {
             formData.append("Closedby", resolvedBy);
             formData.append("ClosedByName", resolvedByName);
-        }
-        else if (status === "Re-Open") {
+        } else if (status === "Re-Open") {
             formData.append("ReopenedComments", comments);
-        }
-        else if (status === "In Process") {
+        } else if (status === "In Process") {
             formData.append("InProcessBy", resolvedBy);
             formData.append("InProcessByName", resolvedByName);
-        }
-        else if (status === "On Hold") {
+        } else if (status === "On Hold") {
             formData.append("OnHoldBy", resolvedBy);
             formData.append("OnHoldByName", resolvedByName);
             formData.append("OnHoldReason", comments);
-        }
-        else if (status === "Cancelled") {
+        } else if (status === "Cancelled") {
             formData.append("CancelledBy", resolvedBy);
             formData.append("CancelledByName", resolvedByName);
             formData.append("CancelledReason", comments);
@@ -388,9 +390,7 @@ $(document).on('click', '.btn-apply-admin-itticket-submit', function (event) {
             }
         });
     }
-
 });
-
 
 
 

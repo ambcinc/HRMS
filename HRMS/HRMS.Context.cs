@@ -56,5 +56,6 @@ namespace HRMS
         public virtual DbSet<HRAnnouncement> HRAnnouncements { get; set; }
         public virtual DbSet<LeaveBalance> LeaveBalances { get; set; }
         public virtual DbSet<IT_Ticket> IT_Ticket { get; set; }
+        public virtual DbSet<OtherAsset> OtherAssets { get; set; }
     }
 }
