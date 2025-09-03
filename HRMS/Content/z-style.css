@@ -6232,7 +6232,182 @@ input[type=checkbox], input[type=radio] {
     margin-bottom: 0px;
 }
 
+#otherassettransfer-popup .modal-dialog.modal-lg {
+    max-width: 800px !important;
+}
+
+#otherassettransfer-popup .otherasset-transfer-popup-details {
+    text-align: left;
+    font-size: 12px;
+}
+
+#otherassettransfer-popup .otherasset-transfer-popup-details .otherasset-transfer-popup-title {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#otherassettransfer-popup .otherasset-transfer-popup-details .otherasset-transfer-popup-info {
+    margin: 10px 0;
+}
+
+#otherassettransfer-popup .otherassetview-assettransfer-tabs {
+    font-size: 13px;
+    margin-bottom: 0px;
+}
+
+#otherassettransfer-popup .otherassetview-assettransfer-tabs img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#otherassettransfer-popup .otherassetview-assettransfer-tabs {
+    font-size: 13px;
+    margin-bottom: 0px;
+}
+
+#otherassettransfer-popup .otherassetview-assettransfer-tabs label {
+    font-weight: bold;
+    margin-bottom: 0px;
+}
+
+#otherassettransfer-popup .otherasset-transfer-popup-details .otherasset-transfer-popup-subtitle {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#otherassettransfer-popup .otherassettransfer-left-block-main {
+    display: inline-block;
+    padding: 0;
+}
+
+.otherassettransfer-left-block-main .otherassettransfer-field-info {
+    padding-left: 0;
+}
+
+#otherassettransfer-popup .otherassettransfer-left-block {
+    display: inline-block;
+    padding: 0;
+}
+
+#otherassettransfer-popup .otherassettransfer-tabs label {
+    font-size: 13px;
+    margin-bottom: 0px;
+}
+
+#otherassettransfer-popup .otherassettransfer-right-block {
+    display: inline-block;
+    font-size: 14px;
+}
+
+#otherassettransfer-popup .otherassettransfer-right-block input {
+    display: inline-block;
+    width: 13px;
+    vertical-align: middle;
+    margin-right: 5px;
+    outline: none;
+}
+
+#otherassettransfer-popup .otherassettransfer-right-block span.otherAssetTransfer-AcknowledgeEmail {
+    display: inline-block;
+}
+
 /* other asset list end */
+
+/* other asset view start */
+
+.res-admin-otherassetview-tabs li a {
+    border: none !important;
+}
+
+    .res-admin-otherassetview-tabs li a.active {
+        border-bottom: 2px solid !important;
+    }
+
+.admin-otherasset-view #otherassetview-TabContent {
+    margin-top: 20px;
+}
+
+.admin-otherasset-view .otherassetview-assetinformation-tabs {
+    font-size: 13px;
+    margin-bottom: 0px;
+}
+
+    .admin-otherasset-view .otherassetview-assetinformation-tabs label {
+        font-weight: bold;
+        margin-bottom: 0px;
+    }
+
+.admin-otherasset-view .otherassetview-assetinformation .row {
+    margin-bottom: 10px;
+}
+
+.admin-otherasset-view .otherassetview-purchaseinfo-tabs {
+    font-size: 13px;
+    margin-bottom: 0px;
+}
+
+    .admin-otherasset-view .otherassetview-purchaseinfo-tabs label {
+        font-weight: bold;
+        margin-bottom: 0px;
+    }
+
+.admin-otherasset-view .otherassetview-assettransfer-tabs {
+    font-size: 13px;
+    margin-bottom: 0px;
+}
+
+    .admin-otherasset-view .otherassetview-assettransfer-tabs label {
+        font-weight: bold;
+        margin-bottom: 0px;
+    }
+
+    .admin-otherasset-view .otherassetview-assettransfer-tabs img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+.admin-otherasset-view .otherassetview-assettransfer-details .vertical-line {
+    margin: 0 22px;
+    border-left: 1px solid #ccc;
+    height: 45px;
+}
+
+.admin-otherasset-view .otherassetview-assettransfer-details .profile-pic {
+    max-width: 6%;
+    flex: 0 0 6%;
+}
+
+.admin-otherasset-view .otherassetview-allocateinfo-details .tree-structure .allocate-details.tree-root img {
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+}
+
+.admin-otherasset-view .otherassetview-allocateinfo-details .tree-structure .user-info,
+.admin-otherasset-view .otherassetview-allocateinfo-details .tree-structure .allocate-info {
+    margin-top: 7px;
+}
+
+    .admin-otherasset-view .otherassetview-allocateinfo-details .tree-structure .allocate-info span {
+        color: gray;
+    }
+
+.admin-otherasset-view .otherassetview-allocateinfo-details .tree-structure .allocate-details.tree-child img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+}
+
+.admin-otherasset-view .otherassetview-allocateinfo-details .allocate-info .model-item {
+    display: inline;
+}
+
+/* other asset view end */
 
 /* monthly maintenance start */
 
