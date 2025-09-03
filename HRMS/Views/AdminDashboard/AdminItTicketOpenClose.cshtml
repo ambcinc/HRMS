@@ -250,25 +250,28 @@
 
     });*@
 
+    let selectedFiles = []; // keep uploaded files in memory
+
     $(document).ready(function () {
         $("#admin-it-attach-file-upload").change(function (e) {
-            let files = e.target.files;
+            let files = Array.from(e.target.files);
             let container = $("#admin-ticket-it-Form .admin-it-upload-right");
-            let currentCount = container.find(".admin-it-upload-preview").length;
 
-            if (currentCount + files.length > 4) {
+            if (selectedFiles.length + files.length > 4) {
                 $("#admin-it-attach-error").text("You can upload maximum 4 images.");
                 return;
             } else {
                 $("#admin-it-attach-error").empty();
             }
 
-            $.each(files, function (i, file) {
+            files.forEach((file, index) => {
                 if (file.type.match("image.*")) {
+                    selectedFiles.push(file); // store in memory
+
                     let reader = new FileReader();
                     reader.onload = function (event) {
                         let imgBlock = `
-                        <div class="admin-it-upload-preview">
+                        <div class="admin-it-upload-preview" data-index="${selectedFiles.length - 1}">
                             <img src="${event.target.result}" class="uploaded-ticket-img" />
                             <span class="admin-it-uploaded-image-close">
                                 <i class="fa fa-times-circle" aria-hidden="true"></i>
@@ -281,17 +284,21 @@
                 }
             });
 
-            // Reset input so same file can be chosen again if needed
+            // reset input so same file can be chosen again if needed
             $(this).val('');
         });
 
         // Remove uploaded image
         $(document).on("click", ".admin-it-uploaded-image-close", function () {
-            $(this).closest(".admin-it-upload-preview").remove();
+            let preview = $(this).closest(".admin-it-upload-preview");
+            let index = preview.data("index");
+
+            // remove from memory
+            selectedFiles.splice(index, 1);
+
+            preview.remove();
             $("#admin-it-attach-error").empty();
         });
     });
-
-
 
 </script>

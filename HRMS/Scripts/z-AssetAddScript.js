@@ -381,12 +381,12 @@ $(document).ready(function () {
         var remarks = $('#AssetAllocate-Remarks').val();
         formData.append('AssetAllocate-Remarks', remarks);
 
-        if ($("#isAgeSelected").is(':checked')) {
-            formData.append('sendack', "true");
+        if ($("#AssetAllocate-AcknowledgeEmail").is(":checked")) {
+            formData.append("sendack", "true");
+        } else {
+            formData.append("sendack", "false");
         }
-        else {
-            formData.append('sendack', "false");
-        }
+
 
 
         // Send formData via AJAX

@@ -416,8 +416,7 @@
 <script src="~/Scripts/z-AssetScript.js"></script>
 <script>
     $(document).ready(function () {
-        //$('#AssetTransfer-Employee').select2();
-        // Initialize DataTable if not already initialized
+       
         if (!$.fn.DataTable.isDataTable('#adminotherassetinfotable')) {
             var table = $('#adminotherassetinfotable').DataTable({
                 "responsive": true,
@@ -516,8 +515,7 @@
     }
     $(document).on('click', '.delete-otherAssetList', function () {
         var selectedIds = [];
-
-        // Gather selected asset IDs
+        
         $('#adminotherassetinfotable').find('.otherAssetlist-check:checked').each(function () {
             var id = $(this).data('otherassetid'); // assumes you set data-id on checkbox
             selectedIds.push(id);
@@ -534,6 +532,20 @@
     $(document).on('click', '.refresh-emptablist', function () {
         location.reload();
     });
+
+    $(document).ready(function () {
+        $("#addotherassetinfo").on("change", function () {
+            let selected = $(this).val();
+
+            if (selected === "Addmanually") {
+                window.location.href = "/PeripheralAsset/AddAsset";
+            }
+            else if (selected === "BulkAsset") {
+                window.location.href = "/PeripheralAsset/BulkAsset"; // 🔹 update if you have bulk page
+            }
+        });
+    });
+
 
 </script>
 
