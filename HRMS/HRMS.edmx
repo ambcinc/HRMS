@@ -475,6 +475,21 @@
           <Property Name="CreatedBy" Type="varchar" MaxLength="255" />
           <Property Name="CreatedDate" Type="datetime" />
         </EntityType>
+        <EntityType Name="otherAssetTransfer">
+          <Key>
+            <PropertyRef Name="SNo" />
+          </Key>
+          <Property Name="SNo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AssetID" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="AllocatedEmpID" Type="varchar" MaxLength="255" />
+          <Property Name="AllocatedEmpName" Type="varchar" MaxLength="255" />
+          <Property Name="AssignedByEmpID" Type="varchar" MaxLength="255" />
+          <Property Name="AssignedByName" Type="varchar" MaxLength="255" />
+          <Property Name="AssignedDate" Type="datetime" />
+          <Property Name="Location" Type="varchar" MaxLength="255" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="varchar" MaxLength="255" />
+        </EntityType>
         <EntityType Name="PurchaseRequest">
           <Key>
             <PropertyRef Name="PurchaseRequestID" />
@@ -708,6 +723,7 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="Location" EntityType="Self.Location" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Notifications" EntityType="Self.Notifications" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OtherAssets" EntityType="Self.OtherAssets" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="otherAssetTransfer" EntityType="Self.otherAssetTransfer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PurchaseRequest" EntityType="Self.PurchaseRequest" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ReminderLogs" EntityType="Self.ReminderLogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Subscription" EntityType="Self.Subscription" Schema="dbo" store:Type="Tables" />
@@ -792,6 +808,7 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="LeaveBalances" EntityType="HRMS_EntityModel.LeaveBalance" />
           <EntitySet Name="IT_Ticket" EntityType="HRMS_EntityModel.IT_Ticket" />
           <EntitySet Name="OtherAssets" EntityType="HRMS_EntityModel.OtherAsset" />
+          <EntitySet Name="otherAssetTransfers" EntityType="HRMS_EntityModel.otherAssetTransfer" />
         </EntityContainer>
         <EntityType Name="Client">
           <Key>
@@ -1451,6 +1468,21 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
           <Property Name="CreatedBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
           <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="otherAssetTransfer">
+          <Key>
+            <PropertyRef Name="SNo" />
+          </Key>
+          <Property Name="SNo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AssetID" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="AllocatedEmpID" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="AllocatedEmpName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="AssignedByEmpID" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="AssignedByName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="AssignedDate" Type="DateTime" Precision="3" />
+          <Property Name="Location" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2157,6 +2189,22 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
                 <ScalarProperty Name="Location" ColumnName="Location" />
                 <ScalarProperty Name="AllocatedEmployeeID" ColumnName="AllocatedEmployeeID" />
                 <ScalarProperty Name="AllocatedEmployeeName" ColumnName="AllocatedEmployeeName" />
+                <ScalarProperty Name="AssetID" ColumnName="AssetID" />
+                <ScalarProperty Name="SNo" ColumnName="SNo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="otherAssetTransfers">
+            <EntityTypeMapping TypeName="HRMS_EntityModel.otherAssetTransfer">
+              <MappingFragment StoreEntitySet="otherAssetTransfer">
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="AssignedDate" ColumnName="AssignedDate" />
+                <ScalarProperty Name="AssignedByName" ColumnName="AssignedByName" />
+                <ScalarProperty Name="AssignedByEmpID" ColumnName="AssignedByEmpID" />
+                <ScalarProperty Name="AllocatedEmpName" ColumnName="AllocatedEmpName" />
+                <ScalarProperty Name="AllocatedEmpID" ColumnName="AllocatedEmpID" />
                 <ScalarProperty Name="AssetID" ColumnName="AssetID" />
                 <ScalarProperty Name="SNo" ColumnName="SNo" />
               </MappingFragment>

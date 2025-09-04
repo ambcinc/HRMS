@@ -30,14 +30,14 @@
         formData.append("WarrantyEndDate", $("#otherAssetWarrentyEndDate").val());
 
         // -------- Image Uploads --------
-        let mainImg = $("#otherAssetImage")[0]?.files[0]; // Main Image
+        let mainImg = $("#otherassetadd-file-upload-input")[0]?.files[0];
         if (mainImg) {
-            formData.append("AssetType1Image", mainImg);
+            formData.append("AssetMainImage", mainImg);
         }
 
-        let secondImg = $("#otherassetadd-file-upload-input")[0]?.files[0]; // Second Image
+        let secondImg = $("#otherAssetImage")[0]?.files[0]; 
         if (secondImg) {
-            formData.append("AssetMainImage", secondImg);
+            formData.append("AssetType1Image", secondImg);
         }
 
         // -------- Purchase Info Tab --------
@@ -75,7 +75,7 @@
 
         // -------- AJAX Call --------
         $.ajax({
-            url: "/PeripheralAsset/AddAsset",
+            url: "/PeripheralAsset/SaveAsset",
             type: "POST",
             data: formData,
             processData: false,

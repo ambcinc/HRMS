@@ -250,6 +250,9 @@
     <Compile Include="OtherAsset.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
+    <Compile Include="otherAssetTransfer.cs">
+      <DependentUpon>HRMS.tt</DependentUpon>
+    </Compile>
     <Compile Include="PurchaseRequest.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
@@ -511,6 +514,7 @@
     <Content Include="Scripts\Z-Maintanance.js" />
     <Content Include="Scripts\z-Maintananceadmin.js" />
     <Content Include="Scripts\z-notification.js" />
+    <Content Include="Scripts\z-otherAssetTransfer.js" />
     <Content Include="Scripts\z-purchaseScript.js" />
     <Content Include="Scripts\z-raiseticket.js" />
     <Content Include="Scripts\z-SubscriptionScript.js" />
@@ -696,6 +700,7 @@
     <Content Include="Views\Itsupport\PeripheralAssetAdd.cshtml" />
     <Content Include="Views\Itsupport\PeripheralAssetList.cshtml" />
     <Content Include="Views\Itsupport\PeripheralAssetView.cshtml" />
+    <Content Include="Views\Shared\OtherAssetCreationEmail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
