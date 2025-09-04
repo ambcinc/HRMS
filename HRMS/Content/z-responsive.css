@@ -2524,6 +2524,137 @@
 
     /* asset view end */
 
+    /* other asset listing start */
+
+    .mobile-view .admin-otherassetinfo-container {
+        margin-top: 65px;
+    }
+
+    .mobile-view .res-admin-otherassetinfo-search {
+        padding: 0;
+    }
+
+        .mobile-view .res-admin-otherassetinfo-search .search-container {
+            margin-left: 0px !important;
+        }
+
+    .mobile-view .res-otherassetinfo {
+        padding: 0;
+    }
+
+    .mobile-view .res-admin-otherassetinfo-header-right {
+        padding-left: 0;
+    }
+
+    .mobile-view .admin-otherassetinfo-view .res-admin-otherassetinfo-add {
+        padding-right: 0;
+    }
+
+    .mobile-view .res-admin-otherassetinfo-table {
+        margin-top: 95px;
+    }
+
+    .mobile-view .otherasset-list-header .otherassetlist_cardset {
+        max-width: 90%;
+        flex: 0 0 90%;
+        margin: 5px 10px;
+    }
+
+        .mobile-view .otherasset-list-header .otherassetlist_cardset:nth-child(1) {
+            margin-left: 10px;
+        }
+
+    .mobile-view .admin-otherassetinfo-view .card {
+        margin-top: 15px;
+    }
+
+    #otheradminassetinfotable {
+        table-layout: fixed;
+    }
+
+        #otheradminassetinfotable thead th:nth-child(1) {
+            width: 20px !important;
+        }
+
+        #otheradminassetinfotable thead th:nth-child(2) {
+            width: 160px !important;
+        }
+
+        #otheradminassetinfotable thead th:nth-child(3) {
+            width: 185px !important;
+        }
+
+        #otheradminassetinfotable thead th:nth-child(4) {
+            width: 90px !important;
+        }
+
+        #otheradminassetinfotable thead th:nth-child(5) {
+            width: 105px !important;
+        }
+
+        #otheradminassetinfotable thead th:nth-child(6) {
+            width: 160px !important;
+        }
+
+        #otheradminassetinfotable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #otheradminassetinfotable thead th:nth-child(8) {
+            width: 65px !important;
+        }
+
+    .mobile-view .admin-otherassetinfo-container .otherassetinfo-list-edit .otherasset-options {
+        position: relative;
+        right: 50px;
+        width: 115px;
+    }
+
+    /* other asset listing end */
+
+    /* other asset transfer start */
+
+    .mobile-view .otherasset-transfer-popup-info .profile-pic {
+        margin-bottom: 5px;
+    }
+
+    .mobile-view #otherassettransfer-popup .otherassettransfer-right-block {
+        padding: 0;
+        margin-top: -20px;
+    }
+
+    .mobile-view #otherassettransfer-popup .otherassettransfer-right-block-main {
+        padding-left: 0;
+    }
+
+    /* other asset transfer end */
+
+    /* other asset view start */
+
+    .mobile-view .otherassetView-tab {
+        margin-top: 65px;
+    }
+
+    .admin-otherasset-view .otherassetview-assetinformation .row {
+        margin-bottom: 0px;
+    }
+
+    .admin-otherasset-view .otherassetview-assetinformation .otherassetview-assetinformation-tabs,
+    .admin-otherasset-view .otherassetview-purchaseinfo-details .otherassetview-purchaseinfo-tabs {
+        margin-bottom: 7px;
+    }
+
+    .admin-otherasset-view .otherassetview-allocateinfo-details {
+        width: 100%;
+        overflow: scroll;
+    }
+
+    .admin-otherasset-view .otherassetview-assettransfer-tabs {
+        margin-bottom: 5px;
+    }
+
+    /* other asset view end */
+
     /* monthly maintenance start */
 
     .maintenanceinfo-tab {
@@ -3630,6 +3761,159 @@
     }
 
     /* asset view end */
+
+    /* other asset listing start */
+
+    .admin-otherassetinfo-container {
+        margin-top: 65px !important;
+    }
+
+    .res-admin-otherassetinfo-search {
+        padding: 0 !important;
+    }
+
+        .res-admin-otherassetinfo-search .search-container {
+            margin-left: 0px !important;
+        }
+
+    .res-otherassetinfo {
+        padding: 0 !important;
+    }
+
+    .res-admin-otherassetinfo-header-right {
+        padding-left: 0 !important;
+    }
+
+    .admin-otherassetinfo-view .res-admin-otherassetinfo-add {
+        padding-right: 0 !important;
+    }
+
+    .res-admin-otherassetinfo-table {
+        margin-top: 65px !important;
+    }
+
+    .otherasset-list-header .otherassetlist_cardset {
+        max-width: 45% !important;
+        flex: 0 0 45% !important;
+        margin: 5px 10px !important;
+    }
+
+        .otherasset-list-header .otherassetlist_cardset:nth-child(1) {
+            margin-left: 10px !important;
+        }
+
+    .admin-otherassetinfo-view .card {
+        margin-top: 15px !important;
+    }
+
+    #adminotherassetinfotable {
+        table-layout: fixed !important;
+    }
+
+        #adminotherassetinfotable thead th:nth-child(1) {
+            width: 20px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(2) {
+            width: 160px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(3) {
+            width: 185px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(4) {
+            width: 90px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(5) {
+            width: 105px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(6) {
+            width: 160px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(8) {
+            width: 65px !important;
+        }
+
+    .admin-otherassetinfo-container .otherassetinfo-list-edit .asset-options {
+        position: relative !important;
+        right: 50px !important;
+        width: 115px !important;
+    }
+
+    .admin-otherassetinfo-view .otherasset-list-header {
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+
+    /* other asset listing end */
+
+    /* other asset transfer start */
+
+    .otherasset-transfer-popup-info .profile-pic {
+        margin-bottom: 5px !important;
+    }
+
+    #otherassettransfer-popup .otherassettransfer-right-block {
+        padding: 0 !important;
+        margin-top: -20px !important;
+    }
+
+    #otherassettransfer-popup .otherassettransfer-right-block-main {
+        padding-left: 0 !important;
+        margin: 0 10%;
+        max-width: 25%;
+    }
+
+    #otherassettransfer-form .container {
+        max-width: 100%;
+    }
+
+    /* other asset transfer end */
+
+    /* other asset view start */
+
+    .otherassetView-tab {
+        margin-top: 65px !important;
+    }
+
+    .admin-otherasset-view .otherassetview-assetinformation .row {
+        margin-bottom: 0px;
+    }
+
+    .admin-otherasset-view .otherassetview-assetinformation .otherassetview-assetinformation-tabs,
+    .admin-otherasset-view .otherassetview-purchaseinfo-details .otherassetview-purchaseinfo-tabs {
+        margin-bottom: 7px;
+    }
+
+    .admin-otherasset-view .otherassetview-allocateinfo-details {
+        width: 100%;
+        overflow: scroll;
+    }
+
+    .admin-otherasset-view .otherassetview-assettransfer-tabs {
+        margin-bottom: 5px;
+    }
+
+    .admin-otherasset-view .otherassetview-assettransfer-details .container,
+    .admin-otherasset-view .otherassetview-purchaseinfo-details .container,
+    .admin-otherasset-view .otherassetview-assetinformation .container {
+        max-width: 100%;
+    }
+
+    .admin-otherasset-view .otherassetview-assettransfer-details .profile-pic {
+        max-width: 8% !important;
+        flex: 0 0 8% !important;
+    }
+
+    /* other asset view end */
 
     /* monthly maintenance start */
 
@@ -7080,6 +7364,132 @@
 
     /* asset view end */
 
+    /* other asset listing start */
+
+    .tablet-view .admin-otherassetinfo-container {
+        /*margin-top: 65px;*/
+    }
+
+    .tablet-view .res-admin-otherassetinfo-search {
+        padding: 0;
+    }
+
+        .tablet-view .res-admin-otherassetinfo-search .search-container {
+            margin-left: 0px !important;
+        }
+
+    .tablet-view .res-otherassetinfo {
+        padding: 0;
+    }
+
+    .tablet-view .res-admin-otherassetinfo-header-right {
+        padding-left: 0;
+    }
+
+    .tablet-view .admin-otherassetinfo-view .res-admin-otherassetinfo-add {
+        padding-right: 0;
+    }
+
+    .tablet-view .res-admin-otherassetinfo-table {
+        margin-top: 70px;
+    }
+
+    .tablet-view .otherasset-list-header .otherassetlist_cardset {
+        max-width: 45%;
+        flex: 0 0 45%;
+        margin: 5px 10px;
+    }
+
+        .tablet-view .otherasset-list-header .otherassetlist_cardset:nth-child(1) {
+            margin-left: 10px;
+        }
+
+    .tablet-view .admin-otherassetinfo-view .card {
+        margin-top: 15px;
+    }
+
+    #adminotherassetinfotable {
+        table-layout: fixed;
+    }
+
+        #adminotherassetinfotable thead th:nth-child(1) {
+            width: 20px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(2) {
+            width: 160px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(3) {
+            width: 185px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(4) {
+            width: 90px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(5) {
+            width: 105px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(6) {
+            width: 160px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(8) {
+            width: 65px !important;
+        }
+
+    .tablet-view .admin-otherassetinfo-container .otherassetinfo-list-edit .otherasset-options {
+        position: relative;
+        right: 50px;
+        width: 115px;
+    }
+
+    .admin-otherassetinfo-view .otherasset-list-header {
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+
+    /* other asset listing end */
+
+    /* other asset view start */
+
+    .otherassetview-tab-info .responsive-tabs.nav-tabs i.fa {
+        position: absolute;
+        top: 122px;
+        right: 6px;
+    }
+
+    .admin-otherasset-view .otherassetview-assetinformation .row {
+        margin-bottom: 0px;
+    }
+
+    .admin-otherasset-view .otherassetview-assetinformation .otherassetview-assetinformation-tabs,
+    .admin-otherasset-view .otherassetview-purchaseinfo-details .otherassetview-purchaseinfo-tabs {
+        margin-bottom: 7px;
+    }
+
+    .admin-otherasset-view .otherassetview-allocateinfo-details {
+        width: 100%;
+        overflow: scroll;
+    }
+
+    .admin-otherasset-view .otherassetview-assettransfer-tabs {
+        margin-bottom: 5px;
+    }
+
+    .admin-otherasset-view .otherassetview-assettransfer-details .profile-pic {
+        max-width: 12% !important;
+        flex: 0 0 12% !important;
+    }
+
+    /* other asset view end */
+
     /* monthly maintenance start */
 
     .admin-maintenanceinfo-container {
@@ -9321,6 +9731,133 @@
 
     /* asset view end */
 
+    /* other asset listing start */
+
+    .tablet-view .admin-otherassetinfo-container {
+        /*margin-top: 65px;*/
+    }
+
+    .tablet-view .res-admin-otherassetinfo-search {
+        padding: 0;
+    }
+
+        .tablet-view .res-admin-otherassetinfo-search .search-container {
+            margin-left: 0px !important;
+        }
+
+    .tablet-view .res-otherassetinfo {
+        padding: 0;
+    }
+
+    .tablet-view .res-admin-otherassetinfo-header-right {
+        padding-left: 0;
+
+    }
+
+    .tablet-view .admin-otherassetinfo-view .res-admin-otherassetinfo-add {
+        padding-right: 0;
+    }
+
+    .tablet-view .res-admin-otherassetinfo-table {
+        margin-top: 60px;
+    }
+
+    .tablet-view .otherasset-list-header .otherassetlist_cardset {
+        max-width: 30% !important;
+        flex: 0 0 30% !important;
+        margin: 5px 10px;
+    }
+
+        .tablet-view .otherasset-list-header .otherassetlist_cardset:nth-child(1) {
+            margin-left: 10px;
+        }
+
+    .tablet-view .admin-otherassetinfo-view .card {
+        margin-top: 15px;
+    }
+
+    #adminotherassetinfotable {
+        table-layout: fixed;
+    }
+
+        #adminotherassetinfotable thead th:nth-child(1) {
+            width: 20px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(2) {
+            width: 160px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(3) {
+            width: 185px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(4) {
+            width: 90px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(5) {
+            width: 105px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(6) {
+            width: 160px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(8) {
+            width: 65px !important;
+        }
+
+    .tablet-view .admin-otherassetinfo-container .otherassetinfo-list-edit .otherasset-options {
+        position: relative;
+        right: 50px;
+        width: 115px;
+    }
+
+    .admin-otherassetinfo-view .otherasset-list-header {
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+
+    /* other asset listing end */
+
+    /* other asset view start */
+
+    .otherassetview-tab-info .responsive-tabs.nav-tabs i.fa {
+        position: absolute;
+        top: 122px;
+        right: 45px;
+    }
+
+    .admin-otherasset-view .otherassetview-assetinformation .row {
+        margin-bottom: 0px;
+    }
+
+    .admin-otherasset-view .otherassetview-assetinformation .otherassetview-assetinformation-tabs,
+    .admin-otherasset-view .otherassetview-purchaseinfo-details .otherassetview-purchaseinfo-tabs {
+        margin-bottom: 7px;
+    }
+
+    .admin-otherasset-view .otherassetview-allocateinfo-details {
+        width: 100%;
+        overflow: scroll;
+    }
+
+    .admin-otherasset-view .otherassetview-assettransfer-tabs {
+        margin-bottom: 5px;
+    }
+
+    .admin-otherasset-view .otherassetview-assettransfer-details .profile-pic {
+        max-width: 12% !important;
+        flex: 0 0 12% !important;
+    }
+
+    /* asset view end */
+
     /* monthly maintenance start */
 
     .admin-maintenanceinfo-container {
@@ -9680,6 +10217,23 @@
 
     /* asset view end */
 
+    /* other asset view start */
+
+    .otherassetView-tab {
+        width: 73% !important;
+    }
+
+    .otherassetview-tab-info .responsive-tabs.nav-tabs i.fa {
+        right: 70px;
+    }
+
+    .tablet-view .otherasset-list-header .otherassetlist_cardset {
+        max-width: 42%;
+        flex: 0 0 42%;
+    }
+
+    /* other asset view end */
+
     /* admin timesheet start */
     .res-admin-timesheet .main-content.container-fluid {
         width: 84% !important;
@@ -10018,6 +10572,65 @@
     }
 
     /* asset listing end */
+
+    /* other asset listing start */
+
+    .tablet-view .res-admin-otherassetinfo-header-right {
+        padding-left: 0;
+        justify-content: left !important;
+    }
+
+    .tablet-view .res-admin-otherassetinfo-table {
+        margin-top: 60px;
+    }
+
+    .tablet-view .otherasset-list-header .otherassetlist_cardset {
+        max-width: 31%;
+        flex: 0 0 31%;
+        margin: 5px 10px;
+    }
+
+        .tablet-view .otherasset-list-header .otherassetlist_cardset:nth-child(1) {
+            margin-left: 10px;
+        }
+
+    #adminotherassetinfotable {
+        table-layout: fixed;
+    }
+
+        #adminotherassetinfotable thead th:nth-child(1) {
+            width: 20px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(2) {
+            width: 160px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(3) {
+            width: 185px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(4) {
+            width: 90px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(5) {
+            width: 105px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(6) {
+            width: 160px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #adminotherassetinfotable thead th:nth-child(8) {
+            width: 65px !important;
+        }
+
+    /* other asset listing end */
 
     /* monthly maintenance start */
 
