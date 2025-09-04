@@ -481,6 +481,11 @@ namespace HRMS.Controllers
                 return Json(new { success = false, message = "Error deleting assets: " + ex.Message });
             }
         }
+        public ActionResult BulkImport()
+        {                      
+            return View("~/Views/Itsupport/OtherAssetBulkImport.cshtml");
+        }
+
     }
 
 }

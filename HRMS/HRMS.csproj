@@ -701,6 +701,7 @@
     <Content Include="Views\Itsupport\PeripheralAssetList.cshtml" />
     <Content Include="Views\Itsupport\PeripheralAssetView.cshtml" />
     <Content Include="Views\Shared\OtherAssetCreationEmail.cshtml" />
+    <Content Include="Views\Itsupport\OtherAssetBulkImport.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
