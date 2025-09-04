@@ -167,12 +167,16 @@ $(document).on('click', '.assettransfer-Transfer', function (event) {
             location: $('#AssetTransfer-Location').val()
         };
 
+        $('.popup-spinner-container').show();
+
         $.ajax({
             url: '/asset/assettransfersubmit',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify(assetTransferPostModel),
             success: function (response) {
+
+                $('.popup-spinner-container').hide();
                 if (response.StatusCode == 200) {
                     $('.isassettransferred').text("yes");
                     $('#assettransfer-message').html(`<div class="alert alert-success" style="color: green;">Asset transfer successful!</div>`);
@@ -182,6 +186,7 @@ $(document).on('click', '.assettransfer-Transfer', function (event) {
                 }
             },
             error: function (xhr, status, error) {
+                $('.popup-spinner-container').hide();
                 $('.isassettransferred').text("");
                 $('#assettransfer-message').html(`<div class="alert alert-danger" style="color: red;">An error occurred: ${error}</div>`);
             }

@@ -1,6 +1,9 @@
-﻿
+﻿@model HRMS.Models.ITsupport.OtherAssetListModel
+
 @{
-    ViewBag.Title = "PeripheralAssetList";
+    var locations = new List<string>();
+    locations.Add("Hyderabad");
+    locations.Add("Madurai");
 }
 
 @Html.Partial("_NavBar")
@@ -26,7 +29,7 @@
                                         </div>
                                         <div class="otherasset_listdetails_card">
                                             <p class="otherasset_itemslist">Total Asset</p>
-                                            <p class="otherasset_totallist">23</p>
+                                            <p class="otherasset_totallist">@Model.TotalAssets</p>
                                         </div>
                                     </div>
                                     <div class="col-lg-2 d-flex otherassetlist_cardset">
@@ -36,7 +39,7 @@
                                         </div>
                                         <div class="otherasset_listdetails_card">
                                             <p class="otherasset_itemslist">Asset In Use</p>
-                                            <p class="otherasset_totallist">45</p>
+                                            <p class="otherasset_totallist">@Model.AssetsInUse</p>
                                         </div>
                                     </div>
                                     <div class="col-lg-2 d-flex otherassetlist_cardset">
@@ -46,7 +49,7 @@
                                         </div>
                                         <div class="otherasset_listdetails_card">
                                             <p class="otherasset_itemslist"> Asset In Scrap</p>
-                                            <p class="otherasset_totallist">21</p>
+                                            <p class="otherasset_totallist">@Model.AssetsInScrap</p>
                                         </div>
                                     </div>
                                     <div class="col-lg-2 d-flex otherassetlist_cardset">
@@ -56,7 +59,7 @@
                                         </div>
                                         <div class="otherasset_listdetails_card">
                                             <p class="otherasset_itemslist">Hyd Asset</p>
-                                            <p class="otherasset_totallist">11</p>
+                                            <p class="otherasset_totallist">@Model.HydAssets</p>
                                         </div>
                                     </div>
                                     <div class="col-lg-2 d-flex otherassetlist_cardset">
@@ -66,7 +69,7 @@
                                         </div>
                                         <div class="otherasset_listdetails_card">
                                             <p class="otherasset_itemslist">Mdu Asset</p>
-                                            <p class="otherasset_totallist">10</p>
+                                            <p class="otherasset_totallist">@Model.MaduraiAssets</p>
                                         </div>
                                     </div>
                                 </div>
@@ -147,83 +150,71 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @foreach (var asset in Model.Assets)
+                            {
+                                var assignedDate = @asset.AssignedDate.HasValue ? @asset.AssignedDate.Value.ToString("yyy-MM-dd") : "";
+                                <tr class="">
+                                    <td><input type="checkbox" class="otherAssetlist-check" data-assetid="@asset.SNo"></td>
+                                    <td class="tdassetid"><span class="otherassetinfo-image-btn"><img src="~/Assets/image8.png" alt="@asset.AssetID" style="width:25px"></span><span class="Asset-id-select" data-assetid="@asset.SNo" style="margin-left: 5px; color: #3E78CF;cursor:pointer;">@asset.AssetID</span></td>
+                                    <td>
+                                        @{ var allocatedEmployeeID = asset.AllocatedEmployeeID;
+                                            var allocatedEmployeeName = asset.AllocatedEmployeeName;
 
-                            <tr class="">
-                                <td><input type="checkbox" class="otherAssetlist-check" data-assetid="1"></td>
-                                <td class="tdassetid"><span class="otherassetinfo-image-btn"><img src="~/Assets/image8.png" alt="1" style="width:25px"></span><span class="Asset-id-select" data-assetid="1" style="margin-left: 5px; color: #3E78CF;cursor:pointer;">1</span></td>
-                                <td>Tetst</td>
-                                <td class="tdotherassetlocation">
-                                    Location new
-                                </td>
+                                            // Check if both values are null or whitespace
+                                            if (string.IsNullOrWhiteSpace(allocatedEmployeeID) ||
+                                            string.IsNullOrWhiteSpace(allocatedEmployeeName) ||
+                                            allocatedEmployeeName.Equals("Select Name", StringComparison.OrdinalIgnoreCase))
+                                            {
+                                                <text>N/A</text> }
+                                            else
+                                            {
+                                                <text>@allocatedEmployeeID @allocatedEmployeeName</text> } }
+                                    </td>
 
-                                <td>Assigned</td>
-                                <td>
-                                    Tester A
-                                </td>
-                                <td>2025-02-02</td>
-                                <td style="text-align:center;">
-                                    <span class="otherassetinfo-list-edit">
-                                        <i class="fas fa-ellipsis-v otherasset-edit-dropdown" onclick="toggleotherAssetActionOptions(this)"></i>
-                                        <div class="otherasset-options" style="display:none">
-                                            <a class="dropdown-item emp-leave-edit otherasset-info-view" data-assetid="1">View</a>
-                                            <a class="dropdown-item emp-leave-edit otherasset-info-edit" data-assetid="1">Edit</a>
-                                            <a class="dropdown-item emp-leave-cancel otherasset-info-transfer" data-toggle="modal" data-target="#otherassettransfer-popup" data-assetid="1">Asset Transfer</a>
-                                            <a class="dropdown-item emp-leave-cancel otherasset-info-delete" data-assetid="1" data-assetname="1">Delete</a>
-                                        </div>
-                                    </span>
-                                </td>
-                            </tr>
-                            <tr class="">
-                                <td><input type="checkbox" class="otherAssetlist-check" data-assetid="1"></td>
-                                <td class="tdassetid"><span class="otherassetinfo-image-btn"><img src="~/Assets/image8.png" alt="1" style="width:25px"></span><span class="Asset-id-select" data-assetid="1" style="margin-left: 5px; color: #3E78CF;cursor:pointer;">1</span></td>
-                                <td>Tetst</td>
-                                <td class="tdotherassetlocation">
-                                    Location new
-                                </td>
+                                    <td class="tdotherassetlocation">
+                                        @{
+                                            var assignedemplocation = "null";
 
-                                <td>Assigned</td>
-                                <td>
-                                    Tester A
-                                </td>
-                                <td>2025-02-02</td>
-                                <td style="text-align:center;">
-                                    <span class="otherassetinfo-list-edit">
-                                        <i class="fas fa-ellipsis-v otherasset-edit-dropdown" onclick="toggleotherAssetActionOptions(this)"></i>
-                                        <div class="otherasset-options" style="display:none">
-                                            <a class="dropdown-item emp-leave-edit otherasset-info-view" data-assetid="1">View</a>
-                                            <a class="dropdown-item emp-leave-edit otherasset-info-edit" data-assetid="1">Edit</a>
-                                            <a class="dropdown-item emp-leave-cancel otherasset-info-transfer" data-toggle="modal" data-target="#otherassettransfer-popup" data-assetid="1">Asset Transfer</a>
-                                            <a class="dropdown-item emp-leave-cancel otherasset-info-delete" data-assetid="1" data-assetname="1">Delete</a>
-                                        </div>
-                                    </span>
-                                </td>
-                            </tr>
-                            <tr class="">
-                                <td><input type="checkbox" class="otherAssetlist-check" data-assetid="1"></td>
-                                <td class="tdassetid"><span class="otherassetinfo-image-btn"><img src="~/Assets/image8.png" alt="1" style="width:25px"></span><span class="Asset-id-select" data-assetid="1" style="margin-left: 5px; color: #3E78CF;cursor:pointer;">1</span></td>
-                                <td>Tetst</td>
-                                <td class="tdotherassetlocation">
-                                    Location new
-                                </td>
+                                            if (asset.Location == assignedemplocation)
+                                            {
+                                                <text>N/A</text> }
+                                            else
+                                            {
+                                                <text> @asset.Location</text>
+                                            }
+                                        }
+                                    </td>
 
-                                <td>Assigned</td>
-                                <td>
-                                    Tester A
-                                </td>
-                                <td>2025-02-02</td>
-                                <td style="text-align:center;">
-                                    <span class="otherassetinfo-list-edit">
-                                        <i class="fas fa-ellipsis-v otherasset-edit-dropdown" onclick="toggleotherAssetActionOptions(this)"></i>
-                                        <div class="otherasset-options" style="display:none">
-                                            <a class="dropdown-item emp-leave-edit otherasset-info-view" data-assetid="1">View</a>
-                                            <a class="dropdown-item emp-leave-edit otherasset-info-edit" data-assetid="1">Edit</a>
-                                            <a class="dropdown-item emp-leave-cancel otherasset-info-transfer" data-toggle="modal" data-target="#otherassettransfer-popup" data-assetid="1">Asset Transfer</a>
-                                            <a class="dropdown-item emp-leave-cancel otherasset-info-delete" data-assetid="1" data-assetname="1">Delete</a>
-                                        </div>
-                                    </span>
-                                </td>
-                            </tr>
+                                    <td>@asset.AllocatedStatus</td>
+                                    <td>
+                                        @{
+                                            var assignedbyemp = asset.AssignedBy;
 
+                                            // Check if both values are null or whitespace
+                                            if (string.IsNullOrWhiteSpace(assignedbyemp) || assignedbyemp.Equals("Select Name", StringComparison.OrdinalIgnoreCase))
+                                            {
+                                                <text>N/A</text>
+                                            }
+                                            else
+                                            {
+                                                <text>  @asset.AssignedBy </text>
+                                            }
+                                        }
+                                    </td>
+                                    <td>@assignedDate</td>
+                                    <td style="text-align:center;">
+                                        <span class="otherassetinfo-list-edit">
+                                            <i class="fas fa-ellipsis-v otherasset-edit-dropdown" onclick="toggleotherAssetActionOptions(this)"></i>
+                                            <div class="otherasset-options" style="display:none">
+                                                <a class="dropdown-item otherasset-info-view" data-assetid="@asset.SNo">View</a>
+                                                <a class="dropdown-item otherasset-info-edit" data-assetid="@asset.SNo">Edit</a>
+                                                <a class="dropdown-item otherasset-info-transfer" data-toggle="modal" data-target="#otherassettransfer-popup" data-assetid="@asset.SNo">Asset Transfer</a>
+                                                <a class="dropdown-item otherasset-info-delete" data-assetid="@asset.SNo" data-assetname="@asset.AssetID">Delete</a>
+                                            </div>
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
                         </tbody>
                     </table>
                 </div>
@@ -238,37 +229,37 @@
         <div class="modal-content">
             <div class="modal-body text-center">
                 <div class="otherasset-transfer-popup-details">
-                    <div class="otherasset-transfer-popup-title otherasset-transer-asseid">AMBC/MDU/#0224</div>
-                    <div class="otherasset-transer-assesno" style="display : none">1</div>
+                    <div class="otherasset-transfer-popup-title otherasset-transer-asseid"></div>
+                    <div class="otherasset-transer-assesno" style="display : none"></div>
                     <div class="otherasset-transfer-popup-info">
                         <div class="row">
                             <div class="col-lg-1 col-md-1 profile-pic">
                                 <div class="form-group otherassetview-assettransfer-tabs">
-                                    <img src="~/Assets/EmpImages/1020.jpeg" class="otherasseet-transfer-image">
+                                    <img src="" class="otherasseet-transfer-image">
                                 </div>
                             </div>
                             <div class="col-lg-3 col-md-3">
                                 <div class="form-group otherassetview-assettransfer-tabs">
-                                    <label for="otherAssetTransfer-PONumber" class="otherasseettrasfer-assign-name">Test</label>
-                                    <div class="otherasseettrasfer-assign-designation">Test designation</div>
+                                    <label for="otherAssetTransfer-PONumber" class="otherasseettrasfer-assign-name"></label>
+                                    <div class="otherasseettrasfer-assign-designation"></div>
                                 </div>
                             </div>
                             <div class="col-lg-2 col-md-3">
                                 <div class="form-group otherassetview-assettransfer-tabs">
                                     <label for="otherAssetTransfer-PONumber">Location</label>
-                                    <div class="otherasseettrasfer-assign-location">Madurai</div>
+                                    <div class="otherasseettrasfer-assign-location"></div>
                                 </div>
                             </div>
                             <div class="col-lg-2 col-md-3">
                                 <div class="form-group otherassetview-assettransfer-tabs">
                                     <label for="otherAssetTransfer-PONumber">Assigned Date</label>
-                                    <div class="otherasseettrasfer-assign-olddate">12-9-2025</div>
+                                    <div class="otherasseettrasfer-assign-olddate"></div>
                                 </div>
                             </div>
                             <div class="col-lg-2 col-md-3">
                                 <div class="form-group otherassetview-assettransfer-tabs">
                                     <label for="otherAssetTransfer-PONumber">Assigned By</label>
-                                    <div class="otherasseettrasfer-assign-oldassignby">Test</div>
+                                    <div class="otherasseettrasfer-assign-oldassignby"></div>
                                 </div>
                             </div>
                         </div>
@@ -284,7 +275,10 @@
                                                 <label for="otherAssetTransfer-Location">Location</label>
                                                 <select name="otherAssetTransfer-Location" class="otherAssetTransfer-Location form-control form-select" id="otherAssetTransfer-Location">
                                                     <option value="" disabled selected>Select Location</option>
-                                                    <option value="SASA">SASA</option>
+                                                    @foreach (var location in locations)
+                                                    {
+                                                        <option value="@location">@location</option>
+                                                    }
                                                 </select>
                                             </div>
                                         </div>
@@ -295,7 +289,10 @@
                                                 <label for="otherAssetTransfer-Employee">Employee</label>
                                                 <select name="otherAssetTransfer-Employee" class="otherAssetTransfer-Employee form-control form-select" id="otherAssetTransfer-Employee">
                                                     <option value="" disabled selected>Select Employee</option>
-                                                    <option value="AAAA">AAAAA</option>
+                                                    @foreach (var emp in Model.OtherAssetModel.Employees)
+                                                    {
+                                                        <option value="@emp.EmployeeID">@emp.EmployeeName</option>
+                                                    }
                                                 </select>
                                             </div>
                                         </div>
@@ -308,9 +305,12 @@
                                         <div class="col-lg-6 col-md-12 otherassettransfer-left-block">
                                             <div class="form-group otherassettransfer-tabs">
                                                 <label for="otherAssetTransfer-AssignedBy">Transfer By</label>
-                                                <select name="otherAssetTransfer-AssignedBy" class="otherAssetTransfer-AssignedBy form-control form-select" id="AssetTransfer-AssignedBy">
+                                                <select name="otherAssetTransfer-AssignedBy" class="otherAssetTransfer-AssignedBy form-control form-select" id="otherAssetTransfer-AssignedBy">
                                                     <option value="" disabled selected hidden>Select Name</option>
-                                                    <option value="AWAW">AWAW</option>
+                                                    @foreach (var emp in Model.OtherAssetModel.ITEmployees)
+                                                    {
+                                                        <option value="@emp.EmployeeID">@emp.EmployeeName</option>
+                                                    }
                                                 </select>
                                             </div>
                                         </div>
@@ -381,7 +381,6 @@
             </div>
             <div class="modal-footer">
 
-                <!-- Success and Failure message area -->
                 <div id="deleteMessage" style="display:none;" class="alert"></div>
                 <div id="isotherAssetDeleted" style="display:none;"></div>
 
@@ -413,10 +412,17 @@
     </div>
 </div>
 
-<script src="~/Scripts/z-AssetScript.js"></script>
+
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-otherAssetTransfer.js?v=@scriptVersion"></script>
+
+
 <script>
     $(document).ready(function () {
-       
+
         if (!$.fn.DataTable.isDataTable('#adminotherassetinfotable')) {
             var table = $('#adminotherassetinfotable').DataTable({
                 "responsive": true,
@@ -428,23 +434,21 @@
                 "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
             });
             $('.otherassetinfo-advancesearch').on('keyup', function () {
-                table.search(this.value).draw(); // Perform global search on all columns
+                table.search(this.value).draw();
             });
 
 
             $(document).on('change', '#otherassetinfo-status-dropdown', function () {
-                var value = $(this).val(); // Get the selected value
-                var columnIndex = 4; // The index of the Allocate Status column (zero-based)
+                var value = $(this).val();
+                var columnIndex = 4;
 
-                console.log('Selected value for filtering:', value); // Debugging statement
+                console.log('Selected value for filtering:', value);
 
-                // Use regular expression for exact match
                 if (value === '') {
-                    table.column(columnIndex).search('').draw(); // Show all rows
+                    table.column(columnIndex).search('').draw();
                 } else {
-                    console.log('Current data in Allocate Status column:', table.column(columnIndex).data()); // Debugging statement for current data in the column
+                    console.log('Current data in Allocate Status column:', table.column(columnIndex).data());
 
-                    // Regular expression for exact match
                     table.column(columnIndex).search('^' + value + '$', true, false).draw();
                 }
             });
@@ -473,11 +477,10 @@
                 myModal.show();
             }
             setTimeout(() => {
-                $(this).prop('selectedIndex', 0); // 0 = "Action"
+                $(this).prop('selectedIndex', 0);
             }, 0);
         });
 
-        // Handle click
         $(document).on('change', '#selectAll', function () {
             let checked = $(this).is(':checked');
             $('#adminotherassetinfotable #otherAssetlist-selectAll').prop('checked', checked);
@@ -503,8 +506,9 @@
 
     function exportAssetinfo() {
         var selectedAssetIds = [];
+
         $(".otherAssetlist-check:checked").each(function () {
-            selectedAssetIds.push($(this).data("otherassetid"));
+            selectedAssetIds.push($(this).data("assetid"));
         });
 
         if (selectedAssetIds.length === 0) {
@@ -512,20 +516,64 @@
             return;
         }
 
+        $.ajax({
+            url: '/PeripheralAsset/ExportSelectedAssets',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({ selectedAssetIds: selectedAssetIds }),
+            xhrFields: {
+                responseType: 'blob'
+            },
+            success: function (data) {
+
+                var link = document.createElement('a');
+                var url = window.URL.createObjectURL(data);
+                link.href = url;
+                link.download = 'SelectedAssets.xlsx';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                window.URL.revokeObjectURL(url);
+            },
+            error: function (error) {
+                alert("Error exporting assets. Please try again.");
+            }
+        });
     }
+
     $(document).on('click', '.delete-otherAssetList', function () {
         var selectedIds = [];
-        
+
         $('#adminotherassetinfotable').find('.otherAssetlist-check:checked').each(function () {
-            var id = $(this).data('otherassetid'); // assumes you set data-id on checkbox
+            var id = $(this).data('assetid');
             selectedIds.push(id);
         });
 
         if (selectedIds.length === 0) {
-            // Show message if nothing selected
             $('.delete-message').text("Please select at least one to delete.");
             return;
         }
+
+
+        $.ajax({
+            url: '/PeripheralAsset/DeleteSelectedAssets',
+            type: 'POST',
+            data: JSON.stringify({ ids: selectedIds }),
+            contentType: 'application/json; charset=utf-8',
+            success: function (response) {
+                $('.delete-message').text("✅ Selected assets deleted successfully.");
+
+                $('.delete-otherAssetList').prop("disabled", true);
+
+                setTimeout(function () {
+                    $('#deleteConfirmationotherAssetList').modal('hide');
+                    location.reload();
+                }, 3000);
+            },
+            error: function () {
+                $('.delete-message').text("❌ An error occurred while deleting. Please try again.");
+            }
+        });
 
     });
 
@@ -541,7 +589,7 @@
                 window.location.href = "/PeripheralAsset/AddAsset";
             }
             else if (selected === "BulkAsset") {
-                window.location.href = "/PeripheralAsset/BulkAsset"; // 🔹 update if you have bulk page
+                window.location.href = "/PeripheralAsset/BulkAsset";
             }
         });
     });

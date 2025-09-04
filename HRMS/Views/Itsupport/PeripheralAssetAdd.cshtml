@@ -125,8 +125,9 @@
                                                             @foreach (var assetType in assetTypes)
                                                             {
                                                                 var isAssetSelected = assetType == Model.EditAssets.AssetType1 ? "selected" : "";
+                                                                <option value="">Select</option>
                                                                 <option value="@assetType" @isAssetSelected>@assetType</option>
-                                                            }                                                            
+                                                            }
                                                         </select>
                                                         <div class="invalid-feedback">Asset Type is required.</div>
                                                     </div>
@@ -239,7 +240,7 @@
                                                             {
                                                                 isVendorSelected = vendor.VedorID == System.Convert.ToInt32(Model.EditAssets.VendorName) ? "selected" : "";
                                                             }
-
+                                                            <option value="">Select</option>
                                                             <option value="@vendor.VedorID" @isVendorSelected>@vendor.VendorName - @vendor.VedorID</option>
                                                         }
                                                     </select>
@@ -306,6 +307,7 @@
                                                             @foreach (var location in locations)
                                                             {
                                                                 var isLocationSelected = location == Model.EditAssets.Location ? "selected" : "";
+                                                                <option value="">Select</option>
                                                                 <option value="@location" @isLocationSelected>@location</option>
                                                             }
                                                         </select>
@@ -322,6 +324,7 @@
                                                             @foreach (var emp in Model.Employees)
                                                             {
                                                                 var isEmployeeSelected = emp.EmployeeName == Model.EditAssets.AllocatedEmployeeName ? "selected" : "";
+                                                                <option value="">Select</option>
                                                                 <option value="@emp.EmployeeID" @isEmployeeSelected>@emp.EmployeeName</option>
                                                             }
                                                         </select>
@@ -340,7 +343,7 @@
                                                             <option value="" disabled selected hidden>Select Name</option>
                                                             @foreach (var deptEmp in Model.ITEmployees)
                                                             {
-                                                                var selected = Model.EditAssets.AssignedByEmpID == deptEmp.EmployeeID ? "selected" : "";
+                                                                var selected = Model.EditAssets.AssignedByEmpID == deptEmp.EmployeeID ? "selected" : "";                                                               
                                                                 <option value="@deptEmp.EmployeeID" @selected>@deptEmp.EmployeeName</option>
                                                             }
                                                         </select>
@@ -372,6 +375,7 @@
                                                             @foreach (var assignType in AssignTypes)
                                                             {
                                                                 var isAssignTypeSelected = assignType == Model.EditAssets.AllocatedStatus ? "selected" : "";
+                                                                <option value="">Select</option>
                                                                 <option value="@assignType" @isAssignTypeSelected>@assignType</option>
                                                             }
 
