@@ -2655,6 +2655,14 @@
 
     /* other asset view end */
 
+    /* other asset bulk start */
+
+    .mobile-view .otherAssetImport-View {
+        margin-top: 65px;
+    }
+
+    /* other asset bulk end */
+
     /* monthly maintenance start */
 
     .maintenanceinfo-tab {
@@ -3914,6 +3922,14 @@
     }
 
     /* other asset view end */
+
+    /* other asset bulk start */
+
+    .otherAssetImport-View {
+        margin-top: 65px !important;
+    }
+
+    /* other asset bulk end */
 
     /* monthly maintenance start */
 
@@ -7364,6 +7380,14 @@
 
     /* asset view end */
 
+    /* asset bulk start */
+
+    .AssetImport-View .res-asset-import {
+        width: 90%;
+    }
+
+    /* asset bulk end */
+
     /* other asset listing start */
 
     .tablet-view .admin-otherassetinfo-container {
@@ -7489,6 +7513,14 @@
     }
 
     /* other asset view end */
+
+    /* other asset bulk start */
+
+    .otherAssetImport-View .res-otherasset-import {
+        width: 90%;
+    }
+
+    /* other asset bulk end */
 
     /* monthly maintenance start */
 
