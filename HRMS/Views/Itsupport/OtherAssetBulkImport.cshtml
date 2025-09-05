@@ -68,16 +68,8 @@
     </div>
 </div>
 
-<script>
-
-    function handleotherAssetFileUpload(input) {
-        const file = input.files[0];
-        if (file) {
-            document.getElementById('otherasset-uploaded-file-info').style.display = 'block';
-            document.getElementById('otherasset-uploaded-file-text').innerText = 'Selected file: ' + file.name;
-        }
-    }
-
-</script>
-
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+<script src="~/Scripts/z-otherbulkAsset.js?v=@scriptVersion"></script>
 

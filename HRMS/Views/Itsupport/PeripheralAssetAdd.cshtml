@@ -39,11 +39,8 @@
     var assetTypes = new List<string>();
     assetTypes.Add("Mobile Phone");
     assetTypes.Add("SIM");
-    assetTypes.Add("Data Card");
-    assetTypes.Add("Xerox Machine");
-    assetTypes.Add("Printers");
-    assetTypes.Add("Scanners");
-    assetTypes.Add("Fax Machine");
+    assetTypes.Add("Data Card");   
+    assetTypes.Add("Printer");    
     assetTypes.Add("External Storage");
     assetTypes.Add("Others");
 
@@ -58,7 +55,7 @@
     AssignTypes.Add("Assigned");
     AssignTypes.Add("Scrap");
 
-    var headline = !string.IsNullOrWhiteSpace(Model.EditAssets.AssetID) ? "Edit Asset" : "Add Asset";
+    var headline = !string.IsNullOrWhiteSpace(Model.EditAssets.AssetID) ? "Edit Other Asset" : "Add Other Asset";
     var finalSubmitButtn = !string.IsNullOrWhiteSpace(Model.EditAssets.AssetID) ? "Update" : "Submit";
 }
 
@@ -71,7 +68,7 @@
             <div class="admin-otherasset-add">
                 <div class="container-fluid top admin-otherassetadd">
                     <div class="row navbar align-items-center mt-2">
-                        <h4 class="header mb-0 text-right">Add Other Assets</h4>
+                        <h4 class="header mb-0 text-right">@headline</h4>
                     </div>
 
                     <div class="otherassetadd-tab-info">
@@ -99,17 +96,17 @@
                                 <div class="container" style="margin-left: 5px">
                                     <div class="row">
                                         <div class="col-lg-6 col-md-12 otherassetadd-main-left-block">
-                                            <div class="otherassetserailnumber" style="display: none">1</div>
+                                            <div class="otherassetserailnumber" style="display: none">@Model.EditAssets.SNo</div>
                                             <div class="col-lg-12 col-md-12 AssetID" style="padding-left:0px;">
                                                 <div class="col-lg-7 col-md-7">
                                                     <div class="form-group otherassetadd-tabs">
                                                         <label for="otherAssetID">Asset ID*</label>
                                                         <input type="text" class="form-control"
-                                                               value=""
+                                                               value="@Model.EditAssets.AssetID"
                                                                name="otherAssetID"
                                                                id="otherAssetID"
                                                                placeholder="Enter Asset ID"
-                                                               required />
+                                                               required @(Model.EditAssets.AssetID != null ? "disabled" : "")/>
                                                         <div class="invalid-feedback">Asset ID is required.</div>
                                                     </div>
                                                 </div>
@@ -142,15 +139,19 @@
                                                                    id="otherAssetImage"
                                                                    required
                                                                    accept=".jpeg,.png,.jpg" data-existingfile="">
-
-
+                                                            @if (!string.IsNullOrWhiteSpace(Model.EditAssets.AssetType1Image))
+                                                            {
+                                                                var assetFolderID = Model.EditAssets.AssetID.Split('#')[1];
+                                                                var assetImageURL = @System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"] + "/assets/" + assetFolderID + "/" + Model.EditAssets.AssetType1Image;
+                                                                <a href="@assetImageURL" target="_blank" class="edit-otherAssetType1Image"><img src="@assetImageURL" alt="Asset Image" class="edit-otherAssetType1Image" /></a>
+                                                            }
                                                             <div class="invalid-feedback">required.</div>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-7 col-md-7">
                                                     <div class="form-group otherassetadd-tabs">
-                                                        <input type="text" class="form-control" value="" name="otherAssetSerialNumber" id="otherAssetSerialNumber" placeholder="Enter Serial Number" required>
+                                                        <input type="text" class="form-control" value="@Model.EditAssets.AssetSerialNo1" name="otherAssetSerialNumber" id="otherAssetSerialNumber" placeholder="Enter Serial Number" required>
                                                         <div class="invalid-feedback">Serial Number is required.</div>
                                                     </div>
                                                 </div>
@@ -164,28 +165,43 @@
                                             <div class="col-lg-12 col-md-12">
                                                 <div class="form-group otherassetadd-tabs">
                                                     <label for="otherAssetManufacture">Manufacture*</label>
-                                                    <input type="text" class="form-control" value="" name="otherAssetManufacture" id="otherAssetManufacture" placeholder="Enter Manufacture" required>
+                                                    <input type="text" class="form-control" value="@Model.EditAssets.Manufacturer" name="otherAssetManufacture" id="otherAssetManufacture" placeholder="Enter Manufacture" required>
                                                     <div class="invalid-feedback">Manufacture is required.</div>
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
                                                 <div class="form-group otherassetadd-tabs">
                                                     <label for="otherAssetModel">Model*</label>
-                                                    <input type="text" class="form-control" value="" name="otherAssetModel" id="otherAssetModel" placeholder="Enter Model" required>
+                                                    <input type="text" class="form-control" value="@Model.EditAssets.Model" name="otherAssetModel" id="otherAssetModel" placeholder="Enter Model" required>
                                                     <div class="invalid-feedback">Model is required.</div>
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
                                                 <div class="form-group otherassetadd-tabs">
-                                                    <label for="otherAssetWarrentyStartDate">Warrenty Start Date*</label>
-                                                    <input type="date" class="form-control" id="otherAssetWarrentyStartDate" value="">
+                                                    <label for="otherAssetWarrentyStartDate">Warrenty Start Date*</label>                                                    
+                                                    @if (Model.EditAssets.WarrantyStartDate != DateTime.MinValue)
+                                                    {
+                                                        @Html.TextBoxFor(m => m.EditAssets.WarrantyStartDate, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control", @id = "AssetWarrentyStartDate" })
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="date" class="form-control" id="otherAssetWarrentyStartDate" value="@Model.EditAssets.WarrantyStartDate">
+                                                    }
+
                                                     <div class="invalid-feedback">Warrenty Start Date is required.</div>
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
                                                 <div class="form-group otherassetadd-tabs">
                                                     <label for="otherAssetWarrentyEndDate">Warrenty End Date*</label>
-                                                    <input type="date" class="form-control" id="otherAssetWarrentyEndDate" value="">
+                                                    @if (Model.EditAssets.WarrantyEndDate != DateTime.MinValue)
+                                                    {
+                                                        @Html.TextBoxFor(m => m.EditAssets.WarrantyEndDate, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control", @id = "AssetWarrentyEndDate" })
+                                                    }
+                                                    else
+                                                    {
+                                                        <input type="date" class="form-control" id="otherAssetWarrentyEndDate" value="@Model.EditAssets.WarrantyEndDate">
+                                                    }
                                                     <div class="invalid-feedback">Warrenty End Date is required.</div>
                                                 </div>
                                             </div>
@@ -196,14 +212,19 @@
                                                 <label for="otherassetadd-file-upload-input" id="otherassetadd-file-upload-label" style="cursor: pointer;">
                                                     <i class="fas fa-cloud-upload-alt fa-3x" style="color: #ced4da; "></i>
                                                 </label>
-                                                <input type="file" id="otherassetadd-file-upload-input" accept=".jpeg,.png,.jpg" onchange="handleAssetFileUpload(this)" style="display: none;">
+                                                <input type="file" id="otherassetadd-file-upload-input" accept=".jpeg,.png,.jpg" onchange="                         " style="display: none;">
 
                                                 <div class="invalid-feedback">required.</div>
                                             </div>
                                             <div class="otherassetadd-file-upload-input-label" id="otherassetadd-file-upload-input-label">
                                                 <label for="otherassetadd-file-upload-input-label">Upload File*</label>
                                             </div>
-
+                                            @if (!string.IsNullOrWhiteSpace(Model.EditAssets.AssetMainImage))
+                                            {
+                                                var assetFolderID = Model.EditAssets.AssetID.Split('#')[1];
+                                                var assetImageURL = @System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"] + "/assets/" + assetFolderID + "/" + Model.EditAssets.AssetMainImage;
+                                                <a href="@assetImageURL" target="_blank" class="edit-otherAssetmainImage"><img src="@assetImageURL" alt="Subscription Logo" class="edit-otherAssetmainImage" width="50" height="50" /></a>
+                                            }
                                             <div class="otherassetadd-uploaded-file" id="otherassetadd-uploaded-file-info" style="display: none;">
                                                 <p style="color: green; font-size: 13px;" id="otherassetadd-uploaded-file-text"></p>
                                             </div>
@@ -249,7 +270,7 @@
                                             <div class="col-lg-12 col-md-12">
                                                 <div class="form-group otherassetadd-purchaseinfo-tabs">
                                                     <label for="otherAssetPurchase-PONumber">PO Number</label>
-                                                    <input type="text" class="form-control" value="" name="otherAssetPurchase-PONumber" id="otherAssetPurchase-PONumber" placeholder="Enter PO Number">
+                                                    <input type="text" class="form-control" value="@Model.EditAssets.PONumber" name="otherAssetPurchase-PONumber" id="otherAssetPurchase-PONumber" placeholder="Enter PO Number">
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
@@ -388,7 +409,7 @@
                                                 <div class="col-lg-6 col-md-12 otherassetadd-allocate-left-block">
                                                     <div class="form-group otherassetadd-allocateinfo-tabs">
                                                         <label for="otherAssetAllocate-Remarks">Remarks</label>
-                                                        <textarea rows="1" class="form-control" id="otherAssetAllocate-Remarks" AssetAllocate-Remarks" name="otherAssetAllocate-Remarks"></textarea>
+                                                        <textarea rows="1" class="form-control" id="otherAssetAllocate-Remarks" AssetAllocate-Remarks" name="otherAssetAllocate-Remarks">@Model.EditAssets.Remarks</textarea>
                                                     </div>
                                                 </div>
                                             </div>

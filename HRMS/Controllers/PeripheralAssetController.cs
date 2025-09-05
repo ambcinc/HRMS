@@ -8,6 +8,7 @@ using OfficeOpenXml.Style;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -484,6 +485,114 @@ namespace HRMS.Controllers
         public ActionResult BulkImport()
         {                      
             return View("~/Views/Itsupport/OtherAssetBulkImport.cshtml");
+        }
+
+        [HttpPost]
+        public JsonResult AssetImport(HttpPostedFileBase file)
+        {
+                var cuserContext = SiteContext.GetCurrentUserContext();
+                var model = new JsonResponse();
+
+                try
+                {
+                    // Check if a file is uploaded
+                    if (file != null && file.ContentLength > 0)
+                    {
+                        List<OtherAsset> assetList = new List<OtherAsset>();
+
+                        using (ExcelPackage package = new ExcelPackage(file.InputStream))
+                        {
+                            ExcelWorksheet worksheet = package.Workbook.Worksheets[1];
+                            DataTable dt = new DataTable();
+
+                            // Get column headers from the first row
+                            int colCount = worksheet.Dimension.End.Column;
+                            for (int col = 1; col <= colCount; col++)
+                            {
+                                dt.Columns.Add(worksheet.Cells[1, col].Value.ToString());
+                            }
+
+                            // Loop through each row starting from the second row
+                            int rowCount = worksheet.Dimension.End.Row;
+                            for (int row = 2; row <= rowCount; row++)
+                            {
+                                bool isEmptyRow = true;
+                                for (int col = 1; col <= colCount; col++)
+                                {
+                                    if (worksheet.Cells[row, col].Value != null)
+                                    {
+                                        isEmptyRow = false;
+                                        break;
+                                    }
+                                }
+
+                                if (isEmptyRow)
+                                {
+                                    continue;
+                                }
+
+                                DataRow dataRow = dt.NewRow();
+                                for (int col = 1; col <= colCount; col++)
+                                {
+                                    dataRow[col - 1] = worksheet.Cells[row, col].Value;
+                                }
+
+                                dt.Rows.Add(dataRow);
+
+                                // Map DataRow to Asset object
+                                OtherAsset asset = new OtherAsset
+                                {
+                                    AssetID = dataRow["AssetID"].ToString(),
+                                    AllocatedEmployeeName = dataRow["AllocatedEmployeeName"].ToString(),
+                                    AllocatedEmployeeID = dataRow["AllocatedEmployeeID"].ToString(),
+                                    Location = dataRow["Location"].ToString(),
+                                    AllocatedStatus = dataRow["AllocatedStatus"].ToString(),
+                                    AssignedBy = dataRow["AssignedBy"].ToString(),
+                                    AssignedByEmpID = dataRow["AssignedByEmpID"].ToString(),
+                                    AssignedDate = string.IsNullOrWhiteSpace(dataRow["AssignedDate"].ToString()) ? (DateTime?)null : Convert.ToDateTime(dataRow["AssignedDate"]),
+                                    Remarks = dataRow["Remarks"].ToString(),
+                                    AssetType1 = dataRow["AssetType1"].ToString(),
+                                    AssetSerialNo1 = dataRow["AssetSerialNo1"].ToString(),                                   
+                                    Manufacturer = dataRow["Manufacturer"].ToString(),
+                                    Model = dataRow["Model"].ToString(),                                   
+                                    WarrantyStartDate = string.IsNullOrWhiteSpace(dataRow["WarrantyStartDate"].ToString()) ? (DateTime?)null : Convert.ToDateTime(dataRow["WarrantyStartDate"]),
+                                    WarrantyEndDate = string.IsNullOrWhiteSpace(dataRow["WarrantyEndDate"].ToString()) ? (DateTime?)null : Convert.ToDateTime(dataRow["WarrantyEndDate"]),
+                                    VendorName = dataRow["VendorName"].ToString(),
+                                    PONumber = dataRow["PONumber"].ToString(),
+                                    PurchaseDate = string.IsNullOrWhiteSpace(dataRow["PurchaseDate"].ToString()) ? (DateTime?)null : Convert.ToDateTime(dataRow["PurchaseDate"]),
+                                    InvoiceDate = string.IsNullOrWhiteSpace(dataRow["InvoiceDate"].ToString()) ? (DateTime?)null : Convert.ToDateTime(dataRow["InvoiceDate"]),
+                                    CreatedBy = cuserContext.EmpInfo.EmployeeName,
+                                    CreatedDate = DateTime.Now
+                                };
+
+                                assetList.Add(asset);
+                            }
+                        }
+
+                        if (assetList.Count > 0)
+                        {
+                            using (var context = new HRMS_EntityFramework())
+                            {
+                                context.OtherAssets.AddRange(assetList);
+                                context.SaveChanges();
+
+                                model.Message = "Assets imported successfully";
+                                model.StatusCode = 200;
+                            }
+                        }
+                    }
+
+
+
+                    return Json(model, JsonRequestBehavior.AllowGet);
+                }
+
+                catch (Exception ex)
+                {
+                    model = ErrorHelper.CaptureError(ex);
+                    return Json(model, JsonRequestBehavior.AllowGet);
+                }
+            
         }
 
     }

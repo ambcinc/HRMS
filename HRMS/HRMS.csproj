@@ -290,6 +290,7 @@
     <Content Include="Assets\01_Keyboard.png" />
     <Content Include="Assets\01_Laptop.png" />
     <Content Include="Assets\01_Mouse.png" />
+    <Content Include="Assets\AMBC_Logo1.png" />
     <Content Include="Assets\Announcement.png" />
     <Content Include="Assets\Approve.png" />
     <Content Include="Assets\asset-icon-1.png" />
@@ -356,6 +357,12 @@
     <Content Include="Assets\leave\sick.png" />
     <Content Include="Assets\Logol.png" />
     <Content Include="Assets\mail-icon.png" />
+    <Content Include="Assets\otherAssets\DataCard.png" />
+    <Content Include="Assets\otherAssets\ExternalStorage.png" />
+    <Content Include="Assets\otherAssets\Mobile.png" />
+    <Content Include="Assets\otherAssets\Others1.png" />
+    <Content Include="Assets\otherAssets\Printer.png" />
+    <Content Include="Assets\otherAssets\SIM.png" />
     <Content Include="Assets\Others.png" />
     <Content Include="Assets\Pending.png" />
     <Content Include="Assets\PowerCable.png" />
@@ -515,6 +522,7 @@
     <Content Include="Scripts\z-Maintananceadmin.js" />
     <Content Include="Scripts\z-notification.js" />
     <Content Include="Scripts\z-otherAssetTransfer.js" />
+    <Content Include="Scripts\z-otherbulkAsset.js" />
     <Content Include="Scripts\z-purchaseScript.js" />
     <Content Include="Scripts\z-raiseticket.js" />
     <Content Include="Scripts\z-SubscriptionScript.js" />
@@ -540,11 +548,12 @@
     <Content Include="Assets\Templates\ImportUserTemplate.xlsx" />
     <Content Include="Assets\Templates\ToalEMpLeavesTemplate.xlsx" />
     <Content Include="Assets\Templates\SampleLeaveHistoryImport.xlsx" />
-    <Content Include="Assets\Templates\Sample Assets Import.xlsx" />
+    <Content Include="Assets\Templates\SampleAssetsImport.xlsx" />
     <Content Include="Assets\Templates\VendorImportTemplate.xlsx" />
     <Content Include="Assets\Policies\Handbook.pdf" />
     <Content Include="Assets\Templates\HolidaysImportSample.xlsx" />
     <Content Include="Assets\Templates\JobImportSample.xlsx" />
+    <Content Include="Assets\Templates\SampleotherAssetsImport.xlsx" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.4.1.js" />
     <Content Include="Scripts\jquery-3.4.1.min.js" />
