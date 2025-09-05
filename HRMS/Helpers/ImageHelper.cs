@@ -58,6 +58,27 @@ namespace HRMS.Helpers
                     return "/Assets/Others.png";
             }
         }
+
+        public static string GetDefaultOtherAssetImage(string assetType)
+        {
+            switch (assetType)
+            {
+                case "Mobile Phone":
+                    return "/Assets/otherAssets/Mobile.png";
+                case "SIM":
+                    return "/Assets/otherAssets/SIM.png";
+                case "Data Card":
+                    return "/Assets/otherAssets/DataCard.png";
+                case "Printer":
+                    return "/Assets/otherAssets/Printer.png";
+                case "External Storage":
+                    return "/Assets/otherAssets/ExternalStorage.png";
+                case "Others":
+                default:
+                    return "/Assets/otherAssets/Others1.png";
+            }
+        }
+
     }
 }
 

@@ -235,7 +235,7 @@
                                         <div class="form-group otherassetview-assetinformation-tabs">
                                             <label for="otherAssetInformation-AssetType">Asset Type</label>
                                             <div>
-                                               @Model.EditAssets.AssetType1 :  @Model.EditAssets.AssetSerialNo1
+                                                @Model.EditAssets.AssetType1 :  @Model.EditAssets.AssetSerialNo1
                                             </div>
                                         </div>
                                     </div>
@@ -252,7 +252,7 @@
                                             <label for="otherAssetInformation-Model">Model</label>
                                             <div>@Model.EditAssets.Model</div>
                                         </div>
-                                    </div>                                   
+                                    </div>
                                     <div class="col-lg-2 col-md-3">
                                         <div class="form-group otherassetview-assetinformation-tabs">
                                             <label for="otherAssetInformation-WarrentyStartDate">Warrenty Start Date</label>
@@ -275,8 +275,8 @@
                                     <div class="col-lg-2 col-md-3">
                                         <div class="form-group otherassetview-purchaseinfo-tabs">
                                             <label for="otherAssetPurchase-VendorName">Vendor Name</label>
-                                            @if (Model.VendorInfo != null) 
-                                            { 
+                                            @if (Model.VendorInfo != null)
+                                            {
                                                 <div>@Model.VendorInfo.VendorName</div>
                                             }
                                         </div>
@@ -351,10 +351,10 @@
                                                                         <div class="family" style="width: 172px">
                                                                             <div class="person child male">
                                                                                 <div class="name allocate-details tree-child">
-                                                                                    @{ 
+                                                                                    @{
                                                                                         var imageUrl = !string.IsNullOrWhiteSpace(Model.EditAssets.AssetType1Image)
                                                                                             ? $"{assetImageURL}/{Model.EditAssets.AssetType1Image}"
-                                                                                            : Url.Content(HRMS.Helpers.ImageHelper.GetDefaultAssetImage(Model.EditAssets.AssetType1)); }
+                                                                                            : Url.Content(HRMS.Helpers.ImageHelper.GetDefaultOtherAssetImage(Model.EditAssets.AssetType1)); }
                                                                                     <img src="@imageUrl" alt="Asset Image">
                                                                                     <div class="allocate-info">
                                                                                         <div class="model"><span>Type</span> <div class="model-item">@Model.EditAssets.AssetType1</div> <div class="model-no">@Model.EditAssets.AssetSerialNo1</div></div>
@@ -370,7 +370,7 @@
                                                                         </div>
                                                                     </li>
                                                                 }
-                                                                
+
                                                             </ul>
                                                         </div>
                                                     </div>
@@ -378,49 +378,56 @@
                                             </ul>
                                         </div>
                                     }
-                                        @*<div class="no-allocation-message">
-                <p style="font-weight: bold; color: #ff0000;">Not allocated this asset to anyone</p>
-            </div>*@
-
-                                    </div>
+                                    else
+                                    {
+                                        <div class="no-allocation-message">
+                                            <p style="font-weight: bold; color: #ff0000;">Not allocated this asset to anyone</p>
+                                        </div>
+                                    }
+                                </div>
                             </div>
                         </div>
                         <!-- Asset Transfer Tab -->
                         <div class="tab-pane fade otherassetview-assettransfer-details" id="tab4" role="tabpanel" aria-labelledby="tab4-link">
                             <div class="container" style="margin-left: 5px">
-                                <div class="row">
-                                    <div class="col-lg-1 col-md-1 profile-pic">
-                                        <div class="form-group otherassetview-assettransfer-tabs">
-                                            <img src="~/Assets/EmpImages/1075.jpeg">
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-md-3">
-                                        <div class="form-group otherassetview-assettransfer-tabs">
-                                            <label for="AssetTransfer-PONumber">AllocatedEmpName</label>
-                                            <div>Designation</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-2 col-md-3">
-                                        <div class="form-group otherassetview-assettransfer-tabs">
-                                            <label for="AssetTransfer-PONumber">Location</label>
-                                            <div>Location</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-2 col-md-3">
-                                        <div class="form-group otherassetview-assettransfer-tabs">
-                                            <label for="AssetTransfer-PONumber">Assigned Date</label>
-                                            <div>14-6-2025</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-2 col-md-3">
-                                        <div class="form-group otherassetview-assettransfer-tabs">
-                                            <label for="AssetTransfer-PONumber">Assigned By</label>
-                                            <div>AssignedByName</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                @*<div class="vertical-line"></div>*@
 
+                                @foreach (var assetTransfer in Model.AssetTransfers.OrderBy(x => x.CreatedDate))
+                                {
+                                    var assetTransferEmp = Model.AssetTransferEmployees.Where(x => x.EmployeeID == assetTransfer.AllocatedEmpID).FirstOrDefault();
+                                    var empImage = "/assets/EmpImages/" + assetTransferEmp.imagepath;
+                                    <div class="row">
+                                        <div class="col-lg-1 col-md-1 profile-pic">
+                                            <div class="form-group otherassetview-assettransfer-tabs">
+                                                <img src="@empImage">
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-3 col-md-3">
+                                            <div class="form-group otherassetview-assettransfer-tabs">
+                                                <label for="AssetTransfer-PONumber">@assetTransfer.AllocatedEmpName</label>
+                                                <div>@assetTransferEmp.Designation</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2 col-md-3">
+                                            <div class="form-group otherassetview-assettransfer-tabs">
+                                                <label for="AssetTransfer-PONumber">Location</label>
+                                                <div>@assetTransfer.Location</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2 col-md-3">
+                                            <div class="form-group otherassetview-assettransfer-tabs">
+                                                <label for="AssetTransfer-PONumber">Assigned Date</label>
+                                                <div>@assetTransfer.AssignedDate.Value.ToString("yyyy-MM-dd")</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2 col-md-3">
+                                            <div class="form-group otherassetview-assettransfer-tabs">
+                                                <label for="AssetTransfer-PONumber">Assigned By</label>
+                                                <div>@assetTransfer.AssignedByName</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="vertical-line"></div>
+                                }
                             </div>
                         </div>
                     </div>
@@ -429,6 +436,5 @@
         </div>
     </div>
 </div>
-
 
 

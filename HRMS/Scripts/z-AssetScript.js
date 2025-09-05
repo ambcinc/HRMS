@@ -328,7 +328,7 @@ function handleAssetFileUpload(input) {
 
 function downloadAssetTemplate() {
     var link = document.createElement('a');
-    link.href = '/assets/templates/Sample Assets Import.xlsx';
+    link.href = '/assets/templates/SampleAssetsImport.xlsx';
     link.download = 'AssetImportTemplate.xlsx';
     document.body.appendChild(link);
     link.click();
