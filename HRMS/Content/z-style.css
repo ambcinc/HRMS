@@ -6409,6 +6409,15 @@ input[type=checkbox], input[type=radio] {
 
 /* other asset view end */
 
+/* other asset bulk upload start */
+
+.res-otherasset-import {
+    margin: 0px;
+    padding-top: 2%;
+}
+
+/* other asset bulk upload end */
+
 /* monthly maintenance start */
 
 .admin-maintenanceinfo-container {

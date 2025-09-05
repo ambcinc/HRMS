@@ -2,6 +2,82 @@
 @{
     ViewBag.Title = "OtherAssetBulkImport";
 }
+@Html.Partial("_NavBar")
+<div class="container-fluid">
+    <div class="hiddenadmindashboard" style="display: none"></div>
+    @Html.Partial("_adminsidemenu")
+    <div class="main-content container-fluid otherAssetImport-View" style="width: 84%">
+        <div class="otherasset-import-view">
+            <div class="container-fluid res-otherasset-import col-lg-6">
+                <!-- Headline: Import Vendor -->
+                <h4 class="import-vendor-head">Bulk Upload Other Asset</h4>
 
-<h2>OtherAssetBulkImport</h2>
+                <!-- Description with bullet points -->
+                <div class="otherasset-import-description">
+                    <p>Here's how to import vendors:</p>
+                    <ul>
+                        <li>Prepare your asset data in a xlsx format.</li>
+                        <li>Make sure the CSV file follows the correct format.</li>
+                        <li>Use the template provided for best results.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <button class="btn btn-primary otherasset-download-btn" onclick="downloadotherAssetTemplate()">Download Template</button>
+                </div>
+                <p style="margin-bottom: 15px; margin-top: 5px;">Sample excel template</p>
+
+                <div class="otherasset-file-upload" id="otherasset-file-upload-area" style="border: 2px dashed #007bff; padding: 20px; text-align: center;">
+                    <label for="otherasset-file-upload-input" id="otherasset-file-upload-label" style="cursor: pointer;">
+                        <i class="fas fa-cloud-upload-alt fa-3x mb-3"></i><br>
+                        Drag and drop files or Browse<br>
+                        Supported formats: .XLSX
+                    </label>
+                    <input type="file" id="otherasset-file-upload-input" accept=".xlsx" onchange="handleotherAssetFileUpload(this)" style="display: none;">
+                </div>
+
+                <div class="otherasset-uploaded-file" id="otherasset-uploaded-file-info" style="display: none;">
+                    <p style="color: green; font-size: 13px;" id="otherasset-uploaded-file-text"></p>
+                </div>
+
+                <div class="otherasset-submit-button" style="margin-top: 20px;">
+                    <button class="btn btn-primary btn-otherasset-import-submit" style="background-color:#007bff; float: right;">Submit</button>
+                </div>
+
+                <div class="modal fade" id="otherassetImportSuccessModal" tabindex="-1" role="dialog" aria-labelledby="otherassetImportSuccessModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="otherassetImportSuccessModalLabel">Import Assets</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <p class="otherasset-success-message" style="color: green">Other Assets imported successfully!</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-primary btn-otherasset-refreshpage">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+    function handleotherAssetFileUpload(input) {
+        const file = input.files[0];
+        if (file) {
+            document.getElementById('otherasset-uploaded-file-info').style.display = 'block';
+            document.getElementById('otherasset-uploaded-file-text').innerText = 'Selected file: ' + file.name;
+        }
+    }
+
+</script>
+
 
