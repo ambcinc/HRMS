@@ -168,6 +168,7 @@
     <Compile Include="Controllers\EmpTicketingController.cs" />
     <Compile Include="Controllers\MaintananceController.cs" />
     <Compile Include="Controllers\NotificationController.cs" />
+    <Compile Include="Controllers\OnboardingController.cs" />
     <Compile Include="Controllers\PeripheralAssetController.cs" />
     <Compile Include="Controllers\ProfileController.cs" />
     <Compile Include="Controllers\PurchaseController.cs" />
@@ -711,6 +712,8 @@
     <Content Include="Views\Itsupport\PeripheralAssetView.cshtml" />
     <Content Include="Views\Shared\OtherAssetCreationEmail.cshtml" />
     <Content Include="Views\Itsupport\OtherAssetBulkImport.cshtml" />
+    <Content Include="Views\Onboarding\OnboardEmployeeList.cshtml" />
+    <Content Include="Views\Onboarding\AddEmployee.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

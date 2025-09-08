@@ -39,8 +39,39 @@
         itSupportSidebarShow = "display: block";
         highliateITSupport = "sidebaractive";
 
-
     }
+
+    var highliateSubscription = "";
+    if (pageUrlPath.Contains("/subscription/subscriptioninfo") || pageUrlPath.Contains("/subscription/addsubscription"))
+    {
+        highliateSubscription = "sidebaractive";
+        itSupportSidebarShow = "display: block";
+    }
+
+    // Highlight for Assets
+    var highliateCapitalAsset = "";
+    var highliateOtherAsset = "";
+    var assetSidebarShow = "display: none";
+
+    if (pageUrlPath.Contains("/asset/assetinfo")
+     || pageUrlPath.Contains("/asset/addasset")
+     || pageUrlPath.Contains("/asset/assetbulkimport"))
+    {
+        assetSidebarShow = "display: block";
+        itSupportSidebarShow = "display: block";
+        highliateCapitalAsset = "sidebaractive";
+    }
+
+    if (pageUrlPath.Contains("/peripheralasset/index")
+    || pageUrlPath.Contains("/peripheralasset/addasset")
+    || pageUrlPath.Contains("/peripheralasset/bulkimport"))
+    {
+        assetSidebarShow = "display: block";
+        highliateOtherAsset = "sidebaractive";
+        itSupportSidebarShow = "display: block";
+    }
+
+
 
 }
 
@@ -136,25 +167,39 @@
                                 {
                                     <li><a href="/purchase/purchaseaccountadmin" class=""><span class="menu-bar-design-blue"></span>Purchase Request</a></li>
                                 }
-                                <li><a href="/subscription/subscriptioninfo" class=""><span class="menu-bar-design-chocolate"></span>Subscription</a></li>
-                                <li class="sidebar-dropdown submenu-sidebar-dropdown mb-2">
-                                    <a href="#" class="">
+                                <li class="@highliateSubscription">
+                                    <a href="/subscription/subscriptioninfo"><span class="menu-bar-design-chocolate"></span>Subscription</a>
+                                </li>
+
+                                <li class="sidebar-dropdown submenu-sidebar-dropdown mb-2 @((!string.IsNullOrWhiteSpace(highliateCapitalAsset) || !string.IsNullOrWhiteSpace(highliateOtherAsset)) ? "active" : "")">
+                                    <a href="#">
                                         <span class="menu-bar-design-darkcyan"></span>Asset
                                         <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
                                     </a>
-                                    <div class="sidebar-submenu" >
+                                    <div class="sidebar-submenu" style="@assetSidebarShow">
                                         <ul>
-                                            <li><a href="/asset/assetinfo"><span class="menu-bar-design-lightcyan"></span>Capital Asset</a></li>
-                                            <li><a href="/peripheralasset/index"><span class="menu-bar-design-lightcyan"></span>Other Asset</a></li>
+                                            <li class="@highliateCapitalAsset">
+                                                <a href="/asset/assetinfo" class="@(highliateCapitalAsset == "sidebaractive" ? "active" : "")">
+                                                    <span class="menu-bar-design-lightcyan"></span>Capital Asset
+                                                </a>
+                                            </li>
+
+                                            <li class="@highliateOtherAsset">
+                                                <a href="/peripheralasset/index" class="@(highliateOtherAsset == "sidebaractive" ? "active" : "")">
+                                                    <span class="menu-bar-design-lightcyan"></span>Other Asset
+                                                </a>
+                                            </li>
+
+
                                         </ul>
                                     </div>
                                 </li>
                                 <li><a href="/Maintanance/MaintananceInfo" class=""><span class="menu-bar-design-red"></span>Maintanance</a></li>
 
                                 @*<li><a href="/purchase/purchaseaccountadmin" class=""><span class="menu-bar-design-chocolate"></span>Purchase Account</a></li>
-                        <li><a href="/purchase/PurchaseAccountSubmit" class=""><span class="menu-bar-design-chocolate"></span>PAccountSubmit</a></li>
-                        <li><a href="/purchase/purchasesuperadmin" class=" "><span class="menu-bar-design-darkcyan"></span>PurchaseSuperAdmin</a></li>
-                        <li><a href="/purchase/purchasesuperapproval" class=""><span class="menu-bar-design-red"></span>PurchaseSApproval</a></li>*@
+        <li><a href="/purchase/PurchaseAccountSubmit" class=""><span class="menu-bar-design-chocolate"></span>PAccountSubmit</a></li>
+        <li><a href="/purchase/purchasesuperadmin" class=" "><span class="menu-bar-design-darkcyan"></span>PurchaseSuperAdmin</a></li>
+        <li><a href="/purchase/purchasesuperapproval" class=""><span class="menu-bar-design-red"></span>PurchaseSApproval</a></li>*@
                             </ul>
                         </div>
                     </li>
