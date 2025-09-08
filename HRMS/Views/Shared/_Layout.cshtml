@@ -145,59 +145,43 @@
 
     <script>
         $(document).ready(function () {
-            // Get the current URL path
-            var currentUrl = window.location.pathname;
+            var currentUrl = window.location.pathname.toLowerCase();
 
-            if (currentUrl.toLocaleLowerCase() == "/adminticketing/gethrticketdetails" || currentUrl.toLocaleLowerCase() == "/adminticketing/getitticketdetails") {
+            // Skip special ticketing pages
+            if (currentUrl === "/adminticketing/gethrticketdetails" || currentUrl === "/adminticketing/getitticketdetails") {
                 return;
             }
 
             $('#admindash-menu li').removeClass('sidebaractive');
             $('#admindash-menu li a.active').removeClass('active');
 
-            // Iterate through each menu item
+            // Define mapping of "current URL" → "menu href to highlight"
+            var highlightMap = {
+                "/vendor/addvendor": "/vendor/index",
+                "/vendor/importvendor": "/vendor/index",
+                "/purchase/addpurchaserequest": "/purchase/index",
+                "/subscription/addsubscription": "/subscription/subscriptioninfo",
+                "/asset/addasset": "/asset/assetinfo",
+                "/asset/assetbulkimport": "/asset/assetinfo",
+                "/peripheralasset/addasset": "/peripheralasset/index",
+                "/peripheralasset/bulkimport": "/peripheralasset/index"
+            };
+
+            // If currentUrl exists in map, replace it with the menu href
+            if (highlightMap[currentUrl]) {
+                currentUrl = highlightMap[currentUrl];
+            }
+
+            // Highlight the correct menu item
             $('#admindash-menu a').each(function () {
-                // Check if the href attribute matches the current URL
-                if ($(this).attr('href') === currentUrl) {
-                    // Add the active class to the matching menu item
+                if ($(this).attr('href').toLowerCase() === currentUrl) {
                     $(this).addClass('active');
-
                     $(this).parent().addClass('sidebaractive');
-                    // Break the loop
-                    return false;
-                }
-
-                //
-
-                if ($(this).attr('href') === "/vendor/index" && currentUrl === "/vendor/addvendor") {
-                    // Add the active class to the matching menu item
-                    $(this).addClass('active');
-
-                    $(this).parent().addClass('sidebaractive');
-                    // Break the loop
-                    return false;
-                }
-
-                if ($(this).attr('href') === "/vendor/index" && currentUrl === "/vendor/importvendor") {
-                    // Add the active class to the matching menu item
-                    $(this).addClass('active');
-
-                    $(this).parent().addClass('sidebaractive');
-                    // Break the loop
-                    return false;
-                }
-
-
-                if ($(this).attr('href') === "/purchase/index" && currentUrl === "/purchase/addpurchaserequest") {
-                    // Add the active class to the matching menu item
-                    $(this).addClass('active');
-
-                    $(this).parent().addClass('sidebaractive');
-                    // Break the loop
-                    return false;
+                    return false; // stop loop
                 }
             });
         });
     </script>
+
 </body>
 </html>

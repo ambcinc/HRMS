@@ -14,7 +14,7 @@ $(document).on('click', '.Asset-id-select', function () {
 $(document).on('click', '.otherasset-info-edit', function (event) {
     event.preventDefault();
     var sno = $(this).attr("data-assetid");
-    window.location.href = '/PeripheralAsset/AddAsset?sno=' + sno;
+    window.location.href = '/peripheralasset/addasset?sno=' + sno;
 });
 
 
