@@ -529,7 +529,8 @@ namespace HRMS.Controllers
             var cuserContext = SiteContext.GetCurrentUserContext();
 
             var leaves = _dbContext.con_leaveupdate.Where(l => l.LeaveRequestName == leaveRequestName).ToList();
-            if (leaves != null)
+
+            if (leaves != null && leaves.Any())
             {
                 foreach (var leave in leaves)
                 {
@@ -617,7 +618,7 @@ namespace HRMS.Controllers
                         OfficalEmailid = item.OfficalEmailid,
                         Fromdate = item.Fromdate,
                         Todate = item.Todate,
-                        LeaveRequestName = Guid.NewGuid().ToString(),
+                        LeaveRequestName = item.LeaveRequestName,
                         Location = item.Location,
                         createdby = item.createdby,
                         createddate = item.createddate,
@@ -628,7 +629,7 @@ namespace HRMS.Controllers
                         TeamEmails = item.TeamEmails,
                         approvedbyname = item.approvedbyname,
                         approvedbydate = item.approvedbydate,
-                        rejectedbyname = cuserContext.EmpInfo.EmployeeName,
+                        rejectedbyname = cuserContext.LoginInfo.EmployeeName,
                         rejectedbydate = DateTime.Now
                     };
 
