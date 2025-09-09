@@ -8307,6 +8307,60 @@ width: 100%;*/
 
 /* ItSupport raise ticket end */
 
+/* emp onboard start */
+
+.admin-emponboardlist-action-block {
+    display: inline-flex;
+    width: 100%;
+    justify-content: right;
+    position: relative;
+    top: 5px;
+    z-index: 9;
+}
+
+.admin-emponboardlist-action-block .res-admin-emponboardlist-header-right {
+    display: inline-flex;
+    justify-content: right;
+}
+
+.res-admin-emponboardlist-table {
+    margin-top: -61px;
+}
+
+.res-admin-emponboardlist-table #adminemponboardlisttable_length {
+    position: relative;
+    z-index: 9;
+}
+
+.admin-emponboardlist-action-block #emponboardlist-status-dropdown {
+    border: none;
+}
+
+.res-admin-emponboardlist-add #bulkimport-emponboardlist {
+    border: 1px solid #ccc;
+}
+
+.emponboardlist-add {
+    border: 1px solid #ccc;
+    background-color: #3E78CF;
+    color: #fff;
+    margin-top: -5px;
+}
+
+.emponboardlist-add:hover {
+    color: #fff;
+}
+
+.status-pending {
+    color: red;
+}
+
+.status-completed {
+    color: green;
+}
+
+/* emp onboard end */
+
 
 .pointer{
     cursor:pointer;
