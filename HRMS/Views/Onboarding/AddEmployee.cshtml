@@ -3,5 +3,232 @@
     ViewBag.Title = "AddEmployee";
 }
 
-<h2>AddEmployee</h2>
+@Html.Partial("_NavBar")
+<style>
+</style>
+<div class="container-fluid">
+    <div class="hiddenadmindashboard" style="display: none"></div>
+    @Html.Partial("_adminsidemenu")
+    <div class="main-content container-fluid emponboardadd-tab" style="width: 84%">
+        <div class="content admin-emponboardadd-container" style="margin-left: -10px; ">
+            <div class="admin-emponboardadd-view">
+                <div class="container-fluid top admin-emponboardadd">
+                    <div class="row navbar align-items-center">
+                        <!-- asset column -->
+                        <div class="col-lg-3 col-md-5 topic d-flex res-admin-title">
+                            <h4 class="header mb-0 text-right">Onboarding</h4>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 admin-emponboardadd-header-info">
+                        <div class="col-lg-4">
+                            <div class="admin-emponboardadd-img"><img src="~/Assets/EmpImages/1020.jpeg"></div>
+                            <div class="admin-emponboardadd-name-designation">
+                                <div class="admin-emponboardadd-name">Aghjh</div>
+                                <div class="admin-emponboardadd-designation">asdasdsa</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2">
+                            <div class="admin-emponboardadd-types">DOJ</div>
+                            <div class="admin-emponboardadd-types-info">09-09-2025</div>
+                        </div>
+                        <div class="col-lg-2">
+                            <div class="admin-emponboardadd-types">Type</div>
+                            <div class="admin-emponboardadd-types-info">Full Time</div>
+                        </div>
+                        <div class="col-lg-2">
+                            <div class="admin-emponboardadd-types">Location</div>
+                            <div class="admin-emponboardadd-types-info">Madurai</div>
+                        </div>
+                        <div class="col-lg-2">
+                            <div class="admin-emponboardadd-types">Department</div>
+                            <div class="admin-emponboardadd-types-info">Digital</div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 admin-emponboardadd-content-info emponboardadd-content-b1">
+                        <div class="admin-emponboardadd-content-info-title">Asset Issuance</div>
+                        <div class="admin-emponboardadd-content-info-fields">
+                            <div class="col-lg-4 col-md-4">
+                                <div class="form-group emponboardadd-assetissuance-tabs">
+                                    <label for="emponboardadd-capitalasset">Captial Asset*</label>
+                                    <select name="emponboardadd-capitalasset" class="emponboardadd-capitalasset form-control form-select" id="emponboardadd-capitalasset">
+                                        <option value="" disabled selected hidden>Select Asset ID</option>
+                                        <option value="aa">Asa</option>
+                                        <option value="aa">Asa</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4">
+                                <div class="form-group emponboardadd-assetissuance-tabs">
+                                    <label for="emponboardadd-otherasset">Other Asset</label>
+                                    <select name="emponboardadd-otherasset" class="emponboardadd-otherasset form-control form-select" id="emponboardadd-otherasset">
+                                        <option value="" disabled selected hidden>Select Asset</option>
+                                        <option value="aa">Asa</option>
+                                        <option value="aa">Asa</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 admin-emponboardadd-content-info emponboardadd-content-b2">
+                        <div class="admin-emponboardadd-content-info-title">Access & Permissions</div>
+                        <div class="admin-emponboardadd-content-info-fields">
+                            <div class="col-lg-4 admin-emponboardadd-content-fields-b1">
+                                <div class="mb-4 form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="ms-outlook-access">
+                                    <label class="form-check-label" for="ms-outlook-access">
+                                        Microsoft Outlook Access
+                                    </label>
+                                </div>
+                                <div class="mb-4 form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="ms-teams-access">
+                                    <label class="form-check-label" for="ms-teams-access">
+                                        Microsoft Teams Access
+                                    </label>
+                                </div>
+                                <div class="mb-4 form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="ms-onedrive-access">
+                                    <label class="form-check-label" for="ms-onedrive-access">
+                                        Microsoft OneDrive Access
+                                    </label>
+                                </div>
+                                <div class="mb-4 form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="ms-sharepoint-access">
+                                    <label class="form-check-label" for="ms-sharepoint-access">
+                                        Microsoft SharePoint Access
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 admin-emponboardadd-content-fields-b2">
+                                <div class="admin-emponboardadd-content-fields-b2-info">
+                                    <div class="mb-2 form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="email-group-add">
+                                        <label class="form-check-label" for="email-group-add">
+                                            Email Group Add*
+                                        </label>
+                                    </div>
+                                    <div class="mb-3">
+                                        <textarea class="form-control" id="email-group-add-comments" rows="2"></textarea>
+                                    </div>
+                                </div>
+                                <div class="admin-emponboardadd-content-fields-b2-info">
+                                    <div class="mb-2 form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="client-email-vpn-access">
+                                        <label class="form-check-label" for="client-email-vpn-access">
+                                            Client Email ID & VPN Access
+                                        </label>
+                                    </div>
+                                    <div class="mb-3">
+                                        <textarea class="form-control" id="client-email-vpn-access-comments" rows="2"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 admin-emponboardadd-content-fields-b3">
+                                <div class="col-lg-12 col-md-4">
+                                    <div class="form-group emponboardadd-idcard-tabs">
+                                        <label for="emponboardadd-idcard">ID Card & Door Access</label>
+                                        <select name="emponboardadd-idcard" class="emponboardadd-idcard form-control form-select" id="emponboardadd-idcard">
+                                            <option value="" disabled selected hidden>Select Permanent / Temporary / NA</option>
+                                            <option value="aa">Asa</option>
+                                            <option value="aa">Asa</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 col-md-4">
+                                    <div class="form-group emponboardadd-tup-tabs">
+                                        <label for="emponboardadd-tup">TUP & Computer Policy</label>
+                                        <select name="emponboardadd-tup" class="emponboardadd-tup form-control form-select" id="emponboardadd-tup">
+                                            <option value="" disabled selected hidden>Select Yes / No</option>
+                                            <option value="aa">Asa</option>
+                                            <option value="aa">Asa</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 admin-emponboardadd-content-info emponboardadd-content-b3">
+                        <div class="admin-emponboardadd-content-info-title">Security & Compliance</div>
+                        <div class="admin-emponboardadd-content-info-fields">
+                            <div class="col-lg-4 admin-emponboardadd-content-fields-info">
+                                <div class="mb-2 form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="physical-assest-security">
+                                    <label class="form-check-label" for="physical-assest-security">
+                                        Physical Assest Security*
+                                    </label>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea class="form-control" id="physical-assest-security-comments" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 admin-emponboardadd-content-fields-info">
+                                <div class="mb-2 form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="email-communication-security">
+                                    <label class="form-check-label" for="email-communication-security">
+                                        Email & Communication Security
+                                    </label>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea class="form-control" id="email-communication-security-comments" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 admin-emponboardadd-content-fields-info">
+                                <div class="mb-2 form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="installed-applications">
+                                    <label class="form-check-label" for="installed-applications">
+                                        Installed Applications
+                                    </label>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea class="form-control" id="installed-applications-comments" rows="2"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 admin-emponboardadd-content-info emponboardadd-content-b4">
+                        <div class="admin-emponboardadd-content-info-fields">
+                            <div class="col-lg-4 col-md-4">
+                                <div class="form-group emponboardadd-status-tabs">
+                                    <label for="emponboardadd-status">Captial Asset*</label>
+                                    <select name="emponboardadd-status" class="emponboardadd-status form-control form-select" id="emponboardadd-status">
+                                        <option value="" disabled selected hidden>Select Status</option>
+                                        <option value="aa">Asa</option>
+                                        <option value="aa">Asa</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4">
+                                <div class="form-group emponboardadd-submittedby-tabs">
+                                    <label for="emponboardadd-submittedby">Submitted By*</label>
+                                    <select name="emponboardadd-submittedby" class="emponboardadd-submittedby form-control form-select" id="emponboardadd-submittedby">
+                                        <option value="" disabled selected hidden>Select Name</option>
+                                        <option value="aa">Asa</option>
+                                        <option value="aa">Asa</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-4">
+                                <div class="form-group emponboardadd-submitteddate-tabs">
+                                    <label for="emponboardadd-submitteddate">Submitted By*</label>
+                                    <input type="date" class="form-control" id="emponboardadd-submitteddate" value="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-lg-12 col-md-12 text-right">
+                            <button type="button" class="btn emponboardadd-Cancel">Cancel</button>
+                            <button type="button" class="btn btn-primary emponboardadd-submit">Submit</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 

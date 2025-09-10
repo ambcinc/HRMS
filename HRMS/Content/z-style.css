@@ -8307,7 +8307,7 @@ width: 100%;*/
 
 /* ItSupport raise ticket end */
 
-/* emp onboard start */
+/* emp onboard list start */
 
 .admin-emponboardlist-action-block {
     display: inline-flex;
@@ -8318,21 +8318,18 @@ width: 100%;*/
     z-index: 9;
 }
 
-.admin-emponboardlist-action-block .res-admin-emponboardlist-header-right {
+.admin-emponboardlist-view .res-admin-emponboardlist-header-right {
     display: inline-flex;
     justify-content: right;
+    padding-right: 0;
+    padding-top: 20px;
 }
 
 .res-admin-emponboardlist-table {
-    margin-top: -61px;
+    
 }
 
-.res-admin-emponboardlist-table #adminemponboardlisttable_length {
-    position: relative;
-    z-index: 9;
-}
-
-.admin-emponboardlist-action-block #emponboardlist-status-dropdown {
+.admin-emponboardlist-view .res-admin-emponboardlist-header-right select {
     border: none;
 }
 
@@ -8344,7 +8341,6 @@ width: 100%;*/
     border: 1px solid #ccc;
     background-color: #3E78CF;
     color: #fff;
-    margin-top: -5px;
 }
 
 .emponboardlist-add:hover {
@@ -8359,7 +8355,88 @@ width: 100%;*/
     color: green;
 }
 
-/* emp onboard end */
+.res-admin-emponboardlist-table #adminemponboardlisttable_wrapper {
+    padding-top: 0;
+}
+
+#adminemponboardlisttable_length {
+    margin-bottom: 0px !important;
+    font-size: 13px;
+    text-align: start;
+    width: 100%;
+}
+
+#adminemponboardlisttable .emponboardlist-list-edit i.emponboardlist-edit-dropdown {
+    padding: 3px 6px;
+    border-radius: 2px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#adminemponboardlisttable .emponboardlist-list-edit .emponboardlist-options {
+    position: absolute;
+    background: white;
+    box-shadow: 0px 1px 3px 1px #ccc;
+    text-align: left;
+    right: 20px;
+    cursor: pointer;
+    padding: 3px 0;
+    z-index: 1;
+}
+
+/* emp onboard list end */
+
+/* emp onboard add start */
+
+.admin-emponboardadd-header-info {
+    display: inline-flex;
+}
+
+.admin-emponboardadd-header-info .col-lg-4 {
+    display: inline-flex;
+}
+
+.admin-emponboardadd-img img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+}
+
+.admin-emponboardadd-types {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.admin-emponboardadd-name-designation {
+    margin-left: 10px;
+}
+
+.admin-emponboardadd-content-info {
+    border: 1px solid #ccc;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.admin-emponboardadd-content-info-title {
+    border-bottom: 1px solid #ccc;
+    padding: 5px 15px;
+    background: #D7E5FA66;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.admin-emponboardadd-content-info-fields {
+    display: inline-flex;
+    width: 100%;
+    padding: 20px 0 10px 0;
+}
+
+.emponboardadd-content-b4 {
+    border: none;
+}
+
+/* emp onboard add end */
 
 
 .pointer{
