@@ -24,7 +24,7 @@ namespace HRMS.Controllers
 
         public PeripheralAssetController()
         {
-            _dbContext = new HRMS_EntityFramework();  // ✅ Your main DbContext
+            _dbContext = new HRMS_EntityFramework(); 
         }
 
         public ActionResult Index()
@@ -101,8 +101,7 @@ namespace HRMS.Controllers
                     CreatedBy = User.Identity.Name,
                     CreatedDate = DateTime.Now
                 };
-
-                // Parse dates safely
+               
                 DateTime tempDate;
                 if (DateTime.TryParse(Request.Form["WarrantyStartDate"], out tempDate))
                     asset.WarrantyStartDate = tempDate;
@@ -114,8 +113,7 @@ namespace HRMS.Controllers
                     asset.InvoiceDate = tempDate;
                 if (DateTime.TryParse(Request.Form["AssignedDate"], out tempDate))
                     asset.AssignedDate = tempDate;
-
-                // File uploads with helper
+                               
                 var mainImage = Request.Files["AssetMainImage"];
                 if (mainImage != null && mainImage.ContentLength > 0)
                     asset.AssetMainImage = SaveFile(mainImage, asset.AssetID);
@@ -123,8 +121,7 @@ namespace HRMS.Controllers
                 var type1Image = Request.Files["AssetType1Image"];
                 if (type1Image != null && type1Image.ContentLength > 0)
                     asset.AssetType1Image = SaveFile(type1Image, asset.AssetID);
-
-                // Save to DB
+                                
                 _dbContext.OtherAssets.Add(asset);
                 _dbContext.SaveChanges();
 
@@ -140,25 +137,22 @@ namespace HRMS.Controllers
         {
             if (file != null && file.ContentLength > 0)
             {
-                // Base folder from config
+               
                 var ticketingFolderPath = ConfigurationManager.AppSettings["TicketingFolderPath"];
                 string assetsFolderPath = Path.Combine(ticketingFolderPath, "Assets");
 
                 if (!Directory.Exists(assetsFolderPath))
                     Directory.CreateDirectory(assetsFolderPath);
 
-                // Create subfolder for this asset
+               
                 var assetFolderID = assetID.Contains("#") ? assetID.Split('#')[1] : assetID;
                 string assetFolderPath = Path.Combine(assetsFolderPath, assetFolderID);
 
                 if (!Directory.Exists(assetFolderPath))
                     Directory.CreateDirectory(assetFolderPath);
-
-                // Full physical path
+              
                 string filePath = Path.Combine(assetFolderPath, Path.GetFileName(file.FileName));
-                file.SaveAs(filePath);
-
-                // ✅ Only return filename, store folder info separately if needed
+                file.SaveAs(filePath);                
                 return file.FileName;
             }
             return null;
@@ -364,16 +358,14 @@ namespace HRMS.Controllers
         [HttpPost]
         public ActionResult ExportSelectedAssets(List<int> selectedAssetIds)
         {
-            // Fetch the selected assets from the database
+           
             var assets = _dbContext.OtherAssets
                     .Where(a => selectedAssetIds.Contains(a.SNo))
                     .ToList();
 
             using (ExcelPackage excelPackage = new ExcelPackage())
             {
-                var worksheet = excelPackage.Workbook.Worksheets.Add("Assets");
-
-                // Add header row
+                var worksheet = excelPackage.Workbook.Worksheets.Add("Assets");                
                 worksheet.Cells[1, 1].Value = "Asset ID";
                 worksheet.Cells[1, 2].Value = "Allocated Employee Name";
                 worksheet.Cells[1, 3].Value = "Allocated Employee ID";
@@ -400,7 +392,7 @@ namespace HRMS.Controllers
                 worksheet.Cells[1, 24].Value = "Created By";
                 worksheet.Cells[1, 25].Value = "Created Date";
 
-                // Styling the header row
+               
                 using (var range = worksheet.Cells[1, 1, 1, 25])
                 {
                     range.Style.Fill.PatternType = ExcelFillStyle.Solid;
@@ -408,8 +400,7 @@ namespace HRMS.Controllers
                     range.Style.Font.Color.SetColor(Color.White);
                     range.Style.Font.Bold = true;
                 }
-
-                // Add data rows
+                              
                 for (int i = 0; i < assets.Count; i++)
                 {
                     var row = i + 2;
@@ -440,7 +431,6 @@ namespace HRMS.Controllers
                     worksheet.Cells[row, 25].Value = assets[i].CreatedDate?.ToString("yyyy-MM-dd");
                 }
 
-                // Return the generated Excel file
                 var stream = new MemoryStream();
                 excelPackage.SaveAs(stream);
                 stream.Position = 0;
@@ -460,9 +450,8 @@ namespace HRMS.Controllers
 
             try
             {
-                using (var db = new HRMS_EntityFramework()) // ✅ your DbContext
-                {
-                    // Assuming AssetID is a string column in your Assets table
+                using (var db = new HRMS_EntityFramework())                 {
+                    
                     var assetsToDelete = db.OtherAssets.Where(a => ids.Contains(a.SNo)).ToList();
 
                     if (assetsToDelete.Any())
@@ -477,8 +466,7 @@ namespace HRMS.Controllers
                 }
             }
             catch (Exception ex)
-            {
-                // Log ex if needed
+            {               
                 return Json(new { success = false, message = "Error deleting assets: " + ex.Message });
             }
         }
@@ -495,7 +483,7 @@ namespace HRMS.Controllers
 
                 try
                 {
-                    // Check if a file is uploaded
+                    
                     if (file != null && file.ContentLength > 0)
                     {
                         List<OtherAsset> assetList = new List<OtherAsset>();
@@ -504,15 +492,13 @@ namespace HRMS.Controllers
                         {
                             ExcelWorksheet worksheet = package.Workbook.Worksheets[1];
                             DataTable dt = new DataTable();
-
-                            // Get column headers from the first row
+                            
                             int colCount = worksheet.Dimension.End.Column;
                             for (int col = 1; col <= colCount; col++)
                             {
                                 dt.Columns.Add(worksheet.Cells[1, col].Value.ToString());
                             }
-
-                            // Loop through each row starting from the second row
+                                                      
                             int rowCount = worksheet.Dimension.End.Row;
                             for (int row = 2; row <= rowCount; row++)
                             {
@@ -538,8 +524,7 @@ namespace HRMS.Controllers
                                 }
 
                                 dt.Rows.Add(dataRow);
-
-                                // Map DataRow to Asset object
+                              
                                 OtherAsset asset = new OtherAsset
                                 {
                                     AssetID = dataRow["AssetID"].ToString(),

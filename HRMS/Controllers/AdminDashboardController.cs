@@ -323,6 +323,22 @@ namespace HRMS.Controllers
                 _dbContext.emplogins.Add(empLoginInfo);
                 _dbContext.SaveChanges();
 
+
+                var emponboarding = new Onboarding()
+                {
+                    EmployeeCode = formData.EmployeeID,   
+                    EmployeeName = formData.EmployeeName,
+                    DOJ = formData.DOJ,
+                    EmploymentType = formData.EmployeeType,
+                    Location = formData.Location,
+                    Department = formData.Department,
+                    Designation = formData.Designation,
+                    Status = "Pending"
+                };
+
+                _dbContext.Onboardings.Add(emponboarding);
+                _dbContext.SaveChanges();
+
                 if (formData.ClientRows != null && formData.ClientRows.Any())
                 {
                     foreach (var clientRow in formData.ClientRows)

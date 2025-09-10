@@ -240,12 +240,16 @@
     <Compile Include="Models\Employee\EmpLeaveModel.cs" />
     <Compile Include="Models\Employee\LeaveRequestModel.cs" />
     <Compile Include="Models\NotificationModel.cs" />
+    <Compile Include="Models\OnboardingModel.cs" />
     <Compile Include="Models\ReferralModel.cs" />
     <Compile Include="Models\TicketDetailsViewModel.cs" />
     <Compile Include="Models\TicketingModel.cs" />
     <Compile Include="Models\TimerModel.cs" />
     <Compile Include="Models\Timesheet.cs" />
     <Compile Include="Notification.cs">
+      <DependentUpon>HRMS.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Onboarding.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
     <Compile Include="OtherAsset.cs">
@@ -400,6 +404,7 @@
     <Content Include="Content\z-style.css" />
     <Content Include="Content\Z-Vendor.css" />
     <Content Include="Scripts\4.5.2bootstrap.min.js" />
+    <Content Include="Scripts\z-Onboardingscript.js" />
     <Content Include="Scripts\PeripheralAssetScript.js" />
     <Content Include="Scripts\z-AdminLeavehistoryscript.js" />
     <Content Include="Scripts\ajax.umdpopper.min.js" />
@@ -714,6 +719,7 @@
     <Content Include="Views\Itsupport\OtherAssetBulkImport.cshtml" />
     <Content Include="Views\Onboarding\OnboardEmployeeList.cshtml" />
     <Content Include="Views\Onboarding\AddEmployee.cshtml" />
+    <Content Include="Views\Onboarding\OnboardBulkImport.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
