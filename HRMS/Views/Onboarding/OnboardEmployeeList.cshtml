@@ -15,11 +15,11 @@
                     <div class="row navbar align-items-center">
                         <!-- asset column -->
                         <div class="col-lg-3 col-md-5 topic d-flex res-admin-title">
-                            <h4 class="header mb-0 text-right">Onboarding (2)</h4>
+                            <h4 class="header mb-0 text-right">Onboarding</h4>
                         </div>
                         <!-- Search box -->
                         <div class="col-xl-4 col-lg-6 navbarl1 col-sm-12 col-md-7 res-admin-emponboardlist-search" >
-                            <div class="search-container" style="display:none;">
+                            <div class="search-container">
                                 <div class="input-group" style="border-radius: 20px;">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text" style="background-color: transparent; border-right: none; border-radius: 5px 0 0 5px; height: 35px;"><i class="fas fa-search" style="color: #369479"></i></span>
@@ -27,29 +27,28 @@
                                     <input type="text" placeholder="Search By Keyword" class="emponboardlist-advancesearch form-control" aria-label="Search By Keyword" style="border-radius: 0 5px 5px 0; height: 35px; font-size: 14px;">
                                 </div>
                             </div>
-                        </div>                        
-                    </div>
-                </div>
-                <div class="admin-emponboardlist-action-block">
-                    <div class="col-xl-5 col-lg-5 navbarl1 col-sm-12 col-md-8 res-admin-emponboardlist-header-right">
-                        <div class="col-xl-3 col-lg-3 navbarl1 col-sm-5 col-xs-12 col-md-4 res-admin-emponboardlist-status p-0">
-                            <div class="form-group res-emponboardlist p-0">
-                                <select class="form-control form-select" name="emponboardliststatus" id="emponboardlist-status-dropdown">
-                                    <option value="" disabled selected>Status</option>
-                                    <option value="Pending">Pending</option>
-                                    <option value="Completed">Completed</option>
-                                </select>
+                        </div>  
+                        <div class="col-xl-5 col-lg-5 navbarl1 col-sm-12 col-md-8 res-admin-emponboardlist-header-right">
+                            <div class="col-xl-3 col-lg-3 navbarl1 col-sm-5 col-xs-12 col-md-4 res-admin-emponboardlist-status p-0">
+                                <div class="form-group res-emponboardlist p-0">
+                                    <select class="form-control form-select" name="emponboardliststatus" id="emponboardlist-status-dropdown">
+                                        <option value="" disabled selected>Status</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Completed">Completed</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 navbarl1 col-sm-7 col-md-6 res-admin-emponboardlist-add text-right">
+                                <div class="emponboardlist-bulk form-group">
+                                    <button name="bulkimport-emponboardlist" class="bulkimport-emponboardlist btn" id="bulkimport-emponboardlist">
+                                        Bulk Import
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-lg-4 navbarl1 col-sm-7 col-md-6 res-admin-emponboardlist-add text-right">
-                            <div class="emponboardlist-bulk form-group">
-                                <button name="bulkimport-emponboardlist" class="bulkimport-emponboardlist btn" id="bulkimport-emponboardlist">
-                                    Bulk Import
-                                </button>
-                            </div>
-                        </div>
                     </div>
                 </div>
+                
 
                 <div class="res-admin-emponboardlist-table table-responsive">
                     <table id="adminemponboardlisttable" class="display" style="width: 100%;">
@@ -84,7 +83,7 @@
                                 <td>-</td>
                                 <td style="text-align:center;">
                                     <span class="emponboardlist-list-edit">
-                                        <i class="fas fa-ellipsis-v asset-edit-dropdown" onclick="toggleemponboardlistActionOptions(this)"></i>
+                                        <i class="fas fa-ellipsis-v emponboardlist-edit-dropdown" onclick="toggleEmpOnboardlistActionOptions(this)"></i>
                                         <div class="emponboardlist-options" style="display:none">
                                             <a class="dropdown-item emp-leave-edit emponboardlist-info-edit" data-assetid="1">Edit</a>
                                         </div>
@@ -145,6 +144,12 @@
             </select>
         `);
     });
+
+    function toggleEmpOnboardlistActionOptions(iconElement) {
+        const optionsMenu = $(iconElement).next('.emponboardlist-options');
+        $('.emponboardlist-options').not(optionsMenu).hide();
+        optionsMenu.toggle();
+    }
 </script>
 
 
