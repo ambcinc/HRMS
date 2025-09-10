@@ -1,7 +1,5 @@
-﻿
-@{
-    ViewBag.Title = "OnboardEmployeeList";
-}
+﻿@model HRMS.Models.OnboardingListModel
+
 @Html.Partial("_NavBar")
 <style>
 </style>
@@ -12,13 +10,11 @@
         <div class="content admin-emponboardlist-container" style="margin-left: -10px; ">
             <div class="admin-emponboardlist-view">
                 <div class="container-fluid top admin-emponboardlist">
-                    <div class="row navbar align-items-center">
-                        <!-- asset column -->
+                    <div class="row navbar align-items-center">                      
                         <div class="col-lg-3 col-md-5 topic d-flex res-admin-title">
                             <h4 class="header mb-0 text-right">Onboarding</h4>
-                        </div>
-                        <!-- Search box -->
-                        <div class="col-xl-4 col-lg-6 navbarl1 col-sm-12 col-md-7 res-admin-emponboardlist-search" >
+                        </div>                       
+                        <div class="col-xl-4 col-lg-6 navbarl1 col-sm-12 col-md-7 res-admin-emponboardlist-search">
                             <div class="search-container">
                                 <div class="input-group" style="border-radius: 20px;">
                                     <div class="input-group-prepend">
@@ -27,7 +23,7 @@
                                     <input type="text" placeholder="Search By Keyword" class="emponboardlist-advancesearch form-control" aria-label="Search By Keyword" style="border-radius: 0 5px 5px 0; height: 35px; font-size: 14px;">
                                 </div>
                             </div>
-                        </div>  
+                        </div>
                         <div class="col-xl-5 col-lg-5 navbarl1 col-sm-12 col-md-8 res-admin-emponboardlist-header-right">
                             <div class="col-xl-3 col-lg-3 navbarl1 col-sm-5 col-xs-12 col-md-4 res-admin-emponboardlist-status p-0">
                                 <div class="form-group res-emponboardlist p-0">
@@ -48,7 +44,7 @@
                         </div>
                     </div>
                 </div>
-                
+
 
                 <div class="res-admin-emponboardlist-table table-responsive">
                     <table id="adminemponboardlisttable" class="display" style="width: 100%;">
@@ -68,50 +64,52 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr class="">
-                                <td><input type="checkbox" class="emponboardlist-check" data-assetid="1"></td>
-                                <td>12121</td>
-                                <td class="emponboardlist-userinfo"><span class="emponboardlist-image-btn"><img src="~/Assets/EmpImages/1020.jpeg" alt="1" style="width: 25px; border-radius: 50%;"></span><span class="emponboardlist-id-select" data-assetid="1" style="margin-left: 5px; color: #3E78CF;cursor:pointer;">Test user</span></td>
-                                <td class="tdassetlocation"> 01-01-2025 </td>
-                                <td>Full-Time</td>
-                                <td>
-                                    DGM
-                                </td>
-                                <td>Madurai</td>
-                                <td>#AMBC/123/MDU</td>
-                                <td class="status-pending">Pending</td>
-                                <td>-</td>
-                                <td style="text-align:center;">
-                                    <span class="emponboardlist-list-edit">
-                                        <i class="fas fa-ellipsis-v emponboardlist-edit-dropdown" onclick="toggleEmpOnboardlistActionOptions(this)"></i>
-                                        <div class="emponboardlist-options" style="display:none">
-                                            <a class="dropdown-item emp-leave-edit emponboardlist-info-edit" data-assetid="1">Edit</a>
-                                        </div>
+                            @foreach (var emp in Model.OnboardingEmployees)
+                            {
+                            <tr>
+                                <td><input type="checkbox" class="emponboardlist-check" data-empcode="@emp.EmployeeCode"></td>
+                                <td>@emp.EmployeeCode</td>
+                                <td class="emponboardlist-userinfo">
+                                    <span class="emponboardlist-image-btn">
+                                        <img src="~/Assets/EmpImages/@(emp.EmployeeCode + ".jpeg")"
+                                             alt="Emp"
+                                             style="width: 25px; border-radius: 50%;">
+                                    </span>
+                                    <span class="emponboardlist-id-select" data-empcode="@emp.EmployeeCode" style="margin-left: 5px; color: #3E78CF; cursor:pointer;">
+                                        @emp.EmployeeName
                                     </span>
                                 </td>
-                            </tr>
-                            <tr class="">
-                                <td><input type="checkbox" class="emponboardlist-check" data-assetid="1"></td>
-                                <td>12121</td>
-                                <td class="emponboardlist-userinfo"><span class="emponboardlist-image-btn"><img src="~/Assets/EmpImages/1020.jpeg" alt="1" style="width: 25px; border-radius: 50%;"></span><span class="emponboardlist-id-select" data-assetid="1" style="margin-left: 5px; color: #3E78CF;cursor:pointer;">Test user</span></td>
-                                <td class="tdassetlocation"> 01-01-2025 </td>
-
-                                <td>Full-Time</td>
-                                <td>
-                                    DGM
+                                <td>@emp.DOJ?.ToString("dd-MM-yyyy")</td>
+                                <td>@emp.EmploymentType</td>
+                                <td>@emp.Department</td>
+                                <td>@emp.Location</td>
+                                <td>@emp.CapitalAsset</td>
+                                <td class="@(emp.Status == "Completed" ? "status-completed" : "status-pending")">
+                                    @emp.Status
                                 </td>
-                                <td>Madurai</td>
-                                <td>#AMBC/123/MDU</td>
-                                <td class="status-completed">Completed</td>
-                                <td>Aravind</td>
+                                <td>@emp.SubmittedBy</td>
                                 <td style="text-align:center;">
-                                    <button class="btn btn-sm emponboardlist-add">Add</button>
+                                    @if (emp.Status == "Completed")
+                                    {
+                                        <span class="emponboardlist-list-edit">
+                                            <i class="fas fa-ellipsis-v emponboardlist-edit-dropdown" onclick="toggleEmpOnboardlistActionOptions(this)"></i>
+                                            <div class="emponboardlist-options" style="display:none">
+                                                <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode">Edit</a>
+                                            </div>
+                                        </span>
+                                    }
+                                    else if (emp.Status == "Pending")
+                                    {
+                                        <button class="btn btn-sm emponboardlist-add"
+                                                onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">
+                                            Add
+                                        </button>
+                                    }
                                 </td>
                             </tr>
-
-
-
+                            }
                         </tbody>
+                      
                     </table>
                 </div>
             </div>
@@ -121,28 +119,48 @@
 </div>
 
 <script>
-    $(document).ready(function () {
-        if (!$.fn.DataTable.isDataTable('#adminemponboardlisttable')) {
-            var table = $('#adminemponboardlisttable').DataTable({
-                "responsive": true,
-                "paging": true,
-                "searching": false,
-                "ordering": false,
-                "info": true,
-                "autoWidth": false,
-                "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
-            });
-            $('.emponboardlist-advancesearch').on('keyup', function () {
-                table.search(this.value).draw(); // Perform global search on all columns
-            });
-        }
+  $(document).ready(function () {
+    if (!$.fn.DataTable.isDataTable('#adminemponboardlisttable')) {
+        var table = $('#adminemponboardlisttable').DataTable({
+            "responsive": true,
+            "paging": true,
+            "searching": false,
+            "ordering": false,
+            "info": true,
+            "autoWidth": false,
+            "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
+        });
 
-        $('.dataTables_length').append(`
-            <select id="emponboardlistAction" style="display:inline-block; margin-left:10px; padding:4px;">
-                <option value="" disabled selected>Action</option>
-                <option value="export">Export</option>
-            </select>
-        `);
+        $('.emponboardlist-advancesearch').on('keyup', function () {
+            table.search(this.value).draw();
+        });
+                
+        $('#emponboardlist-status-dropdown').on('change', function () {
+            var status = $(this).val();
+            if (status) {
+                table.column(8).search('^' + status + '$', true, false).draw(); 
+            } else {
+                table.column(8).search('').draw();
+            }
+        });      
+      
+    }
+  
+    $('.dataTables_length').append(`
+        <select id="emponboardlistAction" style="display:inline-block; margin-left:10px; padding:4px;">
+            <option value="" disabled selected>Action</option>
+            <option value="export">Export</option>
+        </select>
+    `);
+   
+    $("#emponboardlist-selectAll").on("change", function () {
+        $(".emponboardlist-check").prop("checked", $(this).prop("checked"));
+    });         
+   
+});
+
+    $('#bulkimport-emponboardlist').on('click', function () {       
+        window.location.href = '/Onboarding/BulkImport';
     });
 
     function toggleEmpOnboardlistActionOptions(iconElement) {
