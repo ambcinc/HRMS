@@ -3,5 +3,83 @@
     ViewBag.Title = "OnboardBulkImport";
 }
 
-<h2>OnboardBulkImport</h2>
+
+@Html.Partial("_NavBar")
+<div class="container-fluid">
+    <div class="hiddenadmindashboard" style="display: none"></div>
+    @Html.Partial("_adminsidemenu")
+    <div class="main-content container-fluid emponboardImport-View" style="width: 84%">
+        <div class="emponboard-import-view">
+            <div class="container-fluid res-emponboard-import col-lg-6">
+                <!-- Headline: Import Vendor -->
+                <h4 class="import-vendor-head">Bulk Upload Onboarding</h4>
+
+                <!-- Description with bullet points -->
+                <div class="emponboard-import-description">
+                    <p>Here's how to import onboarding:</p>
+                    <ul>
+                        <li>Prepare your onboarding data in a xlsx format.</li>
+                        <li>Make sure the CSV file follows the correct format.</li>
+                        <li>Use the template provided for best results.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <button class="btn btn-primary emponboard-download-btn" onclick="downloademponboardTemplate()">Download Template</button>
+                </div>
+                <p style="margin-bottom: 15px; margin-top: 5px;">Sample excel template</p>
+
+                <div class="asset-file-upload" id="asset-file-upload-area" style="border: 2px dashed #007bff; padding: 20px; text-align: center;">
+                    <label for="emponboard-file-upload-input" id="emponboard-file-upload-label" style="cursor: pointer;">
+                        <i class="fas fa-cloud-upload-alt fa-3x mb-3"></i><br>
+                        Drag and drop files or Browse<br>
+                        Supported formats: .XLSX
+                    </label>
+                    <input type="file" id="emponboard-file-upload-input" accept=".xlsx" onchange="handleemponboardFileUpload(this)" style="display: none;">
+                </div>
+
+                <div class="emponboard-uploaded-file" id="emponboard-uploaded-file-info" style="display: none;">
+                    <p style="color: green; font-size: 13px;" id="emponboard-uploaded-file-text"></p>
+                </div>
+
+                <div class="emponboard-submit-button" style="margin-top: 20px;">
+                    <button class="btn btn-primary btn-emponboard-import-submit" style="background-color:#007bff; float: right;">Submit</button>
+                </div>
+
+                <div class="modal fade" id="emponboardImportSuccessModal" tabindex="-1" role="dialog" aria-labelledby="emponboardImportSuccessModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="emponboardImportSuccessModalLabel">Import Onboarding</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <p class="emponboard-success-message" style="color: green">Onboarding imported successfully!</p>
+                            </div>
+                            <div class="modal-footer">
+                                @*<button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>*@
+                                <button type="button" class="btn btn-primary btn-emponboard-refreshpage">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function handleemponboardFileUpload(input) {
+        const file = input.files[0];
+        if (file) {
+            document.getElementById('emponboard-uploaded-file-info').style.display = 'block';
+            document.getElementById('emponboard-uploaded-file-text').innerText = 'Selected file: ' + file.name;
+        }
+    }
+</script>
+
+
 
