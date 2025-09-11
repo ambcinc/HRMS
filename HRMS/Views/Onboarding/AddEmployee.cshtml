@@ -1,12 +1,21 @@
 ﻿@model HRMS.Models.OnboardingModel
 
-@{
-    ViewBag.Title = "AddEmployee";
-}
+<style>
+    .profile-fallback {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #3E78CF; /* theme color */
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;    
+        font-size: 18px;
+    }
+</style>
 
 @Html.Partial("_NavBar")
-<style>
-</style>
+
 <div class="container-fluid">
     <div class="hiddenadmindashboard" style="display: none"></div>
     @Html.Partial("_adminsidemenu")
@@ -17,15 +26,29 @@
                     <div class="row navbar align-items-center">
                         <!-- asset column -->
                         <div class="col-lg-3 col-md-5 topic d-flex res-admin-title">
-                            <span class="admin-emponboardadd-leftarrow"><i class="fa-solid fa-arrow-left"></i></span>
+                            <span class="admin-emponboardadd-leftarrow"
+                                  onclick="window.location.href='@Url.Action("Index", "Onboarding")'">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </span>
+
                             <h4 class="header mb-0 text-right" data-toggle="modal" data-target="#emponboardadd-success-popup">Onboarding</h4>
                         </div>
                     </div>
                     <div class="col-lg-12 admin-emponboardadd-header-info">
                         <div class="col-lg-4">
                             <div class="admin-emponboardadd-img">
-                                <img src="~/Assets/EmpImages/@(Model.EmployeeCode + ".jpeg")" alt="Emp" />
+                                @if (!string.IsNullOrEmpty(Model.Empimagepath))
+                                {
+                                    <img src="~/Assets/EmpImages/@Model.Empimagepath" alt="Emp" />
+                                }
+                                else
+                                {
+                                    <div class="profile-fallback">
+                                        @( !string.IsNullOrEmpty(Model.EmployeeName) ? Model.EmployeeName.Substring(0, 1).ToUpper() : "?" )
+                                    </div>
+                                }
                             </div>
+
                             <div class="admin-emponboardadd-name-designation">
                                 <div class="admin-emponboardadd-name">@Model.EmployeeName</div>
                                 <div class="admin-emponboardadd-designation">@Model.Designation</div>
@@ -36,7 +59,7 @@
                         <div class="col-lg-2">
                             <div class="admin-emponboardadd-types">DOJ</div>
                             <div class="admin-emponboardadd-types-info">
-                                @Model.DOJ?.ToString("dd-MM-yyyy")
+                                @(Model.DOJ.HasValue ? Model.DOJ.Value.ToString("dd-MM-yyyy") : "N/A")
                             </div>
                         </div>
 
@@ -56,178 +79,227 @@
                         </div>
                     </div>
 
-
                     <div class="col-lg-12 admin-emponboardadd-content-info emponboardadd-content-b1">
                         <div class="admin-emponboardadd-content-info-title">Asset Issuance</div>
                         <div class="admin-emponboardadd-content-info-fields">
                             <div class="col-lg-4 col-md-4">
                                 <div class="form-group emponboardadd-assetissuance-tabs">
-                                    <label for="emponboardadd-capitalasset">Captial Asset*</label>
-                                    <select name="emponboardadd-capitalasset" class="emponboardadd-capitalasset form-control form-select" id="emponboardadd-capitalasset">
-                                        <option value="" disabled selected hidden>Select Asset ID</option>
-                                        <option value="aa">Asa</option>
-                                        <option value="aa">Asa</option>
+                                    <label for="emponboardadd-capitalasset">Capital Asset*</label>
+                                    <select name="emponboardadd-capitalasset"
+                                            class="emponboardadd-capitalasset form-control form-select"
+                                            id="emponboardadd-capitalasset">
+                                        <option value="" @(string.IsNullOrEmpty(Model.CapitalAsset) ? "selected" : "")>
+                                            Select Asset ID
+                                        </option>
+                                        @foreach (var asset in Model.allAssets)
+                                        {
+                                            <option value="@asset.AssetID" @(Model.CapitalAsset == asset.AssetID ? "selected" : "")>
+                                                @asset.AssetID
+                                            </option>
+                                        }
                                     </select>
                                 </div>
                             </div>
                             <div class="col-lg-4 col-md-4">
                                 <div class="form-group emponboardadd-assetissuance-tabs">
                                     <label for="emponboardadd-otherasset">Other Asset</label>
-                                    <select name="emponboardadd-otherasset" class="emponboardadd-otherasset form-control form-select" id="emponboardadd-otherasset">
-                                        <option value="" disabled selected hidden>Select Asset</option>
-                                        <option value="aa">Asa</option>
-                                        <option value="aa">Asa</option>
+                                    <select name="emponboardadd-otherasset"
+                                            class="emponboardadd-otherasset form-control form-select"
+                                            id="emponboardadd-otherasset">
+                                        <option value="" @(string.IsNullOrEmpty(Model.OtherAsset) ? "selected" : "")>
+                                            Select Asset
+                                        </option>
+                                        @foreach (var asset in Model.allOtherAssets)
+                                        {
+                                            <option value="@asset.AssetID" @(Model.OtherAsset == asset.AssetID ? "selected" : "")>
+                                                @asset.AssetID
+                                            </option>
+                                        }
                                     </select>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+
                     <div class="col-lg-12 admin-emponboardadd-content-info emponboardadd-content-b2">
                         <div class="admin-emponboardadd-content-info-title">Access & Permissions</div>
                         <div class="admin-emponboardadd-content-info-fields">
+
                             <div class="col-lg-4 admin-emponboardadd-content-fields-b1">
                                 <div class="mb-4 form-check">
-                                    <input class="form-check-input" type="checkbox" value="" id="ms-outlook-access">
-                                    <label class="form-check-label" for="ms-outlook-access">
-                                        Microsoft Outlook Access
-                                    </label>
+                                    <input class="form-check-input" type="checkbox" id="ms-outlook-access"
+                                           @(Model.OutlookAccess == true ? "checked" : "") />
+                                    <label class="form-check-label" for="ms-outlook-access">Microsoft Outlook Access</label>
                                 </div>
+
                                 <div class="mb-4 form-check">
-                                    <input class="form-check-input" type="checkbox" value="" id="ms-teams-access">
-                                    <label class="form-check-label" for="ms-teams-access">
-                                        Microsoft Teams Access
-                                    </label>
+                                    <input class="form-check-input" type="checkbox" id="ms-teams-access"
+                                           @(Model.TeamsAccess == true ? "checked" : "") />
+                                    <label class="form-check-label" for="ms-teams-access">Microsoft Teams Access</label>
                                 </div>
+
                                 <div class="mb-4 form-check">
-                                    <input class="form-check-input" type="checkbox" value="" id="ms-onedrive-access">
-                                    <label class="form-check-label" for="ms-onedrive-access">
-                                        Microsoft OneDrive Access
-                                    </label>
+                                    <input class="form-check-input" type="checkbox" id="ms-onedrive-access"
+                                           @(Model.OneDriveAccess == true ? "checked" : "") />
+                                    <label class="form-check-label" for="ms-onedrive-access">Microsoft OneDrive Access</label>
                                 </div>
+
                                 <div class="mb-4 form-check">
-                                    <input class="form-check-input" type="checkbox" value="" id="ms-sharepoint-access">
-                                    <label class="form-check-label" for="ms-sharepoint-access">
-                                        Microsoft SharePoint Access
-                                    </label>
+                                    <input class="form-check-input" type="checkbox" id="ms-sharepoint-access"
+                                           @(Model.SharePointAccess == true ? "checked" : "") />
+                                    <label class="form-check-label" for="ms-sharepoint-access">Microsoft SharePoint Access</label>
                                 </div>
                             </div>
+
                             <div class="col-lg-4 admin-emponboardadd-content-fields-b2">
                                 <div class="admin-emponboardadd-content-fields-b2-info">
                                     <div class="mb-2 form-check">
-                                        <input class="form-check-input" type="checkbox" value="" id="email-group-add">
-                                        <label class="form-check-label" for="email-group-add">
-                                            Email Group Add*
-                                        </label>
+                                        <input class="form-check-input" type="checkbox" id="email-group-add"
+                                               @(Model.EmailGroupAdd == true ? "checked" : "") />
+                                        <label class="form-check-label" for="email-group-add">Email Group Add*</label>
                                     </div>
                                     <div class="mb-3">
-                                        <textarea class="form-control" id="email-group-add-comments" rows="2"></textarea>
+                                        <textarea class="form-control" id="email-group-add-comments" rows="2">@Model.EmailGroupComments</textarea>
                                     </div>
                                 </div>
+
                                 <div class="admin-emponboardadd-content-fields-b2-info">
                                     <div class="mb-2 form-check">
-                                        <input class="form-check-input" type="checkbox" value="" id="client-email-vpn-access">
-                                        <label class="form-check-label" for="client-email-vpn-access">
-                                            Client Email ID & VPN Access
-                                        </label>
+                                        <input class="form-check-input" type="checkbox" id="client-email-vpn-access"
+                                               @(Model.ClientEmailVPNAccess == true ? "checked" : "") />
+                                        <label class="form-check-label" for="client-email-vpn-access">Client Email ID & VPN Access</label>
                                     </div>
                                     <div class="mb-3">
-                                        <textarea class="form-control" id="client-email-vpn-access-comments" rows="2"></textarea>
+                                        <textarea class="form-control" id="client-email-vpn-access-comments" rows="2">@Model.ClientEmailComments</textarea>
                                     </div>
                                 </div>
                             </div>
+
                             <div class="col-lg-4 admin-emponboardadd-content-fields-b3">
                                 <div class="col-lg-12 col-md-4">
                                     <div class="form-group emponboardadd-idcard-tabs">
                                         <label for="emponboardadd-idcard">ID Card & Door Access</label>
                                         <select name="emponboardadd-idcard" class="emponboardadd-idcard form-control form-select" id="emponboardadd-idcard">
-                                            <option value="" disabled selected hidden>Select Permanent / Temporary / NA</option>
-                                            <option value="aa">Asa</option>
-                                            <option value="aa">Asa</option>
+                                            <option value="" @(string.IsNullOrEmpty(Model.IDCardDoorAccess) ? "selected" : "")>
+                                                Select Permanent / Temporary / NA
+                                            </option>
+                                            <option value="Permanent" @(Model.IDCardDoorAccess == "Permanent" ? "selected" : "")>Permanent</option>
+                                            <option value="Temporary" @(Model.IDCardDoorAccess == "Temporary" ? "selected" : "")>Temporary</option>
+                                            <option value="NA" @(Model.IDCardDoorAccess == "NA" ? "selected" : "")>NA</option>
                                         </select>
                                     </div>
+
                                 </div>
+
                                 <div class="col-lg-12 col-md-4">
                                     <div class="form-group emponboardadd-tup-tabs">
                                         <label for="emponboardadd-tup">TUP & Computer Policy</label>
                                         <select name="emponboardadd-tup" class="emponboardadd-tup form-control form-select" id="emponboardadd-tup">
-                                            <option value="" disabled selected hidden>Select Yes / No</option>
-                                            <option value="aa">Asa</option>
-                                            <option value="aa">Asa</option>
+                                            <option value="" @(string.IsNullOrEmpty(Model.TUPComputerPolicy) ? "selected" : "")>
+                                                Select Yes / No
+                                            </option>
+                                            <option value="Yes" @(Model.TUPComputerPolicy == "Yes" ? "selected" : "")>Yes</option>
+                                            <option value="No" @(Model.TUPComputerPolicy == "No" ? "selected" : "")>No</option>
                                         </select>
                                     </div>
                                 </div>
+
+
                             </div>
                         </div>
-                    </div>
+                    </div>                
 
                     <div class="col-lg-12 admin-emponboardadd-content-info emponboardadd-content-b3">
                         <div class="admin-emponboardadd-content-info-title">Security & Compliance</div>
                         <div class="admin-emponboardadd-content-info-fields">
+
+                            <!-- Physical Asset Security -->
                             <div class="col-lg-4 admin-emponboardadd-content-fields-info">
                                 <div class="mb-2 form-check">
-                                    <input class="form-check-input" type="checkbox" value="" id="physical-assest-security">
+                                    <input class="form-check-input" type="checkbox" id="physical-assest-security"
+                                           @(Model.PhysicalAssetSecurity == true ? "checked" : "") />
                                     <label class="form-check-label" for="physical-assest-security">
-                                        Physical Assest Security*
+                                        Physical Asset Security*
                                     </label>
                                 </div>
                                 <div class="mb-3">
-                                    <textarea class="form-control" id="physical-assest-security-comments" rows="2"></textarea>
+                                    <textarea class="form-control" id="physical-assest-security-comments" rows="2">@Model.PhysicalAssetSecurityComments</textarea>
                                 </div>
                             </div>
+
+                            <!-- Email & Communication Security -->
                             <div class="col-lg-4 admin-emponboardadd-content-fields-info">
                                 <div class="mb-2 form-check">
-                                    <input class="form-check-input" type="checkbox" value="" id="email-communication-security">
+                                    <input class="form-check-input" type="checkbox" id="email-communication-security"
+                                           @(Model.EmailCommunicationSecurity == true ? "checked" : "") />
                                     <label class="form-check-label" for="email-communication-security">
                                         Email & Communication Security
                                     </label>
                                 </div>
                                 <div class="mb-3">
-                                    <textarea class="form-control" id="email-communication-security-comments" rows="2"></textarea>
+                                    <textarea class="form-control" id="email-communication-security-comments" rows="2">@Model.EmailCommunicationSecurityComments</textarea>
                                 </div>
                             </div>
+
+                            <!-- Installed Applications -->
                             <div class="col-lg-4 admin-emponboardadd-content-fields-info">
                                 <div class="mb-2 form-check">
-                                    <input class="form-check-input" type="checkbox" value="" id="installed-applications">
+                                    <input class="form-check-input" type="checkbox"  id="installed-applications"
+                                           @(Model.InstalledApplications == true ? "checked" : "") />
                                     <label class="form-check-label" for="installed-applications">
                                         Installed Applications
                                     </label>
                                 </div>
                                 <div class="mb-3">
-                                    <textarea class="form-control" id="installed-applications-comments" rows="2"></textarea>
+                                    <textarea class="form-control" id="installed-applications-comments" rows="2">@Model.InstalledApplicationsComments</textarea>
                                 </div>
                             </div>
+
                         </div>
                     </div>
+
 
                     <div class="col-lg-12 admin-emponboardadd-content-info emponboardadd-content-b4">
                         <div class="admin-emponboardadd-content-info-fields">
                             <div class="col-lg-4 col-md-4">
                                 <div class="form-group emponboardadd-status-tabs">
-                                    <label for="emponboardadd-status">Captial Asset*</label>
+                                    <label for="emponboardadd-status">Status</label>
                                     <select name="emponboardadd-status" class="emponboardadd-status form-control form-select" id="emponboardadd-status">
-                                        <option value="" disabled selected hidden>Select Status</option>
-                                        <option value="aa">Asa</option>
-                                        <option value="aa">Asa</option>
+                                        <option value="" @(string.IsNullOrEmpty(Model.Status) ? "selected" : "")>
+                                            Select Status
+                                        </option>
+                                        <option value="Pending" @(Model.Status == "Pending" ? "selected" : "")>Pending</option>
+                                        <option value="Completed" @(Model.Status == "Completed" ? "selected" : "")>Completed</option>
                                     </select>
                                 </div>
                             </div>
+
                             <div class="col-lg-4 col-md-4">
                                 <div class="form-group emponboardadd-submittedby-tabs">
                                     <label for="emponboardadd-submittedby">Submitted By*</label>
                                     <select name="emponboardadd-submittedby" class="emponboardadd-submittedby form-control form-select" id="emponboardadd-submittedby">
-                                        <option value="" disabled selected hidden>Select Name</option>
-                                        <option value="aa">Asa</option>
-                                        <option value="aa">Asa</option>
+                                        <option value="" @(string.IsNullOrEmpty(Model.SubmittedBy) ? "selected" : "")>
+                                            Select Name
+                                        </option>
+                                        @foreach (var employee in Model.ITEmployees)
+                                        {
+                                            <option value="@employee.EmployeeID" @(Model.SubmittedBy == employee.EmployeeID ? "selected" : "")>
+                                                @employee.EmployeeName
+                                            </option>
+                                        }
                                     </select>
                                 </div>
+
                             </div>
                             <div class="col-lg-4 col-md-4">
                                 <div class="form-group emponboardadd-submitteddate-tabs">
-                                    <label for="emponboardadd-submitteddate">Submitted By*</label>
-                                    <input type="date" class="form-control" id="emponboardadd-submitteddate" value="">
+                                    <label for="emponboardadd-submitteddate">Submitted Date*</label>
+                                    <input type="date" class="form-control" id="emponboardadd-submitteddate"
+                                           value="@(Model.SubmittedDate.HasValue ? Model.SubmittedDate.Value.ToString("yyyy-MM-dd") : "")" />
                                 </div>
                             </div>
+
                         </div>
                     </div>
 

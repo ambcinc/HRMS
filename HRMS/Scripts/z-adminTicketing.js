@@ -467,116 +467,117 @@ function getStatusClass(status) {
     }
 }
 
-function AdminITTicketingHistory(fromDate, toDate, status, location, closedBy) {
-    $.ajax({
-        url: '/adminticketing/getitticketfilter',
-        type: 'GET',
-        data: {
-            fromDate: fromDate,
-            toDate: toDate,
-            status: status,
-            location: location,
-            closedBy: closedBy
-        },
-        success: function (data) {
-            var html = '';
 
-            var response = $.parseJSON(data);
+////function AdminITTicketingHistory(fromDate, toDate, status, location, closedBy) {
+////    $.ajax({
+////        url: '/adminticketing/getitticketfilter',
+////        type: 'GET',
+////        data: {
+////            fromDate: fromDate,
+////            toDate: toDate,
+////            status: status,
+////            location: location,
+////            closedBy: closedBy
+////        },
+////        success: function (data) {
+////            var html = '';
 
-            $.each(response, function (index, ticket) {
-                var responseTimeHtml = '';
-                var responseTimeVisibility = "";
-                if (ticket.ResponseTime != null) {
-                    // Convert the response time from seconds to hours, minutes, and seconds
-                    var totalSeconds = ticket.ResponseTime;
-                    var totalHours = Math.floor(totalSeconds / 3600);
-                    var totalMinutes = Math.floor((totalSeconds % 3600) / 60);
+////            var response = $.parseJSON(data);
 
-                    responseTimeHtml = 'Response Time ' + totalHours.toString().padStart(2, '0') + ':' + totalMinutes.toString().padStart(2, '0') + ' Hr';
-                }
-                else {
-                    responseTimeVisibility = "visibility: hidden;";
-                    responseTimeHtml = 'Response Time ';
-                }
+////            $.each(response, function (index, ticket) {
+////                var responseTimeHtml = '';
+////                var responseTimeVisibility = "";
+////                if (ticket.ResponseTime != null) {
+////                    // Convert the response time from seconds to hours, minutes, and seconds
+////                    var totalSeconds = ticket.ResponseTime;
+////                    var totalHours = Math.floor(totalSeconds / 3600);
+////                    var totalMinutes = Math.floor((totalSeconds % 3600) / 60);
 
-                var statusColorClass = getStatusClass(ticket.Status);
-                var priorityColorClass = getPriorityColor(ticket.Priority);
+////                    responseTimeHtml = 'Response Time ' + totalHours.toString().padStart(2, '0') + ':' + totalMinutes.toString().padStart(2, '0') + ' Hr';
+////                }
+////                else {
+////                    responseTimeVisibility = "visibility: hidden;";
+////                    responseTimeHtml = 'Response Time ';
+////                }
+
+////                var statusColorClass = getStatusClass(ticket.Status);
+////                var priorityColorClass = getPriorityColor(ticket.Priority);
 
 
-                html += '<tr>';
-                html += '<td style="width: 400px">';
-                html += '<div class="res-admin-it-ticketlisting-user-details" style="display: flex; align-items: center;">';
-                html += '<i class="it-ticket-msg-icon fa-regular fa-message"></i>';
-                html += '<span style="margin-top: 0px; margin-right: 10px;">';
-                html += '<div class="admin-it-ticketing-listing-title" data-ticketnum="' + ticket.TicketNo + '">' + ticket.Subject + '</div>';
-                html += '<div class="admin-it-ticketing-listing-details">';
-                html += '<span class="it-ticket-id">#' + ticket.TicketNo + '</span>';
-                html += '<span class="it-ticket-info"><i class="fa-solid fa-folder" aria-hidden="true"></i> ' + ticket.Category + '</span>';
-                html += '<span class="id-name">' + ticket.EmployeeID + ' ' + ticket.EmployeeName + '</span>';
-                html += '</div>';
-                html += '</span>';
-                html += '</div>';
-                html += '</td>';
-                html += '<td style="width: 400px" class="res-admin-it-ticketlisting-priority">';
-                html += '<div style="' + responseTimeVisibility + '" class="it-ticketing-response-time">';
-                html += responseTimeHtml + '</div>';
-                html += '<div class="it-ticketing-priority-date">';
-                html += '<span class="it-ticket-prioritylevel">';
-                html += '<span class="res-it-ticketlisting-color ' + priorityColorClass + '"></span>';
-                html += '<span class="res-it-ticketlisting-priority-status ">' + ticket.Priority + '</span>';
-                html += '</span>';
-                html += '<span class="res-admin-it-ticketlisting-date">';
-                html += '<i class="fa-solid fa-clock" aria-hidden="true"></i>';
-                html += '<span class="res-itticketlisting-priority-status">';
-                html += (ticket.Created_date ? new Date(ticket.Created_date).toLocaleString('en-US', { day: '2-digit', month: 'short', year: 'numeric', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: true }) : 'N/A');
-                html += '</span>';
-                html += '</span>';
-                html += '</div>';
-                html += '</td>';
-                html += '<td class="res-admin-itticketlisting-location-info">';
-                html += '<div class="it-ticketing-empty-block"></div>';
-                html += '<div class="res-itticketlisting-location">' + ticket.Location + '</div>';
-                html += '</td>';
-                html += '<td class="res-admin-itticketlisting-status">';
-                html += '<div class="it-ticketing-empty-block"></div>';
-                html += '<div class="res-itticketlisting-status-level ' + statusColorClass + ' ticket-status-' + ticket.Status + '" onclick="adminitticketcommentpopup($(this))">' + ticket.Status + '</div>';
-                html += '</td>';
-                html += '</tr>';
-            });
+////                html += '<tr>';
+////                html += '<td style="width: 400px">';
+////                html += '<div class="res-admin-it-ticketlisting-user-details" style="display: flex; align-items: center;">';
+////                html += '<i class="it-ticket-msg-icon fa-regular fa-message"></i>';
+////                html += '<span style="margin-top: 0px; margin-right: 10px;">';
+////                html += '<div class="admin-it-ticketing-listing-title" data-ticketnum="' + ticket.TicketNo + '">' + ticket.Subject + '</div>';
+////                html += '<div class="admin-it-ticketing-listing-details">';
+////                html += '<span class="it-ticket-id">#' + ticket.TicketNo + '</span>';
+////                html += '<span class="it-ticket-info"><i class="fa-solid fa-folder" aria-hidden="true"></i> ' + ticket.Category + '</span>';
+////                html += '<span class="id-name">' + ticket.EmployeeID + ' ' + ticket.EmployeeName + '</span>';
+////                html += '</div>';
+////                html += '</span>';
+////                html += '</div>';
+////                html += '</td>';
+////                html += '<td style="width: 400px" class="res-admin-it-ticketlisting-priority">';
+////                html += '<div style="' + responseTimeVisibility + '" class="it-ticketing-response-time">';
+////                html += responseTimeHtml + '</div>';
+////                html += '<div class="it-ticketing-priority-date">';
+////                html += '<span class="it-ticket-prioritylevel">';
+////                html += '<span class="res-it-ticketlisting-color ' + priorityColorClass + '"></span>';
+////                html += '<span class="res-it-ticketlisting-priority-status ">' + ticket.Priority + '</span>';
+////                html += '</span>';
+////                html += '<span class="res-admin-it-ticketlisting-date">';
+////                html += '<i class="fa-solid fa-clock" aria-hidden="true"></i>';
+////                html += '<span class="res-itticketlisting-priority-status">';
+////                html += (ticket.Created_date ? new Date(ticket.Created_date).toLocaleString('en-US', { day: '2-digit', month: 'short', year: 'numeric', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: true }) : 'N/A');
+////                html += '</span>';
+////                html += '</span>';
+////                html += '</div>';
+////                html += '</td>';
+////                html += '<td class="res-admin-itticketlisting-location-info">';
+////                html += '<div class="it-ticketing-empty-block"></div>';
+////                html += '<div class="res-itticketlisting-location">' + ticket.Location + '</div>';
+////                html += '</td>';
+////                html += '<td class="res-admin-itticketlisting-status">';
+////                html += '<div class="it-ticketing-empty-block"></div>';
+////                html += '<div class="res-itticketlisting-status-level ' + statusColorClass + ' ticket-status-' + ticket.Status + '" onclick="adminitticketcommentpopup($(this))">' + ticket.Status + '</div>';
+////                html += '</td>';
+////                html += '</tr>';
+////            });
 
-            // Clear the table body and destroy the existing DataTable
-            var table = $('#adminitticketlistingTable').DataTable();
-            table.clear().destroy();
+////            // Clear the table body and destroy the existing DataTable
+////            var table = $('#adminitticketlistingTable').DataTable();
+////            table.clear().destroy();
 
-            // Update the table body with new content
-            $('#adminitticketlistingTable tbody').html(html);
+////            // Update the table body with new content
+////            $('#adminitticketlistingTable tbody').html(html);
 
-            // Re-initialize the DataTable after the table body is updated
-            table = $('#adminitticketlistingTable').DataTable({
-                "paging": true,
-                "searching": true,
-                "ordering": false,
-                "info": true,
-                "autoWidth": false,
-                "lengthMenu": [[7, 14, 21, -1], [7, 14, 21, "All"]],
-                "columnDefs": [
-                    { "orderable": false, "targets": 1 },
-                    { "orderable": false, "targets": 3 }
-                ]
-            });
+////            // Re-initialize the DataTable after the table body is updated
+////            table = $('#adminitticketlistingTable').DataTable({
+////                "paging": true,
+////                "searching": true,
+////                "ordering": false,
+////                "info": true,
+////                "autoWidth": false,
+////                "lengthMenu": [[7, 14, 21, -1], [7, 14, 21, "All"]],
+////                "columnDefs": [
+////                    { "orderable": false, "targets": 1 },
+////                    { "orderable": false, "targets": 3 }
+////                ]
+////            });
 
-            $(document).on('keyup', '.it-search', function () {
-                table.search(this.value).draw(); // Search value across all columns and redraw table
-            });
+////            $(document).on('keyup', '.it-search', function () {
+////                table.search(this.value).draw(); // Search value across all columns and redraw table
+////            });
 
-            $('.show-progress').hide();
+////            $('.show-progress').hide();
 
-        },
-        error: function (xhr, status, error) {
-            $('.show-progress').hide();
-        }
-    });
-}
+////        },
+////        error: function (xhr, status, error) {
+////            $('.show-progress').hide();
+////        }
+////    });
+////}
 
 
 
@@ -607,16 +608,20 @@ $(document).on('click', '.itticketlisting-view', function () {
 
 
 
-$(document).on('click', '.cleariticketing-filter', function (event) {
-    event.preventDefault();
-    $('#itticketlisting-fromDate').val('');
-    $('#itticketlisting-toDate').val('');
-    $('#it-ticketlisting-status-dropdown').val('');
-    $('#it-ticketlisting-location-dropdown').val('');
-    $('#it-ticketlisting-closedby-dropdown').val('');
-    AdminITTicketingHistory("", "", "", "", "");
-});
+$(document).on('click', '.cleariticketing-filter', function (e) {
+    e.preventDefault();
 
+   
+    $('#adminitticketlistingfilter').find('input, select').each(function () {
+        if ($(this).is('input')) {
+            $(this).val('');
+        } else if ($(this).is('select')) {
+            $(this).prop('selectedIndex', 0);
+        }
+    });
+       
+    location.reload();
+});
 
 $(document).on('click', '.res-itticketlisting-status-level', function (event) {
     event.preventDefault();

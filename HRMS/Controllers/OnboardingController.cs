@@ -1,4 +1,5 @@
-﻿using HRMS.Models;
+﻿using HRMS.Helpers;
+using HRMS.Models;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using System;
@@ -27,8 +28,9 @@ namespace HRMS.Controllers
             var model = new OnboardingListModel
             {
                 OnboardingEmployees = _dbContext.Onboardings
-                                                .OrderByDescending(o => o.CreatedDate)
-                                                .ToList()
+                    .OrderBy(o => o.Status == "Completed")   // false (Pending) comes before true (Completed)
+                    .ThenByDescending(o => o.CreatedDate)   // latest first within each group
+                    .ToList()
             };
 
             return View("~/Views/Onboarding/OnboardEmployeeList.cshtml", model);
@@ -58,6 +60,34 @@ namespace HRMS.Controllers
                     Location = e.Location,
                     Department = e.Department,
                     Designation = e.Designation,
+                    Empimagepath = e.Empimagepath,
+
+                    CapitalAsset = e.CapitalAsset,
+                    OtherAsset = e.OtherAsset,
+
+                    OutlookAccess = e.OutlookAccess,
+                    TeamsAccess = e.TeamsAccess,
+                    OneDriveAccess = e.OneDriveAccess,
+                    SharePointAccess = e.SharePointAccess,
+
+                    EmailGroupAdd = e.EmailGroupAdd,
+                    EmailGroupComments = e.EmailGroupComments,
+
+                    ClientEmailVPNAccess = e.ClientEmailVPNAccess,
+                    ClientEmailComments = e.ClientEmailComments,
+
+                    IDCardDoorAccess = e.IDCardDoorAccess,
+                    TUPComputerPolicy = e.TUPComputerPolicy,
+
+                    PhysicalAssetSecurity = e.PhysicalAssetSecurity,
+                    PhysicalAssetSecurityComments = e.PhysicalAssetSecurityComments,
+
+                    EmailCommunicationSecurity = e.EmailCommunicationSecurity,
+                    EmailCommunicationSecurityComments = e.EmailCommunicationSecurityComments,
+
+                    InstalledApplications = e.InstalledApplications,
+                    InstalledApplicationsComments = e.InstalledApplicationsComments,
+
                     Status = e.Status,
                     SubmittedBy = e.SubmittedBy,
                     SubmittedDate = e.SubmittedDate
@@ -69,64 +99,89 @@ namespace HRMS.Controllers
                 return HttpNotFound("Employee not found");
             }
 
+            // Populate IT employees + assets
+            emp.ITEmployees = _dbContext.emp_info
+                .Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support"))
+                .ToList();
+
+            emp.allAssets = _dbContext.Assets
+                .Where(a => a.AllocatedStatus == "Unassigned")
+                .ToList();
+
+            emp.allOtherAssets = _dbContext.OtherAssets
+                .Where(a => a.AllocatedStatus == "Unassigned")
+                .ToList();
+
             return View("~/Views/Onboarding/AddEmployee.cshtml", emp);
         }
+
 
         [HttpPost]
         public ActionResult SaveOnboarding(OnboardingModel model)
         {
-            if (ModelState.IsValid)
+            var cuserContext = SiteContext.GetCurrentUserContext();
+
+            try
             {
-                var entity = new Onboarding
+                if (!ModelState.IsValid)
                 {
-                    EmployeeCode = model.EmployeeCode,
-                    EmployeeName = model.EmployeeName,
-                    DOJ = model.DOJ,
-                    EmploymentType = model.EmploymentType,
-                    Location = model.Location,
-                    Department = model.Department,
-                    Designation = model.Designation,
+                    return Json(new { success = false, message = "Invalid data" });
+                }
 
-                    CapitalAsset = model.CapitalAsset,
-                    OtherAsset = model.OtherAsset,
+                // Find onboarding record by EmployeeCode (or EmployeeId)
+                var existingOnboarding = _dbContext.Onboardings
+                    .FirstOrDefault(o => o.EmployeeCode == model.EmployeeCode);
 
-                    OutlookAccess = model.OutlookAccess,
-                    TeamsAccess = model.TeamsAccess,
-                    OneDriveAccess = model.OneDriveAccess,
-                    SharePointAccess = model.SharePointAccess,
-                    EmailGroupAdd = model.EmailGroupAdd,
-                    EmailGroupComments = model.EmailGroupComments,
-                    ClientEmailVPNAccess = model.ClientEmailVPNAccess,
-                    ClientEmailComments = model.ClientEmailComments,
+                if (existingOnboarding == null)
+                {
+                    return Json(new { success = false, message = "Onboarding record not found for employee." });
+                }
 
-                    IDCardDoorAccess = model.IDCardDoorAccess,
-                    TUPComputerPolicy = model.TUPComputerPolicy,
+                // ✅ Only update IT/HR fields (not EmployeeCode, Name, DOJ, etc.)
+                existingOnboarding.CapitalAsset = model.CapitalAsset;
+                existingOnboarding.OtherAsset = model.OtherAsset;
 
-                    PhysicalAssetSecurity = model.PhysicalAssetSecurity,
-                    PhysicalAssetSecurityComments = model.PhysicalAssetSecurityComments,
-                    EmailCommunicationSecurity = model.EmailCommunicationSecurity,
-                    EmailCommunicationSecurityComments = model.EmailCommunicationSecurityComments,
-                    InstalledApplications = model.InstalledApplications,
-                    InstalledApplicationsComments = model.InstalledApplicationsComments,
+                existingOnboarding.OutlookAccess = model.OutlookAccess;
+                existingOnboarding.TeamsAccess = model.TeamsAccess;
+                existingOnboarding.OneDriveAccess = model.OneDriveAccess;
+                existingOnboarding.SharePointAccess = model.SharePointAccess;
 
-                    Status = model.Status,
-                    SubmittedBy = model.SubmittedBy,
-                    SubmittedDate = model.SubmittedDate,
+                existingOnboarding.EmailGroupAdd = model.EmailGroupAdd;
+                existingOnboarding.EmailGroupComments = model.EmailGroupComments;
+                existingOnboarding.ClientEmailVPNAccess = model.ClientEmailVPNAccess;
+                existingOnboarding.ClientEmailComments = model.ClientEmailComments;
 
-                    CreatedDate = DateTime.Now,
-                    CreatedBy = User.Identity.Name,
-                    UpdatedDate = null,
-                    UpdatedBy = null
-                };
+                existingOnboarding.IDCardDoorAccess = model.IDCardDoorAccess;
+                existingOnboarding.TUPComputerPolicy = model.TUPComputerPolicy;
 
-                _dbContext.Onboardings.Add(entity);
+                existingOnboarding.PhysicalAssetSecurity = model.PhysicalAssetSecurity;
+                existingOnboarding.PhysicalAssetSecurityComments = model.PhysicalAssetSecurityComments;
+                existingOnboarding.EmailCommunicationSecurity = model.EmailCommunicationSecurity;
+                existingOnboarding.EmailCommunicationSecurityComments = model.EmailCommunicationSecurityComments;
+                existingOnboarding.InstalledApplications = model.InstalledApplications;
+                existingOnboarding.InstalledApplicationsComments = model.InstalledApplicationsComments;
+
+                existingOnboarding.Status = model.Status;
+                existingOnboarding.SubmittedBy = model.SubmittedBy;
+                existingOnboarding.SubmittedDate = model.SubmittedDate;
+
+                existingOnboarding.UpdatedDate = DateTime.Now;
+                existingOnboarding.UpdatedBy = cuserContext.EmpInfo.EmployeeName;
+
                 _dbContext.SaveChanges();
 
-                return Json(new { success = true, message = "Onboarding saved successfully" });
+                return Json(new
+                {
+                    success = true,
+                    message = $"Onboarding updated successfully for {existingOnboarding.EmployeeName} ({existingOnboarding.EmployeeCode})"
+                });
             }
-
-            return Json(new { success = false, message = "Invalid data" });
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Error: " + ex.Message });
+            }
         }
+
 
 
         [HttpPost]

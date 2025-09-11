@@ -15,6 +15,8 @@ namespace HRMS.Models
         public string Department { get; set; }
         public string Designation { get; set; }
 
+        public string Empimagepath { get; set; }
+
         public string CapitalAsset { get; set; }
         public string OtherAsset { get; set; }
 
@@ -44,6 +46,11 @@ namespace HRMS.Models
         public string Status { get; set; }
         public string SubmittedBy { get; set; }
         public DateTime? SubmittedDate { get; set; }
+
+        public List<Asset> allAssets { get; set; } = new List<Asset>();
+        public List<OtherAsset> allOtherAssets { get; set; } = new List<OtherAsset>();
+
+        public List<emp_info> ITEmployees { get; set; } = new List<emp_info>();        
     }
 
     public class OnboardingListModel{
