@@ -2,6 +2,24 @@
 
 @Html.Partial("_NavBar")
 <style>
+    .profile-fallback {
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        background: #3E78CF; /* theme color */
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 12px;
+    }
+
+    #adminemponboardlisttable_filter {
+        display: none;
+    }
+
+
 </style>
 <div class="container-fluid">
     <div class="hiddenadmindashboard" style="display: none"></div>
@@ -31,8 +49,10 @@
                                         <option value="" disabled selected>Status</option>
                                         <option value="Pending">Pending</option>
                                         <option value="Completed">Completed</option>
+                                        <option value="All">All</option>
                                     </select>
                                 </div>
+
                             </div>
                             <div class="col-lg-4 navbarl1 col-sm-7 col-md-6 res-admin-emponboardlist-add text-right">
                                 <div class="emponboardlist-bulk form-group">
@@ -71,15 +91,27 @@
                                 <td>@emp.EmployeeCode</td>
                                 <td class="emponboardlist-userinfo">
                                     <span class="emponboardlist-image-btn">
-                                        <img src="~/Assets/EmpImages/@(emp.EmployeeCode + ".jpeg")"
-                                             alt="Emp"
-                                             style="width: 25px; border-radius: 50%;">
+                                        @if (!string.IsNullOrEmpty(emp.Empimagepath))
+                                        {
+                                            <img src="~/Assets/EmpImages/@emp.Empimagepath"
+                                                 alt="Emp"
+                                                 style="width: 25px; height: 25px; border-radius: 50%; object-fit: cover;" />
+                                        }
+                                        else
+                                        {
+                                            <div class="profile-fallback">
+                                                @(!string.IsNullOrEmpty(emp.EmployeeName) ? emp.EmployeeName.Substring(0, 1).ToUpper() : "?")
+                                            </div>
+                                        }
                                     </span>
+
                                     <span class="emponboardlist-id-select" data-empcode="@emp.EmployeeCode" style="margin-left: 5px; color: #3E78CF; cursor:pointer;">
                                         @emp.EmployeeName
                                     </span>
                                 </td>
-                                <td>@emp.DOJ?.ToString("dd-MM-yyyy")</td>
+                                <td>
+                                    @(emp.DOJ.HasValue ? emp.DOJ.Value.ToString("dd-MM-yyyy") : "N/A")
+                                </td>
                                 <td>@emp.EmploymentType</td>
                                 <td>@emp.Department</td>
                                 <td>@emp.Location</td>
@@ -94,7 +126,7 @@
                                         <span class="emponboardlist-list-edit">
                                             <i class="fas fa-ellipsis-v emponboardlist-edit-dropdown" onclick="toggleEmpOnboardlistActionOptions(this)"></i>
                                             <div class="emponboardlist-options" style="display:none">
-                                                <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode">Edit</a>
+                                                <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">Edit</a>
                                             </div>
                                         </span>
                                     }
@@ -120,32 +152,33 @@
 
 <script>
   $(document).ready(function () {
-    if (!$.fn.DataTable.isDataTable('#adminemponboardlisttable')) {
-        var table = $('#adminemponboardlisttable').DataTable({
-            "responsive": true,
-            "paging": true,
-            "searching": false,
-            "ordering": false,
-            "info": true,
-            "autoWidth": false,
-            "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
-        });
+      if (!$.fn.DataTable.isDataTable('#adminemponboardlisttable')) {
+          var table = $('#adminemponboardlisttable').DataTable({
+              "responsive": true,
+              "paging": true,
+              "searching": true, 
+              "ordering": false,
+              "info": true,
+              "autoWidth": false,
+              "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
+          });
+                   
+          $('.emponboardlist-advancesearch').on('keyup', function () {
+              table.search(this.value).draw();
+          });
 
-        $('.emponboardlist-advancesearch').on('keyup', function () {
-            table.search(this.value).draw();
-        });
-                
-        $('#emponboardlist-status-dropdown').on('change', function () {
-            var status = $(this).val();
-            if (status) {
-                table.column(8).search('^' + status + '$', true, false).draw(); 
-            } else {
-                table.column(8).search('').draw();
-            }
-        });      
-      
-    }
-  
+          
+          $(document).on('change', '#emponboardlist-status-dropdown', function () {
+              var status = $(this).val();
+
+              if (status === "All" || !status) {
+                  table.column(8).search('').draw();
+              } else {
+                  table.column(8).search('^' + status + '$', true, false).draw();                  
+              }
+          });
+      }
+
     $('.dataTables_length').append(`
         <select id="emponboardlistAction" style="display:inline-block; margin-left:10px; padding:4px;">
             <option value="" disabled selected>Action</option>

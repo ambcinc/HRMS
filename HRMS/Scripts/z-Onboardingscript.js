@@ -1,13 +1,7 @@
 ﻿$(document).ready(function () {
     $(".emponboardadd-submit").click(function () {
         var onboardingData = {
-            EmployeeCode: $("#hdnEmployeeCode").val(),
-            EmployeeName: $(".admin-emponboardadd-name").text().trim(),
-            DOJ: $("#emponboardadd-doj").val(),
-            EmploymentType: $(".admin-emponboardadd-types-info").eq(1).text().trim(),
-            Location: $(".admin-emponboardadd-types-info").eq(2).text().trim(),
-            Department: $(".admin-emponboardadd-types-info").eq(3).text().trim(),
-            Designation: $(".admin-emponboardadd-designation").text().trim(),
+            EmployeeCode: $("#hdnEmployeeCode").val(),            
 
             CapitalAsset: $("#emponboardadd-capitalasset").val(),
             OtherAsset: $("#emponboardadd-otherasset").val(),
@@ -45,17 +39,48 @@
             type: 'POST',
             data: JSON.stringify(onboardingData),
             contentType: 'application/json; charset=utf-8',
+            beforeSend: function () {
+                // Show loader before request
+                $('.show-progress').show();
+            },
             success: function (response) {
+                $('.show-progress').hide(); // hide loader
+
                 if (response.success) {
-                    alert(response.message);
+                    // Show success popup
+                    $("#emponboardadd-success-popup .modal-body").html(`
+            <img src="/assets/correct.png" alt="Approved" style="width:120px;color:green;padding:20px">
+            <h6>${response.message || "Onboarding Submitted Successfully"}</h6>
+        `);
+                    $("#emponboardadd-success-popup").modal("show");
+
+                    // Auto-close and redirect after 3 sec
+                    setTimeout(function () {
+                        $("#emponboardadd-success-popup").modal("hide");
+                        window.location.href = "/Onboarding/Index";
+                    }, 3000);
+
                 } else {
-                    alert("Failed: " + response.message);
+                    // Show warning/error popup
+                    $("#emponboardadd-success-popup .modal-body").html(`
+            <img src="/assets/warning.png" alt="Warning" style="width:120px;padding:20px">
+            <h6>Failed: ${response.message}</h6>
+        `);
+                    $("#emponboardadd-success-popup").modal("show");
                 }
             },
             error: function (xhr, status, error) {
-                alert("Error: " + error);
+                $('.show-progress').hide(); // hide loader
+
+                // Show error popup
+                $("#emponboardadd-success-popup .modal-body").html(`
+            <img src="/assets/error.png" alt="Error" style="width:120px;padding:20px">
+            <h6>Error: ${error}</h6>
+        `);
+                $("#emponboardadd-success-popup").modal("show");
             }
         });
+
     });
 
 

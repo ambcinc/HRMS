@@ -720,6 +720,7 @@
     <Content Include="Views\Onboarding\OnboardEmployeeList.cshtml" />
     <Content Include="Views\Onboarding\AddEmployee.cshtml" />
     <Content Include="Views\Onboarding\OnboardBulkImport.cshtml" />
+    <Content Include="Views\Shared\_NewEmployeeAddedOnboardingNotification.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

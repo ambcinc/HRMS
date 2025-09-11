@@ -19,6 +19,7 @@ using System.Data.Entity;
 
 namespace HRMS.Controllers
 {
+    using static HRMS.Helpers.PartialViewHelper;
     public class AdminDashboardController : BaseController
     {
         // Database context
@@ -333,11 +334,35 @@ namespace HRMS.Controllers
                     Location = formData.Location,
                     Department = formData.Department,
                     Designation = formData.Designation,
-                    Status = "Pending"
+                    Status = "Pending",
+                    CreatedBy= cuserContext.EmpInfo.EmployeeName,
+                    CreatedDate=DateTime.Now
                 };
 
                 _dbContext.Onboardings.Add(emponboarding);
                 _dbContext.SaveChanges();
+
+
+                var emailBody = RenderPartialToString(
+        this,
+        "_NewEmployeeAddedOnboardingNotification",
+        emponboarding,   // pass the saved onboarding
+        ViewData,
+        TempData
+    );
+
+                // Prepare the email request
+                var emailRequest = new EmailRequest
+                {
+                    Body = emailBody,
+                    ToEmail = ConfigurationManager.AppSettings["ITOnboardingToEmail"],
+                    CCEmail = ConfigurationManager.AppSettings["ITOnboardingCCEmail"],
+                    Subject = $"New Employee Added for Onboarding - {emponboarding.EmployeeName}"
+                };
+
+                // Send the email
+                EMailHelper.SendEmail(emailRequest);
+
 
                 if (formData.ClientRows != null && formData.ClientRows.Any())
                 {
