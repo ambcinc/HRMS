@@ -17,7 +17,8 @@
                     <div class="row navbar align-items-center">
                         <!-- asset column -->
                         <div class="col-lg-3 col-md-5 topic d-flex res-admin-title">
-                            <h4 class="header mb-0 text-right">Onboarding</h4>
+                            <span class="admin-emponboardadd-leftarrow"><i class="fa-solid fa-arrow-left"></i></span>
+                            <h4 class="header mb-0 text-right" data-toggle="modal" data-target="#emponboardadd-success-popup">Onboarding</h4>
                         </div>
                     </div>
                     <div class="col-lg-12 admin-emponboardadd-header-info">
@@ -243,6 +244,21 @@
     </div>
 </div>
 
+<div class="modal fade" id="emponboardadd-success-popup" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                <img src="/assets/correct.png" alt="Approved" style="width:120px;color:green;padding:20px">
+                <h6>Onboarding Submitted Successfully</h6>
+            </div>
+        </div>
+    </div>
+</div>
 
 @{
     var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];

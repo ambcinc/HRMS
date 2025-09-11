@@ -8436,7 +8436,30 @@ width: 100%;*/
     border: none;
 }
 
+#emponboardadd-success-popup .modal-header {
+    border-bottom: 1px solid transparent;
+    position: absolute;
+    right: 0;
+    z-index: 999;
+}
+
+.admin-emponboardadd-leftarrow {
+    margin-right: 10px;
+    align-items: center;
+    display: inline-flex;
+    cursor: pointer;
+}
+
 /* emp onboard add end */
+
+/* emp onboard bulk upload start */
+
+.res-emponboard-import {
+    margin: 0px;
+    padding-top: 2%;
+}
+
+/* emp onboard bulk upload end */
 
 
 .pointer{

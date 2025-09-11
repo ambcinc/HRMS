@@ -84,146 +84,156 @@
             <ul id="admindash-menu">
                 @if (currentContext.IsAdmin || currentContext.IsSuperAdmin)
                 {
-                <li class="mb-2 @(pageUrlPath.Contains("/admindash/index") ? "active sidebaractive" : "")">
-                    <a href="/admindash/index" class="@(pageUrlPath == "/admindash/index" ? "active" : "")">
-                        <img class="menu-icon" src="~/Assets/Icons/Dashboard.png" /><span>Dashboard</span>
-                    </a>
-                </li>
-                <li class="mb-2 @(pageUrlPath.Contains("/admindashboard/employeemanagement") ? "active sidebaractive" : "")">
-                    <a href="/admindashboard/employeemanagement" class="@(pageUrlPath == "/admindashboard/employeemanagement" ? "active" : "")">
-                        <img class="menu-icon" src="~/Assets/Icons/Employee.png" /><span>Employee</span>
-                    </a>
-                </li>
-                <li class="mb-2 @(pageUrlPath.Contains("/adminattendance/attendance") ? "active sidebaractive" : "")">
-                    <a href="/adminattendance/attendance" class="@(pageUrlPath == "/adminattendance/attendance" ? "active" : "")">
-                        <img class="menu-icon" src="~/Assets/Icons/Attendance.png" /><span>Attendance</span>
-                    </a>
-                </li>
-                <li class="admin-leave-main-menu sidebar-dropdown mb-2 @(pageUrlPath.Contains("/adminleave/index") ? "active sidebaractive" : "")">
-                    <a href="#" class="@(pageUrlPath == "/adminleave/index" ? "active" : "")">
-                        <img class="menu-icon" src="~/Assets/Icons/Leave.png" /><span>Leave</span>
-                        <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
-                    </a>
-                    <div class="sidebar-submenu" style="@leaveSidebarShow">
-                        <ul>
-                            <li><a href="/adminleave/index"><span class="menu-bar-design-red"></span>Leave Tracker</a></li>
-                            <li><a href="/adminleave/adminleavehistory" class="adminleave-history"><span class="menu-bar-design-blue"></span>Leave History</a></li>
-                            <li><a href="/adminleave/adminleavebalance" class="adminleave-Balanve-link"><span class="menu-bar-design-chocolate"></span>Leave Balance</a></li>
-                            <li><a href="/adminleave/adminleavecompensatoryoff" class="adminleave-CompOff-link "><span class="menu-bar-design-darkcyan"></span>CompOff Request</a></li>
-                            @*<li><a class="adminside-leaveapply"><span class="menu-bar-design-slategrey"></span>Apply Leave</a></li>*@
-                        </ul>
-                    </div>
-                </li>
+                    <li class="mb-2 @(pageUrlPath.Contains("/admindash/index") ? "active sidebaractive" : "")">
+                        <a href="/admindash/index" class="@(pageUrlPath == "/admindash/index" ? "active" : "")">
+                            <img class="menu-icon" src="~/Assets/Icons/Dashboard.png" /><span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="mb-2 @(pageUrlPath.Contains("/admindashboard/employeemanagement") ? "active sidebaractive" : "")">
+                        <a href="/admindashboard/employeemanagement" class="@(pageUrlPath == "/admindashboard/employeemanagement" ? "active" : "")">
+                            <img class="menu-icon" src="~/Assets/Icons/Employee.png" /><span>Employee</span>
+                        </a>
+                    </li>
+                    <li class="mb-2 @(pageUrlPath.Contains("/adminattendance/attendance") ? "active sidebaractive" : "")">
+                        <a href="/adminattendance/attendance" class="@(pageUrlPath == "/adminattendance/attendance" ? "active" : "")">
+                            <img class="menu-icon" src="~/Assets/Icons/Attendance.png" /><span>Attendance</span>
+                        </a>
+                    </li>
+                    <li class="admin-leave-main-menu sidebar-dropdown mb-2 @(pageUrlPath.Contains("/adminleave/index") ? "active sidebaractive" : "")">
+                        <a href="#" class="@(pageUrlPath == "/adminleave/index" ? "active" : "")">
+                            <img class="menu-icon" src="~/Assets/Icons/Leave.png" /><span>Leave</span>
+                            <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
+                        </a>
+                        <div class="sidebar-submenu" style="@leaveSidebarShow">
+                            <ul>
+                                <li><a href="/adminleave/index"><span class="menu-bar-design-red"></span>Leave Tracker</a></li>
+                                <li><a href="/adminleave/adminleavehistory" class="adminleave-history"><span class="menu-bar-design-blue"></span>Leave History</a></li>
+                                <li><a href="/adminleave/adminleavebalance" class="adminleave-Balanve-link"><span class="menu-bar-design-chocolate"></span>Leave Balance</a></li>
+                                <li><a href="/adminleave/adminleavecompensatoryoff" class="adminleave-CompOff-link "><span class="menu-bar-design-darkcyan"></span>CompOff Request</a></li>
+                                @*<li><a class="adminside-leaveapply"><span class="menu-bar-design-slategrey"></span>Apply Leave</a></li>*@
+                            </ul>
+                        </div>
+                    </li>
 
                 }
 
                 @if (currentContext.IsAdmin || currentContext.IsSuperAdmin || currentContext.IsITAdmin)
                 {
-                <li class="admin-ticket-main-menu sidebar-dropdown mb-2 @(pageUrlPath.Contains("/adminticketting/index") ? "active sidebaractive" : "")">
-                    <a href="#" class="@(pageUrlPath == "/adminticketting/index" ? "active" : "")">
-                        <img class="menu-icon" src="~/Assets/Icons/Ticketing.png" /><span>Ticketing</span>
-                        <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
-                    </a>
-                    <div class="sidebar-submenu" style="@ticketigSidebarShow">
-                        <ul>
-                            <li class="@highliateITTicketing"><a href="/adminticketing/itticketing"><span class="menu-bar-design-red"></span>IT Ticketing</a></li>
+                    <li class="admin-ticket-main-menu sidebar-dropdown mb-2 @(pageUrlPath.Contains("/adminticketting/index") ? "active sidebaractive" : "")">
+                        <a href="#" class="@(pageUrlPath == "/adminticketting/index" ? "active" : "")">
+                            <img class="menu-icon" src="~/Assets/Icons/Ticketing.png" /><span>Ticketing</span>
+                            <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
+                        </a>
+                        <div class="sidebar-submenu" style="@ticketigSidebarShow">
+                            <ul>
+                                <li class="@highliateITTicketing"><a href="/adminticketing/itticketing"><span class="menu-bar-design-red"></span>IT Ticketing</a></li>
 
-                            @if (currentContext.IsAdmin || currentContext.IsSuperAdmin)
+                                @if (currentContext.IsAdmin || currentContext.IsSuperAdmin)
                                 {
-                            <li class="@highliateHRTicketing"><a href="/adminticketing/hrticketing" class=""><span class="menu-bar-design-blue"></span>HR Ticketing</a></li>
+                                    <li class="@highliateHRTicketing"><a href="/adminticketing/hrticketing" class=""><span class="menu-bar-design-blue"></span>HR Ticketing</a></li>
                                 }
-                        </ul>
-                    </div>
-                </li>
+                            </ul>
+                        </div>
+                    </li>
                 }
                 @if (currentContext.IsSuperAdmin || currentContext.IsITAdmin || currentContext.IsAccountAdmin)
                 {
-                <li class="admin-itsupport-main-menu sidebar-dropdown mb-2 @(!string.IsNullOrWhiteSpace(highliateITSupport) ? "active" : "")">
-                    <a href="#" class="@(pageUrlPath == "/vendor/index" ? "active" : "")">
-                        <img class="menu-icon" src="~/Assets/Icons/Leave.png" /><span>IT Support</span>
-                        <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
-                    </a>
-                    <div class="sidebar-submenu" style="@itSupportSidebarShow">
-                        <ul>
-                            @if (currentContext.IsITAdmin || currentContext.IsAccountAdmin)
-                            {
-                                <li><a href="/vendor/index"><span class="menu-bar-design-red"></span>Vendor</a></li>
-                            }
-                            @if (currentContext.IsSuperAdmin)
-                            {
-                                <li><a href="/vendor/approveVendor"><span class="menu-bar-design-red"></span>Vendor</a></li>
-                            }
-                            @if (currentContext.IsITAdmin)
-                            {
-                                <li><a href="/purchase/index" class=""><span class="menu-bar-design-blue"></span>Purchase Request</a></li>
-                            }
-                            @if (currentContext.IsSuperAdmin)
-                            {
-                                <li><a href="/purchase/purchasesuperadmin" class=""><span class="menu-bar-design-blue"></span>Purchase Request</a></li>
-                            }
-                            @if (currentContext.IsAccountAdmin)
-                            {
-                                <li><a href="/purchase/purchaseaccountadmin" class=""><span class="menu-bar-design-blue"></span>Purchase Request</a></li>
-                            }
-                            <li class="@highliateSubscription">
-                                <a href="/subscription/subscriptioninfo"><span class="menu-bar-design-chocolate"></span>Subscription</a>
-                            </li>
+                    <li class="admin-itsupport-main-menu sidebar-dropdown mb-2 @(!string.IsNullOrWhiteSpace(highliateITSupport) ? "active" : "")">
+                        <a href="#" class="@(pageUrlPath == "/vendor/index" ? "active" : "")">
+                            <img class="menu-icon" src="~/Assets/Icons/Leave.png" /><span>IT Support</span>
+                            <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
+                        </a>
+                        <div class="sidebar-submenu" style="@itSupportSidebarShow">
+                            <ul>
+                                @if (currentContext.IsITAdmin || currentContext.IsAccountAdmin)
+                                {
+                                    <li><a href="/vendor/index"><span class="menu-bar-design-red"></span>Vendor</a></li>
+                                }
+                                @if (currentContext.IsSuperAdmin)
+                                {
+                                    <li><a href="/vendor/approveVendor"><span class="menu-bar-design-red"></span>Vendor</a></li>
+                                }
+                                @if (currentContext.IsITAdmin)
+                                {
+                                    <li><a href="/purchase/index" class=""><span class="menu-bar-design-blue"></span>Purchase Request</a></li>
+                                }
+                                @if (currentContext.IsSuperAdmin)
+                                {
+                                    <li><a href="/purchase/purchasesuperadmin" class=""><span class="menu-bar-design-blue"></span>Purchase Request</a></li>
+                                }
+                                @if (currentContext.IsAccountAdmin)
+                                {
+                                    <li><a href="/purchase/purchaseaccountadmin" class=""><span class="menu-bar-design-blue"></span>Purchase Request</a></li>
+                                }
+                                <li class="@highliateSubscription">
+                                    <a href="/subscription/subscriptioninfo"><span class="menu-bar-design-chocolate"></span>Subscription</a>
+                                </li>
 
-                            <li class="sidebar-dropdown submenu-sidebar-dropdown mb-2 @((!string.IsNullOrWhiteSpace(highliateCapitalAsset) || !string.IsNullOrWhiteSpace(highliateOtherAsset)) ? "active" : "")">
-                                <a href="#">
-                                    <span class="menu-bar-design-darkcyan"></span>Asset
-                                    <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
-                                </a>
-                                <div class="sidebar-submenu" style="@assetSidebarShow">
-                                    <ul>
-                                        <li class="@highliateCapitalAsset">
-                                            <a href="/asset/assetinfo" class="@(highliateCapitalAsset == "sidebaractive" ? "active" : "")">
-                                                <span class="menu-bar-design-lightcyan"></span>Capital Asset
-                                            </a>
-                                        </li>
+                                <li class="sidebar-dropdown submenu-sidebar-dropdown mb-2 @((!string.IsNullOrWhiteSpace(highliateCapitalAsset) || !string.IsNullOrWhiteSpace(highliateOtherAsset)) ? "active" : "")">
+                                    <a href="#">
+                                        <span class="menu-bar-design-darkcyan"></span>Asset
+                                        <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
+                                    </a>
+                                    <div class="sidebar-submenu" style="@assetSidebarShow">
+                                        <ul>
+                                            <li class="@highliateCapitalAsset">
+                                                <a href="/asset/assetinfo" class="@(highliateCapitalAsset == "sidebaractive" ? "active" : "")">
+                                                    <span class="menu-bar-design-lightcyan"></span>Capital Asset
+                                                </a>
+                                            </li>
 
-                                        <li class="@highliateOtherAsset">
-                                            <a href="/peripheralasset/index" class="@(highliateOtherAsset == "sidebaractive" ? "active" : "")">
-                                                <span class="menu-bar-design-lightcyan"></span>Other Asset
-                                            </a>
-                                        </li>
+                                            <li class="@highliateOtherAsset">
+                                                <a href="/peripheralasset/index" class="@(highliateOtherAsset == "sidebaractive" ? "active" : "")">
+                                                    <span class="menu-bar-design-lightcyan"></span>Other Asset
+                                                </a>
+                                            </li>
 
 
-                                    </ul>
-                                </div>
-                            </li>
-                            <li><a href="/Maintanance/MaintananceInfo" class=""><span class="menu-bar-design-red"></span>Maintanance</a></li>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <li><a href="/Maintanance/MaintananceInfo" class=""><span class="menu-bar-design-red"></span>Maintanance</a></li>
 
-                            @*<li><a href="/purchase/purchaseaccountadmin" class=""><span class="menu-bar-design-chocolate"></span>Purchase Account</a></li>
-        <li><a href="/purchase/PurchaseAccountSubmit" class=""><span class="menu-bar-design-chocolate"></span>PAccountSubmit</a></li>
-        <li><a href="/purchase/purchasesuperadmin" class=" "><span class="menu-bar-design-darkcyan"></span>PurchaseSuperAdmin</a></li>
-        <li><a href="/purchase/purchasesuperapproval" class=""><span class="menu-bar-design-red"></span>PurchaseSApproval</a></li>*@
-                        </ul>
-                    </div>
-                </li>
+                                @*<li><a href="/purchase/purchaseaccountadmin" class=""><span class="menu-bar-design-chocolate"></span>Purchase Account</a></li>
+                        <li><a href="/purchase/PurchaseAccountSubmit" class=""><span class="menu-bar-design-chocolate"></span>PAccountSubmit</a></li>
+                        <li><a href="/purchase/purchasesuperadmin" class=" "><span class="menu-bar-design-darkcyan"></span>PurchaseSuperAdmin</a></li>
+                        <li><a href="/purchase/purchasesuperapproval" class=""><span class="menu-bar-design-red"></span>PurchaseSApproval</a></li>*@
+                            </ul>
+                        </div>
+                    </li>
                 }
                 @if (currentContext.IsAdmin || currentContext.IsSuperAdmin || currentContext.IsHiringAdmin)
                 {
-                <li class="mb-2 @(pageUrlPath.Contains("/AdminDashboard/AdminJobListing") ? "active sidebaractive" : "")">
-                    <a href="/AdminDashboard/AdminJobListing" class="@(pageUrlPath == "/AdminDashboard/AdminJobListing" ? "active" : "")">
-                        <img class="menu-icon" src="~/Assets/Icons/jobreferral.png" /><span>Job Referral</span>
-                    </a>
-                </li>
+                    <li class="mb-2 @(pageUrlPath.Contains("/AdminDashboard/AdminJobListing") ? "active sidebaractive" : "")">
+                        <a href="/AdminDashboard/AdminJobListing" class="@(pageUrlPath == "/AdminDashboard/AdminJobListing" ? "active" : "")">
+                            <img class="menu-icon" src="~/Assets/Icons/jobreferral.png" /><span>Job Referral</span>
+                        </a>
+                    </li>
                 }
                 @if (currentContext.IsAdmin || currentContext.IsSuperAdmin || currentContext.IsTimeAdmin)
                 {
-                <li class="mb-2 @(pageUrlPath.Contains("/timesheet/admintimesheet") ? "active sidebaractive" : "")">
-                    <a href="/timesheet/admintimesheet" class="@(pageUrlPath == "/timesheet/admintimesheet" ? "active" : "")">
-                        <img class="menu-icon" src="~/Assets/Icons/Timesheet.png" /><span> Timesheet </span>
-                    </a>
-                </li>
+                    <li class="mb-2 @(pageUrlPath.Contains("/timesheet/admintimesheet") ? "active sidebaractive" : "")">
+                        <a href="/timesheet/admintimesheet" class="@(pageUrlPath == "/timesheet/admintimesheet" ? "active" : "")">
+                            <img class="menu-icon" src="~/Assets/Icons/Timesheet.png" /><span> Timesheet </span>
+                        </a>
+                    </li>
                 }
 
-                <li class="admin-ticket-main-menu mb-2 ">
-                    <a href="/Onboarding/index" class="@(pageUrlPath == "/Onboarding/Index" ? "active" : "")">
-                        <img class="menu-icon" src="~/Assets/Icons/Ticketing.png" /><span>Employee</span>
-                    </a>
+                
                 </li>
+                <li class="admin-ticket-main-menu sidebar-dropdown mb-2">
+                    <a href="#" class="">
+                        <img class="menu-icon" src="~/Assets/Icons/Ticketing.png" /><span>Employee</span>
+                        <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
+                    </a>
+                    <div class="sidebar-submenu" style="">
+                        <ul>
+                            <li class="@(pageUrlPath == "/Onboarding/Index" ? "active" : "")"><a href="/Onboarding/index"><span class="menu-bar-design-red"></span>Onboarding</a></li>                            
+                            <li class="@(pageUrlPath == "/Onboarding/Index" ? "active" : "")"><a href="/Onboarding/index" class=""><span class="menu-bar-design-blue"></span>Exit</a></li>
+                        </ul>
+                    </div>
+                </li>
+
             </ul>
         </div>
     </div>
