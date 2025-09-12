@@ -404,6 +404,7 @@
     <Content Include="Content\z-style.css" />
     <Content Include="Content\Z-Vendor.css" />
     <Content Include="Scripts\4.5.2bootstrap.min.js" />
+    <Content Include="Scripts\z-OnboardBulkScript.js" />
     <Content Include="Scripts\z-Onboardingscript.js" />
     <Content Include="Scripts\PeripheralAssetScript.js" />
     <Content Include="Scripts\z-AdminLeavehistoryscript.js" />
@@ -560,6 +561,7 @@
     <Content Include="Assets\Templates\HolidaysImportSample.xlsx" />
     <Content Include="Assets\Templates\JobImportSample.xlsx" />
     <Content Include="Assets\Templates\SampleotherAssetsImport.xlsx" />
+    <Content Include="Assets\Templates\Onboarding_SampleTemplate.xlsx" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.4.1.js" />
     <Content Include="Scripts\jquery-3.4.1.min.js" />
