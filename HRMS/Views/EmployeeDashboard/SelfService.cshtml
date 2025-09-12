@@ -947,37 +947,44 @@
                                 <div class="emp-ss-assetview-title">Access & Permission</div>
                                 <div class="emp-ss-assetview-content">
                                     <div class="col-lg-4 emp-ss-assetview-access-permission">
-                                        <div class="emp-ss-assetview-ms-access">
-                                            <i class="fa-solid fa-circle-check"></i><span>Microsoft Outlook Access</span>
+                                        <div class="emp-ss-assetview-ms-access @(Model.empOnboardingDetails.OutlookAccess == true ? "" : "inactive")">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Microsoft Outlook Access</span>
                                         </div>
-                                        <div class="emp-ss-assetview-ms-access">
-                                            <i class="fa-solid fa-circle-check"></i><span>Microsoft Teams Access</span>
+
+                                        <div class="emp-ss-assetview-ms-access @(Model.empOnboardingDetails.TeamsAccess == true ? "" : "inactive")">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Microsoft Teams Access</span>
                                         </div>
-                                        <div class="emp-ss-assetview-ms-access inactive">
-                                            <i class="fa-solid fa-circle-check"></i><span>Microsoft Onedrive Access</span>
+
+                                        <div class="emp-ss-assetview-ms-access @(Model.empOnboardingDetails.OneDriveAccess == true ? "" : "inactive")">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Microsoft OneDrive Access</span>
                                         </div>
-                                        <div class="emp-ss-assetview-ms-access">
-                                            <i class="fa-solid fa-circle-check"></i><span>Microsoft Sharepoint Access</span>
+
+                                        <div class="emp-ss-assetview-ms-access @(Model.empOnboardingDetails.SharePointAccess == true ? "" : "inactive")">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Microsoft SharePoint Access</span>
                                         </div>
                                     </div>
                                     <div class="col-lg-4 emp-ss-assetview-access-permission">
-                                        <div class="emp-ss-assetview-group">
+                                        <div class="emp-ss-assetview-group @(Model.empOnboardingDetails.EmailGroupAdd == true ? "" : "inactive")">
                                             <div class="emp-ss-assetview-group-title"><i class="fa-solid fa-circle-check"></i><span>Email Group</span></div>
-                                            <div class="emp-ss-assetview-group-sub">You have been added to madurai, dgm.</div>
+                                            <div class="emp-ss-assetview-group-sub">@Model.empOnboardingDetails.EmailGroupComments</div>
                                         </div>
-                                        <div class="emp-ss-assetview-group inactive">
+                                        <div class="emp-ss-assetview-group @(Model.empOnboardingDetails.ClientEmailVPNAccess == true ? "" : "inactive")">
                                             <div class="emp-ss-assetview-group-title"><i class="fa-solid fa-circle-check"></i><span>Client Email ID & VPN Access</span></div>
-                                            <div class="emp-ss-assetview-group-sub">No Access Provided</div>
+                                            <div class="emp-ss-assetview-group-sub">@Model.empOnboardingDetails.ClientEmailComments</div>
                                         </div>
                                     </div>
                                     <div class="col-lg-4 emp-ss-assetview-access-permission">
-                                        <div class="emp-ss-assetview-group">
+                                        <div class="emp-ss-assetview-group @(Model.empOnboardingDetails.IDCardDoorAccess == "Permanent" || Model.empOnboardingDetails.IDCardDoorAccess == "Temporary" ? "" : "inactive")">
                                             <div class="emp-ss-assetview-group-title"><i class="fa-solid fa-circle-check"></i><span>ID Card & Door Access</span></div>
-                                            <div class="emp-ss-assetview-group-sub">Permanent</div>
+                                            <div class="emp-ss-assetview-group-sub">@Model.empOnboardingDetails.IDCardDoorAccess</div>
                                         </div>
-                                        <div class="emp-ss-assetview-group inactive">
+                                        <div class="emp-ss-assetview-group @(Model.empOnboardingDetails.TUPComputerPolicy == "Yes" ? "" : "inactive")">
                                             <div class="emp-ss-assetview-group-title"><i class="fa-solid fa-circle-check"></i><span>TUP & Computer Policy</span></div>
-                                            <div class="emp-ss-assetview-group-sub">Not Signed</div>
+                                            <div class="emp-ss-assetview-group-sub">@Model.empOnboardingDetails.TUPComputerPolicy</div>
                                         </div>
                                     </div>
                                 </div>
@@ -987,27 +994,27 @@
                                 <div class="emp-ss-assetview-title">Security Awarness Program</div>
                                 <div class="emp-ss-assetview-content">
                                     <div class="col-lg-4 emp-ss-assetview-security-program">
-                                        <div class="emp-ss-assetview-group">
+                                        <div class="emp-ss-assetview-group @(Model.empOnboardingDetails.PhysicalAssetSecurity == true ? "" : "inactive")">
                                             <div class="emp-ss-assetview-group-title"><i class="fa-solid fa-circle-check"></i><span>Information Technology Security Awareness Program</span></div>
-                                            <div class="emp-ss-assetview-group-sub">Completed</div>
+                                            <div class="emp-ss-assetview-group-sub"> @Model.empOnboardingDetails.PhysicalAssetSecurityComments</div>
                                         </div>
                                     </div>
                                     <div class="col-lg-4 emp-ss-assetview-security-program">
-                                        <div class="emp-ss-assetview-group">
+                                        <div class="emp-ss-assetview-group @(Model.empOnboardingDetails.EmailGroupAdd == true ? "" : "inactive")">
                                             <div class="emp-ss-assetview-group-title"><i class="fa-solid fa-circle-check"></i><span>Email & Communication Security Training</span></div>
-                                            <div class="emp-ss-assetview-group-sub">Completed </div>
+                                            <div class="emp-ss-assetview-group-sub"> @Model.empOnboardingDetails.EmailGroupComments </div>
                                         </div>
                                     </div>
                                     <div class="col-lg-4 emp-ss-assetview-access-permission">
-                                        <div class="emp-ss-assetview-group">
+                                        <div class="emp-ss-assetview-group @(Model.empOnboardingDetails.InstalledApplications == true ? "" : "inactive")"">
                                             <div class="emp-ss-assetview-group-title"><i class="fa-solid fa-circle-check"></i><span>Installed Application</span></div>
-                                            <div class="emp-ss-assetview-group-sub">Photoshop, Illustrator, Figma</div>
+                                            <div class="emp-ss-assetview-group-sub">@Model.empOnboardingDetails.InstalledApplicationsComments</div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="mb-4 emp-ss-assetview-info-block emp-ss-assetview-info-b4">
+                            <div class="mb-4 emp-ss-assetview-info-block emp-ss-assetview-info-b4">8
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" value="" id="emp-ss-assetview-acknowledge">
                                     <label class="form-check-label" for="emp-ss-assetview-acknowledge">
@@ -1036,22 +1043,14 @@
                                     </select>
                                 </form>
                             </div>
-
                         </div>
 
                         <div class="MaintenanceTableRows-div">
                             @Html.Partial("_MaintenanceTableRows", Model)
                         </div>
-
-
                     </div>
-
-
                 </div>
-
-
             </div>
-
         </div>
     </div>
 

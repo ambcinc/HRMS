@@ -5,6 +5,7 @@ using OfficeOpenXml.Style;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -28,8 +29,8 @@ namespace HRMS.Controllers
             var model = new OnboardingListModel
             {
                 OnboardingEmployees = _dbContext.Onboardings
-                    .OrderBy(o => o.Status == "Completed")   // false (Pending) comes before true (Completed)
-                    .ThenByDescending(o => o.CreatedDate)   // latest first within each group
+                    .OrderBy(o => o.Status == "Completed")   
+                    .ThenByDescending(o => o.CreatedDate)  
                     .ToList()
             };
 
@@ -40,6 +41,147 @@ namespace HRMS.Controllers
         {
            return View("~/Views/Onboarding/OnboardBulkImport.cshtml");
         }
+
+        [HttpPost]
+        public JsonResult ImportOnboarding(HttpPostedFileBase file)
+        {
+            var cuserContext = SiteContext.GetCurrentUserContext();
+            var model = new JsonResponse();
+
+            try
+            {
+                if (file != null && file.ContentLength > 0)
+                {
+                    List<Onboarding> onboardingList = new List<Onboarding>();
+
+                    using (ExcelPackage package = new ExcelPackage(file.InputStream))
+                    {                       
+                        ExcelWorksheet worksheet = package.Workbook.Worksheets[1];
+                        DataTable dt = new DataTable();
+
+                        int colCount = worksheet.Dimension.End.Column;
+                        for (int col = 1; col <= colCount; col++)
+                        {
+                            dt.Columns.Add(worksheet.Cells[1, col].Value?.ToString());
+                        }
+
+                        int rowCount = worksheet.Dimension.End.Row;
+                        for (int row = 2; row <= rowCount; row++)
+                        {
+                            bool isEmptyRow = true;
+                            for (int col = 1; col <= colCount; col++)
+                            {
+                                if (worksheet.Cells[row, col].Value != null)
+                                {
+                                    isEmptyRow = false;
+                                    break;
+                                }
+                            }
+                            if (isEmptyRow) continue;
+
+                            DataRow dataRow = dt.NewRow();
+                            for (int col = 1; col <= colCount; col++)
+                            {
+                                dataRow[col - 1] = worksheet.Cells[row, col].Value;
+                            }
+                            dt.Rows.Add(dataRow);
+
+                            var onboard = new Onboarding
+                            {
+                                EmployeeCode = dataRow["EmployeeCode"].ToString(),
+                                EmployeeName = dataRow["EmployeeName"].ToString(),
+                                DOJ = string.IsNullOrWhiteSpace(dataRow["DOJ"].ToString()) ? (DateTime?)null : Convert.ToDateTime(dataRow["DOJ"]),
+                                EmploymentType = dataRow["EmploymentType"].ToString(),
+                                Location = dataRow["Location"].ToString(),
+                                Department = dataRow["Department"].ToString(),
+                                Designation = dataRow["Designation"].ToString(),                                
+
+                                CapitalAsset = dataRow["CapitalAsset"].ToString(),
+                                OtherAsset = dataRow["OtherAsset"].ToString(),
+
+                                OutlookAccess = ParseBool(dataRow["OutlookAccess"].ToString()),
+                                TeamsAccess = ParseBool(dataRow["TeamsAccess"].ToString()),
+                                OneDriveAccess = ParseBool(dataRow["OneDriveAccess"].ToString()),
+                                SharePointAccess = ParseBool(dataRow["SharePointAccess"].ToString()),
+
+                                EmailGroupAdd = ParseBool(dataRow["EmailGroupAdd"].ToString()),
+                                EmailGroupComments = dataRow["EmailGroupComments"].ToString(),
+
+                                ClientEmailVPNAccess = ParseBool(dataRow["ClientEmailVPNAccess"].ToString()),
+                                ClientEmailComments = dataRow["ClientEmailComments"].ToString(),
+
+                                IDCardDoorAccess = dataRow["IDCardDoorAccess"].ToString(),
+                                TUPComputerPolicy = dataRow["TUPComputerPolicy"].ToString(),
+
+                                PhysicalAssetSecurity = ParseBool(dataRow["PhysicalAssetSecurity"].ToString()),
+                                PhysicalAssetSecurityComments = dataRow["PhysicalAssetSecurityComments"].ToString(),
+
+                                EmailCommunicationSecurity = ParseBool(dataRow["EmailCommunicationSecurity"].ToString()),
+                                EmailCommunicationSecurityComments = dataRow["EmailCommunicationSecurityComments"].ToString(),
+
+                                InstalledApplications = ParseBool(dataRow["InstalledApplications"].ToString()),
+                                InstalledApplicationsComments = dataRow["InstalledApplicationsComments"].ToString(),
+
+                                Status = string.IsNullOrWhiteSpace(dataRow["Status"].ToString()) ? "Pending" : dataRow["Status"].ToString(),
+                                SubmittedBy = cuserContext.EmpInfo.EmployeeName,
+                                SubmittedDate = DateTime.Now,
+                                CreatedBy = cuserContext.EmpInfo.EmployeeName,
+                                CreatedDate = DateTime.Now
+                            };
+
+
+                            onboardingList.Add(onboard);
+                        }
+                    }
+
+                    if (onboardingList.Count > 0)
+                    {
+                        using (var context = new HRMS_EntityFramework())
+                        {
+                            context.Onboardings.AddRange(onboardingList);
+                            context.SaveChanges();
+
+                            model.Message = "Onboarding data imported successfully";
+                            model.StatusCode = 200;
+                        }
+                    }
+                }
+
+                return Json(model, JsonRequestBehavior.AllowGet);
+            }
+            catch (System.Data.Entity.Infrastructure.DbUpdateException dbEx)
+            {                
+                model.StatusCode = 500;
+                model.Message = "Duplicate EmployeeCode found. Please check your file. Details: " + dbEx.InnerException?.InnerException?.Message;
+                return Json(model, JsonRequestBehavior.AllowGet);
+            }
+            catch (FormatException fex)
+            {                
+                model.StatusCode = 500;
+                model.Message = "Invalid data format in Excel. " + fex.Message;
+                return Json(model, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                model = ErrorHelper.CaptureError(ex);
+                return Json(model, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+        private bool? ParseBool(object value)
+        {
+            if (value == null) return null;
+
+            var str = value.ToString().Trim().ToLower();
+            if (string.IsNullOrEmpty(str)) return null;
+
+            if (str == "yes" || str == "true" || str == "1")
+                return true;
+            if (str == "no" || str == "false" || str == "0")
+                return false;
+            return null; 
+        }
+                
 
         [HttpGet]
         public ActionResult AddEmployee(string employeeCode)

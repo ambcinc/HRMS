@@ -1,10 +1,4 @@
-﻿
-@{
-    ViewBag.Title = "OnboardBulkImport";
-}
-
-
-@Html.Partial("_NavBar")
+﻿@Html.Partial("_NavBar")
 <div class="container-fluid">
     <div class="hiddenadmindashboard" style="display: none"></div>
     @Html.Partial("_adminsidemenu")
@@ -70,6 +64,15 @@
 
     </div>
 </div>
+
+
+
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-OnboardBulkScript.js?@scriptVersion"></script>
+
 
 <script>
     function handleemponboardFileUpload(input) {

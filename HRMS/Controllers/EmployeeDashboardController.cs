@@ -43,6 +43,8 @@ namespace HRMS.Controllers
 
                 model.empAsset = _dbContext.Assets.FirstOrDefault(x => x.AllocatedEmployeeID == employeeid);
 
+                model.empOnboardingDetails = _dbContext.Onboardings.FirstOrDefault(x => x.EmployeeCode == employeeid);
+
                 int currentYear = DateTime.Now.Year;
 
 
