@@ -1550,6 +1550,73 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     text-align: center;
 }
 
+
+.emp-selfservice-list-horizon .emp-ss-assetview-info {
+    padding: 30px 36px;
+    font-size: 14px;
+}
+
+.emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-block {
+    border: 1px solid #ccc;
+}
+
+.emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-block .emp-ss-assetview-title {
+    background: #267EC4;
+    padding: 7px 25px;
+    border-bottom: 1px solid #ccc;
+    color: #fff;
+}
+
+.emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-block .emp-ss-assetview-content {
+    display: inline-flex;
+    width: 100%;
+    padding: 20px 10px;
+}
+
+.emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-block i {
+    margin-right: 10px;
+    color: #4CAF50;
+}
+
+.emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-block .inactive i {
+    margin-right: 10px;
+    color: #E7E7E7;
+}
+
+.emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-block .emp-ss-assetview-ms-access {
+    margin-bottom: 10px;
+}
+
+.emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-block .emp-ss-assetview-group-sub {
+    margin-top: 5px;
+    margin-left: 25px;
+    color: #8B8B8B;
+}
+
+.emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-block .emp-ss-assetview-group {
+    margin-bottom: 15px;
+}
+
+.emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-b4 {
+    border: none;
+    display: inline-flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+
+.emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-b4 label {
+    margin-left: 10px !important;
+    margin-top: 1px;
+}
+
+#empitacknowledgement-success-popup .modal-header {
+    border-bottom: 1px solid transparent;
+    position: absolute;
+    right: 0;
+    z-index: 999;
+}
+
 /* emp self service end */
 
 /* emp self service project start */
