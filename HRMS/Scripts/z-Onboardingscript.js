@@ -1,7 +1,66 @@
 ﻿$(document).ready(function () {
+
+
+    // Remove red border once user fixes input/selection
+    $(document).on("input change", ".form-control, .form-select, .form-check-input", function () {
+        if ($(this).is(":checkbox")) {
+            // for checkboxes: remove red if checked
+            if ($(this).is(":checked")) {
+                $(this).removeClass("is-invalid");
+            }
+        } else {
+            // for text, date, select
+            if ($(this).val().trim() !== "") {
+                $(this).removeClass("is-invalid");
+            }
+        }
+    });
+
     $(".emponboardadd-submit").click(function () {
+
+        var isValid = true;
+
+        $(".form-control, .form-select, input[type=checkbox]").removeClass("is-invalid");
+
+        if ($("#emponboardadd-capitalasset").val().trim() === "") {
+            $("#emponboardadd-capitalasset").addClass("is-invalid");
+            isValid = false;
+        }
+
+        // Outlook, Teams, OneDrive, SharePoint - at least one must be checked
+        var msCheckboxes = $("#ms-outlook-access, #ms-teams-access, #ms-onedrive-access, #ms-sharepoint-access");
+
+        msCheckboxes.each(function () {
+            if (!$(this).is(":checked")) {
+                $(this).addClass("is-invalid");   // mark this particular checkbox only
+                isValid = false;
+            } else {
+                $(this).removeClass("is-invalid");
+            }
+        });
+
+
+        if (!$("#email-group-add").is(":checked")) {
+            $("#email-group-add").addClass("is-invalid");
+            isValid = false;
+        }
+
+        if ($("#emponboardadd-submittedby").val() === "") {
+            $("#emponboardadd-submittedby").addClass("is-invalid");
+            isValid = false;
+        }
+
+        if ($("#emponboardadd-submitteddate").val().trim() === "") {
+            $("#emponboardadd-submitteddate").addClass("is-invalid");
+            isValid = false;
+        }
+
+        if (!isValid) {
+            return;
+        }
+
         var onboardingData = {
-            EmployeeCode: $("#hdnEmployeeCode").val(),            
+            EmployeeCode: $("#hdnEmployeeCode").val(),
 
             CapitalAsset: $("#emponboardadd-capitalasset").val(),
             OtherAsset: $("#emponboardadd-otherasset").val(),
@@ -31,7 +90,9 @@
 
             Status: $("#emponboardadd-status").val(),
             SubmittedBy: $("#emponboardadd-submittedby").val(),
-            SubmittedDate: $("#emponboardadd-submitteddate").val()
+            SubmittedDate: $("#emponboardadd-submitteddate").val(),
+
+            SubmittedByName: $("#emponboardadd-submittedby option:selected").text()
         };
 
         $.ajax({
@@ -95,7 +156,7 @@
                 alert("Please select at least one employee.");
                 return;
             }
-           
+
             $.ajax({
                 url: 'Onboarding/ExportEmployees',
                 type: "POST",

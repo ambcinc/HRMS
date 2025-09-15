@@ -45,7 +45,6 @@ namespace HRMS
         public virtual DbSet<PurchaseRequest> PurchaseRequests { get; set; }
         public virtual DbSet<Subscription> Subscriptions { get; set; }
         public virtual DbSet<SubscriptionHistory> SubscriptionHistories { get; set; }
-        public virtual DbSet<IT_Maintenance> IT_Maintenance { get; set; }
         public virtual DbSet<JobDetail> JobDetails { get; set; }
         public virtual DbSet<JobReferral> JobReferrals { get; set; }
         public virtual DbSet<TimeSheetCategory> TimeSheetCategories { get; set; }
@@ -59,5 +58,6 @@ namespace HRMS
         public virtual DbSet<OtherAsset> OtherAssets { get; set; }
         public virtual DbSet<otherAssetTransfer> otherAssetTransfers { get; set; }
         public virtual DbSet<Onboarding> Onboardings { get; set; }
+        public virtual DbSet<IT_Maintenance> IT_Maintenance { get; set; }
     }
 }

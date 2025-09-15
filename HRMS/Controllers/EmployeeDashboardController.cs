@@ -112,21 +112,16 @@ namespace HRMS.Controllers
 
                 if (file != null && file.ContentLength > 0)
                 {
-                    //var uploadsFolderPath = Path.Combine(
-                    //    ConfigurationManager.AppSettings["WebRootFolder"],
-                    //    ConfigurationManager.AppSettings["EmpImagesFolder"]
-                    //);
-
+                    
                     var uploadsFolderPath = ConfigurationManager.AppSettings["EmpImagesFolderUpload"];
 
                     if (!Directory.Exists(uploadsFolderPath))
                         Directory.CreateDirectory(uploadsFolderPath);
 
-                    // Construct the old file name and path
+                    
                     var oldFileNamePattern = $"{empID}.*";
                     var oldFilePath = Directory.GetFiles(uploadsFolderPath, oldFileNamePattern).FirstOrDefault();
-
-                    // Delete the existing image if it exists
+                   
                     if (!string.IsNullOrEmpty(oldFilePath))
                     {
                         try
@@ -136,21 +131,18 @@ namespace HRMS.Controllers
                         }
                         catch (IOException ex)
                         {
-                            // Handle file deletion errors
                             Console.WriteLine($"Failed to delete file: {oldFilePath}. Error: {ex.Message}");
                             model.JsonResponse.Message = "Failed to delete the existing image.";
                             model.JsonResponse.StatusCode = 500;
                             return Json(model, JsonRequestBehavior.AllowGet);
                         }
                     }
-
-                    // Construct the new file path
+                                       
                     var fileName = Path.GetFileName(file.FileName);
                     var fileExtension = file.ContentType.Split('/')[1];
                     var updatedFileName = $"{empID}.{fileExtension}";
                     var filePath = Path.Combine(uploadsFolderPath, updatedFileName);
-
-                    // Save the file using stream
+                                       
                     using (var fileStream = file.InputStream)
                     {
                         using (var outputStream = System.IO.File.Create(filePath))
@@ -159,7 +151,6 @@ namespace HRMS.Controllers
                         }
                     }
 
-                    // Update employee record with new image path
                     var employee = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == empID);
 
                     if (employee != null)
@@ -171,8 +162,7 @@ namespace HRMS.Controllers
                         model.JsonResponse.StatusCode = 200;
 
                         if(empID == cuserContext.EmpInfo.EmployeeID)
-                        {
-                            // Update the image in session object as well
+                        {                           
                             cuserContext.EmpInfo.imagepath = updatedFileName;
                         }                      
 
@@ -188,95 +178,128 @@ namespace HRMS.Controllers
             }
         }
         public ActionResult MaintananceAck(int Sno)
-        {
-            // Retrieve the maintenance record based on Sno
+        {           
             var maintenance = _dbContext.IT_Maintenance.FirstOrDefault(m => m.Sno == Sno);
 
             if (maintenance == null)
-            {
-                // If no matching maintenance record is found, return an error or handle it as needed
+            {               
                 return HttpNotFound();
             }
 
-            // Pass the maintenance data to the view
             return View("/Views/EmployeeDashboard/EmpMaintananceAcknowledge.cshtml", maintenance);
         }
 
+
         [HttpPost]
         public ActionResult AcknowledgeMaintenance(
-    string AcknowledgeDate,
-    string ProblemCategory,
-    string IssueFacing,
-    string NewAssetRequirement,
-    string Acknowledge,
-    int Sno)
+     string AcknowledgeDate,
+     string ProblemCategory,
+     string IssueFacing,
+     string NewAssetRequirement,
+     string Acknowledge,
+     int Sno,
+     HttpPostedFileBase Image1,
+     HttpPostedFileBase Image2,
+     HttpPostedFileBase Image3,
+     HttpPostedFileBase Image4)
         {
             using (var context = new HRMS_EntityFramework())
             {
-                // Find the maintenance record by Sno
                 var maintenanceRecord = context.IT_Maintenance.FirstOrDefault(m => m.Sno == Sno);
 
-                if (maintenanceRecord != null)
-                {
-                    if (maintenanceRecord.AcknowledgeDate != null && maintenanceRecord.AcknowledgeDate != DateTime.MinValue)
-                    {
-                        return Json(new { success = true, message = "You've already acknowledged!" });
-                    }
-
-                    // Update acknowledgment details
-                    maintenanceRecord.AcknowledgeDate = string.IsNullOrEmpty(AcknowledgeDate)
-                        ? (DateTime?)null
-                        : DateTime.Parse(AcknowledgeDate);
-                    maintenanceRecord.ProblemCategory = ProblemCategory;
-                    maintenanceRecord.IssueFacing = IssueFacing;
-                    maintenanceRecord.NewAssetRequirement = NewAssetRequirement;
-                    maintenanceRecord.Acknowledge = Acknowledge.Equals("Yes", StringComparison.OrdinalIgnoreCase) ? "Yes" : "No";
-
-                    // Save changes
-                    context.SaveChanges();
-
-                    // Create notification
-                    var newNotification = new Notification
-                    {
-                        NotificationDate = DateTime.Now,
-                        NotificationFromName = maintenanceRecord.EmployeeName, 
-                        NotificationFromID = maintenanceRecord.EmployeeID,
-                        NotificationToName = maintenanceRecord.AgentName,
-                        NotificationToID = maintenanceRecord.AgentID,
-                        NotificationType = "Maintanance",
-                        Status = maintenanceRecord.Status,
-                        Comments = "Acknowledged by employee",
-                        CreatedDate = DateTime.Now
-                    };
-
-                    context.Notifications.Add(newNotification);
-                    context.SaveChanges();
-
-                    // Prepare and send email
-                    var emailBody = RenderPartialToString(
-                        this,
-                        "_EmployeeMaintenanceAcknowledgeEmail",
-                        maintenanceRecord,
-                        ViewData,
-                        TempData
-                    );
-
-                    var emailRequest = new EmailRequest
-                    {
-                        Body = emailBody,
-                        ToEmail = ConfigurationManager.AppSettings["MaintenanceEmailCC"],
-                        CCEmail = maintenanceRecord.EmailId,
-                        Subject = "Maintenance Acknowledgment Notification"
-                    };
-
-                    EMailHelper.SendEmail(emailRequest);
-
-                    return Json(new { success = true, message = "Maintenance successfully acknowledged!" });
-                }
-                else
-                {
+                if (maintenanceRecord == null)
                     return Json(new { success = false, message = "No record found." });
+
+                if (maintenanceRecord.AcknowledgeDate != null && maintenanceRecord.AcknowledgeDate != DateTime.MinValue)
+                {
+                    return Json(new { success = true, message = "You've already acknowledged!" });
                 }
+              
+                maintenanceRecord.AcknowledgeDate = string.IsNullOrEmpty(AcknowledgeDate)
+                    ? (DateTime?)null
+                    : DateTime.Parse(AcknowledgeDate);
+                maintenanceRecord.ProblemCategory = ProblemCategory;
+                maintenanceRecord.IssueFacing = IssueFacing;
+                maintenanceRecord.NewAssetRequirement = NewAssetRequirement;
+                maintenanceRecord.Acknowledge = Acknowledge.Equals("Yes", StringComparison.OrdinalIgnoreCase) ? "Yes" : "No";
+
+                string ticketingRoot = ConfigurationManager.AppSettings["TicketingFolderPath"];
+                string uploadFolder = Path.Combine(ticketingRoot, "Maintenance");
+
+                if (!Directory.Exists(uploadFolder))
+                    Directory.CreateDirectory(uploadFolder);
+               
+                Func<HttpPostedFileBase, string> saveImage = (file) =>
+                {
+                    if (file == null || file.ContentLength <= 0)
+                        return null;
+
+                    var rnd = new Random();
+                    string ext = Path.GetExtension(file.FileName);
+                    string fileName;
+                    string filePath;
+                   
+                    do
+                    {
+                        string randomId = rnd.Next(10000, 99999).ToString();
+                        fileName = $"{Sno}_{randomId}{ext}";
+                        filePath = Path.Combine(uploadFolder, fileName);
+                    } while (System.IO.File.Exists(filePath));
+                 
+                    file.SaveAs(filePath);
+                 
+                    return fileName;
+                };
+
+                var f1 = saveImage(Image1);
+                if (!string.IsNullOrEmpty(f1)) maintenanceRecord.ImagePath1 = f1;
+
+                var f2 = saveImage(Image2);
+                if (!string.IsNullOrEmpty(f2)) maintenanceRecord.ImagePath2 = f2;
+
+                var f3 = saveImage(Image3);
+                if (!string.IsNullOrEmpty(f3)) maintenanceRecord.ImagePath3 = f3;
+
+                var f4 = saveImage(Image4);
+                if (!string.IsNullOrEmpty(f4)) maintenanceRecord.ImagePath4 = f4;
+            
+                context.SaveChanges();
+
+                var newNotification = new Notification
+                {
+                    NotificationDate = DateTime.Now,
+                    NotificationFromName = maintenanceRecord.EmployeeName,
+                    NotificationFromID = maintenanceRecord.EmployeeID,
+                    NotificationToName = maintenanceRecord.AgentName,
+                    NotificationToID = maintenanceRecord.AgentID,
+                    NotificationType = "Maintanance",
+                    Status = maintenanceRecord.Status,
+                    Comments = "Acknowledged by employee",
+                    CreatedDate = DateTime.Now
+                };
+
+                context.Notifications.Add(newNotification);
+                context.SaveChanges();
+
+                var emailBody = RenderPartialToString(
+                    this,
+                    "_EmployeeMaintenanceAcknowledgeEmail",
+                    maintenanceRecord,
+                    ViewData,
+                    TempData
+                );
+
+                var emailRequest = new EmailRequest
+                {
+                    Body = emailBody,
+                    ToEmail = ConfigurationManager.AppSettings["MaintenanceEmailCC"],
+                    CCEmail = maintenanceRecord.EmailId,
+                    Subject = "Maintenance Acknowledgment Notification"
+                };
+
+                EMailHelper.SendEmail(emailRequest);
+
+                return Json(new { success = true, message = "Maintenance successfully acknowledged!" });
             }
         }
 

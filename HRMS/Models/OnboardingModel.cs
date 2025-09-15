@@ -47,6 +47,7 @@ namespace HRMS.Models
         public string SubmittedBy { get; set; }
         public DateTime? SubmittedDate { get; set; }
 
+        public string SubmittedByName { get; set; }
         public List<Asset> allAssets { get; set; } = new List<Asset>();
         public List<OtherAsset> allOtherAssets { get; set; } = new List<OtherAsset>();
 

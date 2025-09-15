@@ -48,5 +48,6 @@ namespace HRMS
         public Nullable<System.DateTime> UpdatedDate { get; set; }
         public string UpdatedBy { get; set; }
         public string Empimagepath { get; set; }
+        public string SubmittedByName { get; set; }
     }
 }

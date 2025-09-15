@@ -482,14 +482,13 @@ $(document).on('click', '.close-scheduletablelist', function () {
 $('#addmaintenanceinfo-popup').on('hidden.bs.modal', function () {
     window.location.href = "/maintanance/maintananceInfo";
 });
-
 $(document).on('click', '.emp-maintenanceacknowledge-submit', function () {
     var formData = new FormData();
 
     // Show progress spinner
     $('.show-progress').show();
 
-    // Collecting values from the relevant fields
+    // Collecting values
     var maintenanceackDate = $('#MaintenanceAcknowledge-Date').val().trim();
     var problemCategory = $('#MaintenanceAcknowledge-ProblemCategory').val();
     var issueFacing = $('#MaintenanceAcknowledge-IssueFacing').val().trim();
@@ -497,26 +496,27 @@ $(document).on('click', '.emp-maintenanceacknowledge-submit', function () {
     var acknowledge = $('#MaintenanceAcknowledge-Completed').val(); // "Yes" or "No"
     var sno = $(this).data('maintenancesno');
 
-    // Append data to the FormData object
+    // Append form values
     formData.append('AcknowledgeDate', maintenanceackDate);
     formData.append('ProblemCategory', problemCategory);
     formData.append('IssueFacing', issueFacing);
     formData.append('NewAssetRequirement', newAssetRequirement);
     formData.append('Acknowledge', acknowledge);
     formData.append('Sno', sno);
+    
+    for (let i = 0; i < selectedFiles.length && i < 4; i++) {
+        formData.append('Image' + (i + 1), selectedFiles[i]);
+    }
 
     // Send the data using AJAX
     $.ajax({
         url: '/EmployeeDashboard/AcknowledgeMaintenance',
         type: 'POST',
         data: formData,
-        contentType: false, // Important for FormData
-        processData: false, // Important for FormData
+        contentType: false,
+        processData: false,
         success: function (response) {
-            // Hide progress spinner
             $('.show-progress').hide();
-
-            // Clear previous message classes
             $('#responseModalLabel').removeClass('success-message error-message');
 
             if (response.success) {
@@ -529,9 +529,7 @@ $(document).on('click', '.emp-maintenanceacknowledge-submit', function () {
             $('#responseModal').modal('show');
         },
         error: function (xhr, status, error) {
-            // Hide progress spinner
             $('.show-progress').hide();
-
             console.error(error);
             $('#responseModalLabel').text('Error').addClass('error-message');
             $('#responseModalBody').text('An error occurred while submitting the data.');
@@ -539,7 +537,6 @@ $(document).on('click', '.emp-maintenanceacknowledge-submit', function () {
         }
     });
 });
-
 
 
 
