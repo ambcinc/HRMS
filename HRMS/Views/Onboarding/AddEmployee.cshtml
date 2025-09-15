@@ -12,6 +12,17 @@
         justify-content: center;
         font-size: 18px;
     }
+
+    .is-invalid {
+        border: 1px solid red !important;
+    }
+
+    .form-check-input.is-invalid {
+        border: 2px solid red !important;
+        box-shadow: 0 0 3px red;
+    }
+
+
 </style>
 
 @Html.Partial("_NavBar")
@@ -337,4 +348,3 @@
 }
 
 <script src="~/Scripts/z-Onboardingscript.js?@scriptVersion"></script>
-<p>All Changes Changes</p>

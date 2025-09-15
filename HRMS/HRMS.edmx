@@ -306,6 +306,10 @@
           <Property Name="UpdateBy" Type="varchar" MaxLength="255" />
           <Property Name="UpdateDate" Type="datetime" />
           <Property Name="AgentID" Type="varchar" MaxLength="50" />
+          <Property Name="ImagePath1" Type="varchar" MaxLength="500" />
+          <Property Name="ImagePath2" Type="varchar" MaxLength="500" />
+          <Property Name="ImagePath3" Type="varchar" MaxLength="500" />
+          <Property Name="ImagePath4" Type="varchar" MaxLength="500" />
         </EntityType>
         <EntityType Name="IT_Ticket">
           <Key>
@@ -482,6 +486,7 @@
           <Property Name="UpdatedDate" Type="datetime" />
           <Property Name="UpdatedBy" Type="varchar" MaxLength="100" />
           <Property Name="Empimagepath" Type="varchar" MaxLength="1000" />
+          <Property Name="SubmittedByName" Type="varchar" MaxLength="250" />
         </EntityType>
         <EntityType Name="OtherAssets">
           <Key>
@@ -836,7 +841,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="PurchaseRequests" EntityType="HRMS_EntityModel.PurchaseRequest" />
           <EntitySet Name="Subscriptions" EntityType="HRMS_EntityModel.Subscription" />
           <EntitySet Name="SubscriptionHistories" EntityType="HRMS_EntityModel.SubscriptionHistory" />
-          <EntitySet Name="IT_Maintenance" EntityType="HRMS_EntityModel.IT_Maintenance" />
           <EntitySet Name="JobDetails" EntityType="HRMS_EntityModel.JobDetail" />
           <EntitySet Name="JobReferrals" EntityType="HRMS_EntityModel.JobReferral" />
           <EntitySet Name="TimeSheetCategories" EntityType="HRMS_EntityModel.TimeSheetCategory" />
@@ -850,6 +854,7 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="OtherAssets" EntityType="HRMS_EntityModel.OtherAsset" />
           <EntitySet Name="otherAssetTransfers" EntityType="HRMS_EntityModel.otherAssetTransfer" />
           <EntitySet Name="Onboardings" EntityType="HRMS_EntityModel.Onboarding" />
+          <EntitySet Name="IT_Maintenance" EntityType="HRMS_EntityModel.IT_Maintenance" />
         </EntityContainer>
         <EntityType Name="Client">
           <Key>
@@ -1215,31 +1220,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="Vendor3Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="FinalStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="IT_Maintenance">
-          <Key>
-            <PropertyRef Name="Sno" />
-          </Key>
-          <Property Name="Sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="EmployeeID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="EmployeeName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="EmailId" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="MaintenanceDate" Type="DateTime" Precision="0" />
-          <Property Name="TimeIn" Type="Time" Precision="7" />
-          <Property Name="TimeOut" Type="Time" Precision="7" />
-          <Property Name="RescheduleDate" Type="DateTime" Precision="0" />
-          <Property Name="AgentName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="Acknowledge" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="Location" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="AcknowledgeDate" Type="DateTime" Precision="0" />
-          <Property Name="ProblemCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="IssueFacing" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
-          <Property Name="NewAssetRequirement" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="UpdateBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="UpdateDate" Type="DateTime" Precision="3" />
-          <Property Name="AgentID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="JobDetail">
           <Key>
             <PropertyRef Name="JobID" />
@@ -1563,6 +1543,36 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
           <Property Name="UpdatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="Empimagepath" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="SubmittedByName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="IT_Maintenance">
+          <Key>
+            <PropertyRef Name="Sno" />
+          </Key>
+          <Property Name="Sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmployeeID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="EmailId" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="MaintenanceDate" Type="DateTime" Precision="0" />
+          <Property Name="TimeIn" Type="Time" Precision="7" />
+          <Property Name="TimeOut" Type="Time" Precision="7" />
+          <Property Name="RescheduleDate" Type="DateTime" Precision="0" />
+          <Property Name="AgentName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Acknowledge" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Location" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="AcknowledgeDate" Type="DateTime" Precision="0" />
+          <Property Name="ProblemCategory" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IssueFacing" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="NewAssetRequirement" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UpdateBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="UpdateDate" Type="DateTime" Precision="3" />
+          <Property Name="AgentID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ImagePath1" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ImagePath2" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ImagePath3" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ImagePath4" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -1967,32 +1977,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="IT_Maintenance">
-            <EntityTypeMapping TypeName="HRMS_EntityModel.IT_Maintenance">
-              <MappingFragment StoreEntitySet="IT_Maintenance">
-                <ScalarProperty Name="AgentID" ColumnName="AgentID" />
-                <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
-                <ScalarProperty Name="UpdateBy" ColumnName="UpdateBy" />
-                <ScalarProperty Name="NewAssetRequirement" ColumnName="NewAssetRequirement" />
-                <ScalarProperty Name="IssueFacing" ColumnName="IssueFacing" />
-                <ScalarProperty Name="ProblemCategory" ColumnName="ProblemCategory" />
-                <ScalarProperty Name="AcknowledgeDate" ColumnName="AcknowledgeDate" />
-                <ScalarProperty Name="Location" ColumnName="Location" />
-                <ScalarProperty Name="Acknowledge" ColumnName="Acknowledge" />
-                <ScalarProperty Name="Notes" ColumnName="Notes" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
-                <ScalarProperty Name="AgentName" ColumnName="AgentName" />
-                <ScalarProperty Name="RescheduleDate" ColumnName="RescheduleDate" />
-                <ScalarProperty Name="TimeOut" ColumnName="TimeOut" />
-                <ScalarProperty Name="TimeIn" ColumnName="TimeIn" />
-                <ScalarProperty Name="MaintenanceDate" ColumnName="MaintenanceDate" />
-                <ScalarProperty Name="EmailId" ColumnName="EmailId" />
-                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
-                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
-                <ScalarProperty Name="Sno" ColumnName="Sno" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="JobDetails">
             <EntityTypeMapping TypeName="HRMS_EntityModel.JobDetail">
               <MappingFragment StoreEntitySet="JobDetails">
@@ -2293,6 +2277,7 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySetMapping Name="Onboardings">
             <EntityTypeMapping TypeName="HRMS_EntityModel.Onboarding">
               <MappingFragment StoreEntitySet="Onboarding">
+                <ScalarProperty Name="SubmittedByName" ColumnName="SubmittedByName" />
                 <ScalarProperty Name="Empimagepath" ColumnName="Empimagepath" />
                 <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
                 <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
@@ -2327,6 +2312,36 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
                 <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
                 <ScalarProperty Name="EmployeeCode" ColumnName="EmployeeCode" />
                 <ScalarProperty Name="OnboardingID" ColumnName="OnboardingID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IT_Maintenance">
+            <EntityTypeMapping TypeName="HRMS_EntityModel.IT_Maintenance">
+              <MappingFragment StoreEntitySet="IT_Maintenance">
+                <ScalarProperty Name="ImagePath4" ColumnName="ImagePath4" />
+                <ScalarProperty Name="ImagePath3" ColumnName="ImagePath3" />
+                <ScalarProperty Name="ImagePath2" ColumnName="ImagePath2" />
+                <ScalarProperty Name="ImagePath1" ColumnName="ImagePath1" />
+                <ScalarProperty Name="AgentID" ColumnName="AgentID" />
+                <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+                <ScalarProperty Name="UpdateBy" ColumnName="UpdateBy" />
+                <ScalarProperty Name="NewAssetRequirement" ColumnName="NewAssetRequirement" />
+                <ScalarProperty Name="IssueFacing" ColumnName="IssueFacing" />
+                <ScalarProperty Name="ProblemCategory" ColumnName="ProblemCategory" />
+                <ScalarProperty Name="AcknowledgeDate" ColumnName="AcknowledgeDate" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="Acknowledge" ColumnName="Acknowledge" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="AgentName" ColumnName="AgentName" />
+                <ScalarProperty Name="RescheduleDate" ColumnName="RescheduleDate" />
+                <ScalarProperty Name="TimeOut" ColumnName="TimeOut" />
+                <ScalarProperty Name="TimeIn" ColumnName="TimeIn" />
+                <ScalarProperty Name="MaintenanceDate" ColumnName="MaintenanceDate" />
+                <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Sno" ColumnName="Sno" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

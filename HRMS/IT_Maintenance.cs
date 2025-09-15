@@ -34,5 +34,9 @@ namespace HRMS
         public string UpdateBy { get; set; }
         public Nullable<System.DateTime> UpdateDate { get; set; }
         public string AgentID { get; set; }
+        public string ImagePath1 { get; set; }
+        public string ImagePath2 { get; set; }
+        public string ImagePath3 { get; set; }
+        public string ImagePath4 { get; set; }
     }
 }

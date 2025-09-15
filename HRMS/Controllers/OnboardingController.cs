@@ -18,10 +18,10 @@ namespace HRMS.Controllers
     {
 
         private readonly HRMS_EntityFramework _dbContext;
-       
+
         public OnboardingController()
         {
-            _dbContext = new HRMS_EntityFramework(); 
+            _dbContext = new HRMS_EntityFramework();
         }
 
         public ActionResult Index()
@@ -29,8 +29,8 @@ namespace HRMS.Controllers
             var model = new OnboardingListModel
             {
                 OnboardingEmployees = _dbContext.Onboardings
-                    .OrderBy(o => o.Status == "Completed")   
-                    .ThenByDescending(o => o.CreatedDate)  
+                    .OrderBy(o => o.Status == "Completed")
+                    .ThenByDescending(o => o.CreatedDate)
                     .ToList()
             };
 
@@ -39,7 +39,7 @@ namespace HRMS.Controllers
 
         public ActionResult BulkImport()
         {
-           return View("~/Views/Onboarding/OnboardBulkImport.cshtml");
+            return View("~/Views/Onboarding/OnboardBulkImport.cshtml");
         }
 
         [HttpPost]
@@ -55,7 +55,7 @@ namespace HRMS.Controllers
                     List<Onboarding> onboardingList = new List<Onboarding>();
 
                     using (ExcelPackage package = new ExcelPackage(file.InputStream))
-                    {                       
+                    {
                         ExcelWorksheet worksheet = package.Workbook.Worksheets[1];
                         DataTable dt = new DataTable();
 
@@ -94,7 +94,7 @@ namespace HRMS.Controllers
                                 EmploymentType = dataRow["EmploymentType"].ToString(),
                                 Location = dataRow["Location"].ToString(),
                                 Department = dataRow["Department"].ToString(),
-                                Designation = dataRow["Designation"].ToString(),                                
+                                Designation = dataRow["Designation"].ToString(),
 
                                 CapitalAsset = dataRow["CapitalAsset"].ToString(),
                                 OtherAsset = dataRow["OtherAsset"].ToString(),
@@ -150,13 +150,13 @@ namespace HRMS.Controllers
                 return Json(model, JsonRequestBehavior.AllowGet);
             }
             catch (System.Data.Entity.Infrastructure.DbUpdateException dbEx)
-            {                
+            {
                 model.StatusCode = 500;
                 model.Message = "Duplicate EmployeeCode found. Please check your file. Details: " + dbEx.InnerException?.InnerException?.Message;
                 return Json(model, JsonRequestBehavior.AllowGet);
             }
             catch (FormatException fex)
-            {                
+            {
                 model.StatusCode = 500;
                 model.Message = "Invalid data format in Excel. " + fex.Message;
                 return Json(model, JsonRequestBehavior.AllowGet);
@@ -179,9 +179,9 @@ namespace HRMS.Controllers
                 return true;
             if (str == "no" || str == "false" || str == "0")
                 return false;
-            return null; 
+            return null;
         }
-                
+
 
         [HttpGet]
         public ActionResult AddEmployee(string employeeCode)
@@ -305,6 +305,7 @@ namespace HRMS.Controllers
 
                 existingOnboarding.Status = model.Status;
                 existingOnboarding.SubmittedBy = model.SubmittedBy;
+                existingOnboarding.SubmittedByName = model.SubmittedByName;
                 existingOnboarding.SubmittedDate = model.SubmittedDate;
 
                 existingOnboarding.UpdatedDate = DateTime.Now;
@@ -336,12 +337,12 @@ namespace HRMS.Controllers
 
             var employees = _dbContext.Onboardings
                 .Where(e => employeeCodes.Contains(e.EmployeeCode))
-                .ToList();            
+                .ToList();
 
             using (var package = new ExcelPackage())
             {
                 var ws = package.Workbook.Worksheets.Add("Employees");
-              
+
                 string[] headers = new string[]
                 {
             "Employee Code", "Employee Name", "Date of Joining", "Employment Type", "Department", "Location", "Status",
@@ -364,13 +365,13 @@ namespace HRMS.Controllers
                 using (var range = ws.Cells[1, 1, 1, headers.Length])
                 {
                     range.Style.Font.Bold = true;
-                    range.Style.Font.Color.SetColor(Color.White);         
+                    range.Style.Font.Color.SetColor(Color.White);
                     range.Style.Fill.PatternType = ExcelFillStyle.Solid;
-                    range.Style.Fill.BackgroundColor.SetColor(Color.SkyBlue); 
+                    range.Style.Fill.BackgroundColor.SetColor(Color.SkyBlue);
                     range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
                 }
 
-                
+
                 int row = 2;
                 foreach (var emp in employees)
                 {
@@ -382,11 +383,11 @@ namespace HRMS.Controllers
                     ws.Cells[row, 6].Value = emp.Location;
                     ws.Cells[row, 7].Value = emp.Status;
 
-                  
+
                     ws.Cells[row, 8].Value = emp.CapitalAsset;
                     ws.Cells[row, 9].Value = emp.OtherAsset;
 
-                   
+
                     ws.Cells[row, 10].Value = emp.OutlookAccess.HasValue ? (emp.OutlookAccess.Value ? "Yes" : "No") : "";
                     ws.Cells[row, 11].Value = emp.TeamsAccess.HasValue ? (emp.TeamsAccess.Value ? "Yes" : "No") : "";
                     ws.Cells[row, 12].Value = emp.OneDriveAccess.HasValue ? (emp.OneDriveAccess.Value ? "Yes" : "No") : "";
@@ -401,7 +402,7 @@ namespace HRMS.Controllers
                     ws.Cells[row, 18].Value = emp.IDCardDoorAccess;
                     ws.Cells[row, 19].Value = emp.TUPComputerPolicy;
 
-                   
+
                     ws.Cells[row, 20].Value = emp.PhysicalAssetSecurity.HasValue ? (emp.PhysicalAssetSecurity.Value ? "Yes" : "No") : "";
                     ws.Cells[row, 21].Value = emp.PhysicalAssetSecurityComments;
 
@@ -411,13 +412,13 @@ namespace HRMS.Controllers
                     ws.Cells[row, 24].Value = emp.InstalledApplications.HasValue ? (emp.InstalledApplications.Value ? "Yes" : "No") : "";
                     ws.Cells[row, 25].Value = emp.InstalledApplicationsComments;
 
-                   
+
                     ws.Cells[row, 26].Value = emp.SubmittedBy;
                     ws.Cells[row, 27].Value = emp.SubmittedDate?.ToString("dd-MM-yyyy");
 
                     row++;
                 }
-                                
+
                 ws.Cells.AutoFitColumns();
 
                 var stream = new MemoryStream();
