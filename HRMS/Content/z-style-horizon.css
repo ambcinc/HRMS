@@ -1747,6 +1747,106 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     padding: 8px 0;
 }
 
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field {
+    margin-bottom: 0px;
+    display: inline-block;
+    width: 100%;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-upload-left {
+    border: 1px solid #ced4da;
+    padding: 10px 10px;
+    border-radius: 3px;
+    max-width: 100%;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-upload-icon {
+    display: inline-block;
+    width: 15%;
+    vertical-align: top;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-upload-icon img {
+    width: 55px;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-upload-btn {
+    display: inline-block;
+    width: 80%;
+    vertical-align: text-top;
+    margin-left: 10px;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-attach-upload-btn-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-attach-label {
+    border: 0px solid #b3b3b3;
+    color: #0066B1;
+    background-color: transparent;
+    font-size: 12px;
+    padding: 0;
+    text-decoration: underline;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-attach-upload-btn-wrapper input[type=file] {
+    font-size: 100px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    width: 31%;
+    height: 30px;
+    cursor: pointer;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-file-name {
+    margin-left: 10px;
+    font-size: 12px;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-attach-file-upload-size {
+    font-size: 12px;
+    margin-top: -6px;
+    color: #6B6B6B;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-upload-right {
+    /*display: inline-block;
+    position: absolute;*/
+    margin-top: 10px;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-upload-right .emp-maintenanceacknowledge-upload-preview {
+    display: inline-flex;
+    margin-right: 15px;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-upload-right img {
+    height: 50px;
+    width: auto;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-upload-right .emp-maintenanceacknowledge-uploaded-image-close {
+    font-size: 10px;
+    cursor: pointer;
+    color: #F8284A;
+    margin-left: -5px;
+    margin-top: -5px;
+    top: 0;
+}
+
+.emp-maintenanceacknowledge-list-horizon .emp-maintenanceacknowledge-upload-field .emp-maintenanceacknowledge-upload-right .emp-maintenanceacknowledge-upload-preview {
+    display: inline-flex;
+    margin-right: 15px;
+}
+
 /* emp maintenance acknowledge end */
 
 /* emp attendance start */
