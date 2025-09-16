@@ -14,7 +14,7 @@
         }
     });
 
-    // Step 2: Final Submit
+   
     $(".otherassetadd-Update-final").on("click", function (e) {
         e.preventDefault();
 
@@ -29,7 +29,7 @@
         formData.append("WarrantyStartDate", $("#otherAssetWarrentyStartDate").val());
         formData.append("WarrantyEndDate", $("#otherAssetWarrentyEndDate").val());
 
-        // -------- Image Uploads --------
+        
         let mainImg = $("#otherassetadd-file-upload-input")[0]?.files[0];
         if (mainImg) {
             formData.append("AssetMainImage", mainImg);
@@ -40,13 +40,13 @@
             formData.append("AssetType1Image", secondImg);
         }
 
-        // -------- Purchase Info Tab --------
+        
         formData.append("VendorName", $("#otherAssetPurchase-Vendorname").val());
         formData.append("PONumber", $("#otherAssetPurchase-PONumber").val());
         formData.append("PurchaseDate", $("#otherAssetPurchase-PurchaseDate").val());
         formData.append("InvoiceDate", $("#otherAssetPurchase-InvoiceDate").val());
 
-        // -------- Allocate Info Tab --------
+       
         formData.append("Location", $("#otherAssetAllocate-Location").val());
 
         let employeeDropdown = $("#otherAssetAllocate-Employee");
@@ -73,7 +73,6 @@
             formData.append("sendack", "false");
         }
 
-        // -------- AJAX Call --------
         $.ajax({
             url: "/PeripheralAsset/SaveAsset",
             type: "POST",
@@ -107,7 +106,7 @@
             }
         });
 
-        // ✅ Refresh or close button action
+     
         $(document).on("click", ".btn-otherasset-refreshpage", function () {
             location.reload();
         });
