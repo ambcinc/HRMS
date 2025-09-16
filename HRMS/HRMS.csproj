@@ -166,6 +166,7 @@
     <Compile Include="Controllers\CompoffController.cs" />
     <Compile Include="Controllers\EmpLeaveController.cs" />
     <Compile Include="Controllers\EmpTicketingController.cs" />
+    <Compile Include="Controllers\ExitController.cs" />
     <Compile Include="Controllers\MaintananceController.cs" />
     <Compile Include="Controllers\NotificationController.cs" />
     <Compile Include="Controllers\OnboardingController.cs" />
@@ -723,6 +724,8 @@
     <Content Include="Views\Onboarding\AddEmployee.cshtml" />
     <Content Include="Views\Onboarding\OnboardBulkImport.cshtml" />
     <Content Include="Views\Shared\_NewEmployeeAddedOnboardingNotification.cshtml" />
+    <Content Include="Views\Exit\ExitListingView.cshtml" />
+    <Content Include="Views\Exit\AddExitView.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

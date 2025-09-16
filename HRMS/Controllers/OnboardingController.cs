@@ -240,8 +240,7 @@ namespace HRMS.Controllers
             {
                 return HttpNotFound("Employee not found");
             }
-
-            // Populate IT employees + assets
+                      
             emp.ITEmployees = _dbContext.emp_info
                 .Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support"))
                 .ToList();
@@ -270,7 +269,6 @@ namespace HRMS.Controllers
                     return Json(new { success = false, message = "Invalid data" });
                 }
 
-                // Find onboarding record by EmployeeCode (or EmployeeId)
                 var existingOnboarding = _dbContext.Onboardings
                     .FirstOrDefault(o => o.EmployeeCode == model.EmployeeCode);
 
@@ -278,8 +276,7 @@ namespace HRMS.Controllers
                 {
                     return Json(new { success = false, message = "Onboarding record not found for employee." });
                 }
-
-                // ✅ Only update IT/HR fields (not EmployeeCode, Name, DOJ, etc.)
+                                
                 existingOnboarding.CapitalAsset = model.CapitalAsset;
                 existingOnboarding.OtherAsset = model.OtherAsset;
 
