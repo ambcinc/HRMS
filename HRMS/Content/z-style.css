@@ -8385,6 +8385,19 @@ width: 100%;*/
     z-index: 1;
 }
 
+#adminemponboardlisttable .emponboardlist-userinfo-name {
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+}
+
+#adminemponboardlisttable .emponboardlist-userinfo-name .emponboardlist-id-select {
+    width: 100px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 /* emp onboard list end */
 
 /* emp onboard add start */
