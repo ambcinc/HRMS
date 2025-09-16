@@ -54,7 +54,7 @@
                                 </div>
 
                             </div>
-                            <div class="col-lg-4 navbarl1 col-sm-7 col-md-6 res-admin-emponboardlist-add text-right">
+                            <div class="col-lg-5 navbarl1 col-sm-7 col-md-6 res-admin-emponboardlist-add text-right">
                                 <div class="emponboardlist-bulk form-group">
                                     <button name="bulkimport-emponboardlist" class="bulkimport-emponboardlist btn" id="bulkimport-emponboardlist">
                                         Bulk Import
@@ -90,24 +90,27 @@
                                 <td><input type="checkbox" class="emponboardlist-check" data-empcode="@emp.EmployeeCode"></td>
                                 <td>@emp.EmployeeCode</td>
                                 <td class="emponboardlist-userinfo">
-                                    <span class="emponboardlist-image-btn">
-                                        @if (!string.IsNullOrEmpty(emp.Empimagepath))
-                                        {
-                                            <img src="~/Assets/EmpImages/@emp.Empimagepath"
-                                                 alt="Emp"
-                                                 style="width: 25px; height: 25px; border-radius: 50%; object-fit: cover;" />
-                                        }
-                                        else
-                                        {
-                                            <div class="profile-fallback">
-                                                @(!string.IsNullOrEmpty(emp.EmployeeName) ? emp.EmployeeName.Substring(0, 1).ToUpper() : "?")
-                                            </div>
-                                        }
-                                    </span>
+                                    <div class="emponboardlist-userinfo-name">
+                                        <span class="emponboardlist-image-btn">
+                                            @if (!string.IsNullOrEmpty(emp.Empimagepath))
+                                            {
+                                                <img src="~/Assets/EmpImages/@emp.Empimagepath"
+                                                     alt="Emp"
+                                                     style="width: 25px; height: 25px; border-radius: 50%; object-fit: cover;" />
+                                            }
+                                            else
+                                            {
+                                                <div class="profile-fallback">
+                                                    @(!string.IsNullOrEmpty(emp.EmployeeName) ? emp.EmployeeName.Substring(0, 1).ToUpper() : "?")
+                                                </div>
+                                            }
+                                        </span>
 
-                                    <span class="emponboardlist-id-select" data-empcode="@emp.EmployeeCode" style="margin-left: 5px; color: #3E78CF; cursor:pointer;">
-                                        @emp.EmployeeName
-                                    </span>
+                                        <span class="emponboardlist-id-select" data-empcode="@emp.EmployeeCode" style="margin-left: 5px; color: #3E78CF; cursor:pointer;">
+                                            @emp.EmployeeName
+                                        </span>
+                                    </div>
+                                    
                                 </td>
                                 <td>
                                     @(emp.DOJ.HasValue ? emp.DOJ.Value.ToString("dd-MM-yyyy") : "N/A")

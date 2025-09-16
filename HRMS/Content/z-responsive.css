@@ -2938,6 +2938,63 @@
 
     /* ITSupport raise ticket end */
 
+    /* emp onboard list start */
+
+    .mobile-view .admin-emponboardlist-container {
+        margin-top: 65px;
+    }
+
+    #adminemponboardlisttable {
+        table-layout: fixed;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(1) {
+        width: 20px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(2) {
+        width: 60px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(3) {
+        width: 135px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(4) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(5) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(6) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(7) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(8) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(9) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(10) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(11) {
+        width: 50px !important;
+    }
+
+    /* emp onboard list end */
+
+
 }
 
 @media only screen and (min-width:360px) and (max-width:740px) and (orientation: landscape) {
@@ -4376,6 +4433,66 @@
     }
 
     /* ITSupport raise ticket end */
+
+    /* emp onboard list start */
+
+    .admin-emponboardlist-container {
+        margin-top: 65px;
+    }
+
+    .admin-emponboardlist-view .res-admin-emponboardlist-header-right {
+        justify-content: left;
+    }
+
+    #adminemponboardlisttable {
+        table-layout: fixed;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(1) {
+        width: 20px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(2) {
+        width: 60px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(3) {
+        width: 135px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(4) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(5) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(6) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(7) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(8) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(9) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(10) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(11) {
+        width: 50px !important;
+    }
+
+    /* emp onboard list end */
 
 }
 
@@ -7737,6 +7854,66 @@
 
     /* IT ticketing raise ticket end */
 
+    /* emp onboard list start */
+
+    .admin-emponboardlist-container {
+        margin-top: 15px;
+    }
+
+    .admin-emponboardlist-view .res-admin-emponboardlist-header-right {
+        justify-content: left;
+    }
+
+    #adminemponboardlisttable {
+        table-layout: fixed;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(1) {
+        width: 20px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(2) {
+        width: 60px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(3) {
+        width: 135px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(4) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(5) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(6) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(7) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(8) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(9) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(10) {
+        width: 120px !important;
+    }
+
+    #adminemponboardlisttable thead th:nth-child(11) {
+        width: 50px !important;
+    }
+
+    /* emp onboard list end */
+
     .admin-dashboard-view .leave-request-Page {
         overflow-x: scroll;
         width: 100%;
@@ -10078,6 +10255,66 @@
 
     /* ITSupport raise ticket end */
 
+    /* emp onboard list start */
+
+    .admin-emponboardlist-container {
+        margin-top: 15px;
+    }
+
+    .admin-emponboardlist-view .res-admin-emponboardlist-header-right {
+        justify-content: left;
+    }
+
+    #adminemponboardlisttable {
+        table-layout: fixed;
+    }
+
+        #adminemponboardlisttable thead th:nth-child(1) {
+            width: 20px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(2) {
+            width: 60px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(3) {
+            width: 135px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(4) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(5) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(6) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(7) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(8) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(9) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(10) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(11) {
+            width: 50px !important;
+        }
+
+    /* emp onboard list end */
+
 }
 
 /* iPad Air (Portrait) start */
@@ -10892,6 +11129,66 @@
     /* ITSupport raise ticket start */
 
     /* ITSupport raise ticket end */
+
+    /* emp onboard list start */
+
+    .admin-emponboardlist-container {
+        margin-top: 15px;
+    }
+
+    .admin-emponboardlist-view .res-admin-emponboardlist-header-right {
+        justify-content: left;
+    }
+
+    #adminemponboardlisttable {
+        table-layout: fixed;
+    }
+
+        #adminemponboardlisttable thead th:nth-child(1) {
+            width: 20px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(2) {
+            width: 60px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(3) {
+            width: 135px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(4) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(5) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(6) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(7) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(8) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(9) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(10) {
+            width: 120px !important;
+        }
+
+        #adminemponboardlisttable thead th:nth-child(11) {
+            width: 50px !important;
+        }
+
+    /* emp onboard list end */
 
 }
 

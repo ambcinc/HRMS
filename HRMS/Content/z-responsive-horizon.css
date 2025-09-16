@@ -337,6 +337,18 @@
         width: 100%;
     }
 
+    .emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-block .emp-ss-assetview-content {
+        display: inline-block;
+    }
+
+    .emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-b4 {
+        display: inline-block;
+    }
+
+    .emp-selfservice-list-horizon .emp-ss-assetview-info .emp-ss-assetview-info-b4 .emp-ss-assetview-acknowledge-btn {
+        margin-top: 15px;
+    }
+
     /* emp selfservice end */
 
     /* emp maintenance acknowledge start */
@@ -1895,6 +1907,10 @@
 
     .emp-maintenanceacknowledge-list-horizon .main-content {
         margin-left: 0 !important;
+    }
+
+    .emp-maintenanceacknowledge-list-horizon #empMaintenanceAcknowledge {
+        height: auto;
     }
 
     /* emp maintenance acknowledge end */
