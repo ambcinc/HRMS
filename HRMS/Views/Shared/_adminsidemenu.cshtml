@@ -218,22 +218,21 @@
                         </a>
                     </li>
                 }
-
-                
-                </li>
-                <li class="admin-ticket-main-menu sidebar-dropdown mb-2">
-                    <a href="#" class="">
-                        <img class="menu-icon" src="~/Assets/Icons/Ticketing.png" /><span>Employee</span>
-                        <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
-                    </a>
-                    <div class="sidebar-submenu" style="">
-                        <ul>
-                            <li class="@(pageUrlPath == "/Onboarding/Index" ? "active" : "")"><a href="/Onboarding/index"><span class="menu-bar-design-red"></span>Onboarding</a></li>                            
-                            <li class="@(pageUrlPath == "/Onboarding/Index" ? "active" : "")"><a href="/Onboarding/index" class=""><span class="menu-bar-design-blue"></span>Exit</a></li>
-                        </ul>
-                    </div>
-                </li>
-
+                @if (currentContext.IsSuperAdmin || currentContext.IsITAdmin)
+                {
+                    <li class="admin-ticket-main-menu sidebar-dropdown mb-2">
+                        <a href="#" class="">
+                            <img class="menu-icon" src="~/Assets/Icons/Ticketing.png" /><span>Employee</span>
+                            <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
+                        </a>
+                        <div class="sidebar-submenu" style="">
+                            <ul>
+                                <li class="@(pageUrlPath == "/Onboarding/Index" ? "active" : "")"><a href="/Onboarding/index"><span class="menu-bar-design-red"></span>Onboarding</a></li>
+                                <li class="@(pageUrlPath == "/Onboarding/Index" ? "active" : "")"><a href="#" class=""><span class="menu-bar-design-blue"></span>Exit</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                }
             </ul>
         </div>
     </div>

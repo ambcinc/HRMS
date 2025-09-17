@@ -1,22 +1,62 @@
-﻿$(document).ready(function () {
-    // Step 1: Save and Next (Tab navigation)
-    $(".otherassetsaveandnext").on("click", function () {
-        let currentTab = $(this).closest(".tab-pane");
-        let nextTab = currentTab.next(".tab-pane");
+﻿$(document).ready(function () {   
+    $(".otherassetsaveandnext").on("click", function (e) {
+        e.preventDefault();
+        let isValid = true;
 
-        if (nextTab.length) {
-            $("#otherassetaddTab .active").removeClass("active");
-            $("#otherassetadd-TabContent .tab-pane.active").removeClass("show active");
+        const assetID = $('#otherAssetID');
+        if (assetID.val().trim() === "") { assetID.addClass('is-invalid'); isValid = false; }
+        else { assetID.removeClass('is-invalid'); }
 
-            let nextTabId = nextTab.attr("id");
-            $('a[href="#' + nextTabId + '"]').addClass("active");
-            $("#" + nextTabId).addClass("show active");
+        const manufacture = $('#otherAssetManufacture');
+        if (manufacture.val().trim() === "") { manufacture.addClass('is-invalid'); isValid = false; }
+        else { manufacture.removeClass('is-invalid'); }
+
+        const model = $('#otherAssetModel');
+        if (model.val().trim() === "") { model.addClass('is-invalid'); isValid = false; }
+        else { model.removeClass('is-invalid'); }
+
+        const serialNumber = $('#otherAssetSerialNumber'); 
+        if (serialNumber.val().trim() === "") { serialNumber.addClass('is-invalid'); isValid = false; }
+        else { serialNumber.removeClass('is-invalid'); }
+
+        const warrentyStartDate = $('#otherAssetWarrentyStartDate');
+        if (!warrentyStartDate.val()) {
+            warrentyStartDate.addClass('is-invalid'); isValid = false;
+        } else { warrentyStartDate.removeClass('is-invalid'); }
+
+        const warrentyEndDate = $('#otherAssetWarrentyEndDate');
+        if (!warrentyEndDate.val()) {
+            warrentyEndDate.addClass('is-invalid'); isValid = false;
+        } else { warrentyEndDate.removeClass('is-invalid'); }
+
+        const assetType = $('#otherAssetType');
+        if (!assetType.val()) { assetType.addClass('is-invalid'); isValid = false; }
+        else { assetType.removeClass('is-invalid'); }
+
+        if (isValid) {
+            $('#tab2-link').click();
+        } else {
+            $('html, body').animate({ scrollTop: $('.is-invalid:first').offset().top - 50 }, 500);
         }
+    });
+
+    $('.otherassetadd-purchaseinfo-Update').click(function (e) {
+        e.preventDefault();
+        $('#tab3-link').click();
     });
 
    
     $(".otherassetadd-Update-final").on("click", function (e) {
         e.preventDefault();
+        let isValid = true;
+
+        const AllocateStatus = $('#otherAssetAllocate-AllocateStatus');
+        if (!AllocateStatus.val()) {
+            AllocateStatus.addClass('is-invalid'); isValid = false;
+        } else { AllocateStatus.removeClass('is-invalid'); }
+
+        if (!isValid) { return; }
+
 
         let formData = new FormData();
 
@@ -39,14 +79,11 @@
         if (secondImg) {
             formData.append("AssetType1Image", secondImg);
         }
-
-        
+                
         formData.append("VendorName", $("#otherAssetPurchase-Vendorname").val());
         formData.append("PONumber", $("#otherAssetPurchase-PONumber").val());
         formData.append("PurchaseDate", $("#otherAssetPurchase-PurchaseDate").val());
-        formData.append("InvoiceDate", $("#otherAssetPurchase-InvoiceDate").val());
-
-       
+        formData.append("InvoiceDate", $("#otherAssetPurchase-InvoiceDate").val());       
         formData.append("Location", $("#otherAssetAllocate-Location").val());
 
         let employeeDropdown = $("#otherAssetAllocate-Employee");
@@ -57,8 +94,8 @@
         formData.append("AllocatedEmployeeName", allocatedEmployeeName);
         
         let assignedByDropdown = $("#otherAssetAllocate-AssignedBy");
-        let assignedByEmpID = assignedByDropdown.val(); // EmployeeID
-        let assignedByName = assignedByDropdown.find("option:selected").text(); // EmployeeName
+        let assignedByEmpID = assignedByDropdown.val(); 
+        let assignedByName = assignedByDropdown.find("option:selected").text();
 
         formData.append("AssignedByEmpID", assignedByEmpID);
         formData.append("AssignedBy", assignedByName);
