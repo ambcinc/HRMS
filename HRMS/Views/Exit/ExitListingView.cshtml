@@ -3,5 +3,660 @@
     ViewBag.Title = "ExitListingView";
 }
 
-<h2>ExitListingView</h2>
+@Html.Partial("_EmployeeNavbar")
+<style>
+
+    .person {
+        border: 1px solid #ccc;
+        padding: 10px;
+        min-width: 150px;
+        background-color: #FFFFFF;
+        display: inline-block;
+    }
+
+    .person.female {
+        @*border-color: #F45B69;*@
+    }
+
+    .person.male {
+        @*border-color: #456990;*@
+    }
+
+    .person div {
+        text-align: center;
+    }
+
+    .person .name {
+        font-size: 10px;
+    }
+
+    .person .parentDrop, .person .spouseDrop, .person .childDrop {
+        border: 1px dashed #000000;
+        width: auto;
+        min-width: 80px;
+        min-height: 80px;
+        display: inline-block;
+        vertical-align: top;
+        position: relative;
+        padding-top: 15px;
+    }
+
+    .person .parentDrop > span,
+    .person .spouseDrop > span,
+    .person .childDrop > span {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        font-weight: bold;
+    }
+
+    .parentDrop > .person,
+    .spouseDrop > .person,
+    .childDrop > .person {
+        margin-top: 20px;
+    }
+
+    /* Tree */
+    .tree ul {
+        padding-top: 20px;
+        position: relative;
+        transition: all 0.5s;
+        -webkit-transition: all 0.5s;
+        -moz-transition: all 0.5s;
+        padding: 20px 0px 0px 0px;
+    }
+
+    .tree li {
+        display: table-cell;
+        text-align: center;
+        list-style-type: none;
+        position: relative;
+        padding: 20px 5px 0 5px;
+        transition: all 0.5s;
+        -webkit-transition: all 0.5s;
+        -moz-transition: all 0.5s;
+    }
+
+    /*We will use ::before and ::after to draw the connectors*/
+    .tree li::before, .tree li::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 50%;
+        border-top: 1px solid #ccc;
+        width: 50%;
+        height: 20px;
+    }
+
+    .tree li::after {
+        right: auto;
+        left: 50%;
+        border-left: 1px solid #ccc;
+    }
+
+    .tree li:only-child::after, .tree li:only-child::before {
+        display: none;
+    }
+
+    .tree li:only-child {
+        padding-top: 0;
+    }
+
+    .tree li:first-child::before, .tree li:last-child::after {
+        border: 0 none;
+    }
+    /*Adding back the vertical connector to the last nodes*/
+    .tree li:last-child::before {
+        border-right: 1px solid #ccc;
+        border-radius: 0 5px 0 0;
+        -webkit-border-radius: 0 5px 0 0;
+        -moz-border-radius: 0 5px 0 0;
+    }
+
+    .tree li:first-child::after {
+        border-radius: 5px 0 0 0;
+        -webkit-border-radius: 5px 0 0 0;
+        -moz-border-radius: 5px 0 0 0;
+    }
+
+    /*Time to add downward connectors from parents*/
+    .tree ul ul::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        @*border-left: 1px solid #ccc;*@
+        width: 0;
+        height: 20px;
+    }
+
+    .tree li .parent {
+        transition: all 0.5s;
+        -webkit-transition: all 0.5s;
+        -moz-transition: all 0.5s;
+        margin-top: 10px;
+    }
+
+    .tree li .parent::before {
+        content: '';
+        position: absolute;
+        top: 40px;
+        left: 50%;
+        @*border-left: 1px solid #ccc;
+        border-right: 1px solid #ccc;*@
+        width: 3px;
+        height: 10px;
+    }
+
+    .tree li .family {
+        position: relative;
+    }
+
+    .tree li .family .spouse {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        margin-left: 95px;
+    }
+
+    .tree li .family .spouse::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -10px;
+        border-top: 1px solid #ccc;
+        border-bottom: 1px solid #ccc;
+        width: 10px;
+        height: 3px;
+    }
+
+
+    .tree li .child:hover,
+    .tree li .child:hover + .parent .person,
+    .tree li .parent .person:hover,
+    .tree li .child:hover + .parent .person + ul li .child,
+    .tree li .parent .person:hover + ul li .child,
+    .tree li .child:hover + .parent .person + ul li .parent .person,
+    .tree li .parent .person:hover + ul li .parent .person {
+        @*background: #c8e4f8;
+        color: #000;
+        border: 1px solid #94a0b4;*@
+    }
+    /*Connector styles on hover*/
+    .tree li .child:hover + .parent::before,
+    .tree li .child:hover + .parent .person + ul li::after,
+    .tree li .parent .person:hover + ul li::after,
+    .tree li .child:hover + .parent .person + ul li::before,
+    .tree li .parent .person:hover + ul li::before,
+    .tree li .child:hover + .parent .person + ul::before,
+    .tree li .parent .person:hover + ul::before,
+    .tree li .child:hover + .parent .person + ul ul::before,
+    .tree li .parent .person:hover + ul ul::before {
+        @*border-color: #94a0b4;*@
+    }
+
+
+    .modal.left .modal-dialog,
+    .modal.right .modal-dialog {
+        position: fixed;
+        margin: auto;
+        width: 320px;
+        height: 100%;
+        -webkit-transform: translate3d(0%, 0, 0);
+        -ms-transform: translate3d(0%, 0, 0);
+        -o-transform: translate3d(0%, 0, 0);
+        transform: translate3d(0%, 0, 0);
+    }
+
+    .modal.left .modal-content,
+    .modal.right .modal-content {
+        height: 100%;
+        overflow-y: auto;
+    }
+
+    .modal.left .modal-body,
+    .modal.right .modal-body {
+        padding: 15px 15px 80px;
+    }
+
+    /*Right*/
+    .modal.right.fade .modal-dialog {
+        right: 0px;
+        -webkit-transition: opacity 0.3s linear, right 0.3s ease-out;
+        -moz-transition: opacity 0.3s linear, right 0.3s ease-out;
+        -o-transition: opacity 0.3s linear, right 0.3s ease-out;
+        transition: opacity 0.3s linear, right 0.3s ease-out;
+    }
+
+    .modal.right.fade.in .modal-dialog {
+        right: 0;
+    }
+
+    .modal-dialog {
+        margin: 5% auto;
+    }
+
+    .checkputcolor {
+        background: linear-gradient(to right, #FF554B, #EA2E24, #D11006);
+        color: #fff;
+        padding: 5px 7px;
+        margin-top: 5px;
+        text-align: center;
+    }
+    .tox .tox-statusbar {
+        height: 0px !important;
+    }
+
+    .tox .tox-mbtn {
+        height: 15px;
+        font-size: 12px;
+    }
+
+    .rate {
+        float: left;
+        height: 35px;
+        padding: 0 10px;
+    }
+
+        .rate:not(:checked) > input {
+            position: absolute;
+            top: -9999px;
+        }
+
+        .rate:not(:checked) > label {
+            float: right;
+            width: 1em;
+            overflow: hidden;
+            white-space: nowrap;
+            cursor: pointer;
+            font-size: 30px;
+            color: #ccc;
+        }
+
+            .rate:not(:checked) > label:before {
+                content: '★ ';
+            }
+
+        .rate > input:checked ~ label {
+            color: #ffc700;
+        }
+
+        .rate:not(:checked) > label:hover,
+        .rate:not(:checked) > label:hover ~ label {
+            color: #deb217;
+        }
+
+        .rate > input:checked + label:hover,
+        .rate > input:checked + label:hover ~ label,
+        .rate > input:checked ~ label:hover,
+        .rate > input:checked ~ label:hover ~ label,
+        .rate > label:hover ~ input:checked ~ label {
+            color: #c59b08;
+        }
+
+    /* Modified from: https://github.com/mukulkant/Star-rating-using-pure-css */
+
+</style>
+<script src="https://cdn.tiny.cloud/1/a8r9jj8t9yk0l2hgejaoyglumbdcfozlfeogwxxq03lyrsrr/tinymce/5/tinymce.min.js"></script>
+<div class="container-fluid emp-exitform-list-horizon">
+    <div class="main-content container-fluid">
+        <div class="content employee-exitform">
+            <div class="emp-exitform-container">
+                <div class="row emp-exitform-header">
+                    <div class="col-lg-3 emp-exitform-title">
+                        <h4>Exit Form</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="emp-ef-details-block-all">
+                <div class="emp-ef-details-block-1 emp-ef-tab-details-desktop">
+                    <ul class="nav nav-tabs res-emp-ef-tabs responsive-tabs" id="myTab" role="tablist" style="font-size: 15px; width: 100%;">
+                        <li class="nav-item active" role="presentation">
+                            <a class="nav-link active" id="tab1-link" data-toggle="tab" href="#tab1" role="tab" aria-controls="tab1" aria-selected="true">Exit Feedback</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" id="tab2-link" data-toggle="tab" href="#tab2" role="tab" aria-controls="tab2" aria-selected="false">IT Allocation</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" id="tab3-link" data-toggle="tab" href="#tab3" role="tab" aria-controls="tab3" aria-selected="false">Exit Aggrement</a>
+                        </li>
+                        <i class="fa fa-caret-up"></i>
+                        <i class="fa fa-caret-down"></i>
+                    </ul>
+                </div>
+                <div class="emp-ef-details-block-2 emp-exitform-details-all">
+
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show emp-ef-exitfeedbackview active" id="tab1" role="tabpanel" aria-labelledby="tab1-link">
+
+                            <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b1">
+                                <div class="emp-ef-exitfeedbackview-block-title">Reason for Leaving*</div>
+                                <div class="emp-ef-exitfeedbackview-block-content">
+                                    <div class="col-lg-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-higherstudies">
+                                            <label class="form-check-label" for="emp-exitfeedbackview-higherstudies">
+                                                Higher Studies
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-healthfactors">
+                                            <label class="form-check-label" for="emp-exitfeedbackview-healthfactors">
+                                                Health Factors
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-bettersalary">
+                                            <label class="form-check-label" for="emp-exitfeedbackview-bettersalary">
+                                                Better Opportunity / Salary
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-relocation">
+                                            <label class="form-check-label" for="emp-exitfeedbackview-relocation">
+                                                Relocation
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-personalreasons">
+                                            <label class="form-check-label" for="emp-exitfeedbackview-personalreasons">
+                                                Personal Reasons
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-jobdiff">
+                                            <label class="form-check-label" for="emp-exitfeedbackview-jobdiff">
+                                                Job Different from Expectation
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-overseas">
+                                            <label class="form-check-label" for="emp-exitfeedbackview-overseas">
+                                                Overseas Opportunity
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-others">
+                                            <label class="form-check-label" for="emp-exitfeedbackview-others">
+                                                Others
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b2">
+                                <div class="emp-ef-exitfeedbackview-block-title">How satisfied were you with the following aspects of your job? (Rating Scale 1–5)*</div>
+                                <div class="emp-ef-exitfeedbackview-block-content">
+                                    <div class="col-lg-4 emp-exitfeedbackview-rating-block">
+                                        <div class="emp-exitfeedbackview-rating">
+                                            <div class="">Work Environment</div>
+                                            <div class="rate">
+                                                <input type="radio" id="exitfeedbackview-f1-star5" name="f1-rate" value="5" />
+                                                <label for="exitfeedbackview-f1-star5" title="text">5 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f1-star4" name="f1-rate" value="4" />
+                                                <label for="exitfeedbackview-f1-star4" title="text">4 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f1-star3" name="f1-rate" value="3" />
+                                                <label for="exitfeedbackview-f1-star3" title="text">3 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f1-star2" name="f1-rate" value="2" />
+                                                <label for="exitfeedbackview-f1-star2" title="text">2 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f1-star1" name="f1-rate" value="1" />
+                                                <label for="exitfeedbackview-f1-star1" title="text">1 star</label>
+                                            </div>
+                                        </div>
+                                        <div class="emp-exitfeedbackview-rating">
+                                            <div class="">Company Culture</div>
+                                            <div class="rate">
+                                                <input type="radio" id="exitfeedbackview-f2-star5" name="f2-rate" value="5" />
+                                                <label for="exitfeedbackview-f2-star5" title="text">5 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f2-star4" name="f2-rate" value="4" />
+                                                <label for="exitfeedbackview-f2-star4" title="text">4 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f2-star3" name="f2-rate" value="3" />
+                                                <label for="exitfeedbackview-f2-star3" title="text">3 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f2-star2" name="f2-rate" value="2" />
+                                                <label for="exitfeedbackview-f2-star2" title="text">2 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f2-star1" name="f2-rate" value="1" />
+                                                <label for="exitfeedbackview-f2-star1" title="text">1 star</label>
+                                            </div>
+                                        </div>
+                                        <div class="emp-exitfeedbackview-rating">
+                                            <div class="">Your Role & Responsibilities</div>
+                                            <div class="rate">
+                                                <input type="radio" id="exitfeedbackview-f3-star5" name="f3-rate" value="5" />
+                                                <label for="exitfeedbackview-f3-star5" title="text">5 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f3-star4" name="f3-rate" value="4" />
+                                                <label for="exitfeedbackview-f3-star4" title="text">4 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f3-star3" name="f3-rate" value="3" />
+                                                <label for="exitfeedbackview-f3-star3" title="text">3 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f3-star2" name="f3-rate" value="2" />
+                                                <label for="exitfeedbackview-f3-star2" title="text">2 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f3-star1" name="f3-rate" value="1" />
+                                                <label for="exitfeedbackview-f3-star1" title="text">1 star</label>
+                                            </div>
+                                        </div>
+                                        <div class="emp-exitfeedbackview-rating">
+                                            <div class="">Opportunities for Career Growth</div>
+                                            <div class="rate">
+                                                <input type="radio" id="exitfeedbackview-f4-star5" name="f4-rate" value="5" />
+                                                <label for="exitfeedbackview-f4-star5" title="text">5 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f4-star4" name="f4-rate" value="4" />
+                                                <label for="exitfeedbackview-f4-star4" title="text">4 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f4-star3" name="f4-rate" value="3" />
+                                                <label for="exitfeedbackview-f4-star3" title="text">3 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f4-star2" name="f4-rate" value="2" />
+                                                <label for="exitfeedbackview-f4-star2" title="text">2 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f4-star1" name="f4-rate" value="1" />
+                                                <label for="exitfeedbackview-f4-star1" title="text">1 star</label>
+                                            </div>
+                                        </div>
+                                        <div class="emp-exitfeedbackview-rating">
+                                            <div class="">Work-Life Balance</div>
+                                            <div class="rate">
+                                                <input type="radio" id="exitfeedbackview-f5-star5" name="f5-rate" value="5" />
+                                                <label for="exitfeedbackview-f5-star5" title="text">5 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f5-star4" name="f5-rate" value="4" />
+                                                <label for="exitfeedbackview-f5-star4" title="text">4 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f5-star3" name="f5-rate" value="3" />
+                                                <label for="exitfeedbackview-f5-star3" title="text">3 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f5-star2" name="f5-rate" value="2" />
+                                                <label for="exitfeedbackview-f5-star2" title="text">2 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f5-star1" name="f5-rate" value="1" />
+                                                <label for="exitfeedbackview-f5-star1" title="text">1 star</label>
+                                            </div>
+                                        </div>
+                                        <div class="emp-exitfeedbackview-rating">
+                                            <div class="">Recognition & Rewards</div>
+                                            <div class="rate">
+                                                <input type="radio" id="exitfeedbackview-f6-star5" name="f6-rate" value="5" />
+                                                <label for="exitfeedbackview-f6-star5" title="text">5 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f6-star4" name="f6-rate" value="4" />
+                                                <label for="exitfeedbackview-f6-star4" title="text">4 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f6-star3" name="f6-rate" value="3" />
+                                                <label for="exitfeedbackview-f6-star3" title="text">3 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f6-star2" name="f6-rate" value="2" />
+                                                <label for="exitfeedbackview-f6-star2" title="text">2 stars</label>
+                                                <input type="radio" id="exitfeedbackview-f6-star1" name="f6-rate" value="1" />
+                                                <label for="exitfeedbackview-f6-star1" title="text">1 star</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b3">
+                                <div class="emp-ef-exitfeedbackview-block-title">Were you given enough resources and tools to perform your job effectively?*</div>
+                                <div class="emp-ef-exitfeedbackview-block-content">
+                                    <div class="col-lg-6 exitfeedbackview-yes-no">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="jobeffective" id="jobeffective-yes">
+                                            <label class="form-check-label" for="jobeffective-yes">
+                                                Yes
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="jobeffective" id="jobeffective-no" checked>
+                                            <label class="form-check-label" for="jobeffective-no">
+                                                No
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <textarea id="exitfeedbackview-b3-comment" name="exitfeedbackview-b3-comment" rows="3" cols="50"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b4">
+                                <div class="emp-ef-exitfeedbackview-block-title">Did you feel supported by your Team in your role?*</div>
+                                <div class="emp-ef-exitfeedbackview-block-content">
+                                    <div class="col-lg-6 exitfeedbackview-yes-no">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-role" id="exitfeedbackview-role-yes">
+                                            <label class="form-check-label" for="exitfeedbackview-role-yes">
+                                                Yes
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-role" id="exitfeedbackview-role-no" checked>
+                                            <label class="form-check-label" for="exitfeedbackview-role-no">
+                                                No
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <textarea id="exitfeedbackview-b4-comment" name="exitfeedbackview-b4-comment" rows="3" cols="50"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b5">
+                                <div class="emp-ef-exitfeedbackview-block-title">Did you feel your skills and abilities were utilized effectively?*</div>
+                                <div class="emp-ef-exitfeedbackview-block-content">
+                                    <div class="col-lg-6 exitfeedbackview-yes-no">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-skill" id="exitfeedbackview-skill-yes">
+                                            <label class="form-check-label" for="exitfeedbackview-skill-yes">
+                                                Yes
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-skill" id="exitfeedbackview-skill-no" checked>
+                                            <label class="form-check-label" for="exitfeedbackview-skill-no">
+                                                No
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <textarea id="exitfeedbackview-b5-comment" name="exitfeedbackview-b5-comment" rows="3" cols="50"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b6">
+                                <div class="emp-ef-exitfeedbackview-block-title">How satisfied were you with your compensation and benefits?*</div>
+                                <div class="emp-ef-exitfeedbackview-block-content">
+                                    <div class="col-lg-6 exitfeedbackview-yes-no">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-benefits" id="exitfeedbackview-benefits-yes">
+                                            <label class="form-check-label" for="exitfeedbackview-benefits-yes">
+                                                Yes
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-benefits" id="exitfeedbackview-benefits-no" checked>
+                                            <label class="form-check-label" for="exitfeedbackview-benefits-no">
+                                                No
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <textarea id="exitfeedbackview-b6-comment" name="exitfeedbackview-b6-comment" rows="3" cols="50"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b7">
+                                <div class="emp-ef-exitfeedbackview-block-title">Were your work contributions acknowledged and appreciated?*</div>
+                                <div class="emp-ef-exitfeedbackview-block-content">
+                                    <div class="col-lg-6 exitfeedbackview-yes-no">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-appreciated" id="exitfeedbackview-appreciated-yes">
+                                            <label class="form-check-label" for="exitfeedbackview-appreciated-yes">
+                                                Yes
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-appreciated" id="exitfeedbackview-appreciated-no" checked>
+                                            <label class="form-check-label" for="exitfeedbackview-appreciated-no">
+                                                No
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <textarea id="exitfeedbackview-b7-comment" name="exitfeedbackview-b7-comment" rows="3" cols="50"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b8">
+                                <div class="emp-ef-exitfeedbackview-block-title">Would you consider returning to AMBC in the future?*</div>
+                                <div class="emp-ef-exitfeedbackview-block-content">
+                                    <div class="col-lg-6 exitfeedbackview-yes-no">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-future" id="exitfeedbackview-future-yes">
+                                            <label class="form-check-label" for="exitfeedbackview-future-yes">
+                                                Yes
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-future" id="exitfeedbackview-future-no" checked>
+                                            <label class="form-check-label" for="exitfeedbackview-future-no">
+                                                No
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <textarea id="exitfeedbackview-b8-comment" name="exitfeedbackview-b8-comment" rows="3" cols="50"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b9">
+                                <div class="emp-ef-exitfeedbackview-block-title">Would you recommend this company to others as a good place to work?*</div>
+                                <div class="emp-ef-exitfeedbackview-block-content">
+                                    <div class="col-lg-6 exitfeedbackview-yes-no">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-recommend" id="exitfeedbackview-recommend-yes">
+                                            <label class="form-check-label" for="exitfeedbackview-recommend-yes">
+                                                Yes
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-recommend" id="exitfeedbackview-recommend-no" checked>
+                                            <label class="form-check-label" for="exitfeedbackview-recommend-no">
+                                                No
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <textarea id="exitfeedbackview-b9-comment" name="exitfeedbackview-b9-comment" rows="3" cols="50"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-12 emp-exitfeedbackview-submit">                               
+                                <button type="button" class="btn btn-primary btn-emp-exitfeedbackview-submit mb-4">Save & Next</button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
 

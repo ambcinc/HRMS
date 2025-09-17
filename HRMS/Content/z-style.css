@@ -8474,6 +8474,86 @@ width: 100%;*/
 
 /* emp onboard bulk upload end */
 
+/* emp exit form start */
+
+.emp-exitform-list-horizon {
+    background: #efefef;
+    min-height: 95vh;
+    padding: 0 25px;
+}
+
+.emp-exitform-list-horizon .main-content {
+    margin-left: 0;
+    width: 100% !important;
+}
+
+.emp-exitform-list-horizon .emp-exitform-details-all {
+    margin: 15px 0;
+    background: #fff;
+    padding: 10px 10px;
+    display: inline-block;
+    width: 100%;
+}
+
+.emp-exitform-details-all .emp-ef-exitfeedbackview-block {
+    font-size: 14px;
+}
+
+    .emp-exitform-details-all .emp-ef-exitfeedbackview-block .emp-ef-exitfeedbackview-block-title {
+        font-weight: bold;
+        font-size: 15px;
+        padding: 0 1%;
+        margin-bottom: 10px;
+    }
+
+.emp-exitform-details-all .emp-ef-exitfeedbackview-block .emp-ef-exitfeedbackview-block-content {
+    display: inline-block;
+    width: 100%;
+}
+
+.emp-exitform-details-all .emp-ef-exitfeedbackview-block .emp-ef-exitfeedbackview-block-content .form-check {
+    margin-bottom: 5px;
+}
+
+.emp-exitform-details-all .emp-ef-exitfeedbackview-block .emp-ef-exitfeedbackview-block-content .emp-exitfeedbackview-rating {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.emp-exitform-details-all .emp-ef-exitfeedbackview-block.emp-ef-exitfeedbackview-b1 .emp-ef-exitfeedbackview-block-content {
+    display: inline-flex;
+    width: 100%;
+}
+
+    .emp-exitform-details-all .emp-ef-exitfeedbackview-block .exitfeedbackview-yes-no {
+        display: inline-flex;
+    }
+
+    .emp-exitform-details-all .emp-ef-exitfeedbackview-block .exitfeedbackview-yes-no .form-check:nth-child(1) {
+        margin-right: 20px;
+    }
+
+.emp-exitform-details-all .emp-ef-exitfeedbackview-block textarea {
+    border: none;
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.emp-exitform-details-all .emp-ef-exitfeedbackview-b1,
+.emp-exitform-details-all .emp-ef-exitfeedbackview-b2 {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+.emp-exitform-details-all .emp-exitfeedbackview-submit {
+    display: inline-flex;
+    justify-content: right;
+}
+
+/* emp exit form end */
+
 
 .pointer{
     cursor:pointer;
