@@ -8552,6 +8552,235 @@ width: 100%;*/
     justify-content: right;
 }
 
+
+
+.emp-exitform-list-horizon .emp-ef-itclearenceview-info {
+    padding: 30px 36px;
+    font-size: 14px;
+}
+
+.emp-exitform-list-horizon .emp-exitform-details-all .emp-ef-itclearenceview .tree-structure {
+    overflow-y: scroll;
+}
+
+.emp-exitform-list-horizon .emp-exitform-details-all .emp-ef-itclearenceview .tree-structure .allocate-details.tree-child img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.emp-exitform-list-horizon .emp-exitform-details-all .emp-ef-itclearenceview .tree-structure .allocate-info span {
+    color: gray;
+}
+
+.emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block {
+    border: 1px solid #ccc;
+}
+
+.emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-title {
+    background: #267EC4;
+    padding: 7px 25px;
+    border-bottom: 1px solid #ccc;
+    color: #fff;
+}
+
+.emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content {
+    display: inline-flex;
+    width: 100%;
+    padding: 20px 10px;
+}
+
+.emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-ms-access {
+    margin-bottom: 10px;
+}
+
+.emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .inactive i {
+    margin-right: 10px;
+    color: #E7E7E7;
+}
+
+.emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block i {
+    margin-right: 10px;
+    color: #4CAF50;
+}
+
+.emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-group {
+    margin-bottom: 15px;
+}
+
+.emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-group-sub {
+    margin-top: 5px;
+    margin-left: 25px;
+    color: #8B8B8B;
+}
+
+.emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 {
+    border: none;
+    width: 100%;
+    align-items: center;
+}
+
+.emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 textarea{
+    border: none;
+    background: #ccc;
+}
+
+.emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 .emp-ef-itclearenceview-savenext-block {
+    align-items: center;
+    display: inline-flex;
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info {
+    font-size: 14px;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-info-b1 {
+    background: darkkhaki;
+    display: inline-flex;
+    width: 100%;
+    justify-content: space-between;
+    padding: 10px 20px;
+    align-items: center;    
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-info-b1 .emp-ef-exitagreementview-title {
+    font-size: 20px;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-info-b1 .emp-ef-exitagreementview-icon img {
+    width: 30px;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-info-b2 {
+    border: none !important;
+    padding: 5px 25px !important;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-info-block {
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    padding: 25px 30px;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-block-content-part {
+    font-size: 17px;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-block-content {
+    margin-bottom: 10px;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-content-subtitle {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .form-group {
+    padding-left: 0px;
+    padding-right: 0;
+    display: inline-block;
+    width: 100%;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .emp-exitagreementview-upload-left {
+    float: left;
+    border: 1px solid #ced4da;
+    padding: 10px 10px;
+    border-radius: 3px;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .emp-exitagreementview-upload-icon {
+    display: inline-block;
+    width: 15%;
+    vertical-align: top;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .emp-exitagreementview-upload-icon img {
+    width: 55px;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .emp-exitagreementview-upload-btn {
+    display: inline-block;
+    width: 80%;
+    vertical-align: text-top;
+    margin-left: 10px;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .emp-exitagreementview-attach-upload-btn-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .emp-exitagreementview-attach-label {
+    border: 0px solid #b3b3b3;
+    color: #0066B1;
+    background-color: transparent;
+    font-size: 12px;
+    padding: 0;
+    text-decoration: underline;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .emp-exitagreementview-attach-upload-btn-wrapper input[type=file] {
+    font-size: 100px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    width: 31%;
+    height: 30px;
+    cursor: pointer;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .emp-exitagreementview-file-name {
+    margin-left: 10px;
+    font-size: 12px;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .emp-exitagreementview-attach-file-upload-size {
+    font-size: 12px;
+    margin-top: -6px;
+    color: #6B6B6B;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info-b6 {
+    display: inline-flex;
+    justify-content: space-between;
+    border: none !important;
+}
+
+.emp-exitform-list-horizon .emp-ef-exitagreementview-info-b6 .emp-exitagreementview-submit {
+    text-align: right;
+}
+
+
+
+
+#empexitform-success-popup .empexitform-field-all {
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 10px 20px;
+}
+
+#empexitform-success-popup .empexitform-field-all .empexitform-field-title {
+    font-weight: bold;
+}
+
+#empexitform-success-popup .empexitform-field-all .form-check {
+    color: gray;
+}
+
+#empexitform-success-popup .modal-footer {
+    border-top: none;
+}
+
 /* emp exit form end */
 
 
