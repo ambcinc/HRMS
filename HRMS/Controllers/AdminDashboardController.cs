@@ -581,21 +581,48 @@ namespace HRMS.Controllers
                     existingEmployee.CreatedBy = model.EmpInfo.CreatedBy;
                     existingEmployee.CreatedDate = model.EmpInfo.CreatedDate;
                     existingEmployee.UpdatedBy = model.EmpInfo.UpdatedBy;
-                    existingEmployee.UpdatedDate = DateTime.Now;
-                    //existingEmployee.ProjectName1 = model.EmpInfo.ProjectName1;
-                    //existingEmployee.ProjectName2 = model.EmpInfo.ProjectName2;
-                    //existingEmployee.ProjectName3 = model.EmpInfo.ProjectName3;
-                    //existingEmployee.Role1 = model.EmpInfo.Role1;
-                    //existingEmployee.Role2 = model.EmpInfo.Role2;
-                    //existingEmployee.Role3 = model.EmpInfo.Role3;
-                    //existingEmployee.ReportingManager1 = model.EmpInfo.ReportingManager1;
-                    //existingEmployee.ReportingManager2 = model.EmpInfo.ReportingManager2;
-                    //existingEmployee.ReportingManager3 = model.EmpInfo.ReportingManager3;
-                    //existingEmployee.Client1 = model.EmpInfo.Client1;
-                    //existingEmployee.Client2 = model.EmpInfo.Client2;
-                    //existingEmployee.Client3 = model.EmpInfo.Client3;
+                    existingEmployee.UpdatedDate = DateTime.Now;                  
 
                     _dbContext.SaveChanges();
+
+
+                    if (existingEmployee.DateofExit != null && existingEmployee.DateofExit != DateTime.MinValue)
+                    {
+                        var existingFeedback = _dbContext.ExitFeedbacks
+                            .FirstOrDefault(f => f.EmployeeID == existingEmployee.EmployeeID);
+
+                        if (existingFeedback == null)
+                        {
+                            var feedback = new ExitFeedback
+                            {
+                                EmployeeID = existingEmployee.EmployeeID,
+                                EmployeeName = existingEmployee.EmployeeName,
+                                Designation = existingEmployee.Designation,
+                                DOJ = existingEmployee.DOJ,
+                                DOR = existingEmployee.DateofExit,
+                                Location = existingEmployee.Location,
+                                Address = existingEmployee.PresentAddress,
+                                ExitStatus = "Pending",                               
+                                CreatedDate = DateTime.Now
+                            };
+
+                            _dbContext.ExitFeedbacks.Add(feedback);
+                            _dbContext.SaveChanges();
+
+                            var emailBody = RenderPartialToString(this, "_ExitEmployeeNotification", feedback, ViewData, TempData); 
+
+                            var emailRequest = new EmailRequest
+                            {
+                                Body = emailBody,
+                                ToEmail = ConfigurationManager.AppSettings["ITOnboardingToEmail"], 
+                                CCEmail = ConfigurationManager.AppSettings["HRExitCCEmail"], 
+                                Subject = $"Employee Exit formalities - {feedback.EmployeeName}"
+                            
+                            };
+                              
+                            EMailHelper.SendEmail(emailRequest);
+                        }
+                    }
 
                     var clientRows = formData.ClientRows;
 

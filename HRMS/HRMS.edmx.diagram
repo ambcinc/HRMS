@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="43ad35073a8e43809013cf6779e3a1c1" Name="Diagram1" ZoomLevel="62">
+      <Diagram DiagramId="43ad35073a8e43809013cf6779e3a1c1" Name="Diagram1" ZoomLevel="67">
         <EntityTypeShape EntityType="HRMS_EntityModel.emplogin" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="HRMS_EntityModel.Client" Width="1.5" PointX="5.75" PointY="0.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.Department" Width="1.5" PointX="0.75" PointY="5.75" />
@@ -39,6 +39,7 @@
         <EntityTypeShape EntityType="HRMS_EntityModel.otherAssetTransfer" Width="1.5" PointX="19.375" PointY="18.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.Onboarding" Width="1.5" PointX="7.375" PointY="20.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.IT_Maintenance" Width="1.5" PointX="21.375" PointY="0.75" />
+        <EntityTypeShape EntityType="HRMS_EntityModel.ExitFeedback" Width="1.5" PointX="3.375" PointY="21.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

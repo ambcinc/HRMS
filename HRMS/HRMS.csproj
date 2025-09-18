@@ -185,6 +185,10 @@
     <Compile Include="emp_info.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
+    <Compile Include="ExitFeedback.cs">
+      <DependentUpon>HRMS.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ExitReminderJob.cs" />
     <Compile Include="Filters\CustomExceptionFilter.cs" />
     <Compile Include="Filters\SessionTimeoutException.cs" />
     <Compile Include="HandBook.cs">
@@ -405,6 +409,7 @@
     <Content Include="Content\z-style.css" />
     <Content Include="Content\Z-Vendor.css" />
     <Content Include="Scripts\4.5.2bootstrap.min.js" />
+    <Content Include="Scripts\z-exitScript.js" />
     <Content Include="Scripts\z-OnboardBulkScript.js" />
     <Content Include="Scripts\z-Onboardingscript.js" />
     <Content Include="Scripts\PeripheralAssetScript.js" />
@@ -724,8 +729,10 @@
     <Content Include="Views\Onboarding\AddEmployee.cshtml" />
     <Content Include="Views\Onboarding\OnboardBulkImport.cshtml" />
     <Content Include="Views\Shared\_NewEmployeeAddedOnboardingNotification.cshtml" />
-    <Content Include="Views\Exit\ExitListingView.cshtml" />
-    <Content Include="Views\Exit\AddExitView.cshtml" />
+    <Content Include="Views\Exit\EmpExitForms.cshtml" />
+    <Content Include="Views\Exit\ItAdminExitList.cshtml" />
+    <Content Include="Views\Exit\ReviewExitView.cshtml" />
+    <Content Include="Views\Shared\_ExitEmployeeNotification.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
