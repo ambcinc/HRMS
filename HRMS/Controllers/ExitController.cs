@@ -11,12 +11,18 @@ namespace HRMS.Controllers
         // GET: Exit
         public ActionResult Index()
         {
-            return View("~/Views/Exit/ExitListingView.cshtml");
+            return View("~/Views/Exit/ItAdminExitList.cshtml");
         }
 
-        public ActionResult AddExitDetails()
+        public ActionResult ReviewExit()
         {
-            return View("~/Views/Exit/AddExitView.cshtml");
+            return View("~/Views/Exit/ReviewExitView.cshtml");
         }
+
+        public ActionResult EmpExitForms()
+        {
+            return View("~/Views/Exit/EmpExitForms.cshtml");
+        }
+        
     }
 }

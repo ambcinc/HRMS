@@ -536,11 +536,9 @@ $(document).on('click', '.addemp-submit-btn', function () {
         console.log("Form is invalid");
         formValidated = false;
         $("#tab1-link").addClass("active");
-        // Add 'show active' classes to the tab pane
         $("#tab1").addClass("show active");
 
         $("#tab7-link").removeClass("active");
-        // Add 'show active' classes to the tab pane
         $("#tab7").removeClass("show");
         $("#tab7").removeClass("show");
     }
@@ -548,26 +546,23 @@ $(document).on('click', '.addemp-submit-btn', function () {
     if (formValidated) {
         var formData = {};
 
-        // Collect data from .tabs-view
         $('.tabs-view').each(function () {
             $(this).find('input, select, textarea').each(function () {
-                var fieldName = $(this).attr('id'); // Use the ID as the field name
-                var fieldValue = $(this).val(); // Get the field value
-                formData[fieldName] = fieldValue; // Store it in formData
+                var fieldName = $(this).attr('id');
+                var fieldValue = $(this).val();
+                formData[fieldName] = fieldValue;
             });
         });
 
         var clientRowsData = [];
 
-       
         $('#clientRowsContainer .row').each(function () {
-            var clientField = $(this).find('.row-selected-client').val(); // Select Client
-            var projectNameField = $(this).find('.row-selected-project').val(); // Project Name
-            var roleField = $(this).find('.row-selected-role').val(); // Role
-            var managerField = $(this).find('.row-selected-rolemanager').val(); // Reporting Manager
-            var statusField = $(this).find('.row-selected-status').val(); // Status
+            var clientField = $(this).find('.row-selected-client').val();
+            var projectNameField = $(this).find('.row-selected-project').val();
+            var roleField = $(this).find('.row-selected-role').val();
+            var managerField = $(this).find('.row-selected-rolemanager').val();
+            var statusField = $(this).find('.row-selected-status').val();
 
-            
             if (clientField || projectNameField || roleField || managerField || statusField) {
                 clientRowsData.push({
                     Client: clientField,
@@ -578,8 +573,11 @@ $(document).on('click', '.addemp-submit-btn', function () {
                 });
             }
         });
-        
+
         formData['ClientRows'] = clientRowsData;
+
+        // Show loader
+        $(".show-progress").show();
 
         if ($('.isaddaction').html() == "True") {
             $.ajax({
@@ -604,6 +602,10 @@ $(document).on('click', '.addemp-submit-btn', function () {
                 },
                 error: function (xhr, status, error) {
                     console.error('Error occurred:', error);
+                },
+                complete: function () {
+                    // Hide loader after request finishes
+                    $(".show-progress").hide();
                 }
             });
         }
@@ -630,11 +632,16 @@ $(document).on('click', '.addemp-submit-btn', function () {
                 },
                 error: function (xhr, status, error) {
                     console.error('Error occurred:', error);
+                },
+                complete: function () {
+                    // Hide loader after request finishes
+                    $(".show-progress").hide();
                 }
             });
         }
     }
 });
+
 
 $(document).on('click', '#saveNewDesignation', function (event) {
     event.preventDefault();

@@ -59,5 +59,6 @@ namespace HRMS
         public virtual DbSet<otherAssetTransfer> otherAssetTransfers { get; set; }
         public virtual DbSet<Onboarding> Onboardings { get; set; }
         public virtual DbSet<IT_Maintenance> IT_Maintenance { get; set; }
+        public virtual DbSet<ExitFeedback> ExitFeedbacks { get; set; }
     }
 }

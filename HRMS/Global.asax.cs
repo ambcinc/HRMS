@@ -83,6 +83,20 @@ namespace HRMS
             //  .WithCronSchedule("0 0 10 * * ?")
             //  .Build();
 
+
+            IJobDetail exitReminderJob = JobBuilder.Create<ExitReminderJob>()
+    .WithIdentity("exitReminderJob", "group5")
+    .Build();
+
+            
+            ITrigger exitReminderTrigger = TriggerBuilder.Create()
+                .WithIdentity("exitReminderTrigger", "group5")
+                .WithCronSchedule("0 0 9 ? * MON-FRI") 
+                .Build();
+
+            scheduler.ScheduleJob(exitReminderJob, exitReminderTrigger).Wait();
+
+
             scheduler.ScheduleJob(job, trigger).Wait();
             scheduler.ScheduleJob(job2, trigger2).Wait();
             scheduler.ScheduleJob(job3, trigger3).Wait();
