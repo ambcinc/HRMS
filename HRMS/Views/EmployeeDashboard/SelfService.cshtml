@@ -380,7 +380,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
 
             <div class="emp-ss-details-block2 emp-ss-tab-details-mobile" style="display:none;">
@@ -1081,14 +1080,11 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-3">
-                                    <button type="button" class="btn btn-primary btn-emp-ss-exit-process-submit mb-4">Process to Exit Form</button>
+                                    <button type="button" class="btn btn-primary btn-emp-ss-exit-process-submit mb-4"  data-empid="@Model.EmpInfo.EmployeeID">Process to Exit Form</button>
                                 </div>
                             </div>
                         </div>
                     </div>
-
-
-
                 </div>
             </div>
         </div>
@@ -1278,6 +1274,10 @@
         });
     });
 
+    $(document).on("click", ".btn-emp-ss-exit-process-submit", function () {
+        var empId = $(this).data("empid");
+        window.location.href = "/Exit/EmpExitForms?empId=" + empId;
+    });
 
     function toggleEmpMaintenanceActionOptions(iconElement) {
         const optionsMenu = $(iconElement).next('.emp-maintenance-options');

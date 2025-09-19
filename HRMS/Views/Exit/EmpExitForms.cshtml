@@ -294,6 +294,13 @@
             color: #c59b08;
         }
 
+    .is-invalid {
+        border: 1px solid red !important;
+        border-radius: 4px;
+        padding: 4px;
+    }
+
+
     /* Modified from: https://github.com/mukulkant/Star-rating-using-pure-css */
 
 </style>
@@ -325,6 +332,7 @@
                     </ul>
                 </div>
                 <div class="emp-ef-details-block-2 emp-exitform-details-all">
+                    <input type="hidden" id="empId" value="@Request.QueryString["empId"]" />
 
                     <div class="tab-content" id="myTabContent">
                         <div class="tab-pane fade show emp-ef-exitfeedbackview active" id="tab1" role="tabpanel" aria-labelledby="tab1-link">
@@ -874,7 +882,7 @@
                                         <div class="emp-ef-exitagreementview-block-list">
                                             <p>(i) Information on clients of Company: names, addresses, telephone numbers, contact persons, medical information, and banking information. </p>
                                             <p>(ii) Proprietary and financial information of Company: prices, sales information, terms of contracts with discounts, costs, the names of the organization’s suppliers and customers.</p>
-                                            <p>(iii) Company’s business methods, practices, strategies, and related information including marketing and advertising, and indices, techniques, and data retention methodologies by which Company maintains information regarding its clients.</p> 
+                                            <p>(iii) Company’s business methods, practices, strategies, and related information including marketing and advertising, and indices, techniques, and data retention methodologies by which Company maintains information regarding its clients.</p>
                                             <p>(iv) All information regarding Company’s employees and its related human resources information, including employee manuals, interviewing techniques, and training manuals.</p>
                                             <p>(v) Information received by Company from third persons to whom it owes a duty of confidence.</p>
                                             <p>(vi) All secrets, trade secrets, know-how, ideas, and processes Company.</p>
@@ -1046,3 +1054,8 @@
     });
 </script>
 
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-exitScript.js?@scriptVersion"></script>

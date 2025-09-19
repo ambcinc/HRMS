@@ -182,10 +182,10 @@
     <Compile Include="EmployeeBasedClient.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
-    <Compile Include="emp_info.cs">
+    <Compile Include="EmployeeExitDetail.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
-    <Compile Include="ExitFeedback.cs">
+    <Compile Include="emp_info.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
     <Compile Include="ExitReminderJob.cs" />
@@ -228,6 +228,7 @@
     <Compile Include="Models\Admin\AdminAttendanceModel.cs" />
     <Compile Include="Models\Admin\AdminDashView.cs" />
     <Compile Include="Models\Admin\AdminLeaveManagementModel.cs" />
+    <Compile Include="Models\EmployeeExitModel.cs" />
     <Compile Include="Models\Employee\EmpJobModel.cs" />
     <Compile Include="Models\Employee\EmpModel.cs" />
     <Compile Include="Models\Graph.cs" />

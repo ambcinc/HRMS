@@ -547,8 +547,14 @@ namespace HRMS.Controllers
                 {
                     model.AssetTransfers = _dbContext.AssetTransfer_.Where(x => x.AssetID == model.EditAssets.AssetID).ToList();
 
-                    int venderNumber = !string.IsNullOrWhiteSpace(model.EditAssets.VendorName) && model.EditAssets.VendorName != "null" ? System.Convert.ToInt32(model.EditAssets.VendorName) : 0;
-                    model.VendorInfo = _dbContext.VendorLists.Where(x => x.VedorID == venderNumber).FirstOrDefault();
+                    int vendorId = 0;
+                    if (int.TryParse(model.EditAssets.VendorName, out int parsedId))
+                    {
+                        vendorId = parsedId;
+                    }
+
+                    model.VendorInfo = _dbContext.VendorLists
+                        .FirstOrDefault(x => x.VedorID == vendorId);
 
                     foreach (var assetTransfer in model.AssetTransfers)
                     {
