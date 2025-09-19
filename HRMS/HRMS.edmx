@@ -257,7 +257,7 @@
           <Property Name="UpdatedDate" Type="datetime" />
           <Property Name="Location" Type="varchar" MaxLength="255" />
         </EntityType>
-        <EntityType Name="ExitFeedback">
+        <EntityType Name="EmployeeExitDetails">
           <Key>
             <PropertyRef Name="SNo" />
           </Key>
@@ -269,21 +269,21 @@
           <Property Name="DOR" Type="datetime" />
           <Property Name="Location" Type="varchar" MaxLength="200" />
           <Property Name="Address" Type="varchar" MaxLength="500" />
-          <Property Name="Reason_HigherStudies" Type="varchar" MaxLength="50" />
-          <Property Name="Reason_HealthFactors" Type="varchar" MaxLength="50" />
-          <Property Name="Reason_BetterOpportunity" Type="varchar" MaxLength="50" />
-          <Property Name="Reason_Relocation" Type="varchar" MaxLength="50" />
-          <Property Name="Reason_PersonalReasons" Type="varchar" MaxLength="50" />
-          <Property Name="Reason_JobDifferent" Type="varchar" MaxLength="50" />
-          <Property Name="Reason_OverseasOpportunity" Type="varchar" MaxLength="50" />
-          <Property Name="Reason_Others" Type="varchar" MaxLength="50" />
+          <Property Name="Reason_HigherStudies" Type="bit" />
+          <Property Name="Reason_HealthFactors" Type="bit" />
+          <Property Name="Reason_BetterOpportunity" Type="bit" />
+          <Property Name="Reason_Relocation" Type="bit" />
+          <Property Name="Reason_PersonalReasons" Type="bit" />
+          <Property Name="Reason_JobDifferent" Type="bit" />
+          <Property Name="Reason_OverseasOpportunity" Type="bit" />
+          <Property Name="Reason_Others" Type="bit" />
           <Property Name="Reason_OthersText" Type="varchar" MaxLength="500" />
-          <Property Name="Rating_WorkEnvironment" Type="varchar" MaxLength="50" />
-          <Property Name="Rating_CompanyCulture" Type="varchar" MaxLength="50" />
-          <Property Name="Rating_RoleResponsibilities" Type="varchar" MaxLength="50" />
-          <Property Name="Rating_CareerGrowth" Type="varchar" MaxLength="50" />
-          <Property Name="Rating_WorkLifeBalance" Type="varchar" MaxLength="50" />
-          <Property Name="Rating_Recognition" Type="varchar" MaxLength="50" />
+          <Property Name="Rating_WorkEnvironment" Type="int" />
+          <Property Name="Rating_CompanyCulture" Type="int" />
+          <Property Name="Rating_RoleResponsibilities" Type="int" />
+          <Property Name="Rating_CareerGrowth" Type="int" />
+          <Property Name="Rating_WorkLifeBalance" Type="int" />
+          <Property Name="Rating_Recognition" Type="int" />
           <Property Name="ResourcesProvided" Type="varchar" MaxLength="50" />
           <Property Name="ResourcesProvided_Comments" Type="varchar" MaxLength="500" />
           <Property Name="TeamSupport" Type="varchar" MaxLength="50" />
@@ -294,16 +294,21 @@
           <Property Name="CompensationSatisfaction_Comments" Type="varchar" MaxLength="500" />
           <Property Name="WorkAcknowledged" Type="varchar" MaxLength="50" />
           <Property Name="WorkAcknowledged_Comments" Type="varchar" MaxLength="500" />
-          <Property Name="RejoinFuture" Type="varchar" MaxLength="50" />
+          <Property Name="RejoinFuture" Type="varchar" MaxLength="250" />
           <Property Name="RejoinFuture_Comments" Type="varchar" MaxLength="500" />
-          <Property Name="RecommendCompany" Type="varchar" MaxLength="50" />
+          <Property Name="RecommendCompany" Type="varchar" MaxLength="250" />
           <Property Name="RecommendCompany_Comments" Type="varchar" MaxLength="500" />
+          <Property Name="IT_Acknowledge" Type="bit" />
+          <Property Name="IT_Acknowledge_Comments" Type="varchar" MaxLength="500" />
+          <Property Name="AgreementName" Type="varchar" MaxLength="200" />
+          <Property Name="AgreementSignatureImagePath" Type="varchar" MaxLength="500" />
           <Property Name="ExitFeedbackPDFPath" Type="varchar" MaxLength="500" />
-          <Property Name="CreatedBy" Type="varchar" MaxLength="250" />
+          <Property Name="ITClearancePDFPath" Type="varchar" MaxLength="500" />
+          <Property Name="ExitAgreementPDFPath" Type="varchar" MaxLength="500" />
+          <Property Name="ExitStatus" Type="varchar" MaxLength="250" />
           <Property Name="CreatedDate" Type="datetime" />
-          <Property Name="UpdatedBy" Type="varchar" MaxLength="250" />
           <Property Name="UpdatedDate" Type="datetime" />
-          <Property Name="ExitStatus" Type="varchar" MaxLength="50" />
+          <Property Name="UpdatedByName" Type="varchar" MaxLength="250" />
         </EntityType>
         <EntityType Name="HandBook">
           <Key>
@@ -804,7 +809,7 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="emp_info" EntityType="Self.emp_info" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="emplogin" EntityType="Self.emplogin" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EmployeeBasedClients" EntityType="Self.EmployeeBasedClients" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="ExitFeedback" EntityType="Self.ExitFeedback" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EmployeeExitDetails" EntityType="Self.EmployeeExitDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HandBook" EntityType="Self.HandBook" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HRAnnouncements" EntityType="Self.HRAnnouncements" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IT_Maintenance" EntityType="Self.IT_Maintenance" Schema="dbo" store:Type="Tables" />
@@ -904,7 +909,7 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="otherAssetTransfers" EntityType="HRMS_EntityModel.otherAssetTransfer" />
           <EntitySet Name="Onboardings" EntityType="HRMS_EntityModel.Onboarding" />
           <EntitySet Name="IT_Maintenance" EntityType="HRMS_EntityModel.IT_Maintenance" />
-          <EntitySet Name="ExitFeedbacks" EntityType="HRMS_EntityModel.ExitFeedback" />
+          <EntitySet Name="EmployeeExitDetails" EntityType="HRMS_EntityModel.EmployeeExitDetail" />
         </EntityContainer>
         <EntityType Name="Client">
           <Key>
@@ -1624,7 +1629,7 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="ImagePath3" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="ImagePath4" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="ExitFeedback">
+        <EntityType Name="EmployeeExitDetail">
           <Key>
             <PropertyRef Name="SNo" />
           </Key>
@@ -1636,21 +1641,21 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="DOR" Type="DateTime" Precision="3" />
           <Property Name="Location" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="Reason_HigherStudies" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Reason_HealthFactors" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Reason_BetterOpportunity" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Reason_Relocation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Reason_PersonalReasons" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Reason_JobDifferent" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Reason_OverseasOpportunity" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Reason_Others" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Reason_HigherStudies" Type="Boolean" />
+          <Property Name="Reason_HealthFactors" Type="Boolean" />
+          <Property Name="Reason_BetterOpportunity" Type="Boolean" />
+          <Property Name="Reason_Relocation" Type="Boolean" />
+          <Property Name="Reason_PersonalReasons" Type="Boolean" />
+          <Property Name="Reason_JobDifferent" Type="Boolean" />
+          <Property Name="Reason_OverseasOpportunity" Type="Boolean" />
+          <Property Name="Reason_Others" Type="Boolean" />
           <Property Name="Reason_OthersText" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="Rating_WorkEnvironment" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Rating_CompanyCulture" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Rating_RoleResponsibilities" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Rating_CareerGrowth" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Rating_WorkLifeBalance" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Rating_Recognition" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Rating_WorkEnvironment" Type="Int32" />
+          <Property Name="Rating_CompanyCulture" Type="Int32" />
+          <Property Name="Rating_RoleResponsibilities" Type="Int32" />
+          <Property Name="Rating_CareerGrowth" Type="Int32" />
+          <Property Name="Rating_WorkLifeBalance" Type="Int32" />
+          <Property Name="Rating_Recognition" Type="Int32" />
           <Property Name="ResourcesProvided" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="ResourcesProvided_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="TeamSupport" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -1661,16 +1666,21 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="CompensationSatisfaction_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="WorkAcknowledged" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="WorkAcknowledged_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="RejoinFuture" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RejoinFuture" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
           <Property Name="RejoinFuture_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="RecommendCompany" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RecommendCompany" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
           <Property Name="RecommendCompany_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IT_Acknowledge" Type="Boolean" />
+          <Property Name="IT_Acknowledge_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="AgreementName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="AgreementSignatureImagePath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="ExitFeedbackPDFPath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="CreatedBy" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="ITClearancePDFPath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ExitAgreementPDFPath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ExitStatus" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
           <Property Name="CreatedDate" Type="DateTime" Precision="3" />
-          <Property Name="UpdatedBy" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
           <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
-          <Property Name="ExitStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedByName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2443,15 +2453,20 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="ExitFeedbacks">
-            <EntityTypeMapping TypeName="HRMS_EntityModel.ExitFeedback">
-              <MappingFragment StoreEntitySet="ExitFeedback">
-                <ScalarProperty Name="ExitStatus" ColumnName="ExitStatus" />
+          <EntitySetMapping Name="EmployeeExitDetails">
+            <EntityTypeMapping TypeName="HRMS_EntityModel.EmployeeExitDetail">
+              <MappingFragment StoreEntitySet="EmployeeExitDetails">
+                <ScalarProperty Name="UpdatedByName" ColumnName="UpdatedByName" />
                 <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
-                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
                 <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
-                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ExitStatus" ColumnName="ExitStatus" />
+                <ScalarProperty Name="ExitAgreementPDFPath" ColumnName="ExitAgreementPDFPath" />
+                <ScalarProperty Name="ITClearancePDFPath" ColumnName="ITClearancePDFPath" />
                 <ScalarProperty Name="ExitFeedbackPDFPath" ColumnName="ExitFeedbackPDFPath" />
+                <ScalarProperty Name="AgreementSignatureImagePath" ColumnName="AgreementSignatureImagePath" />
+                <ScalarProperty Name="AgreementName" ColumnName="AgreementName" />
+                <ScalarProperty Name="IT_Acknowledge_Comments" ColumnName="IT_Acknowledge_Comments" />
+                <ScalarProperty Name="IT_Acknowledge" ColumnName="IT_Acknowledge" />
                 <ScalarProperty Name="RecommendCompany_Comments" ColumnName="RecommendCompany_Comments" />
                 <ScalarProperty Name="RecommendCompany" ColumnName="RecommendCompany" />
                 <ScalarProperty Name="RejoinFuture_Comments" ColumnName="RejoinFuture_Comments" />

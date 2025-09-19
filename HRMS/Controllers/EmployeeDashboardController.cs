@@ -15,13 +15,12 @@ namespace HRMS.Controllers
     using static HRMS.Helpers.PartialViewHelper;
     public class EmployeeDashboardController : BaseController
     {
-        // Database context
+       
         private readonly HRMS_EntityFramework _dbContext;
-
-        // Constructor to initialize database context
+       
         public EmployeeDashboardController()
         {
-            _dbContext = new HRMS_EntityFramework(); // Replace YourDbContext with your actual DbContext class
+            _dbContext = new HRMS_EntityFramework(); 
         }
         public ActionResult Dashboard()
         {
@@ -42,27 +41,34 @@ namespace HRMS.Controllers
                 var employeeid = siteContext.EmpInfo.EmployeeID;
 
                 model.empAsset = _dbContext.Assets.FirstOrDefault(x => x.AllocatedEmployeeID == employeeid);
-
                 model.empOnboardingDetails = _dbContext.Onboardings.FirstOrDefault(x => x.EmployeeCode == employeeid);
 
                 int currentYear = DateTime.Now.Year;
-
-
                 model.empMaintanance = _dbContext.IT_Maintenance
-                                           .Where(x => x.EmployeeID == employeeid && x.MaintenanceDate.Value.Year == currentYear)
-                                           .ToList();
+                                                 .Where(x => x.EmployeeID == employeeid && x.MaintenanceDate.Value.Year == currentYear)
+                                                 .ToList();
 
-                model.EmpInfo = siteContext.EmpInfo;
+                model.EmpInfo = siteContext.EmpInfo; 
                 model.LoginInfo = siteContext.LoginInfo;
-
-                model.Empbasedclients = _dbContext.EmployeeBasedClients.Where(x => x.EmployeeID == employeeid && x.EmployeeStatus == "Active").ToList();
+                model.Empbasedclients = _dbContext.EmployeeBasedClients
+                                                  .Where(x => x.EmployeeID == employeeid && x.EmployeeStatus == "Active")
+                                                  .ToList();
                 model.ITEmployees = _dbContext.emp_info.Where(x => x.Department.Contains("IT Support")).ToList();
+                                
+                if (model.EmpInfo.DateofExit != null)
+                {
+                    var exitDate = model.EmpInfo.DateofExit.Value.Date;
+                    var today = DateTime.Now.Date;
+                    
+                    model.ShowExitTab = exitDate >= today && exitDate <= today.AddDays(2);
+                }
 
                 return View("~/Views/EmployeeDashboard/SelfService.cshtml", model);
             }
 
             return null;
         }
+
 
         public SelfServiceViewModel GetMaintenanceDataForYear(int year, string empID)
         {

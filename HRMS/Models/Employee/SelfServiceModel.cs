@@ -17,6 +17,8 @@ namespace HRMS.Models.Employee
 
         public List<EmployeeBasedClient> Empbasedclients { get; set; } = new List<EmployeeBasedClient>();
 
+        public bool ShowExitTab { get; set; }
+
     }
 
     public class SelfServiceEmpImageModel : SiteContextModel

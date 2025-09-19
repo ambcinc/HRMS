@@ -12,7 +12,7 @@ namespace HRMS
     using System;
     using System.Collections.Generic;
     
-    public partial class ExitFeedback
+    public partial class EmployeeExitDetail
     {
         public int SNo { get; set; }
         public string EmployeeID { get; set; }
@@ -22,21 +22,21 @@ namespace HRMS
         public Nullable<System.DateTime> DOR { get; set; }
         public string Location { get; set; }
         public string Address { get; set; }
-        public string Reason_HigherStudies { get; set; }
-        public string Reason_HealthFactors { get; set; }
-        public string Reason_BetterOpportunity { get; set; }
-        public string Reason_Relocation { get; set; }
-        public string Reason_PersonalReasons { get; set; }
-        public string Reason_JobDifferent { get; set; }
-        public string Reason_OverseasOpportunity { get; set; }
-        public string Reason_Others { get; set; }
+        public Nullable<bool> Reason_HigherStudies { get; set; }
+        public Nullable<bool> Reason_HealthFactors { get; set; }
+        public Nullable<bool> Reason_BetterOpportunity { get; set; }
+        public Nullable<bool> Reason_Relocation { get; set; }
+        public Nullable<bool> Reason_PersonalReasons { get; set; }
+        public Nullable<bool> Reason_JobDifferent { get; set; }
+        public Nullable<bool> Reason_OverseasOpportunity { get; set; }
+        public Nullable<bool> Reason_Others { get; set; }
         public string Reason_OthersText { get; set; }
-        public string Rating_WorkEnvironment { get; set; }
-        public string Rating_CompanyCulture { get; set; }
-        public string Rating_RoleResponsibilities { get; set; }
-        public string Rating_CareerGrowth { get; set; }
-        public string Rating_WorkLifeBalance { get; set; }
-        public string Rating_Recognition { get; set; }
+        public Nullable<int> Rating_WorkEnvironment { get; set; }
+        public Nullable<int> Rating_CompanyCulture { get; set; }
+        public Nullable<int> Rating_RoleResponsibilities { get; set; }
+        public Nullable<int> Rating_CareerGrowth { get; set; }
+        public Nullable<int> Rating_WorkLifeBalance { get; set; }
+        public Nullable<int> Rating_Recognition { get; set; }
         public string ResourcesProvided { get; set; }
         public string ResourcesProvided_Comments { get; set; }
         public string TeamSupport { get; set; }
@@ -51,11 +51,16 @@ namespace HRMS
         public string RejoinFuture_Comments { get; set; }
         public string RecommendCompany { get; set; }
         public string RecommendCompany_Comments { get; set; }
+        public Nullable<bool> IT_Acknowledge { get; set; }
+        public string IT_Acknowledge_Comments { get; set; }
+        public string AgreementName { get; set; }
+        public string AgreementSignatureImagePath { get; set; }
         public string ExitFeedbackPDFPath { get; set; }
-        public string CreatedBy { get; set; }
-        public Nullable<System.DateTime> CreatedDate { get; set; }
-        public string UpdatedBy { get; set; }
-        public Nullable<System.DateTime> UpdatedDate { get; set; }
+        public string ITClearancePDFPath { get; set; }
+        public string ExitAgreementPDFPath { get; set; }
         public string ExitStatus { get; set; }
+        public Nullable<System.DateTime> CreatedDate { get; set; }
+        public Nullable<System.DateTime> UpdatedDate { get; set; }
+        public string UpdatedByName { get; set; }
     }
 }
