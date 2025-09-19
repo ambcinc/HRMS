@@ -8487,6 +8487,30 @@ width: 100%;*/
     width: 100% !important;
 }
 
+.emp-exitform-list-horizon .emp-ef-details-block-1 .res-emp-ef-tabs {
+    /*border-bottom: none;*/
+}
+
+.emp-exitform-list-horizon .emp-ef-details-block-1 .nav-tabs .nav-item {
+    padding: 0 10px;
+}
+
+.emp-exitform-list-horizon .emp-ef-details-block-1 .nav-tabs .nav-item.show .nav-link,
+.emp-exitform-list-horizon .emp-ef-details-block-1 .nav-tabs .nav-link {
+    border: 0px;
+}
+
+.emp-exitform-list-horizon .emp-ef-details-block-all {
+    background: #fff;
+    padding: 15px 30px;
+}
+
+.emp-exitform-list-horizon .emp-ef-details-block-1 .nav-tabs .nav-item.show .nav-link,
+.emp-exitform-list-horizon .emp-ef-details-block-1 .nav-tabs .nav-link.active {
+    color: #000;
+    border-bottom: 2px solid #267EC4;
+}
+
 .emp-exitform-list-horizon .emp-exitform-details-all {
     margin: 15px 0;
     background: #fff;
@@ -8512,7 +8536,7 @@ width: 100%;*/
 }
 
 .emp-exitform-details-all .emp-ef-exitfeedbackview-block .emp-ef-exitfeedbackview-block-content .form-check {
-    margin-bottom: 5px;
+    margin-bottom: 10px;
 }
 
 .emp-exitform-details-all .emp-ef-exitfeedbackview-block .emp-ef-exitfeedbackview-block-content .emp-exitfeedbackview-rating {
@@ -8535,11 +8559,12 @@ width: 100%;*/
         margin-right: 20px;
     }
 
-.emp-exitform-details-all .emp-ef-exitfeedbackview-block textarea {
-    border: none;
-    background: #f1f1f1;
-    border-radius: 3px;
-}
+    .emp-exitform-details-all .emp-ef-exitfeedbackview-block textarea {
+        border: none;
+        background: #F3F3F5;
+        border-radius: 3px;
+        width: 100%;
+    }
 
 .emp-exitform-details-all .emp-ef-exitfeedbackview-b1,
 .emp-exitform-details-all .emp-ef-exitfeedbackview-b2 {
@@ -8555,7 +8580,7 @@ width: 100%;*/
 
 
 .emp-exitform-list-horizon .emp-ef-itclearenceview-info {
-    padding: 30px 36px;
+    padding: 0px 15px;
     font-size: 14px;
 }
 
@@ -8621,10 +8646,10 @@ width: 100%;*/
     align-items: center;
 }
 
-.emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 textarea{
-    border: none;
-    background: #ccc;
-}
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 textarea {
+        border: none;
+        background: #F3F3F5;
+    }
 
 .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 .emp-ef-itclearenceview-savenext-block {
     align-items: center;
@@ -8640,21 +8665,26 @@ width: 100%;*/
     font-size: 14px;
 }
 
-.emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-info-b1 {
-    background: darkkhaki;
-    display: inline-flex;
-    width: 100%;
-    justify-content: space-between;
-    padding: 10px 20px;
-    align-items: center;    
-}
+    .emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-info-b1 {
+        background: darkkhaki;
+        display: inline-flex;
+        width: 100%;
+        justify-content: space-between;
+        padding: 10px 20px;
+        align-items: center;
+        background: url(../Assets/exit-banner.png);
+        background-size: 1300px 100px;
+        background-repeat: no-repeat;
+        border-radius: 0px !important;
+    }
 
-.emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-info-b1 .emp-ef-exitagreementview-title {
-    font-size: 20px;
-}
+    .emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-info-b1 .emp-ef-exitagreementview-title {
+        font-size: 20px;
+        color: #fff;
+    }
 
 .emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-info-b1 .emp-ef-exitagreementview-icon img {
-    width: 30px;
+    width: 35px;
 }
 
 .emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-info-b2 {
@@ -8664,22 +8694,29 @@ width: 100%;*/
 
 .emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-info-block {
     border: 1px solid #ccc;
-    border-radius: 3px;
+    border-radius: 5px;
     padding: 25px 30px;
 }
 
 .emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-block-content-part {
     font-size: 17px;
+    margin-bottom: 15px;
 }
 
 .emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-block-content {
     margin-bottom: 10px;
 }
 
-.emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-content-subtitle {
-    font-size: 14px;
-    font-weight: bold;
-}
+    .emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-content-subtitle {
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-exitagreementview-info .emp-ef-exitagreementview-block-content .emp-exitagreementview-content-no {
+        font-weight: bold;
+        margin-right: 5px;
+    }
 
 .emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .form-group {
     padding-left: 0px;
@@ -8754,10 +8791,35 @@ width: 100%;*/
     display: inline-flex;
     justify-content: space-between;
     border: none !important;
+    padding: 0px 15px !important;
 }
 
-.emp-exitform-list-horizon .emp-ef-exitagreementview-info-b6 .emp-exitagreementview-submit {
-    text-align: right;
+    .emp-exitform-list-horizon .emp-ef-exitagreementview-info-b6 .emp-exitagreementview-submit {
+        text-align: right;
+        padding: 0;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-exitagreementview-info-b6 .form-group label {
+        font-weight: bold;
+        font-size: 13px;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-exitagreementview-info-b6 #emp-ef-exitagreementview-empname {
+        background: #F3F3F5;
+        border: none;
+    }
+
+.emp-ef-exitagreementview-block-content .emp-ef-exitagreementview-block-list {
+    margin-left: 15px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.emp-exitfeedbackview-submit button,
+.emp-ef-itclearenceview-savenext-block button,
+.emp-exitagreementview-submit button{
+    border-radius: 20px;
+    padding: 5px 25px;
 }
 
 
@@ -8779,6 +8841,10 @@ width: 100%;*/
 
 #empexitform-success-popup .modal-footer {
     border-top: none;
+}
+
+.text-bold {
+    font-weight: bold;
 }
 
 /* emp exit form end */
