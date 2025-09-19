@@ -341,6 +341,9 @@
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link" id="tab4-link" data-toggle="tab" href="#tab4" role="tab" aria-controls="tab4" aria-selected="false">Monthly Maintenance</a>
                                 </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="tab5-link" data-toggle="tab" href="#tab5" role="tab" aria-controls="tab5" aria-selected="false">Exit</a>
+                                </li>
                                 <i class="fa fa-caret-up"></i>
                                 <i class="fa fa-caret-down"></i>
                             </ul>
@@ -393,6 +396,9 @@
                     </li>
                     <li class="nav-item" role="presentation">
                         <a class="nav-link" id="tab4-link" data-toggle="tab" href="#tab4" role="tab" aria-controls="tab4" aria-selected="false">Monthly Maintenance</a>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link" id="tab5-link" data-toggle="tab" href="#tab5" role="tab" aria-controls="tab5" aria-selected="false">Exit</a>
                     </li>
                     <i class="fa fa-caret-up"></i>
                     <i class="fa fa-caret-down"></i>
@@ -1047,6 +1053,42 @@
                             @Html.Partial("_MaintenanceTableRows", Model)
                         </div>
                     </div>
+
+                    <div class="tab-pane fade emp-ss-exit" id="tab5" role="tabpanel" aria-labelledby="tab5-link">
+                        <div class="emp-ss-exit-process-form">
+                            <div class="emp-ss-exit-process-form-title">Your Exit Process Checklist</div>
+                            <div class="emp-ss-exit-process-form-subtitle">Please complete the following form,</div>
+                            <div class="col-lg-12 emp-ss-exit-process-form-content">
+                                <div class="col-lg-3 emp-ss-exit-process-content-block">
+                                    <div class="emp-ss-exit-process-content-left"><span>1</span></div>
+                                    <div class="emp-ss-exit-process-content-right">
+                                        <div class="emp-ss-exit-process-content-r1">Exit Feedback</div>
+                                        <div class="emp-ss-exit-process-content-r2">Share your experience.</div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 emp-ss-exit-process-content-block">
+                                    <div class="emp-ss-exit-process-content-left"><span>2</span></div>
+                                    <div class="emp-ss-exit-process-content-right">
+                                        <div class="emp-ss-exit-process-content-r1">IT Clearence</div>
+                                        <div class="emp-ss-exit-process-content-r2">Return all company assets and confirm access deactivation.</div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 emp-ss-exit-process-content-block">
+                                    <div class="emp-ss-exit-process-content-left"><span>3</span></div>
+                                    <div class="emp-ss-exit-process-content-right">
+                                        <div class="emp-ss-exit-process-content-r1">Exit Agreement</div>
+                                        <div class="emp-ss-exit-process-content-r2">Review and digitally sign the exit agreement.</div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <button type="button" class="btn btn-primary btn-emp-ss-exit-process-submit mb-4">Process to Exit Form</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
                 </div>
             </div>
         </div>

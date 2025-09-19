@@ -1617,6 +1617,65 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     z-index: 999;
 }
 
+.emp-selfservice-list-horizon .emp-ss-exit {
+    margin: 0 30px;
+}
+
+
+.emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form {
+    border: 1px solid #ccc;
+    padding: 25px 35px;
+    font-size: 14px;
+    margin: 25px 0;
+}
+
+.emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-form-title {
+    font-weight: bold;
+}
+
+.emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-form-subtitle {
+    color: gray;
+}
+
+    .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-form-content {
+        display: inline-flex;
+        padding: 0;
+        margin-top: 15px;
+    }
+
+        .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-form-content .emp-ss-exit-process-content-block {
+            display: inline-flex;
+            padding: 0;
+            margin-right: 20px;
+        }
+
+    .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-content-left span {
+        background: #9FC3DD;
+        width: 20px;
+        height: 20px;
+        display: inline-block;
+        text-align: center;
+        border-radius: 10px;
+        margin-top: 6px;
+    }
+
+    .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-content-right {
+        margin-left: 10px;
+    }
+
+.emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-content-r1 {
+    font-weight: bold;
+}
+
+.emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-content-r2 {
+    color: gray;
+}
+
+.emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .btn-emp-ss-exit-process-submit {
+    padding: 5px 25px;
+    border-radius: 20px;
+}
+
 /* emp self service end */
 
 /* emp self service project start */
