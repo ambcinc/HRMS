@@ -588,25 +588,28 @@ namespace HRMS.Controllers
 
                     if (existingEmployee.DateofExit != null && existingEmployee.DateofExit != DateTime.MinValue)
                     {
-                        var existingFeedback = _dbContext.EmployeeExitDetails
+                        var existingFeedback = _dbContext.EmployeeExitAdminDetails
                             .FirstOrDefault(f => f.EmployeeID == existingEmployee.EmployeeID);
 
                         if (existingFeedback == null)
                         {
-                            var feedback = new EmployeeExitDetail
+                            var feedback = new EmployeeExitAdminDetail
                             {
                                 EmployeeID = existingEmployee.EmployeeID,
                                 EmployeeName = existingEmployee.EmployeeName,
                                 Designation = existingEmployee.Designation,
+                                Department= existingEmployee.Department,
+                                EmpStatus= existingEmployee.EmployeeType,
                                 DOJ = existingEmployee.DOJ,
                                 DOR = existingEmployee.DateofExit,
                                 Location = existingEmployee.Location,
                                 Address = existingEmployee.PresentAddress,
-                                ExitStatus = "Pending",                               
+                                ReviewStatus = "Pending", 
+                                CreatedBy = cuserContext.EmpInfo.EmployeeName,
                                 CreatedDate = DateTime.Now
                             };
 
-                            _dbContext.EmployeeExitDetails.Add(feedback);
+                            _dbContext.EmployeeExitAdminDetails.Add(feedback);
                             _dbContext.SaveChanges();
 
                             var emailBody = RenderPartialToString(this, "_ExitEmployeeNotification", feedback, ViewData, TempData); 

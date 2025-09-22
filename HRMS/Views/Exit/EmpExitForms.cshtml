@@ -294,12 +294,24 @@
             color: #c59b08;
         }
 
-    .is-invalid {
-        border: 1px solid red !important;
-        border-radius: 4px;
-        padding: 4px;
+    .invalid-feedback {
+        color: red;
+        font-size: 0.9rem;
+        margin-top: 4px;
+        display: none; /* hidden by default */
     }
 
+    /* For stars/rating block red border */
+    .rating-block.is-invalid {
+        border: 1px solid red;
+        padding: 6px;
+        border-radius: 4px;
+    }
+
+    .text-danger {
+        color: #dc3545 !important;
+        font-weight: 600; /* make it bold for visibility */
+    }
 
     /* Modified from: https://github.com/mukulkant/Star-rating-using-pure-css */
 
@@ -393,6 +405,7 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div id="reasonError" class="invalid-feedback ml-3">Please select at least one reason.</div>
                             </div>
 
                             <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b2">
@@ -400,7 +413,7 @@
                                 <div class="emp-ef-exitfeedbackview-block-content">
                                     <div class="col-lg-5 emp-exitfeedbackview-rating-block">
                                         <div class="emp-exitfeedbackview-rating">
-                                            <div class="">Work Environment</div>
+                                            <div class="" id="ratingLabel1">Work Environment</div>
                                             <div class="rate">
                                                 <input type="radio" id="exitfeedbackview-f1-star5" name="f1-rate" value="5" />
                                                 <label for="exitfeedbackview-f1-star5" title="text">5 stars</label>
@@ -412,10 +425,10 @@
                                                 <label for="exitfeedbackview-f1-star2" title="text">2 stars</label>
                                                 <input type="radio" id="exitfeedbackview-f1-star1" name="f1-rate" value="1" />
                                                 <label for="exitfeedbackview-f1-star1" title="text">1 star</label>
-                                            </div>
+                                            </div>                                          
                                         </div>
                                         <div class="emp-exitfeedbackview-rating">
-                                            <div class="">Company Culture</div>
+                                            <div class="" id="ratingLabel2">Company Culture</div>
                                             <div class="rate">
                                                 <input type="radio" id="exitfeedbackview-f2-star5" name="f2-rate" value="5" />
                                                 <label for="exitfeedbackview-f2-star5" title="text">5 stars</label>
@@ -427,10 +440,10 @@
                                                 <label for="exitfeedbackview-f2-star2" title="text">2 stars</label>
                                                 <input type="radio" id="exitfeedbackview-f2-star1" name="f2-rate" value="1" />
                                                 <label for="exitfeedbackview-f2-star1" title="text">1 star</label>
-                                            </div>
+                                            </div>                                            
                                         </div>
                                         <div class="emp-exitfeedbackview-rating">
-                                            <div class="">Your Role & Responsibilities</div>
+                                            <div class="" id="ratingLabel3">Your Role & Responsibilities</div>
                                             <div class="rate">
                                                 <input type="radio" id="exitfeedbackview-f3-star5" name="f3-rate" value="5" />
                                                 <label for="exitfeedbackview-f3-star5" title="text">5 stars</label>
@@ -445,7 +458,7 @@
                                             </div>
                                         </div>
                                         <div class="emp-exitfeedbackview-rating">
-                                            <div class="">Opportunities for Career Growth</div>
+                                            <div class="" id="ratingLabel4">Opportunities for Career Growth</div>
                                             <div class="rate">
                                                 <input type="radio" id="exitfeedbackview-f4-star5" name="f4-rate" value="5" />
                                                 <label for="exitfeedbackview-f4-star5" title="text">5 stars</label>
@@ -460,7 +473,7 @@
                                             </div>
                                         </div>
                                         <div class="emp-exitfeedbackview-rating">
-                                            <div class="">Work-Life Balance</div>
+                                            <div class="" id="ratingLabel5">Work-Life Balance</div>
                                             <div class="rate">
                                                 <input type="radio" id="exitfeedbackview-f5-star5" name="f5-rate" value="5" />
                                                 <label for="exitfeedbackview-f5-star5" title="text">5 stars</label>
@@ -475,7 +488,7 @@
                                             </div>
                                         </div>
                                         <div class="emp-exitfeedbackview-rating">
-                                            <div class="">Recognition & Rewards</div>
+                                            <div class="" id="ratingLabel6">Recognition & Rewards</div>
                                             <div class="rate">
                                                 <input type="radio" id="exitfeedbackview-f6-star5" name="f6-rate" value="5" />
                                                 <label for="exitfeedbackview-f6-star5" title="text">5 stars</label>
@@ -504,12 +517,13 @@
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="jobeffective" id="jobeffective-no" checked>
+                                            <input class="form-check-input" type="radio" name="jobeffective" id="jobeffective-no" />
                                             <label class="form-check-label" for="jobeffective-no">
                                                 No
                                             </label>
                                         </div>
                                     </div>
+                                    <div id="yesNoError1" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                     <div class="col-lg-6">
                                         <textarea id="exitfeedbackview-b3-comment" name="exitfeedbackview-b3-comment" rows="3" cols="50"></textarea>
                                     </div>
@@ -527,12 +541,13 @@
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-role" id="exitfeedbackview-role-no" checked>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-role" id="exitfeedbackview-role-no">
                                             <label class="form-check-label" for="exitfeedbackview-role-no">
                                                 No
                                             </label>
                                         </div>
                                     </div>
+                                    <div id="yesNoError2" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                     <div class="col-lg-6">
                                         <textarea id="exitfeedbackview-b4-comment" name="exitfeedbackview-b4-comment" rows="3" cols="50"></textarea>
                                     </div>
@@ -550,12 +565,13 @@
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-skill" id="exitfeedbackview-skill-no" checked>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-skill" id="exitfeedbackview-skill-no">
                                             <label class="form-check-label" for="exitfeedbackview-skill-no">
                                                 No
                                             </label>
                                         </div>
                                     </div>
+                                    <div id="yesNoError3" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                     <div class="col-lg-6">
                                         <textarea id="exitfeedbackview-b5-comment" name="exitfeedbackview-b5-comment" rows="3" cols="50"></textarea>
                                     </div>
@@ -573,7 +589,7 @@
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-benefits" id="exitfeedbackview-benefits-no" checked>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-benefits" id="exitfeedbackview-benefits-no">
                                             <label class="form-check-label" for="exitfeedbackview-benefits-no">
                                                 No
                                             </label>
@@ -582,6 +598,7 @@
                                     <div class="col-lg-6">
                                         <textarea id="exitfeedbackview-b6-comment" name="exitfeedbackview-b6-comment" rows="3" cols="50"></textarea>
                                     </div>
+                                    <div id="yesNoError4" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                 </div>
                             </div>
 
@@ -596,7 +613,7 @@
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-appreciated" id="exitfeedbackview-appreciated-no" checked>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-appreciated" id="exitfeedbackview-appreciated-no">
                                             <label class="form-check-label" for="exitfeedbackview-appreciated-no">
                                                 No
                                             </label>
@@ -605,6 +622,7 @@
                                     <div class="col-lg-6">
                                         <textarea id="exitfeedbackview-b7-comment" name="exitfeedbackview-b7-comment" rows="3" cols="50"></textarea>
                                     </div>
+                                    <div id="yesNoError5" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                 </div>
                             </div>
 
@@ -619,7 +637,7 @@
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-future" id="exitfeedbackview-future-no" checked>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-future" id="exitfeedbackview-future-no">
                                             <label class="form-check-label" for="exitfeedbackview-future-no">
                                                 No
                                             </label>
@@ -628,6 +646,7 @@
                                     <div class="col-lg-6">
                                         <textarea id="exitfeedbackview-b8-comment" name="exitfeedbackview-b8-comment" rows="3" cols="50"></textarea>
                                     </div>
+                                    <div id="yesNoError6" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                 </div>
                             </div>
 
@@ -642,7 +661,7 @@
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-recommend" id="exitfeedbackview-recommend-no" checked>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-recommend" id="exitfeedbackview-recommend-no">
                                             <label class="form-check-label" for="exitfeedbackview-recommend-no">
                                                 No
                                             </label>
@@ -651,6 +670,7 @@
                                     <div class="col-lg-6">
                                         <textarea id="exitfeedbackview-b9-comment" name="exitfeedbackview-b9-comment" rows="3" cols="50"></textarea>
                                     </div>
+                                    <div id="yesNoError7" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                 </div>
                             </div>
 

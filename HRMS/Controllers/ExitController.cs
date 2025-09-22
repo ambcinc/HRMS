@@ -17,8 +17,32 @@ namespace HRMS.Controllers
         }
         public ActionResult Index()
         {
-            return View("~/Views/Exit/ItAdminExitList.cshtml");
+            var model = _dbContext.EmployeeExitAdminDetails
+                .OrderByDescending(e => e.CreatedDate)
+                .Select(e => new EmployeeExitAdminDetailsViewModel
+                {
+                    EmployeeID = e.EmployeeID,
+                    EmployeName = e.EmployeeName,
+                    DoJ = e.DOJ,
+                    EmployeeType = e.EmpStatus,
+                    Department = e.Department,
+                    Location = e.Location,
+                    ExitStatus = e.ReviewStatus,
+                    SubmittedBy = e.SubmittedBy,
+                    EmpImage = _dbContext.emp_info
+                                .Where(emp => emp.EmployeeID == e.EmployeeID)
+                                .Select(emp => emp.imagepath)
+                                .FirstOrDefault(),
+                    AssetID = _dbContext.Assets
+                                .Where(a => a.AllocatedEmployeeID == e.EmployeeID)
+                                .Select(a => a.AssetID)
+                                .FirstOrDefault()
+                })
+                .ToList();
+
+            return View("~/Views/Exit/ItAdminExitList.cshtml", model);
         }
+
 
         public ActionResult ReviewExit()
         {
@@ -47,77 +71,123 @@ namespace HRMS.Controllers
         }
 
         [HttpPost]
-        public JsonResult SaveFeedback(EmployeeExitModel model)
+        public JsonResult SaveFeedback(EmployeeExitDetail formData)
         {
             try
             {
-                using (var db = new HRMS_EntityFramework())
+                if (string.IsNullOrEmpty(formData.EmployeeID))
+                    return Json(new { success = false, message = "Employee ID is missing." });
+
+                // Fetch employee info from emp_info table (adjust table/context name)
+                var empInfo = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == formData.EmployeeID);
+                if (empInfo == null)
+                    return Json(new { success = false, message = "Employee not found." });
+
+                // Check if feedback already exists for this employee
+                var existingFeedback = _dbContext.EmployeeExitDetails
+                    .FirstOrDefault(e => e.EmployeeID == formData.EmployeeID);
+
+                if (existingFeedback != null)
                 {
-                    // Fetch existing record by EmployeeID
-                    var entity = db.EmployeeExitDetails.FirstOrDefault(e => e.EmployeeID == model.EmployeeID);
+                    // Update existing record
+                    existingFeedback.Reason_HigherStudies = formData.Reason_HigherStudies;
+                    existingFeedback.Reason_HealthFactors = formData.Reason_HealthFactors;
+                    existingFeedback.Reason_BetterOpportunity = formData.Reason_BetterOpportunity;
+                    existingFeedback.Reason_Relocation = formData.Reason_Relocation;
+                    existingFeedback.Reason_PersonalReasons = formData.Reason_PersonalReasons;
+                    existingFeedback.Reason_JobDifferent = formData.Reason_JobDifferent;
+                    existingFeedback.Reason_OverseasOpportunity = formData.Reason_OverseasOpportunity;
+                    existingFeedback.Reason_Others = formData.Reason_Others;
+                    existingFeedback.Reason_OthersText = formData.Reason_OthersText;
 
-                    if (entity == null)
+                    existingFeedback.Rating_WorkEnvironment = formData.Rating_WorkEnvironment;
+                    existingFeedback.Rating_CompanyCulture = formData.Rating_CompanyCulture;
+                    existingFeedback.Rating_RoleResponsibilities = formData.Rating_RoleResponsibilities;
+                    existingFeedback.Rating_CareerGrowth = formData.Rating_CareerGrowth;
+                    existingFeedback.Rating_WorkLifeBalance = formData.Rating_WorkLifeBalance;
+                    existingFeedback.Rating_Recognition = formData.Rating_Recognition;
+
+                    existingFeedback.ResourcesProvided = formData.ResourcesProvided;
+                    existingFeedback.ResourcesProvided_Comments = formData.ResourcesProvided_Comments;
+
+                    existingFeedback.TeamSupport = formData.TeamSupport;
+                    existingFeedback.TeamSupport_Comments = formData.TeamSupport_Comments;
+
+                    existingFeedback.SkillsUtilized = formData.SkillsUtilized;
+                    existingFeedback.SkillsUtilized_Comments = formData.SkillsUtilized_Comments;
+
+                    existingFeedback.CompensationSatisfaction = formData.CompensationSatisfaction;
+                    existingFeedback.CompensationSatisfaction_Comments = formData.CompensationSatisfaction_Comments;
+
+                    existingFeedback.WorkAcknowledged = formData.WorkAcknowledged;
+                    existingFeedback.WorkAcknowledged_Comments = formData.WorkAcknowledged_Comments;
+
+                    existingFeedback.RejoinFuture = formData.RejoinFuture;
+                    existingFeedback.RejoinFuture_Comments = formData.RejoinFuture_Comments;
+
+                    existingFeedback.RecommendCompany = formData.RecommendCompany;
+                    existingFeedback.RecommendCompany_Comments = formData.RecommendCompany_Comments;
+
+                    existingFeedback.UpdatedDate = DateTime.Now;
+                    existingFeedback.UpdatedByName = empInfo.EmployeeName;
+
+                    _dbContext.SaveChanges();
+                }
+                else
+                {
+                    // Create new record
+                    var feedback = new EmployeeExitDetail
                     {
-                        // Create new record if not exists
-                        entity = new EmployeeExitDetail
-                        {
-                            EmployeeID = model.EmployeeID,
-                            CreatedDate = DateTime.Now
-                        };
-                        db.EmployeeExitDetails.Add(entity); // Add only once
-                    }
+                        EmployeeID = formData.EmployeeID,
+                        EmployeeName = empInfo.EmployeeName,
+                        Designation = empInfo.Designation,
+                        DOJ = empInfo.DOJ,
+                        DOR = DateTime.Now,
+                        Location = empInfo.Location,
+                        Address = empInfo.PresentAddress,
 
-                    // Update all fields
-                    entity.EmployeeName = model.EmployeeName;
-                    entity.Designation = model.Designation;
-                    entity.DOJ = model.DOJ;
-                    entity.DOR = model.DOR;
-                    entity.Location = model.Location;
-                    entity.Address = model.Address;
+                        Reason_HigherStudies = formData.Reason_HigherStudies,
+                        Reason_HealthFactors = formData.Reason_HealthFactors,
+                        Reason_BetterOpportunity = formData.Reason_BetterOpportunity,
+                        Reason_Relocation = formData.Reason_Relocation,
+                        Reason_PersonalReasons = formData.Reason_PersonalReasons,
+                        Reason_JobDifferent = formData.Reason_JobDifferent,
+                        Reason_OverseasOpportunity = formData.Reason_OverseasOpportunity,
+                        Reason_Others = formData.Reason_Others,
+                        Reason_OthersText = formData.Reason_OthersText,
 
-                    entity.Reason_HigherStudies = model.Reason_HigherStudies;
-                    entity.Reason_HealthFactors = model.Reason_HealthFactors;
-                    entity.Reason_BetterOpportunity = model.Reason_BetterOpportunity;
-                    entity.Reason_Relocation = model.Reason_Relocation;
-                    entity.Reason_PersonalReasons = model.Reason_PersonalReasons;
-                    entity.Reason_JobDifferent = model.Reason_JobDifferent;
-                    entity.Reason_OverseasOpportunity = model.Reason_OverseasOpportunity;
-                    entity.Reason_Others = model.Reason_Others;
-                    entity.Reason_OthersText = model.Reason_OthersText;
+                        Rating_WorkEnvironment = formData.Rating_WorkEnvironment,
+                        Rating_CompanyCulture = formData.Rating_CompanyCulture,
+                        Rating_RoleResponsibilities = formData.Rating_RoleResponsibilities,
+                        Rating_CareerGrowth = formData.Rating_CareerGrowth,
+                        Rating_WorkLifeBalance = formData.Rating_WorkLifeBalance,
+                        Rating_Recognition = formData.Rating_Recognition,
 
-                    entity.Rating_WorkEnvironment = model.Rating_WorkEnvironment;
-                    entity.Rating_CompanyCulture = model.Rating_CompanyCulture;
-                    entity.Rating_RoleResponsibilities = model.Rating_RoleResponsibilities;
-                    entity.Rating_CareerGrowth = model.Rating_CareerGrowth;
-                    entity.Rating_WorkLifeBalance = model.Rating_WorkLifeBalance;
-                    entity.Rating_Recognition = model.Rating_Recognition;
+                        ResourcesProvided = formData.ResourcesProvided,
+                        ResourcesProvided_Comments = formData.ResourcesProvided_Comments,
 
-                    entity.ResourcesProvided = model.JobEffective;
-                    entity.ResourcesProvided_Comments = model.JobEffectiveComment;
+                        TeamSupport = formData.TeamSupport,
+                        TeamSupport_Comments = formData.TeamSupport_Comments,
 
-                    entity.TeamSupport = model.TeamSupport;
-                    entity.TeamSupport_Comments = model.TeamSupportComment;
+                        SkillsUtilized = formData.SkillsUtilized,
+                        SkillsUtilized_Comments = formData.SkillsUtilized_Comments,
 
-                    entity.SkillsUtilized = model.SkillsUtilized;
-                    entity.SkillsUtilized_Comments = model.SkillsUtilizedComment;
+                        CompensationSatisfaction = formData.CompensationSatisfaction,
+                        CompensationSatisfaction_Comments = formData.CompensationSatisfaction_Comments,
 
-                    entity.CompensationSatisfaction = model.CompBenefits;
-                    entity.CompensationSatisfaction_Comments = model.CompBenefitsComment;
+                        WorkAcknowledged = formData.WorkAcknowledged,
+                        WorkAcknowledged_Comments = formData.WorkAcknowledged_Comments,
 
-                    entity.WorkAcknowledged = model.Acknowledged;
-                    entity.WorkAcknowledged_Comments = model.AcknowledgedComment;
+                        RejoinFuture = formData.RejoinFuture,
+                        RejoinFuture_Comments = formData.RejoinFuture_Comments,
 
-                    entity.RejoinFuture = model.FutureReturn;
-                    entity.RejoinFuture_Comments = model.FutureReturnComment;
+                        RecommendCompany = formData.RecommendCompany,
+                        RecommendCompany_Comments = formData.RecommendCompany_Comments,
+                        CreatedDate = DateTime.Now
+                    };
 
-                    entity.RecommendCompany = model.RecommendCompany;
-                    entity.RecommendCompany_Comments = model.RecommendCompanyComment;
-
-                    entity.ExitStatus = "Submitted";
-                    entity.UpdatedDate = DateTime.Now;
-                    entity.UpdatedByName = User.Identity.Name; // or from session
-
-                    db.SaveChanges();
+                    _dbContext.EmployeeExitDetails.Add(feedback);
+                    _dbContext.SaveChanges();
                 }
 
                 return Json(new { success = true });
@@ -127,6 +197,7 @@ namespace HRMS.Controllers
                 return Json(new { success = false, message = ex.Message });
             }
         }
+
 
 
     }

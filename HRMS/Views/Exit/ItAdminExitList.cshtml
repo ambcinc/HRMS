@@ -1,7 +1,179 @@
-﻿
-@{
-    ViewBag.Title = "ItAdminExitList";
-}
+﻿@model List<HRMS.Models.EmployeeExitAdminDetailsViewModel>
 
-<h2>ItAdminExitList</h2>
+@Html.Partial("_NavBar")
+<style>
+    .profile-fallback {
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        background: #3E78CF; /* theme color */
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 12px;
+    }
+
+    #adminemponboardlisttable_filter {
+        display: none;
+    }
+</style>
+<div class="container-fluid">
+    <div class="hiddenadmindashboard" style="display: none"></div>
+    @Html.Partial("_adminsidemenu")
+    <div class="main-content container-fluid empexitlist-tab" style="width: 84%">
+        <div class="content admin-empexitlist-container" style="margin-left: -10px; ">
+            <div class="admin-empexitlist-view">
+                <div class="container-fluid top admin-empexitlist">
+                    <div class="row navbar align-items-center">
+                        <div class="col-lg-3 col-md-5 topic d-flex res-admin-title">
+                            <h4 class="header mb-0 text-right">Exit</h4>
+                        </div>
+                        <div class="col-xl-4 col-lg-6 navbarl1 col-sm-12 col-md-7 res-admin-empexitlist-search">
+                            <div class="search-container">
+                                <div class="input-group" style="border-radius: 20px;">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="background-color: transparent; border-right: none; border-radius: 5px 0 0 5px; height: 35px;"><i class="fas fa-search" style="color: #369479"></i></span>
+                                    </div>
+                                    <input type="text" placeholder="Search By Keyword" class="empexitlist-advancesearch form-control" aria-label="Search By Keyword" style="border-radius: 0 5px 5px 0; height: 35px; font-size: 14px;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-5 col-lg-5 navbarl1 col-sm-12 col-md-8 res-admin-empexitlist-header-right">
+                            <div class="col-xl-3 col-lg-3 navbarl1 col-sm-5 col-xs-12 col-md-4 res-admin-empexitlist-status p-0">
+                                <div class="form-group res-emponboardlist p-0">
+                                    <select class="form-control form-select" name="empexitliststatus" id="empexitlist-status-dropdown">
+                                        <option value="" disabled selected>Status</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Completed">Completed</option>
+                                        <option value="All">All</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="res-admin-empexitlist-table table-responsive">
+                    <table id="adminempexitlisttable" class="display" style="width: 100%;">
+                        <thead style="background-color: #3E78CF; border-radius: 10px;">
+                            <tr>
+                                <th><input type="checkbox" id="empexitlist-selectAll"></th>
+                                <th>Emp ID</th>
+                                <th>Emp Name</th>
+                                <th>Date of Joining</th>
+                                <th>Type</th>
+                                <th>Department</th>
+                                <th>Location</th>
+                                <th>Asset ID</th>
+                                <th>Status</th>
+                                <th>Submitted By</th>
+                                <th style="text-align:center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var emp in Model)
+                            {
+                            <tr>
+                                <td><input type="checkbox" class="empexitlist-check" data-empcode="@emp.EmployeeID"></td>
+                                <td>@emp.EmployeeID</td>
+                                <td class="empexitlist-userinfo">
+                                    <div class="empexitlist-userinfo-name">
+                                        <span class="empexitlist-image-btn">
+                                            <img src="~/Assets/EmpImages/@emp.EmpImage"
+                                                 alt="Emp"
+                                                 style="width: 25px; height: 25px; border-radius: 50%; object-fit: cover;" />
+                                        </span>
+                                        <span class="empexitlist-id-select" data-empcode="@emp.EmployeeID"
+                                              style="margin-left: 5px; color: #3E78CF; cursor:pointer;">
+                                            @emp.EmployeName
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>@(emp.DoJ.HasValue ? emp.DoJ.Value.ToString("dd-MM-yyyy") : "-")</td>
+                                <td>@emp.EmployeeType</td>
+                                <td>@emp.Department</td>
+                                <td>@emp.Location</td>
+                                <td>@emp.AssetID</td>
+                                <td class="@(emp.ExitStatus == "Pending" ? "status-pending" : "status-approved")">
+                                    @emp.ExitStatus
+                                </td>
+                                <td>@emp.SubmittedBy</td>
+                                <td style="text-align:center;">
+                                    <a href="@Url.Action("ReviewExit", "Exit", new { empId = emp.EmployeeID })" class="btn btn-sm empexitlist-add">
+                                        Review
+                                    </a>
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        if (!$.fn.DataTable.isDataTable('#adminempexitlisttable')) {
+            var table = $('#adminempexitlisttable').DataTable({
+                "responsive": true,
+                "paging": true,
+                "searching": true,
+                "ordering": false,
+                "info": true,
+                "autoWidth": false,
+                "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
+            });
+
+            $('.empexitlist-advancesearch').on('keyup', function () {
+                table.search(this.value).draw();
+            });
+
+
+            $(document).on('change', '#empexitlist-status-dropdown', function () {
+                var status = $(this).val();
+
+                if (status === "All" || !status) {
+                    table.column(8).search('').draw();
+                } else {
+                    table.column(8).search('^' + status + '$', true, false).draw();
+                }
+            });
+        }
+
+        $('.dataTables_length').append(`
+        <select id="empexitlistAction" style="display:inline-block; margin-left:10px; padding:4px;">
+            <option value="" disabled selected>Action</option>
+            <option value="export">Export</option>
+        </select>
+    `);
+
+        $("#empexitlist-selectAll").on("change", function () {
+            $(".empexitlist-check").prop("checked", $(this).prop("checked"));
+        });
+
+    });
+
+    $('#bulkimport-empexitlist').on('click', function () {
+        window.location.href = '/Onboarding/BulkImport';
+    });
+
+    function toggleEmpOnboardlistActionOptions(iconElement) {
+        const optionsMenu = $(iconElement).next('.empexitlist-options');
+        $('.empexitlist-options').not(optionsMenu).hide();
+        optionsMenu.toggle();
+    }
+</script>
+
+
+
+
+
+
 

@@ -182,6 +182,9 @@
     <Compile Include="EmployeeBasedClient.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
+    <Compile Include="EmployeeExitAdminDetail.cs">
+      <DependentUpon>HRMS.tt</DependentUpon>
+    </Compile>
     <Compile Include="EmployeeExitDetail.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
@@ -231,6 +234,7 @@
     <Compile Include="Models\EmployeeExitModel.cs" />
     <Compile Include="Models\Employee\EmpJobModel.cs" />
     <Compile Include="Models\Employee\EmpModel.cs" />
+    <Compile Include="Models\ExitViewModel.cs" />
     <Compile Include="Models\Graph.cs" />
     <Compile Include="Models\ITsupport\AssetViewModel.cs" />
     <Compile Include="Models\ITsupport\MaintananceModel.cs" />

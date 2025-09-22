@@ -117,16 +117,15 @@
                                                     <div class="form-group otherassetadd-tabs otherassetadd-type-main">
                                                         <label for="otherAssetType">Asset Type* </label>
                                                         <select name="otherAssetType" class="otherAssetType form-control form-select" id="otherAssetType" required>
-                                                            <option value="" disabled selected hidden>Select Type</option>
-                                                            @foreach (var assetType in assetTypes)
-                                                            {
-                                                                var isAssetSelected = assetType == Model.EditAssets.AssetType1 ? "selected" : "";
-                                                                <option value="">Select</option>
-                                                                <option value="@assetType" @isAssetSelected>@assetType</option>
-                                                            }
-                                                        </select>
-                                                        <div class="invalid-feedback">Asset Type is required.</div>
-                                                    </div>
+                                                            <option value=""  @(!string.IsNullOrEmpty(Model.EditAssets.AssetType1) ? "" : "selected")>Select Type</option>                                                          
+                                                                @foreach (var assetType in assetTypes)
+                                                                {
+                                                                    var isAssetSelected = assetType == Model.EditAssets.AssetType1 ? "selected" : "";
+                                                                    <option value="@assetType" @isAssetSelected>@assetType</option>
+                                                                }
+                                                            </select>
+                                                            <div class="invalid-feedback">Asset Type is required.</div>
+</div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-4 otherassetadd-right-block">
                                                     <div class="form-group otherassetadd-tabs">
@@ -177,33 +176,46 @@
                                             </div>
                                             <div class="col-lg-12 col-md-12">
                                                 <div class="form-group otherassetadd-tabs">
-                                                    <label for="otherAssetWarrentyStartDate">Warrenty Start Date*</label>                                                    
+                                                    <label for="otherAssetWarrentyStartDate">Warrenty Start Date*</label>
                                                     @if (Model.EditAssets.WarrantyStartDate != DateTime.MinValue)
                                                     {
-                                                        @Html.TextBoxFor(m => m.EditAssets.WarrantyStartDate, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control", @id = "AssetWarrentyStartDate" })
+                                                        @Html.TextBoxFor(
+                                                            m => m.EditAssets.WarrantyStartDate,
+                                                            "{0:yyyy-MM-dd}",
+                                                            new { @type = "date", @class = "form-control", @id = "otherAssetWarrentyStartDate" }
+                                                        )
                                                     }
                                                     else
                                                     {
-                                                        <input type="date" class="form-control" id="otherAssetWarrentyStartDate" value="@Model.EditAssets.WarrantyStartDate">
+                                                        <input type="date" class="form-control"
+                                                               id="otherAssetWarrentyStartDate"
+                                                               value="@Model.EditAssets.WarrantyStartDate">
                                                     }
-
                                                     <div class="invalid-feedback">Warrenty Start Date is required.</div>
                                                 </div>
                                             </div>
+
                                             <div class="col-lg-12 col-md-12">
                                                 <div class="form-group otherassetadd-tabs">
                                                     <label for="otherAssetWarrentyEndDate">Warrenty End Date*</label>
                                                     @if (Model.EditAssets.WarrantyEndDate != DateTime.MinValue)
                                                     {
-                                                        @Html.TextBoxFor(m => m.EditAssets.WarrantyEndDate, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control", @id = "AssetWarrentyEndDate" })
+                                                        @Html.TextBoxFor(
+                                                            m => m.EditAssets.WarrantyEndDate,
+                                                            "{0:yyyy-MM-dd}",
+                                                            new { @type = "date", @class = "form-control", @id = "otherAssetWarrentyEndDate" }
+                                                        )
                                                     }
                                                     else
                                                     {
-                                                        <input type="date" class="form-control" id="otherAssetWarrentyEndDate" value="@Model.EditAssets.WarrantyEndDate">
+                                                        <input type="date" class="form-control"
+                                                               id="otherAssetWarrentyEndDate"
+                                                               value="@Model.EditAssets.WarrantyEndDate">
                                                     }
                                                     <div class="invalid-feedback">Warrenty End Date is required.</div>
                                                 </div>
                                             </div>
+
                                         </div>
 
                                         <div class="col-lg-2 col-md-4 otherassetadd-main-right-block">
@@ -252,18 +264,17 @@
                                                 <div class="form-group otherassetadd-purchaseinfo-tabs">
                                                     <label for="otherAssetPurchase-Vendorname">Vendor Name</label>
                                                     <select name="otherAssetPurchase-Vendorname" class="otherAssetPurchase-Vendorname form-control form-select" id="otherAssetPurchase-Vendorname">
-                                                        <option value="" disabled selected hidden>Select Vendor</option>
-                                                        @foreach (var vendor in Model.allVendors)
-                                                        {
-                                                            var isVendorSelected = "";
-                                                            if (!string.IsNullOrWhiteSpace(Model.EditAssets.VendorName) && Model.EditAssets.VendorName != "null")
+                                                        <option value="" @(string.IsNullOrEmpty(Model.EditAssets.VendorName) || Model.EditAssets.VendorName == "null" ? "selected" : "")>
+                                                            @foreach (var vendor in Model.allVendors)
                                                             {
-                                                                isVendorSelected = vendor.VedorID == System.Convert.ToInt32(Model.EditAssets.VendorName) ? "selected" : "";
-                                                            }
-                                                            <option value="">Select</option>
+                                                                var isVendorSelected = "";
+                                                                if (!string.IsNullOrWhiteSpace(Model.EditAssets.VendorName) && Model.EditAssets.VendorName != "null")
+                                                                {
+                                                                    isVendorSelected = vendor.VedorID == System.Convert.ToInt32(Model.EditAssets.VendorName) ? "selected" : "";
+                                                                }
                                                             <option value="@vendor.VedorID" @isVendorSelected>@vendor.VendorName - @vendor.VedorID</option>
                                                         }
-                                                    </select>
+                                                        </select>
                                                 </div>
                                             </div>
                                             <div class="col-lg-12 col-md-12">
@@ -323,13 +334,15 @@
                                                         <select name="otherAssetAllocate-Location"
                                                                 class="otherAssetAllocate-Location form-control form-select"
                                                                 id="otherAssetAllocate-Location" onchange="fetchEmployeesByLocation(this.value)">
-                                                            <option value="" disabled selected hidden>Select Location</option>
+                                                            <option value="" @(string.IsNullOrEmpty(Model.EditAssets.Location) ? "selected" : "")>
+                                                                Select Location
+                                                            </option>
                                                             @foreach (var location in locations)
                                                             {
                                                                 var isLocationSelected = location == Model.EditAssets.Location ? "selected" : "";
-                                                                <option value="">Select</option>
                                                                 <option value="@location" @isLocationSelected>@location</option>
                                                             }
+
                                                         </select>
                                                     </div>
 
@@ -340,11 +353,12 @@
                                                     <div class="form-group otherassetadd-allocateinfo-tabs">
                                                         <label for="otherAssetAllocate-Employee">Employee</label>
                                                         <select name="otherAssetAllocate-Employee" class="otherAssetAllocate-Employee form-control form-select" id="otherAssetAllocate-Employee">
-                                                            <option value="" disabled selected hidden>Select Employee</option>
+                                                            <option value="" @(string.IsNullOrEmpty(Model.EditAssets.AllocatedEmployeeName) ? "selected" : "")>
+                                                                Select Employee
+                                                            </option>
                                                             @foreach (var emp in Model.Employees)
                                                             {
-                                                                var isEmployeeSelected = emp.EmployeeName == Model.EditAssets.AllocatedEmployeeName ? "selected" : "";
-                                                                <option value="">Select</option>
+                                                                var isEmployeeSelected = emp.EmployeeName == Model.EditAssets.AllocatedEmployeeName ? "selected" : "";                                                               
                                                                 <option value="@emp.EmployeeID" @isEmployeeSelected>@emp.EmployeeName</option>
                                                             }
                                                         </select>
@@ -391,11 +405,10 @@
                                                     <div class="form-group otherassetadd-allocateinfo-tabs">
                                                         <label for="otherAssetAllocate-AllocateStatus">Allocate Status</label>
                                                         <select name="otherAssetAllocate-AllocateStatus" class="otherAssetAllocate-AllocateStatus form-control form-select" id="otherAssetAllocate-AllocateStatus">
-                                                            <option value="" disabled selected hidden>Select Status</option>
+                                                            <option value="" @(string.IsNullOrEmpty(Model.EditAssets.AllocatedStatus) ? "selected" : "")>Select Status</option>
                                                             @foreach (var assignType in AssignTypes)
                                                             {
-                                                                var isAssignTypeSelected = assignType == Model.EditAssets.AllocatedStatus ? "selected" : "";
-                                                                <option value="">Select</option>
+                                                                var isAssignTypeSelected = assignType == Model.EditAssets.AllocatedStatus ? "selected" : "";                                                                
                                                                 <option value="@assignType" @isAssignTypeSelected>@assignType</option>
                                                             }
 
