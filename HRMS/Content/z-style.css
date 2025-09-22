@@ -8849,6 +8849,102 @@ width: 100%;*/
 
 /* emp exit form end */
 
+/* it emp exit list start */
+
+.admin-empexitlist-action-block {
+    display: inline-flex;
+    width: 100%;
+    justify-content: right;
+    position: relative;
+    top: 5px;
+    z-index: 9;
+}
+
+.admin-empexitlist-view .res-admin-empexitlist-header-right {
+    display: inline-flex;
+    justify-content: right;
+    padding-right: 0;
+    padding-top: 20px;
+}
+
+.res-admin-empexitlist-table {
+}
+
+.admin-empexitlist-view .res-admin-empexitlist-header-right select {
+    border: none;
+}
+
+.res-admin-empexitlist-add #bulkimport-emponboardlist {
+    border: 1px solid #ccc;
+}
+
+.empexitlist-add {
+    border: 1px solid #ccc;
+    background-color: #3E78CF;
+    color: #fff;
+}
+
+    .empexitlist-add:hover {
+        color: #fff;
+    }
+
+.status-pending {
+    color: red;
+}
+
+.status-completed {
+    color: green;
+}
+
+.res-admin-empexitlist-table #adminempexitlisttable_wrapper {
+    padding-top: 0;
+}
+
+#adminempexitlisttable_length {
+    margin-bottom: 0px !important;
+    font-size: 13px;
+    text-align: start;
+    width: 100%;
+}
+
+#adminempexitlisttable .empexitlist-list-edit i.empexitlist-edit-dropdown {
+    padding: 3px 6px;
+    border-radius: 2px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#adminempexitlisttable .empexitlist-list-edit .empexitlist-options {
+    position: absolute;
+    background: white;
+    box-shadow: 0px 1px 3px 1px #ccc;
+    text-align: left;
+    right: 20px;
+    cursor: pointer;
+    padding: 3px 0;
+    z-index: 1;
+}
+
+#adminempexitlisttable .empexitlist-userinfo-name {
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+}
+
+    #adminempexitlisttable .empexitlist-userinfo-name .empexitlist-id-select {
+        width: 100px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+#adminempexitlisttable_filter {
+    display: none;
+}
+
+/* it emp exit list end */
+
 
 .pointer{
     cursor:pointer;
