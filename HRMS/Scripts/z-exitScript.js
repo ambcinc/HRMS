@@ -2,17 +2,19 @@
     e.preventDefault();
     var isValid = true;
 
-    // reset all borders
+   
     $("input, textarea").removeClass("is-invalid");
+    $(".invalid-feedback").hide();
+    $(".rating-block").removeClass("is-invalid");
 
     var formData = {};
 
-    // ✅ Reasons (at least one checkbox)
-    if ($(".emp-exitfeedbackview-reasons input[type=checkbox]:checked").length === 0) {
-        $(".emp-exitfeedbackview-reasons").addClass("is-invalid");
+   
+    if ($(".emp-ef-exitfeedbackview-b1 input[type=checkbox]:checked").length === 0) {
+        $("#reasonError").show();  
         isValid = false;
     } else {
-        $(".emp-exitfeedbackview-reasons").removeClass("is-invalid");
+        $("#reasonError").hide();
     }
 
     formData.Reason_HigherStudies = $("#emp-exitfeedbackview-higherstudies").is(":checked") ? 1 : 0;
@@ -25,73 +27,55 @@
     formData.Reason_Others = $("#emp-exitfeedbackview-others").is(":checked") ? 1 : 0;
     formData.Reason_OthersText = $("#exitfeedbackview-b3-comment").val();
 
-    // ✅ Ratings (radio groups)
+    
     for (let i = 1; i <= 6; i++) {
         let group = $("input[name='f" + i + "-rate']");
+        let label = $("#ratingLabel" + i); 
         if (group.filter(":checked").length === 0) {
-            group.closest(".emp-exitfeedbackview-rating-block").addClass("is-invalid");
+            label.addClass("text-danger"); 
             isValid = false;
         } else {
-            group.closest(".emp-exitfeedbackview-rating-block").removeClass("is-invalid");
+            label.removeClass("text-danger"); 
         }
     }
+
+
     formData.Rating_WorkEnvironment = $("input[name='f1-rate']:checked").val();
     formData.Rating_CompanyCulture = $("input[name='f2-rate']:checked").val();
     formData.Rating_RoleResponsibilities = $("input[name='f3-rate']:checked").val();
     formData.Rating_CareerGrowth = $("input[name='f4-rate']:checked").val();
     formData.Rating_WorkLifeBalance = $("input[name='f5-rate']:checked").val();
     formData.Rating_Recognition = $("input[name='f6-rate']:checked").val();
-
-    // ✅ Yes/No groups
-    function validateYesNo(name, commentSelector) {
+   
+    function validateYesNo(name, commentSelector, objField, commentField, errorId) {
         var selected = $("input[name='" + name + "']:checked");
-        var wrapper = $("input[name='" + name + "']").closest(".exitfeedbackview-yes-no");
+
         if (selected.length === 0) {
-            wrapper.addClass("is-invalid");
+            $("#" + errorId).show();
             isValid = false;
-            return { val: null, comment: $(commentSelector).val() };
+            formData[objField] = null;
         } else {
-            wrapper.removeClass("is-invalid");
-            return { val: selected.attr("id").includes("yes") ? 1 : 0, comment: $(commentSelector).val() };
+            $("#" + errorId).hide();
+            formData[objField] = selected.attr("id").includes("yes") ? 1 : 0;
         }
+        formData[commentField] = $(commentSelector).val();
     }
 
-    var jobEff = validateYesNo("jobeffective", "#exitfeedbackview-b3-comment");
-    formData.JobEffective = jobEff.val;
-    formData.JobEffectiveComment = jobEff.comment;
+    validateYesNo("jobeffective", "#exitfeedbackview-b3-comment", "JobEffective", "JobEffectiveComment", "yesNoError1");
+    validateYesNo("exitfeedbackview-role", "#exitfeedbackview-b4-comment", "TeamSupport", "TeamSupportComment", "yesNoError2");
+    validateYesNo("exitfeedbackview-skill", "#exitfeedbackview-b5-comment", "SkillsUtilized", "SkillsUtilizedComment", "yesNoError3");
+    validateYesNo("exitfeedbackview-benefits", "#exitfeedbackview-b6-comment", "CompBenefits", "CompBenefitsComment", "yesNoError4");
+    validateYesNo("exitfeedbackview-appreciated", "#exitfeedbackview-b7-comment", "Acknowledged", "AcknowledgedComment", "yesNoError5");
+    validateYesNo("exitfeedbackview-future", "#exitfeedbackview-b8-comment", "FutureReturn", "FutureReturnComment", "yesNoError6");
+    validateYesNo("exitfeedbackview-recommend", "#exitfeedbackview-b9-comment", "RecommendCompany", "RecommendCompanyComment", "yesNoError7");
 
-    var teamSup = validateYesNo("exitfeedbackview-role", "#exitfeedbackview-b4-comment");
-    formData.TeamSupport = teamSup.val;
-    formData.TeamSupportComment = teamSup.comment;
-
-    var skillsU = validateYesNo("exitfeedbackview-skill", "#exitfeedbackview-b5-comment");
-    formData.SkillsUtilized = skillsU.val;
-    formData.SkillsUtilizedComment = skillsU.comment;
-
-    var compB = validateYesNo("exitfeedbackview-benefits", "#exitfeedbackview-b6-comment");
-    formData.CompBenefits = compB.val;
-    formData.CompBenefitsComment = compB.comment;
-
-    var ack = validateYesNo("exitfeedbackview-appreciated", "#exitfeedbackview-b7-comment");
-    formData.Acknowledged = ack.val;
-    formData.AcknowledgedComment = ack.comment;
-
-    var fReturn = validateYesNo("exitfeedbackview-future", "#exitfeedbackview-b8-comment");
-    formData.FutureReturn = fReturn.val;
-    formData.FutureReturnComment = fReturn.comment;
-
-    var recC = validateYesNo("exitfeedbackview-recommend", "#exitfeedbackview-b9-comment");
-    formData.RecommendCompany = recC.val;
-    formData.RecommendCompanyComment = recC.comment;
-
+   
     formData.EmployeeID = $("#empId").val();
 
-    // Stop submission if invalid
     if (!isValid) {
         return;
     }
-
-    // ✅ Ajax submit
+        
     $.ajax({
         url: '/Exit/SaveFeedback',
         type: 'POST',
@@ -99,10 +83,8 @@
         contentType: "application/json; charset=utf-8",
         success: function (response) {
             if (response.success) {
-                // Move to next tab
                 $('#tab1').removeClass('show active');
                 $('#tab2').addClass('show active');
-
                 $('#tab1-link').removeClass('active').attr("aria-selected", "false");
                 $('#tab2-link').addClass('active').attr("aria-selected", "true");
             } else {
@@ -113,4 +95,26 @@
             console.error("Save failed:", error);
         }
     });
+});
+
+
+$(document).on("change", ".emp-ef-exitfeedbackview-b1 input[type=checkbox]", function () {
+    if ($(".emp-ef-exitfeedbackview-b1 input[type=checkbox]:checked").length > 0) {
+        $("#reasonError").hide();
+    }
+});
+
+
+$(document).on("change", "input[type=radio]", function () {
+    let group = $(this).attr("name");
+
+   
+    if (group.includes("-rate")) {
+        let index = group.replace("f", "").replace("-rate", "");
+        $("#ratingLabel" + index).removeClass("text-danger");
+    }
+       
+    let yesNoBlock = $(this).closest(".emp-ef-exitfeedbackview-block-content");
+    yesNoBlock.find(".invalid-feedback").hide(); 
+    yesNoBlock.find("label").removeClass("text-danger");
 });

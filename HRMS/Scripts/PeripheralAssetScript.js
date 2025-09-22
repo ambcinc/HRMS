@@ -3,46 +3,63 @@
         e.preventDefault();
         let isValid = true;
 
-        const assetID = $('#otherAssetID');
-        if (assetID.val().trim() === "") { assetID.addClass('is-invalid'); isValid = false; }
-        else { assetID.removeClass('is-invalid'); }
+        function validateField(field) {
+            if ($.trim(field.val()) === "") {
+                field.removeClass("is-valid").addClass("is-invalid");
+                return false;
+            } else {
+                field.removeClass("is-invalid").addClass("is-valid");
+                return true;
+            }
+        }
 
-        const manufacture = $('#otherAssetManufacture');
-        if (manufacture.val().trim() === "") { manufacture.addClass('is-invalid'); isValid = false; }
-        else { manufacture.removeClass('is-invalid'); }
-
-        const model = $('#otherAssetModel');
-        if (model.val().trim() === "") { model.addClass('is-invalid'); isValid = false; }
-        else { model.removeClass('is-invalid'); }
-
-        const serialNumber = $('#otherAssetSerialNumber'); 
-        if (serialNumber.val().trim() === "") { serialNumber.addClass('is-invalid'); isValid = false; }
-        else { serialNumber.removeClass('is-invalid'); }
-
-        const warrentyStartDate = $('#otherAssetWarrentyStartDate');
-        if (!warrentyStartDate.val()) {
-            warrentyStartDate.addClass('is-invalid'); isValid = false;
-        } else { warrentyStartDate.removeClass('is-invalid'); }
-
-        const warrentyEndDate = $('#otherAssetWarrentyEndDate');
-        if (!warrentyEndDate.val()) {
-            warrentyEndDate.addClass('is-invalid'); isValid = false;
-        } else { warrentyEndDate.removeClass('is-invalid'); }
+        isValid &= validateField($('#otherAssetID'));
+        isValid &= validateField($('#otherAssetManufacture'));
+        isValid &= validateField($('#otherAssetModel'));
+        isValid &= validateField($('#otherAssetSerialNumber'));
+        isValid &= validateField($('#otherAssetWarrentyStartDate'));
+        isValid &= validateField($('#otherAssetWarrentyEndDate'));
 
         const assetType = $('#otherAssetType');
-        if (!assetType.val()) { assetType.addClass('is-invalid'); isValid = false; }
-        else { assetType.removeClass('is-invalid'); }
+        if (!assetType.val()) {
+            assetType.removeClass("is-valid").addClass("is-invalid");
+            isValid = false;
+        } else {
+            assetType.removeClass("is-invalid").addClass("is-valid");
+        }
 
         if (isValid) {
             $('#tab2-link').click();
         } else {
-            $('html, body').animate({ scrollTop: $('.is-invalid:first').offset().top - 50 }, 500);
+            let firstInvalid = $('.is-invalid:first');
+            if (firstInvalid.length) {
+                $('html, body').animate({
+                    scrollTop: firstInvalid.offset().top - 50
+                }, 500);
+            }
+        }
+    });
+
+
+    $(document).on("input change", "#otherAssetID, #otherAssetManufacture, #otherAssetModel, #otherAssetSerialNumber, #otherAssetWarrentyStartDate, #otherAssetWarrentyEndDate, #otherAssetType", function () {
+        if ($.trim($(this).val()) === "") {
+            $(this).removeClass("is-valid").addClass("is-invalid");
+        } else {
+            $(this).removeClass("is-invalid").addClass("is-valid");
         }
     });
 
     $('.otherassetadd-purchaseinfo-Update').click(function (e) {
         e.preventDefault();
         $('#tab3-link').click();
+    });
+
+    $(document).on("change input", "#otherAssetAllocate-AllocateStatus", function () {
+        if ($(this).val()) {
+            $(this).removeClass("is-invalid").addClass("is-valid");
+        } else {
+            $(this).removeClass("is-valid").addClass("is-invalid");
+        }
     });
 
    
@@ -52,8 +69,11 @@
 
         const AllocateStatus = $('#otherAssetAllocate-AllocateStatus');
         if (!AllocateStatus.val()) {
-            AllocateStatus.addClass('is-invalid'); isValid = false;
-        } else { AllocateStatus.removeClass('is-invalid'); }
+            AllocateStatus.removeClass('is-valid').addClass('is-invalid');
+            isValid = false;
+        } else {
+            AllocateStatus.removeClass('is-invalid').addClass('is-valid');
+        }
 
         if (!isValid) { return; }
 

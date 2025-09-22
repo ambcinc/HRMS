@@ -60,5 +60,6 @@ namespace HRMS
         public virtual DbSet<Onboarding> Onboardings { get; set; }
         public virtual DbSet<IT_Maintenance> IT_Maintenance { get; set; }
         public virtual DbSet<EmployeeExitDetail> EmployeeExitDetails { get; set; }
+        public virtual DbSet<EmployeeExitAdminDetail> EmployeeExitAdminDetails { get; set; }
     }
 }
