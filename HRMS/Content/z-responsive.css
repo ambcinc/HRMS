@@ -2994,6 +2994,91 @@
 
     /* emp onboard list end */
 
+    /* it emp exit listing start */
+
+    .mobile-view .admin-empexitlist-container {
+        margin-top: 65px;
+    }
+
+    .mobile-view .res-admin-empexitlist-search {
+        padding: 0;
+    }
+
+        .mobile-view .res-admin-empexitlist-search .search-container {
+            margin-left: 0px !important;
+        }
+
+    .mobile-view .res-empexitlist {
+        padding: 0;
+    }
+
+    .mobile-view .res-admin-empexitlist-header-right {
+        padding-left: 0;
+    }
+
+    .mobile-view .admin-empexitlist-view .res-admin-empexitlist-add {
+        padding-right: 0;
+    }
+
+    .mobile-view .admin-empexitlist-view .card {
+        margin-top: 15px;
+    }
+
+    #adminempexitlisttable {
+        table-layout: fixed;
+    }
+
+        #adminempexitlisttable thead th:nth-child(1) {
+            width: 20px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(2) {
+            width: 60px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(3) {
+            width: 185px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(4) {
+            width: 140px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(5) {
+            width: 105px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(6) {
+            width: 160px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(8) {
+            width: 125px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(9) {
+            width: 65px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(10) {
+            width: 145px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(11) {
+            width: 65px !important;
+        }
+
+    .mobile-view .admin-exitlist-container .exitlist-list-edit .asset-options {
+        position: relative;
+        right: 50px;
+        width: 115px;
+    }
+
+    /* it emp exit listing end */
 
 }
 
@@ -4493,6 +4578,100 @@
     }
 
     /* emp onboard list end */
+
+    /* it emp exit listing start */
+
+    .admin-empexitlist-container {
+        margin-top: 65px !important;
+    }
+
+    .mobile-view .admin-empexitlist-container {
+        margin-top: 65px;
+    }
+
+    .mobile-view .res-admin-empexitlist-search {
+        padding: 0;
+    }
+
+    .mobile-view .res-admin-empexitlist-search .search-container {
+        margin-left: 0px !important;
+    }
+
+    .admin-empexitlist-view .res-admin-empexitlist-header-right {
+        justify-content: left;
+    }
+
+    .mobile-view .res-empexitlist {
+        padding: 0;
+    }
+
+    .mobile-view .res-admin-empexitlist-header-right {
+        padding-left: 0;
+    }
+
+    .mobile-view .admin-empexitlist-view .res-admin-empexitlist-add {
+        padding-right: 0;
+    }
+
+    .mobile-view .admin-empexitlist-view .card {
+        margin-top: 15px;
+    }
+
+    #adminempexitlisttable {
+        table-layout: fixed;
+    }
+
+        #adminempexitlisttable thead th:nth-child(1) {
+            width: 20px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(2) {
+            width: 60px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(3) {
+            width: 185px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(4) {
+            width: 140px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(5) {
+            width: 105px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(6) {
+            width: 160px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(8) {
+            width: 125px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(9) {
+            width: 65px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(10) {
+            width: 145px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(11) {
+            width: 65px !important;
+        }
+
+    .mobile-view .admin-exitlist-container .exitlist-list-edit .asset-options {
+        position: relative;
+        right: 50px;
+        width: 115px;
+    }
+
+    /* it emp exit listing end */
 
 }
 
@@ -7914,6 +8093,96 @@
 
     /* emp onboard list end */
 
+    /* it emp exit listing start */
+
+    .admin-empexitlist-container {
+        margin-top: 15px;
+    }
+
+    .res-admin-empexitlist-search {
+        padding: 0;
+    }
+
+        .res-admin-empexitlist-search .search-container {
+            margin-left: 0px !important;
+        }
+
+    .admin-empexitlist-view .res-admin-empexitlist-header-right {
+        justify-content: left !important;
+    }
+
+    .res-empexitlist {
+        padding: 0;
+    }
+
+    .res-admin-empexitlist-header-right {
+        padding-left: 0;
+    }
+
+    .admin-empexitlist-view .res-admin-empexitlist-add {
+        padding-right: 0;
+    }
+
+    .admin-empexitlist-view .card {
+        margin-top: 15px;
+    }
+
+    #adminempexitlisttable {
+        table-layout: fixed;
+    }
+
+        #adminempexitlisttable thead th:nth-child(1) {
+            width: 20px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(2) {
+            width: 60px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(3) {
+            width: 185px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(4) {
+            width: 140px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(5) {
+            width: 105px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(6) {
+            width: 160px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(8) {
+            width: 125px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(9) {
+            width: 65px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(10) {
+            width: 145px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(11) {
+            width: 65px !important;
+        }
+
+    .admin-exitlist-container .exitlist-list-edit .asset-options {
+        position: relative;
+        right: 50px;
+        width: 115px;
+    }
+
+    /* it emp exit listing end */
+
     .admin-dashboard-view .leave-request-Page {
         overflow-x: scroll;
         width: 100%;
@@ -11189,6 +11458,96 @@
         }
 
     /* emp onboard list end */
+
+    /* it emp exit listing start */
+
+    .admin-empexitlist-container {
+        margin-top: 15px;
+    }
+
+    .res-admin-empexitlist-search {
+        padding: 0;
+    }
+
+        .res-admin-empexitlist-search .search-container {
+            margin-left: 0px !important;
+        }
+
+    .res-empexitlist {
+        padding: 0;
+    }
+
+    .res-admin-empexitlist-header-right {
+        padding-left: 0;
+    }
+
+    .admin-empexitlist-view .res-admin-empexitlist-add {
+        padding-right: 0;
+    }
+
+    .admin-empexitlist-view .card {
+        margin-top: 15px;
+    }
+
+    #adminempexitlisttable {
+        table-layout: fixed;
+    }
+
+        #adminempexitlisttable thead th:nth-child(1) {
+            width: 20px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(2) {
+            width: 60px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(3) {
+            width: 185px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(4) {
+            width: 140px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(5) {
+            width: 105px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(6) {
+            width: 160px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(8) {
+            width: 125px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(9) {
+            width: 65px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(10) {
+            width: 145px !important;
+        }
+
+        #adminempexitlisttable thead th:nth-child(11) {
+            width: 65px !important;
+        }
+
+    .admin-exitlist-container .exitlist-list-edit .asset-options {
+        position: relative;
+        right: 50px;
+        width: 115px;
+    }
+
+    .admin-empexitlist-view .res-admin-empexitlist-header-right {
+        justify-content: left !important;
+    }
+
+    /* it emp exit listing end */
 
 }
 
