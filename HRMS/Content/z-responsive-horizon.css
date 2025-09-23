@@ -349,6 +349,18 @@
         margin-top: 15px;
     }
 
+    .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-form-content {
+        display: inline-block;
+    }
+
+    .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-form-content .emp-ss-exit-process-content-block {
+        margin-bottom: 10px;
+    }
+
+    .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .btn-emp-ss-exit-process-submit {
+        margin-top: 15px;
+    }
+
     /* emp selfservice end */
 
     /* emp maintenance acknowledge start */
@@ -850,6 +862,19 @@
 
     /* emp timesheet enter end */
 
+    /* emp exit form start */
+
+    .emp-exitform-details-all .emp-ef-exitfeedbackview-block.emp-ef-exitfeedbackview-b1 .emp-ef-exitfeedbackview-block-content {
+        display: inline-block;
+    }
+
+    .emp-exitform-details-all .emp-ef-exitfeedbackview-block .emp-ef-exitfeedbackview-block-content .emp-exitfeedbackview-rating {
+        display: inline-block;
+        margin-bottom: 15px;
+    }
+
+    /* emp exit form end */
+
 }
 
 @media only screen and (min-width:360px) and (max-width:740px) and (orientation: landscape) {
@@ -1110,6 +1135,18 @@
     .emp-selfservice-list-horizon #empmaintenanceinfotable thead th:nth-child(6) {
         width: 100px;
     }
+
+        .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-form-content {
+            display: inline-block;
+        }
+
+            .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-form-content .emp-ss-exit-process-content-block {
+                margin-bottom: 10px;
+            }
+
+        .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .btn-emp-ss-exit-process-submit {
+            margin-top: 15px;
+        }
 
     /* emp selfservice end */
 
@@ -1501,6 +1538,14 @@
     }
 
     /* emp timesheet enter end */
+
+    /* emp exit form start */
+
+    .emp-exitform-details-all .emp-ef-exitfeedbackview-block.emp-ef-exitfeedbackview-b1 .emp-ef-exitfeedbackview-block-content {
+        display: inline-block;
+    }
+
+    /* emp exit form end */
 
 }
 
@@ -1900,6 +1945,18 @@
     .emp-selfservice-list-horizon #empmaintenanceinfotable thead th:nth-child(6) {
         width: 100px;
     }
+
+        .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-form-content {
+            display: inline-block;
+        }
+
+            .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-form-content .emp-ss-exit-process-content-block {
+                margin-bottom: 10px;
+            }
+
+        .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .btn-emp-ss-exit-process-submit {
+            margin-top: 15px;
+        }
 
     /* emp selfservice end */
 
@@ -2330,6 +2387,14 @@
 
     /* emp timesheet enter end */
 
+    /* emp exit form start */
+
+    .emp-exitform-list-horizon .main-content {
+        margin-left: 0px !important;
+    }
+
+    /* emp exit form end */
+
 }
 
 /* Media Query for Tablets Ipads landscape mode start */
@@ -2480,6 +2545,18 @@
 
     .emp-selfservice-list-horizon .emp-selfservice-details-all .emp-ss-assetview .tree-structure {
         overflow-y: scroll;
+    }
+
+    .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-form-content {
+        display: inline-block;
+    }
+
+        .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .emp-ss-exit-process-form-content .emp-ss-exit-process-content-block {
+            margin-bottom: 10px;
+        }
+
+    .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .btn-emp-ss-exit-process-submit {
+        margin-top: 15px;
     }
 
     /* emp selfservice end */
@@ -2920,6 +2997,14 @@
     }
 
     /* emp timesheet enter end */
+
+    /* emp exit form start */
+
+    .emp-exitform-list-horizon .main-content {
+        margin-left: 0px !important;
+    }
+
+    /* emp exit form end */
 
 }
 
