@@ -1,0 +1,252 @@
+﻿@model HRMS.EmployeeExitDetail
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Exit Feedback - @Model.EmployeeName (@Model.EmployeeID)</title>
+    <link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .header-tab {
+            background-color: #007bff;
+            color: #fff;
+            padding: 12px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .form-section {
+            margin-top: 25px;
+        }
+
+        h4 {
+            margin-bottom: 15px;
+        }
+
+        .form-check {
+            margin-bottom: 12px; /* more spacing between checkboxes */
+        }
+
+        .rating-block {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+            .rating-block label {
+                flex: 0 0 250px;
+                font-weight: 500;
+            }
+
+        .stars {
+            display: flex;
+            gap: 5px;
+        }
+
+            .stars input[type="radio"] {
+                display: none;
+            }
+
+            .stars label {
+                font-size: 22px;
+                color: #ccc;
+                cursor: pointer;
+            }
+
+            .stars input[type="radio"]:checked ~ label {
+                color: #ccc; /* reset */
+            }
+
+            .stars input[type="radio"]:checked + label,
+            .stars input[type="radio"]:checked + label ~ label {
+                color: gold;
+            }
+
+        textarea {
+            resize: none;
+        }
+
+        .question-block {
+            margin-bottom: 20px;
+        }
+
+            .question-block label {
+                font-weight: 500;
+            }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header-tab">
+        Exit Feedback — @Model.EmployeeName (@Model.EmployeeID)
+    </div>
+
+    <div class="container mt-4">
+        <!-- Reason for Leaving -->
+        <div class="form-section">
+            <h4>Reason for Leaving*</h4>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" @(Model.Reason_HigherStudies == true ? "checked" : "") />
+                <label class="form-check-label">Higher Studies</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" @(Model.Reason_HealthFactors == true ? "checked" : "") />
+                <label class="form-check-label">Health Factors</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" @(Model.Reason_BetterOpportunity == true ? "checked" : "") />
+                <label class="form-check-label">Better Opportunity / Salary</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" @(Model.Reason_Relocation == true ? "checked" : "") />
+                <label class="form-check-label">Relocation</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" @(Model.Reason_PersonalReasons == true ? "checked" : "") />
+                <label class="form-check-label">Personal Reasons</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" @(Model.Reason_JobDifferent == true ? "checked" : "") />
+                <label class="form-check-label">Job Different from Expectation</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" @(Model.Reason_OverseasOpportunity == true ? "checked" : "") />
+                <label class="form-check-label">Overseas Opportunity</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" @(Model.Reason_Others == true ? "checked" : "") />
+                <label class="form-check-label">Others: @Model.Reason_OthersText</label>
+            </div>
+        </div>
+
+        <!-- Ratings -->
+        <div class="form-section">
+            <h4>How satisfied were you with the following aspects of your job? (Rating 1–5)</h4>
+
+            <div class="rating-block">
+                <label>Work Environment</label>
+                <div class="stars">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <input type="radio" id="we-@i" name="WorkEnvironment" value="@i" @(Model.Rating_WorkEnvironment == i ? "checked" : "") />
+                        <label for="we-@i">★</label>
+                    }
+                </div>
+            </div>
+
+            <div class="rating-block">
+                <label>Company Culture</label>
+                <div class="stars">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <input type="radio" id="cc-@i" name="CompanyCulture" value="@i" @(Model.Rating_CompanyCulture == i ? "checked" : "") />
+                        <label for="cc-@i">★</label>
+                    }
+                </div>
+            </div>
+
+            <div class="rating-block">
+                <label>Your Role & Responsibilities</label>
+                <div class="stars">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <input type="radio" id="rr-@i" name="RoleResponsibilities" value="@i" @(Model.Rating_RoleResponsibilities == i ? "checked" : "") />
+                        <label for="rr-@i">★</label>
+                    }
+                </div>
+            </div>
+
+            <div class="rating-block">
+                <label>Opportunities for Career Growth</label>
+                <div class="stars">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <input type="radio" id="cg-@i" name="CareerGrowth" value="@i" @(Model.Rating_CareerGrowth == i ? "checked" : "") />
+                        <label for="cg-@i">★</label>
+                    }
+                </div>
+            </div>
+
+            <div class="rating-block">
+                <label>Work-Life Balance</label>
+                <div class="stars">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <input type="radio" id="wl-@i" name="WorkLifeBalance" value="@i" @(Model.Rating_WorkLifeBalance == i ? "checked" : "") />
+                        <label for="wl-@i">★</label>
+                    }
+                </div>
+            </div>
+
+            <div class="rating-block">
+                <label>Recognition & Rewards</label>
+                <div class="stars">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                    <input type="radio" id="rrw-@i" name="Recognition" value="@i" @(Model.Rating_Recognition == i ? "checked" : "") />
+                    <label for="rrw-@i">★</label>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Yes / No Questions -->
+        <div class="form-section">
+            <h4>Feedback Questions</h4>
+
+            <div class="question-block">
+                <label>Were you given enough resources and tools to perform your job effectively?</label><br />
+                <input type="radio" name="ResourcesProvided" value="1" @(Model.ResourcesProvided == "1" ? "checked" : "") /> Yes
+                <input type="radio" name="ResourcesProvided" value="0" @(Model.ResourcesProvided == "0" ? "checked" : "") /> No
+                <textarea class="form-control mt-2" placeholder="Comments">@Model.ResourcesProvided_Comments</textarea>
+            </div>
+
+            <div class="question-block">
+                <label>Did you feel supported by your Team in your role?</label><br />
+                <input type="radio" name="TeamSupport" value="1" @(Model.TeamSupport == "1" ? "checked" : "") /> Yes
+                <input type="radio" name="TeamSupport" value="0" @(Model.TeamSupport == "0" ? "checked" : "") /> No
+                <textarea class="form-control mt-2" placeholder="Comments">@Model.TeamSupport_Comments</textarea>
+            </div>
+
+            <div class="question-block">
+                <label>Did you feel your skills and abilities were utilized effectively?</label><br />
+                <input type="radio" name="SkillsUtilized" value="1" @(Model.SkillsUtilized == "1" ? "checked" : "") /> Yes
+                <input type="radio" name="SkillsUtilized" value="0" @(Model.SkillsUtilized == "0" ? "checked" : "") /> No
+                <textarea class="form-control mt-2" placeholder="Comments">@Model.SkillsUtilized_Comments</textarea>
+            </div>
+
+            <div class="question-block">
+                <label>How satisfied were you with your compensation and benefits?</label><br />
+                <input type="radio" name="CompensationSatisfaction" value="1" @(Model.CompensationSatisfaction == "1" ? "checked" : "") /> Yes
+                <input type="radio" name="CompensationSatisfaction" value="0" @(Model.CompensationSatisfaction == "0" ? "checked" : "") /> No
+                <textarea class="form-control mt-2" placeholder="Comments">@Model.CompensationSatisfaction_Comments</textarea>
+            </div>
+
+            <div class="question-block">
+                <label>Were your work contributions acknowledged and appreciated?</label><br />
+                <input type="radio" name="WorkAcknowledged" value="1" @(Model.WorkAcknowledged == "1" ? "checked" : "") /> Yes
+                <input type="radio" name="WorkAcknowledged" value="0" @(Model.WorkAcknowledged == "0" ? "checked" : "") /> No
+                <textarea class="form-control mt-2" placeholder="Comments">@Model.WorkAcknowledged_Comments</textarea>
+            </div>
+
+            <div class="question-block">
+                <label>Would you consider rejoining the company in the future?</label><br />
+                <input type="radio" name="RejoinFuture" value="1" @(Model.RejoinFuture == "1" ? "checked" : "") /> Yes
+                <input type="radio" name="RejoinFuture" value="0" @(Model.RejoinFuture == "0" ? "checked" : "") /> No
+                <textarea class="form-control mt-2" placeholder="Comments">@Model.RejoinFuture_Comments</textarea>
+            </div>
+
+            <div class="question-block">
+                <label>Would you recommend this company to others as a good place to work?</label><br />
+                <input type="radio" name="RecommendCompany" value="1" @(Model.RecommendCompany == "1" ? "checked" : "") /> Yes
+                <input type="radio" name="RecommendCompany" value="0" @(Model.RecommendCompany == "0" ? "checked" : "") /> No
+                <textarea class="form-control mt-2" placeholder="Comments">@Model.RecommendCompany_Comments</textarea>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

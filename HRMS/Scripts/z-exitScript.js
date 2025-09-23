@@ -49,17 +49,21 @@
    
     function validateYesNo(name, commentSelector, objField, commentField, errorId) {
         var selected = $("input[name='" + name + "']:checked");
+        var comment = $(commentSelector).val() || ""; // always take the value, default to ""
 
         if (selected.length === 0) {
             $("#" + errorId).show();
             isValid = false;
-            formData[objField] = null;
+            formData[objField] = null; // No selection
         } else {
             $("#" + errorId).hide();
-            formData[objField] = selected.attr("id").includes("yes") ? 1 : 0;
+            var value = selected.val(); // Use the value attribute, not id
+            formData[objField] = value === "1" ? 1 : 0;
         }
-        formData[commentField] = $(commentSelector).val();
+
+        formData[commentField] = comment;
     }
+
 
     validateYesNo("jobeffective", "#exitfeedbackview-b3-comment", "JobEffective", "JobEffectiveComment", "yesNoError1");
     validateYesNo("exitfeedbackview-role", "#exitfeedbackview-b4-comment", "TeamSupport", "TeamSupportComment", "yesNoError2");
@@ -68,6 +72,7 @@
     validateYesNo("exitfeedbackview-appreciated", "#exitfeedbackview-b7-comment", "Acknowledged", "AcknowledgedComment", "yesNoError5");
     validateYesNo("exitfeedbackview-future", "#exitfeedbackview-b8-comment", "FutureReturn", "FutureReturnComment", "yesNoError6");
     validateYesNo("exitfeedbackview-recommend", "#exitfeedbackview-b9-comment", "RecommendCompany", "RecommendCompanyComment", "yesNoError7");
+
 
    
     formData.EmployeeID = $("#empId").val();
