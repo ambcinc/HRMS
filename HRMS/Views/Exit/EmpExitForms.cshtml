@@ -1,4 +1,4 @@
-﻿
+﻿@model HRMS.Models.EmpExitFormModel
 @{
     ViewBag.Title = "ExitListingView";
 }
@@ -354,25 +354,29 @@
                                 <div class="emp-ef-exitfeedbackview-block-content">
                                     <div class="col-lg-3 col-md-5">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-higherstudies">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-higherstudies"
+                                                   @(Model.Reason_HigherStudies ? "checked" : "") />
                                             <label class="form-check-label" for="emp-exitfeedbackview-higherstudies">
                                                 Higher Studies
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-healthfactors">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-healthfactors"
+                                                   @(Model.Reason_HealthFactors ? "checked" : "") />
                                             <label class="form-check-label" for="emp-exitfeedbackview-healthfactors">
                                                 Health Factors
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-bettersalary">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-bettersalary"
+                                                   @(Model.Reason_BetterOpportunity ? "checked" : "") />
                                             <label class="form-check-label" for="emp-exitfeedbackview-bettersalary">
                                                 Better Opportunity / Salary
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-relocation">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-relocation"
+                                                   @(Model.Reason_Relocation ? "checked" : "") />
                                             <label class="form-check-label" for="emp-exitfeedbackview-relocation">
                                                 Relocation
                                             </label>
@@ -380,25 +384,29 @@
                                     </div>
                                     <div class="col-lg-3 col-md-5">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-personalreasons">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-personalreasons"
+                                                   @(Model.Reason_PersonalReasons ? "checked" : "") />
                                             <label class="form-check-label" for="emp-exitfeedbackview-personalreasons">
                                                 Personal Reasons
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-jobdiff">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-jobdiff"
+                                                   @(Model.Reason_JobDifferent ? "checked" : "") />
                                             <label class="form-check-label" for="emp-exitfeedbackview-jobdiff">
                                                 Job Different from Expectation
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-overseas">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-overseas"
+                                                   @(Model.Reason_OverseasOpportunity ? "checked" : "") />
                                             <label class="form-check-label" for="emp-exitfeedbackview-overseas">
                                                 Overseas Opportunity
                                             </label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-others">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedbackview-others"
+                                                   @(Model.Reason_Others ? "checked" : "") />
                                             <label class="form-check-label" for="emp-exitfeedbackview-others">
                                                 Others
                                             </label>
@@ -413,214 +421,222 @@
                                 <div class="emp-ef-exitfeedbackview-block-content">
                                     <div class="col-lg-5 col-md-9 emp-exitfeedbackview-rating-block">
                                         <div class="emp-exitfeedbackview-rating">
-                                            <div class="" id="ratingLabel1">Work Environment</div>
+                                            <div id="ratingLabel1">Work Environment</div>
                                             <div class="rate">
-                                                <input type="radio" id="exitfeedbackview-f1-star5" name="f1-rate" value="5" />
+                                                <input type="radio" id="exitfeedbackview-f1-star5" name="f1-rate" value="5" @(Model.Rating_WorkEnvironment == 5 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f1-star5" title="text">5 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f1-star4" name="f1-rate" value="4" />
+                                                <input type="radio" id="exitfeedbackview-f1-star4" name="f1-rate" value="4" @(Model.Rating_WorkEnvironment == 4 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f1-star4" title="text">4 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f1-star3" name="f1-rate" value="3" />
+                                                <input type="radio" id="exitfeedbackview-f1-star3" name="f1-rate" value="3" @(Model.Rating_WorkEnvironment == 3 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f1-star3" title="text">3 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f1-star2" name="f1-rate" value="2" />
+                                                <input type="radio" id="exitfeedbackview-f1-star2" name="f1-rate" value="2" @(Model.Rating_WorkEnvironment == 2 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f1-star2" title="text">2 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f1-star1" name="f1-rate" value="1" />
+                                                <input type="radio" id="exitfeedbackview-f1-star1" name="f1-rate" value="1" @(Model.Rating_WorkEnvironment == 1 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f1-star1" title="text">1 star</label>
-                                            </div>                                          
+                                            </div>
                                         </div>
+
                                         <div class="emp-exitfeedbackview-rating">
-                                            <div class="" id="ratingLabel2">Company Culture</div>
+                                            <div id="ratingLabel2">Company Culture</div>
                                             <div class="rate">
-                                                <input type="radio" id="exitfeedbackview-f2-star5" name="f2-rate" value="5" />
+                                                <input type="radio" id="exitfeedbackview-f2-star5" name="f2-rate" value="5" @(Model.Rating_CompanyCulture == 5 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f2-star5" title="text">5 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f2-star4" name="f2-rate" value="4" />
+                                                <input type="radio" id="exitfeedbackview-f2-star4" name="f2-rate" value="4" @(Model.Rating_CompanyCulture == 4 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f2-star4" title="text">4 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f2-star3" name="f2-rate" value="3" />
+                                                <input type="radio" id="exitfeedbackview-f2-star3" name="f2-rate" value="3" @(Model.Rating_CompanyCulture == 3 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f2-star3" title="text">3 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f2-star2" name="f2-rate" value="2" />
+                                                <input type="radio" id="exitfeedbackview-f2-star2" name="f2-rate" value="2" @(Model.Rating_CompanyCulture == 2 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f2-star2" title="text">2 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f2-star1" name="f2-rate" value="1" />
+                                                <input type="radio" id="exitfeedbackview-f2-star1" name="f2-rate" value="1" @(Model.Rating_CompanyCulture == 1 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f2-star1" title="text">1 star</label>
-                                            </div>                                            
+                                            </div>
                                         </div>
+
                                         <div class="emp-exitfeedbackview-rating">
-                                            <div class="" id="ratingLabel3">Your Role & Responsibilities</div>
+                                            <div id="ratingLabel3">Your Role & Responsibilities</div>
                                             <div class="rate">
-                                                <input type="radio" id="exitfeedbackview-f3-star5" name="f3-rate" value="5" />
+                                                <input type="radio" id="exitfeedbackview-f3-star5" name="f3-rate" value="5" @(Model.Rating_RoleResponsibilities == 5 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f3-star5" title="text">5 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f3-star4" name="f3-rate" value="4" />
+                                                <input type="radio" id="exitfeedbackview-f3-star4" name="f3-rate" value="4" @(Model.Rating_RoleResponsibilities == 4 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f3-star4" title="text">4 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f3-star3" name="f3-rate" value="3" />
+                                                <input type="radio" id="exitfeedbackview-f3-star3" name="f3-rate" value="3" @(Model.Rating_RoleResponsibilities == 3 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f3-star3" title="text">3 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f3-star2" name="f3-rate" value="2" />
+                                                <input type="radio" id="exitfeedbackview-f3-star2" name="f3-rate" value="2" @(Model.Rating_RoleResponsibilities == 2 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f3-star2" title="text">2 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f3-star1" name="f3-rate" value="1" />
+                                                <input type="radio" id="exitfeedbackview-f3-star1" name="f3-rate" value="1" @(Model.Rating_RoleResponsibilities == 1 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f3-star1" title="text">1 star</label>
                                             </div>
                                         </div>
+
                                         <div class="emp-exitfeedbackview-rating">
-                                            <div class="" id="ratingLabel4">Opportunities for Career Growth</div>
+                                            <div id="ratingLabel4">Opportunities for Career Growth</div>
                                             <div class="rate">
-                                                <input type="radio" id="exitfeedbackview-f4-star5" name="f4-rate" value="5" />
+                                                <input type="radio" id="exitfeedbackview-f4-star5" name="f4-rate" value="5" @(Model.Rating_CareerGrowth == 5 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f4-star5" title="text">5 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f4-star4" name="f4-rate" value="4" />
+                                                <input type="radio" id="exitfeedbackview-f4-star4" name="f4-rate" value="4" @(Model.Rating_CareerGrowth == 4 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f4-star4" title="text">4 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f4-star3" name="f4-rate" value="3" />
+                                                <input type="radio" id="exitfeedbackview-f4-star3" name="f4-rate" value="3" @(Model.Rating_CareerGrowth == 3 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f4-star3" title="text">3 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f4-star2" name="f4-rate" value="2" />
+                                                <input type="radio" id="exitfeedbackview-f4-star2" name="f4-rate" value="2" @(Model.Rating_CareerGrowth == 2 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f4-star2" title="text">2 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f4-star1" name="f4-rate" value="1" />
+                                                <input type="radio" id="exitfeedbackview-f4-star1" name="f4-rate" value="1" @(Model.Rating_CareerGrowth == 1 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f4-star1" title="text">1 star</label>
                                             </div>
                                         </div>
+
                                         <div class="emp-exitfeedbackview-rating">
-                                            <div class="" id="ratingLabel5">Work-Life Balance</div>
+                                            <div id="ratingLabel5">Work-Life Balance</div>
                                             <div class="rate">
-                                                <input type="radio" id="exitfeedbackview-f5-star5" name="f5-rate" value="5" />
+                                                <input type="radio" id="exitfeedbackview-f5-star5" name="f5-rate" value="5" @(Model.Rating_WorkLifeBalance == 5 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f5-star5" title="text">5 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f5-star4" name="f5-rate" value="4" />
+                                                <input type="radio" id="exitfeedbackview-f5-star4" name="f5-rate" value="4" @(Model.Rating_WorkLifeBalance == 4 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f5-star4" title="text">4 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f5-star3" name="f5-rate" value="3" />
+                                                <input type="radio" id="exitfeedbackview-f5-star3" name="f5-rate" value="3" @(Model.Rating_WorkLifeBalance == 3 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f5-star3" title="text">3 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f5-star2" name="f5-rate" value="2" />
+                                                <input type="radio" id="exitfeedbackview-f5-star2" name="f5-rate" value="2" @(Model.Rating_WorkLifeBalance == 2 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f5-star2" title="text">2 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f5-star1" name="f5-rate" value="1" />
+                                                <input type="radio" id="exitfeedbackview-f5-star1" name="f5-rate" value="1" @(Model.Rating_WorkLifeBalance == 1 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f5-star1" title="text">1 star</label>
                                             </div>
                                         </div>
+
                                         <div class="emp-exitfeedbackview-rating">
-                                            <div class="" id="ratingLabel6">Recognition & Rewards</div>
+                                            <div id="ratingLabel6">Recognition & Rewards</div>
                                             <div class="rate">
-                                                <input type="radio" id="exitfeedbackview-f6-star5" name="f6-rate" value="5" />
+                                                <input type="radio" id="exitfeedbackview-f6-star5" name="f6-rate" value="5" @(Model.Rating_Recognition == 5 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f6-star5" title="text">5 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f6-star4" name="f6-rate" value="4" />
+                                                <input type="radio" id="exitfeedbackview-f6-star4" name="f6-rate" value="4" @(Model.Rating_Recognition == 4 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f6-star4" title="text">4 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f6-star3" name="f6-rate" value="3" />
+                                                <input type="radio" id="exitfeedbackview-f6-star3" name="f6-rate" value="3" @(Model.Rating_Recognition == 3 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f6-star3" title="text">3 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f6-star2" name="f6-rate" value="2" />
+                                                <input type="radio" id="exitfeedbackview-f6-star2" name="f6-rate" value="2" @(Model.Rating_Recognition == 2 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f6-star2" title="text">2 stars</label>
-                                                <input type="radio" id="exitfeedbackview-f6-star1" name="f6-rate" value="1" />
+                                                <input type="radio" id="exitfeedbackview-f6-star1" name="f6-rate" value="1" @(Model.Rating_Recognition == 1 ? "checked" : "") />
                                                 <label for="exitfeedbackview-f6-star1" title="text">1 star</label>
                                             </div>
                                         </div>
                                     </div>
+
                                 </div>
                             </div>
 
                             <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b3">
-                                <div class="emp-ef-exitfeedbackview-block-title">Were you given enough resources and tools to perform your job effectively?*</div>
+                                <div class="emp-ef-exitfeedbackview-block-title">
+                                    Were you given enough resources and tools to perform your job effectively?*
+                                </div>
                                 <div class="emp-ef-exitfeedbackview-block-content">
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="jobeffective" id="jobeffective-yes">
-                                            <label class="form-check-label" for="jobeffective-yes">
-                                                Yes
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="jobeffective" id="jobeffective-yes" value="1"
+                                                   @(Model.ResourcesProvided == "1" ? "checked" : "") />
+                                            <label class="form-check-label" for="jobeffective-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="jobeffective" id="jobeffective-no" />
-                                            <label class="form-check-label" for="jobeffective-no">
-                                                No
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="jobeffective" id="jobeffective-no" value="0"
+                                                   @(Model.ResourcesProvided == "0" ? "checked" : "") />
+                                            <label class="form-check-label" for="jobeffective-no">No</label>
                                         </div>
                                     </div>
                                     <div id="yesNoError1" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                     <div class="col-lg-6">
-                                        <textarea id="exitfeedbackview-b3-comment" name="exitfeedbackview-b3-comment" rows="3" cols="50"></textarea>
+                                        <textarea id="exitfeedbackview-b3-comment" name="exitfeedbackview-b3-comment" rows="3" cols="50">@Model.ResourcesProvided_Comments</textarea>
                                     </div>
                                 </div>
                             </div>
 
+
                             <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b4">
-                                <div class="emp-ef-exitfeedbackview-block-title">Did you feel supported by your Team in your role?*</div>
+                                <div class="emp-ef-exitfeedbackview-block-title">
+                                    Did you feel supported by your Team in your role?*
+                                </div>
                                 <div class="emp-ef-exitfeedbackview-block-content">
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-role" id="exitfeedbackview-role-yes">
-                                            <label class="form-check-label" for="exitfeedbackview-role-yes">
-                                                Yes
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-role" id="exitfeedbackview-role-yes" value="1"
+                                                   @(Model.TeamSupport == "1" ? "checked" : "") />
+                                            <label class="form-check-label" for="exitfeedbackview-role-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-role" id="exitfeedbackview-role-no">
-                                            <label class="form-check-label" for="exitfeedbackview-role-no">
-                                                No
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-role" id="exitfeedbackview-role-no" value="0"
+                                                   @(Model.TeamSupport == "0" ? "checked" : "") />
+                                            <label class="form-check-label" for="exitfeedbackview-role-no">No</label>
                                         </div>
                                     </div>
                                     <div id="yesNoError2" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                     <div class="col-lg-6">
-                                        <textarea id="exitfeedbackview-b4-comment" name="exitfeedbackview-b4-comment" rows="3" cols="50"></textarea>
+                                        <textarea id="exitfeedbackview-b4-comment" name="exitfeedbackview-b4-comment" rows="3" cols="50">@Model.TeamSupport_Comments</textarea>
                                     </div>
                                 </div>
                             </div>
 
+
                             <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b5">
-                                <div class="emp-ef-exitfeedbackview-block-title">Did you feel your skills and abilities were utilized effectively?*</div>
+                                <div class="emp-ef-exitfeedbackview-block-title">
+                                    Did you feel your skills and abilities were utilized effectively?*
+                                </div>
                                 <div class="emp-ef-exitfeedbackview-block-content">
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-skill" id="exitfeedbackview-skill-yes">
-                                            <label class="form-check-label" for="exitfeedbackview-skill-yes">
-                                                Yes
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-skill" id="exitfeedbackview-skill-yes" value="1"
+                                                   @(Model.SkillsUtilized == "1" ? "checked" : "") />
+                                            <label class="form-check-label" for="exitfeedbackview-skill-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-skill" id="exitfeedbackview-skill-no">
-                                            <label class="form-check-label" for="exitfeedbackview-skill-no">
-                                                No
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-skill" id="exitfeedbackview-skill-no" value="0"
+                                                   @(Model.SkillsUtilized == "0" ? "checked" : "") />
+                                            <label class="form-check-label" for="exitfeedbackview-skill-no">No</label>
                                         </div>
                                     </div>
                                     <div id="yesNoError3" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                     <div class="col-lg-6">
-                                        <textarea id="exitfeedbackview-b5-comment" name="exitfeedbackview-b5-comment" rows="3" cols="50"></textarea>
+                                        <textarea id="exitfeedbackview-b5-comment" name="exitfeedbackview-b5-comment" rows="3" cols="50">@Model.SkillsUtilized_Comments</textarea>
                                     </div>
                                 </div>
                             </div>
 
+
                             <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b6">
-                                <div class="emp-ef-exitfeedbackview-block-title">How satisfied were you with your compensation and benefits?*</div>
+                                <div class="emp-ef-exitfeedbackview-block-title">
+                                    How satisfied were you with your compensation and benefits?*
+                                </div>
                                 <div class="emp-ef-exitfeedbackview-block-content">
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-benefits" id="exitfeedbackview-benefits-yes">
-                                            <label class="form-check-label" for="exitfeedbackview-benefits-yes">
-                                                Yes
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-benefits" id="exitfeedbackview-benefits-yes" value="1"
+                                                   @(Model.CompensationSatisfaction == "1" ? "checked" : "") />
+                                            <label class="form-check-label" for="exitfeedbackview-benefits-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-benefits" id="exitfeedbackview-benefits-no">
-                                            <label class="form-check-label" for="exitfeedbackview-benefits-no">
-                                                No
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-benefits" id="exitfeedbackview-benefits-no" value="0"
+                                                   @(Model.CompensationSatisfaction == "0" ? "checked" : "") />
+                                            <label class="form-check-label" for="exitfeedbackview-benefits-no">No</label>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
-                                        <textarea id="exitfeedbackview-b6-comment" name="exitfeedbackview-b6-comment" rows="3" cols="50"></textarea>
+                                        <textarea id="exitfeedbackview-b6-comment" name="exitfeedbackview-b6-comment" rows="3" cols="50">@Model.CompensationSatisfaction_Comments</textarea>
                                     </div>
                                     <div id="yesNoError4" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                 </div>
                             </div>
+
 
                             <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b7">
                                 <div class="emp-ef-exitfeedbackview-block-title">Were your work contributions acknowledged and appreciated?*</div>
                                 <div class="emp-ef-exitfeedbackview-block-content">
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-appreciated" id="exitfeedbackview-appreciated-yes">
-                                            <label class="form-check-label" for="exitfeedbackview-appreciated-yes">
-                                                Yes
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-appreciated" id="exitfeedbackview-appreciated-yes" value="1"
+                                                   @(Model.WorkAcknowledged == "1" ? "checked" : "") />
+                                            <label class="form-check-label" for="exitfeedbackview-appreciated-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-appreciated" id="exitfeedbackview-appreciated-no">
-                                            <label class="form-check-label" for="exitfeedbackview-appreciated-no">
-                                                No
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-appreciated" id="exitfeedbackview-appreciated-no" value="0"
+                                                   @(Model.WorkAcknowledged == "0" ? "checked" : "") />
+                                            <label class="form-check-label" for="exitfeedbackview-appreciated-no">No</label>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
-                                        <textarea id="exitfeedbackview-b7-comment" name="exitfeedbackview-b7-comment" rows="3" cols="50"></textarea>
+                                        <textarea id="exitfeedbackview-b7-comment" name="exitfeedbackview-b7-comment" rows="3" cols="50">@Model.WorkAcknowledged_Comments</textarea>
                                     </div>
                                     <div id="yesNoError5" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                 </div>
@@ -631,20 +647,18 @@
                                 <div class="emp-ef-exitfeedbackview-block-content">
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-future" id="exitfeedbackview-future-yes">
-                                            <label class="form-check-label" for="exitfeedbackview-future-yes">
-                                                Yes
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-future" id="exitfeedbackview-future-yes" value="1"
+                                                   @(Model.RejoinFuture == "1" ? "checked" : "") />
+                                            <label class="form-check-label" for="exitfeedbackview-future-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-future" id="exitfeedbackview-future-no">
-                                            <label class="form-check-label" for="exitfeedbackview-future-no">
-                                                No
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-future" id="exitfeedbackview-future-no" value="0"
+                                                   @(Model.RejoinFuture == "0" ? "checked" : "") />
+                                            <label class="form-check-label" for="exitfeedbackview-future-no">No</label>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
-                                        <textarea id="exitfeedbackview-b8-comment" name="exitfeedbackview-b8-comment" rows="3" cols="50"></textarea>
+                                        <textarea id="exitfeedbackview-b8-comment" name="exitfeedbackview-b8-comment" rows="3" cols="50">@Model.RejoinFuture_Comments</textarea>
                                     </div>
                                     <div id="yesNoError6" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                 </div>
@@ -655,20 +669,18 @@
                                 <div class="emp-ef-exitfeedbackview-block-content">
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-recommend" id="exitfeedbackview-recommend-yes">
-                                            <label class="form-check-label" for="exitfeedbackview-recommend-yes">
-                                                Yes
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-recommend" id="exitfeedbackview-recommend-yes" value="1"
+                                                   @(Model.RecommendCompany == "1" ? "checked" : "") />
+                                            <label class="form-check-label" for="exitfeedbackview-recommend-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="exitfeedbackview-recommend" id="exitfeedbackview-recommend-no">
-                                            <label class="form-check-label" for="exitfeedbackview-recommend-no">
-                                                No
-                                            </label>
+                                            <input class="form-check-input" type="radio" name="exitfeedbackview-recommend" id="exitfeedbackview-recommend-no" value="0"
+                                                   @(Model.RecommendCompany == "0" ? "checked" : "") />
+                                            <label class="form-check-label" for="exitfeedbackview-recommend-no">No</label>
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
-                                        <textarea id="exitfeedbackview-b9-comment" name="exitfeedbackview-b9-comment" rows="3" cols="50"></textarea>
+                                        <textarea id="exitfeedbackview-b9-comment" name="exitfeedbackview-b9-comment" rows="3" cols="50">@Model.RecommendCompany_Comments</textarea>
                                     </div>
                                     <div id="yesNoError7" class="invalid-feedback ml-3">Please select Yes or No.</div>
                                 </div>

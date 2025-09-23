@@ -71,6 +71,9 @@
     <Reference Include="Quartz, Version=3.0.0.0, Culture=neutral, PublicKeyToken=f6b8c98a402cc8a4, processorArchitecture=MSIL">
       <HintPath>..\packages\Quartz.3.0.0\lib\net452\Quartz.dll</HintPath>
     </Reference>
+    <Reference Include="Rotativa, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Rotativa.1.7.3\lib\net461\Rotativa.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
@@ -413,6 +416,10 @@
     <Content Include="Content\z-style-horizon.css" />
     <Content Include="Content\z-style.css" />
     <Content Include="Content\Z-Vendor.css" />
+    <Content Include="Rotativa\help-wkhtmltoimage.txt" />
+    <Content Include="Rotativa\help-wkhtmltopdf.txt" />
+    <Content Include="Rotativa\wkhtmltoimage.exe" />
+    <Content Include="Rotativa\wkhtmltopdf.exe" />
     <Content Include="Scripts\4.5.2bootstrap.min.js" />
     <Content Include="Scripts\z-exitScript.js" />
     <Content Include="Scripts\z-OnboardBulkScript.js" />
@@ -573,6 +580,7 @@
     <Content Include="Assets\Templates\JobImportSample.xlsx" />
     <Content Include="Assets\Templates\SampleotherAssetsImport.xlsx" />
     <Content Include="Assets\Templates\Onboarding_SampleTemplate.xlsx" />
+    <Content Include="App_Browsers\qt.browser" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.4.1.js" />
     <Content Include="Scripts\jquery-3.4.1.min.js" />
@@ -738,6 +746,9 @@
     <Content Include="Views\Exit\ItAdminExitList.cshtml" />
     <Content Include="Views\Exit\ReviewExitView.cshtml" />
     <Content Include="Views\Shared\_ExitEmployeeNotification.cshtml" />
+    <Content Include="Views\Shared\ExitFeedbackPDF.cshtml" />
+    <Content Include="Views\Exit\Sample1View.cshtml" />
+    <Content Include="Views\Exit\Sample2View.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
