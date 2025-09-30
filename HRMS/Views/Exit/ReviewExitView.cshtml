@@ -1,1 +1,568 @@
-﻿<p> Exit form Admin sie </p>
+﻿
+<style>
+    .profile-fallback {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #3E78CF; /* theme color */
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .is-invalid {
+        border: 1px solid red !important;
+    }
+
+    .form-check-input.is-invalid {
+        border: 2px solid red !important;
+        box-shadow: 0 0 3px red;
+    }
+
+
+    /* emp onboard add start */
+
+    .admin-emponboardview-header-info {
+        display: inline-flex;
+    }
+
+    .admin-emponboardview-header-info .col-lg-4 {
+        display: inline-flex;
+    }
+
+    .admin-emponboardview-img img {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+    }
+
+    .admin-emponboardview-types {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .admin-emponboardview-name-designation {
+        margin-left: 10px;
+    }
+
+    .admin-emponboardview-content-info {
+        border: 1px solid #ccc;
+        padding: 0;
+        margin: 20px 0;
+    }
+
+    .admin-emponboardview-content-info-title {
+        border-bottom: 1px solid #ccc;
+        padding: 5px 15px;
+        background: #D7E5FA66;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .admin-emponboardview-content-info-fields {
+        display: inline-flex;
+        width: 100%;
+        padding: 20px 0 10px 0;
+    }
+
+    .emponboardview-content-b4 {
+        /*border: none;*/
+    }
+
+    #emponboardview-success-popup .modal-header {
+        border-bottom: 1px solid transparent;
+        position: absolute;
+        right: 0;
+        z-index: 999;
+    }
+
+    .admin-emponboardview-leftarrow {
+        margin-right: 10px;
+        align-items: center;
+        display: inline-flex;
+        cursor: pointer;
+    }
+
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b1-f1 .form-check,
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b2-f1 .form-check,
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b3-f1 .form-check,
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b4-f1 .form-check {
+        padding: 0;
+    }
+
+        .admin-emponboardview-blocks-ap.admin-emponboardview-block-b1-f1 .form-check label,
+        .admin-emponboardview-blocks-ap.admin-emponboardview-block-b2-f1 .form-check label,
+        .admin-emponboardview-blocks-ap.admin-emponboardview-block-b3-f1 .form-check label,
+        .admin-emponboardview-blocks-ap.admin-emponboardview-block-b4-f1 .form-check label {
+            width: 100%;
+        }
+
+    .admin-emponboardview-blocks-ap .admin-emponboardview-block-title {
+        margin-bottom: 10px;
+    }
+
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b4-f1 {
+        display: inline-flex;
+        justify-content: space-between;
+        width: 92%;
+        margin-left: 10px;
+    }
+
+    .admin-emponboardview-content-info-fields-asset {
+        flex: 0 0 20%;
+        max-width: 20%;
+    }
+
+    .form-group select {
+        padding: 7px 5px;
+        width: 100%;
+    }
+
+    .empexitreview-field-others {
+        margin-bottom: 20px;
+        max-width: 60%;
+    }
+
+    .admin-emponboardview-content-fields-block {
+        @*display: inline-flex;*@
+    }
+
+    .admin-emponboardview-blocks-ap {
+        padding: 0;
+    }
+
+    .admin-emponboardview-block-fields-list {
+        display: inline-flex;
+        padding: 0;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .admin-emponboardview-block-fields-list input {
+        margin-left: 15px;
+        width: 100%;
+    }
+
+    /* emp exit add end */
+
+
+    .admin-emponboardview-content-info-fields .admin-emponboardview-content-fields-info .form-switch {
+        display: inline-flex;
+        justify-content: right;
+        padding: 0;
+        width: 100%;
+    }
+
+        .admin-emponboardview-content-info-fields .admin-emponboardview-content-fields-info .form-switch label {
+            font-weight: bold;
+            width: 100%;
+        }
+
+    .admin-emponboardview-content-info-fields .admin-emponboardview-content-fields-info .admin-emponboardview-ap-subtitle,
+    .emponboardview-submittedby-name,
+    .emponboardview-submitteddate-date {
+        color: gray;
+    }
+
+    #ITSecurityCheckChecked {
+        margin-top: 20px;
+    }
+
+    .family {
+        @*padding: 0 0px 0 15px;*@
+        margin-bottom: 15px;
+    }
+
+    .person {
+        border: 1px solid #ccc;
+        padding: 10px;
+        background-color: #FFFFFF;
+        display: inline-block;
+        font-size: 12px;
+        width: 100%;
+    }
+
+    .tree-child img {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        margin-bottom: 10px;
+    }
+
+    .person div {
+        text-align: center;
+    }
+
+    .allocate-info span {
+        color: gray;
+    }
+</style>
+
+@Html.Partial("_NavBar")
+
+<div class="container-fluid">
+    <div class="hiddenadmindashboard" style="display: none"></div>
+    @Html.Partial("_adminsidemenu")
+    <div class="main-content container-fluid emponboardview-tab" style="width: 84%">
+        <div class="content admin-emponboardview-container" style="margin-left: -10px; ">
+            <div class="admin-emponboardview-view">
+                <div class="container-fluid top admin-emponboardview">
+                    <div class="row navbar align-items-center">
+                        <!-- asset column -->
+                        <div class="col-lg-3 col-md-5 topic d-flex res-admin-title">
+                            <span class="admin-emponboardview-leftarrow"
+                                  onclick="window.location.href=''">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </span>
+
+                            <h4 class="header mb-0 text-right">Review</h4>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 admin-emponboardview-header-info">
+                        <div class="col-lg-4">
+                            <div class="admin-emponboardview-img">
+                                <img src="~/Assets/EmpImages/1020.jpeg" alt="Emp" />
+                            </div>
+
+                            <div class="admin-emponboardview-name-designation">
+                                <div class="admin-emponboardview-name">Test</div>
+                                <div class="admin-emponboardview-designation">sfdf</div>
+                            </div>
+                            <input type="hidden" id="hdnEmployeeCode" value="44" />
+                        </div>
+
+                        <div class="col-lg-2">
+                            <div class="admin-emponboardview-types">DOJ</div>
+                            <div class="admin-emponboardview-types-info">04-09-2025</div>
+                        </div>
+
+                        <div class="col-lg-2">
+                            <div class="admin-emponboardview-types">Reporting Manager</div>
+                            <div class="admin-emponboardview-types-info">Test users</div>
+                        </div>
+
+                        <div class="col-lg-2">
+                            <div class="admin-emponboardview-types">Location</div>
+                            <div class="admin-emponboardview-types-info">Madurai</div>
+                        </div>
+
+                        <div class="col-lg-2">
+                            <div class="admin-emponboardview-types">Department</div>
+                            <div class="admin-emponboardview-types-info">Test dept</div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 admin-emponboardview-content-info emponboardadd-content-b1">
+                        <div class="admin-emponboardview-content-info-title">Asset Issuance</div>
+
+                        <div class="admin-emponboardview-content-info-fields">
+
+                            <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                                <div class="family">
+                                    <div class="person child male">
+                                        <div class="name allocate-details tree-child">
+                                            <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+
+                                            <div class="allocate-info">
+                                                <div class="model"><span>Model</span> Laptop</div>
+                                                <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
+                                                <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
+                                                <div class="allocateddate">
+                                                    <span>Allocated Date</span>04-09-2025
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group empexitreview-refund-status-list">
+                                    <select class="form-select empexitreview-refund-status" aria-label="Default select">
+                                        <option selected>Select Refunded Status</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="form-group empexitreview-condition-list">
+                                    <select class="form-select empexitreview-condition" aria-label="Default select">
+                                        <option selected>Select Condition</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="empexitreview-field-remarks">
+                                    <textarea class="form-control empexitreview-remarks" rows="3"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                                <div class="family">
+                                    <div class="person child male">
+                                        <div class="name allocate-details tree-child">
+                                            <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+
+                                            <div class="allocate-info">
+                                                <div class="model"><span>Model</span> Laptop</div>
+                                                <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
+                                                <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
+                                                <div class="allocateddate">
+                                                    <span>Allocated Date</span>04-09-2025
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group empexitreview-refund-status-list">
+                                    <select class="form-select empexitreview-refund-status" aria-label="Default select">
+                                        <option selected>Select Refunded Status</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="form-group empexitreview-condition-list">
+                                    <select class="form-select empexitreview-condition" aria-label="Default select">
+                                        <option selected>Select Condition</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="empexitreview-field-remarks">
+                                    <textarea class="form-control empexitreview-remarks" rows="3"></textarea>
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                                <div class="family">
+                                    <div class="person child male">
+                                        <div class="name allocate-details tree-child">
+                                            <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+
+                                            <div class="allocate-info">
+                                                <div class="model"><span>Model</span> Laptop</div>
+                                                <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
+                                                <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
+                                                <div class="allocateddate">
+                                                    <span>Allocated Date</span>04-09-2025
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group empexitreview-refund-status-list">
+                                    <select class="form-select empexitreview-refund-status" aria-label="Default select">
+                                        <option selected>Select Refunded Status</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="form-group empexitreview-condition-list">
+                                    <select class="form-select empexitreview-condition" aria-label="Default select">
+                                        <option selected>Select Condition</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="empexitreview-field-remarks">
+                                    <textarea class="form-control empexitreview-remarks" rows="3"></textarea>
+                                </div>
+                            </div>
+
+
+                            <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                                <div class="family">
+                                    <div class="person child male">
+                                        <div class="name allocate-details tree-child">
+                                            <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+
+                                            <div class="allocate-info">
+                                                <div class="model"><span>Model</span> Laptop</div>
+                                                <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
+                                                <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
+                                                <div class="allocateddate">
+                                                    <span>Allocated Date</span>04-09-2025
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group empexitreview-refund-status-list">
+                                    <select class="form-select empexitreview-refund-status" aria-label="Default select">
+                                        <option selected>Select Refunded Status</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="form-group empexitreview-condition-list">
+                                    <select class="form-select empexitreview-condition" aria-label="Default select">
+                                        <option selected>Select Condition</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="empexitreview-field-remarks">
+                                    <textarea class="form-control empexitreview-remarks" rows="3"></textarea>
+                                </div>
+                            </div>
+
+
+                            <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                                <div class="family">
+                                    <div class="person child male">
+                                        <div class="name allocate-details tree-child">
+                                            <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+
+                                            <div class="allocate-info">
+                                                <div class="model"><span>Model</span> Laptop</div>
+                                                <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
+                                                <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
+                                                <div class="allocateddate">
+                                                    <span>Allocated Date</span>04-09-2025
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group empexitreview-refund-status-list">
+                                    <select class="form-select empexitreview-refund-status" aria-label="Default select">
+                                        <option selected>Select Refunded Status</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="form-group empexitreview-condition-list">
+                                    <select class="form-select empexitreview-condition" aria-label="Default select">
+                                        <option selected>Select Condition</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="empexitreview-field-remarks">
+                                    <textarea class="form-control empexitreview-remarks" rows="3"></textarea>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-8 empexitreview-field-others">
+                            <textarea class="form-control empexitreview-others" rows="3"></textarea>
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-12 admin-emponboardview-content-info emponboardadd-content-b2">
+                        <div class="admin-emponboardview-content-info-title">Access & Permissions</div>
+                        <div class="admin-emponboardview-content-info-fields">
+
+                            <div class="col-lg-6 admin-emponboardview-content-fields-block admin-emponboardview-content-fields-b1">
+
+                                <div class="col-lg-12 admin-emponboardview-blocks-ap admin-emponboardview-block-f1">
+                                    <div class="mb-4 form-group">
+                                        <label class="form-label" for="email-account-disabled">Email Account Disabled*</label>
+                                        <div class="col-lg-11 admin-emponboardview-block-fields-list">
+                                            <select class="form-select email-account-disabled mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="email" class="form-control" id="emponboardview-fields-textarea-f1" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12 admin-emponboardview-blocks-ap admin-emponboardview-block-f2">
+                                    <div class="mb-4 form-group">
+                                        <label class="form-label" for="door-access-removal">Identity & Door Access Removal*</label>
+                                        <div class="col-lg-11 admin-emponboardview-block-fields-list">
+                                            <select class="form-select door-access-removal mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="email" class="form-control" id="emponboardview-fields-textarea-f2" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-6 admin-emponboardview-content-fields-block admin-emponboardview-content-fields-b2">
+                                
+                            </div>
+
+
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 admin-emponboardview-content-info emponboardview-content-b3">
+                        <div class="admin-emponboardview-content-info-title">Awareness Program</div>
+                        <div class="admin-emponboardview-content-info-fields">
+
+                            <div class="col-lg-3 admin-emponboardview-content-fields-info">
+                                <div class="form-check form-switch">
+                                    <label class="form-check-label" for="tupPolicyCheckChecked">TUP Policy Documentation*</label>
+                                    <input class="form-check-input" type="checkbox" role="switch" id="tupPolicyCheckChecked">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 admin-emponboardview-content-fields-info">
+                                <div class="form-check form-switch">
+                                    <div class="admin-emponboardview-ap-block">
+                                        <label class="form-check-label" for="ITSecurityCheckChecked">Information Technology Security Awareness Program*</label>
+                                        <div class="admin-emponboardview-ap-subtitle">Mark as completed when the employee has finished the security awareness training</div>
+                                    </div>
+                                    <div class="admin-emponboardview-ap-block"><input class="form-check-input" type="checkbox" role="switch" id="ITSecurityCheckChecked"></div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-lg-12 admin-emponboardview-content-info emponboardadd-content-b4">
+                        <div class="admin-emponboardview-content-info-title">Submission Details</div>
+                        <div class="admin-emponboardview-content-info-fields">
+
+                            <div class="col-lg-3 col-md-3">
+                                <div class="form-group emponboardview-submittedby-tabs">
+                                    <label for="emponboardview-submittedby">Submitted By*</label>
+                                    <div class="emponboardview-submittedby-name">Test users</div>
+                                </div>
+
+                            </div>
+                            <div class="col-lg-3 col-md-3">
+                                <div class="form-group emponboardview-submitteddate-tabs">
+                                    <label for="emponboardview-submitteddate">Submitted Date*</label>
+                                    <div class="emponboardview-submitteddate-date">20-09-2025</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

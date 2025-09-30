@@ -8446,7 +8446,7 @@ width: 100%;*/
 }
 
 .emponboardadd-content-b4 {
-    border: none;
+    /*border: none;*/
 }
 
 #emponboardadd-success-popup .modal-header {
@@ -8462,6 +8462,32 @@ width: 100%;*/
     display: inline-flex;
     cursor: pointer;
 }
+
+.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b1-f1 .form-check,
+.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b2-f1 .form-check,
+.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b3-f1 .form-check,
+.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b4-f1 .form-check {
+    padding: 0;
+}
+
+.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b1-f1 .form-check label,
+.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b2-f1 .form-check label,
+.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b3-f1 .form-check label,
+.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b4-f1 .form-check label {
+    width: 100%;
+}
+
+.admin-emponboardadd-blocks-ap .admin-emponboardadd-block-title {
+    margin-bottom: 10px;
+}
+
+.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b4-f1 {
+    display: inline-flex;
+    justify-content: space-between;
+    width: 92%;
+    margin-left: 10px;
+}
+
 
 /* emp onboard add end */
 
