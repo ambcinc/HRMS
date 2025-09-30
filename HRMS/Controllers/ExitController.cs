@@ -231,9 +231,9 @@ namespace HRMS.Controllers
             }
         }
 
-        public ActionResult Sample1()
+        public ActionResult ExitView()
         {
-              return View("~/Views/Exit/Sample1View.cshtml");
+              return View("~/Views/Exit/AdminExitView.cshtml");
         }
 
 

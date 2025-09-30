@@ -747,7 +747,7 @@
     <Content Include="Views\Exit\ReviewExitView.cshtml" />
     <Content Include="Views\Shared\_ExitEmployeeNotification.cshtml" />
     <Content Include="Views\Shared\ExitFeedbackPDF.cshtml" />
-    <Content Include="Views\Exit\Sample1View.cshtml" />
+    <Content Include="Views\Exit\AdminExitView.cshtml" />
     <Content Include="Views\Exit\Sample2View.cshtml" />
   </ItemGroup>
   <ItemGroup>
