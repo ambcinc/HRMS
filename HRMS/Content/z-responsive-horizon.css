@@ -873,6 +873,30 @@
         margin-bottom: 15px;
     }
 
+    .emp-exitform-list-horizon .emp-ef-exitagreementview-info-b6 {
+        display: inline-block;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content {
+        display: inline-block;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content .emp-ef-itclearenceview-access-permission {
+        margin-bottom: 20px;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 textarea {
+        width: 100%;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 .emp-ef-itclearenceview-savenext-block {
+        display: inline-block;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 .emp-ef-itclearenceview-savenext-block button {
+        margin-top: 10px;
+    }
+
     /* emp exit form end */
 
 }
@@ -1544,6 +1568,32 @@
     .emp-exitform-details-all .emp-ef-exitfeedbackview-block.emp-ef-exitfeedbackview-b1 .emp-ef-exitfeedbackview-block-content {
         display: inline-block;
     }
+
+    .emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .emp-exitagreementview-upload-btn {
+        width: 72%;
+        margin-left: 25px;
+        vertical-align: middle;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content {
+        display: inline-block;
+    }
+
+        .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content .emp-ef-itclearenceview-access-permission {
+            margin-bottom: 20px;
+        }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 textarea {
+        width: 100%;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 .emp-ef-itclearenceview-savenext-block {
+        display: inline-block;
+    }
+
+        .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 .emp-ef-itclearenceview-savenext-block button {
+            margin-top: 10px;
+        }
 
     /* emp exit form end */
 
@@ -2393,6 +2443,38 @@
         margin-left: 0px !important;
     }
 
+    .emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .emp-exitagreementview-upload-btn {
+        width: 72%;
+        margin-left: 25px;
+        vertical-align: middle;
+    }
+
+    .emp-ef-details-block-all .responsive-tabs.nav-tabs i.fa {
+        position: absolute;
+        top: 142px;
+        right: 86px;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content {
+        display: inline-block;
+    }
+
+        .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content .emp-ef-itclearenceview-access-permission {
+            margin-bottom: 20px;
+        }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 textarea {
+        width: 100%;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 .emp-ef-itclearenceview-savenext-block {
+        display: inline-block;
+    }
+
+        .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 .emp-ef-itclearenceview-savenext-block button {
+            margin-top: 10px;
+        }
+
     /* emp exit form end */
 
 }
@@ -3004,6 +3086,18 @@
         margin-left: 0px !important;
     }
 
+    .emp-exitform-list-horizon .emp-ef-exitagreementview-info-block .emp-exitagreementview-upload-btn {
+        width: 72%;
+        margin-left: 25px;
+        vertical-align: middle;
+    }
+
+    .emp-ef-details-block-all .responsive-tabs.nav-tabs i.fa {
+        position: absolute;
+        top: 142px;
+        right: 86px;
+    }
+
     /* emp exit form end */
 
 }
@@ -3172,6 +3266,30 @@
     }
 
     /* emp timesheet enter end */
+
+    /* emp exit form start */
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content {
+        display: inline-flex;
+    }
+
+        .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content .emp-ef-itclearenceview-access-permission {
+            margin-bottom: 20px;
+        }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 textarea {
+        width: 100%;
+    }
+
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 .emp-ef-itclearenceview-savenext-block {
+        display: inline-flex;
+    }
+
+        .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 .emp-ef-itclearenceview-savenext-block button {
+            margin-top: 10px;
+        }
+
+    /* emp exit form end */
 
 }
 
