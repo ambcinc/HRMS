@@ -12,6 +12,7 @@
         min-width: 150px;
         background-color: #FFFFFF;
         display: inline-block;
+        width: 100%;
     }
 
     .person.female {
@@ -313,6 +314,30 @@
         font-weight: 600; /* make it bold for visibility */
     }
 
+
+
+    .admin-empexitreview-content-info-fields-asset {
+        max-width: 20%;
+        flex: 0 0 20%;
+    }
+
+    .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content-details {
+        padding: 15px 0;
+    }
+
+    .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-ap-content {
+        margin-left: 29px;
+    }
+
+    .emp-ef-itclearenceview-content-details .emp-ef-itclearenceview-access-permission-blocks {
+        display: inline-flex;
+        margin-bottom: 15px;
+    }
+
+    .family .allocate-info span {
+        color: gray;
+    }
+
     /* Modified from: https://github.com/mukulkant/Star-rating-using-pure-css */
 
 </style>
@@ -331,13 +356,13 @@
                 <div class="emp-ef-details-block-1 emp-ef-tab-details-desktop">
                     <ul class="nav nav-tabs res-emp-ef-tabs responsive-tabs" id="myTab" role="tablist" style="font-size: 15px; width: 100%;">
                         <li class="nav-item active" role="presentation">
-                            <a class="nav-link active" id="tab1-link" data-toggle="tab" href="#tab1" role="tab" aria-controls="tab1" aria-selected="true">Exit Feedback</a>
+                            <a class="nav-link active" id="tab1-link" data-toggle="tab" href="#tab1" role="tab" aria-controls="tab1" aria-selected="true">IT Clearance</a>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <a class="nav-link" id="tab2-link" data-toggle="tab" href="#tab2" role="tab" aria-controls="tab2" aria-selected="false">IT Allocation</a>
+                            <a class="nav-link" id="tab2-link" data-toggle="tab" href="#tab2" role="tab" aria-controls="tab2" aria-selected="false">Exit Feedback</a>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <a class="nav-link" id="tab3-link" data-toggle="tab" href="#tab3" role="tab" aria-controls="tab3" aria-selected="false">Exit Aggrement</a>
+                            <a class="nav-link" id="tab3-link" data-toggle="tab" href="#tab3" role="tab" aria-controls="tab3" aria-selected="false">Exit Agreement</a>
                         </li>
                         <i class="fa fa-caret-up"></i>
                         <i class="fa fa-caret-down"></i>
@@ -347,7 +372,204 @@
                     <input type="hidden" id="empId" value="@Request.QueryString["empId"]" />
 
                     <div class="tab-content" id="myTabContent">
-                        <div class="tab-pane fade show emp-ef-exitfeedbackview active" id="tab1" role="tabpanel" aria-labelledby="tab1-link">
+
+                        <div class="tab-pane fade show emp-ef-itclearenceview active" id="tab1" role="tabpanel" aria-labelledby="tab1-link">
+
+                            <div class="emp-ef-itclearenceview-info">
+
+                                <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b1">
+                                    <div class="emp-ef-itclearenceview-title">Asset Issuance</div>
+                                    <div class="emp-ef-itclearenceview-content">
+
+                                        <div class="col-lg-2 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
+                                            <div class="family">
+                                                <div class="person child male">
+                                                    <div class="name allocate-details tree-child">
+                                                        <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+
+                                                        <div class="allocate-info">
+                                                            <div class="model"><span>Model</span> Laptop</div>
+                                                            <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
+                                                            <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
+                                                            <div class="allocateddate">
+                                                                <span>Allocated Date</span>04-09-2025
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-2 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
+                                            <div class="family">
+                                                <div class="person child male">
+                                                    <div class="name allocate-details tree-child">
+                                                        <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+
+                                                        <div class="allocate-info">
+                                                            <div class="model"><span>Model</span> Laptop</div>
+                                                            <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
+                                                            <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
+                                                            <div class="allocateddate">
+                                                                <span>Allocated Date</span>04-09-2025
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-lg-2 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
+                                            <div class="family">
+                                                <div class="person child male">
+                                                    <div class="name allocate-details tree-child">
+                                                        <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+
+                                                        <div class="allocate-info">
+                                                            <div class="model"><span>Model</span> Laptop</div>
+                                                            <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
+                                                            <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
+                                                            <div class="allocateddate">
+                                                                <span>Allocated Date</span>04-09-2025
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-lg-2 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
+                                            <div class="family">
+                                                <div class="person child male">
+                                                    <div class="name allocate-details tree-child">
+                                                        <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+
+                                                        <div class="allocate-info">
+                                                            <div class="model"><span>Model</span> Laptop</div>
+                                                            <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
+                                                            <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
+                                                            <div class="allocateddate">
+                                                                <span>Allocated Date</span>04-09-2025
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-2 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
+                                            <div class="family">
+                                                <div class="person child male">
+                                                    <div class="name allocate-details tree-child">
+                                                        <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+
+                                                        <div class="allocate-info">
+                                                            <div class="model"><span>Model</span> Laptop</div>
+                                                            <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
+                                                            <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
+                                                            <div class="allocateddate">
+                                                                <span>Allocated Date</span>04-09-2025
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+
+                                <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b2">
+                                    <div class="emp-ef-itclearenceview-title">Access & Permission</div>
+                                    <div class="emp-ef-itclearenceview-content-details">
+                                        
+                                        <div class="col-lg-12 emp-ef-itclearenceview-access-permission-blocks">
+                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                <i class="fa-solid fa-circle-check"></i>
+                                                <span>Email Account Access</span>
+                                            </div>
+                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                <i class="fa-solid fa-circle-check"></i>
+                                                <span>Identity & Door Access</span>
+                                            </div>
+                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                <i class="fa-solid fa-circle-check"></i>
+                                                <span>System & Network Access</span>
+                                            </div>
+                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                <i class="fa-solid fa-circle-check"></i>
+                                                <span>MFA/2FA</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-12 emp-ef-itclearenceview-access-permission-blocks">
+                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                <div class="emp-ef-itclearenceview-ap-title">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>Communication Platform</span>
+                                                </div>
+                                                <div class="emp-ef-itclearenceview-ap-content">
+                                                    <div class="emp-ef-itclearenceview-ap-content-list">Microsoft Teams</div>
+                                                    <div class="emp-ef-itclearenceview-ap-content-list">Microsoft Teams</div>
+                                                    <div class="emp-ef-itclearenceview-ap-content-list">Microsoft Teams</div>
+                                                    <div class="emp-ef-itclearenceview-ap-content-list">Microsoft Teams</div>
+                                                    <div class="emp-ef-itclearenceview-ap-content-list">Microsoft Teams</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                <div class="emp-ef-itclearenceview-ap-title">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>Email Group</span>
+                                                </div>
+                                                <div class="emp-ef-itclearenceview-ap-content">
+                                                    <div class="emp-ef-itclearenceview-ap-content-list">Madurai, DGM</div>
+                                                    <div class="emp-ef-itclearenceview-ap-content-list">Others</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        
+
+
+                                    </div>
+                                </div>
+
+                                @*<div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b3">
+                                    <div class="emp-ef-itclearenceview-title">Security Awarness Program</div>
+                                    <div class="emp-ef-itclearenceview-content">
+                                        <div class="col-lg-4 emp-ef-itclearenceview-access-permission">
+                                            <div class="emp-ef-itclearenceview-group ">
+                                                <div class="emp-ef-itclearenceview-group-title"><i class="fa-solid fa-circle-check"></i><span>Installed Application</span></div>
+                                                <div class="emp-ef-itclearenceview-group-sub">dgdfgdfg</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>*@
+
+                                <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b4">
+                                    @*<div class="emp-ef-itclearenceview-textarea-block">
+                                        <textarea id="emp-ef-itclearenceview-textarea" name="emp-ef-itclearenceview-textarea" rows="3" cols="50"></textarea>
+                                    </div>*@
+                                    <div class="emp-ef-itclearenceview-savenext-block">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-ef-itclearenceview-savenext">
+                                            <label class="form-check-label" for="emp-ef-itclearenceview-savenext">
+                                                I acknowledge that I am surrendering the listed company assets, access permissions as shown above.
+                                            </label>
+                                        </div>
+                                        <button type="button" class="btn btn-primary emp-ef-itclearenceview-btn">Surrender & Next</button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="tab-pane fade emp-ef-exitfeedbackview" id="tab2" role="tabpanel" aria-labelledby="tab2-link">
 
                             <div class="mb-3 emp-ef-exitfeedbackview-block emp-ef-exitfeedbackview-b1">
                                 <div class="emp-ef-exitfeedbackview-block-title">Reason for Leaving*</div>
@@ -692,208 +914,6 @@
 
                         </div>
 
-                        <div class="tab-pane fade emp-ef-itclearenceview" id="tab2" role="tabpanel" aria-labelledby="tab2-link">
-
-                            <div class="emp-ef-itclearenceview-info">
-
-                                <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b1">
-                                    <div class="emp-ef-itclearenceview-title">Asset Issuance</div>
-                                    <div class="container" style="margin-left: 0 auto">
-
-
-                                        <div class="tree-structure">
-
-                                            <div class="tree">
-                                                <ul>
-                                                    <li>
-                                                        <div class="family">
-                                                            <div class="parent">
-                                                                <div class="person female" style="border: none;">
-                                                                    <div class="name allocate-details tree-root">
-                                                                    </div>
-                                                                </div>
-                                                                <ul>
-                                                                    <li>
-                                                                        <div class="family" style="width: 172px">
-                                                                            <div class="person child male">
-                                                                                <div class="name allocate-details tree-child">
-                                                                                    <img src="~/Assets/01_Laptop.png" alt="Default Asset Image" />
-                                                                                    <div class="allocate-info">
-                                                                                        <div class="model"><span>Asset Name</span> asasa</div>
-                                                                                        <div class="assetid"><span>Asset ID</span> sdsad</div>
-                                                                                        <div class="allocatedby"><span>Allocated By</span>asdsadsa</div>
-                                                                                        <div class="allocateddate">
-                                                                                            <span>Allocated Date:</span>
-                                                                                            <span>No Date</span>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                    <li>
-                                                                        <div class="family" style="width: 172px">
-                                                                            <div class="person child male">
-                                                                                <div class="name allocate-details tree-child">
-                                                                                    <img src="~/Assets/01_Laptop.png" alt="Default Asset Image" />
-                                                                                    <div class="allocate-info">
-                                                                                        <div class="model"><span>Asset Name</span> asasa</div>
-                                                                                        <div class="assetid"><span>Asset ID</span> sdsad</div>
-                                                                                        <div class="allocatedby"><span>Allocated By</span>asdsadsa</div>
-                                                                                        <div class="allocateddate">
-                                                                                            <span>Allocated Date:</span>
-                                                                                            <span>No Date</span>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                    <li>
-                                                                        <div class="family" style="width: 172px">
-                                                                            <div class="person child male">
-                                                                                <div class="name allocate-details tree-child">
-                                                                                    <img src="~/Assets/01_Laptop.png" alt="Default Asset Image" />
-                                                                                    <div class="allocate-info">
-                                                                                        <div class="model"><span>Asset Name</span> asasa</div>
-                                                                                        <div class="assetid"><span>Asset ID</span> sdsad</div>
-                                                                                        <div class="allocatedby"><span>Allocated By</span>asdsadsa</div>
-                                                                                        <div class="allocateddate">
-                                                                                            <span>Allocated Date:</span>
-                                                                                            <span>No Date</span>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                    <li>
-                                                                        <div class="family" style="width: 172px">
-                                                                            <div class="person child male">
-                                                                                <div class="name allocate-details tree-child">
-                                                                                    <img src="~/Assets/01_Laptop.png" alt="Default Asset Image" />
-                                                                                    <div class="allocate-info">
-                                                                                        <div class="model"><span>Asset Name</span> asasa</div>
-                                                                                        <div class="assetid"><span>Asset ID</span> sdsad</div>
-                                                                                        <div class="allocatedby"><span>Allocated By</span>asdsadsa</div>
-                                                                                        <div class="allocateddate">
-                                                                                            <span>Allocated Date:</span>
-                                                                                            <span>No Date</span>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                    <li>
-                                                                        <div class="family" style="width: 172px">
-                                                                            <div class="person child male">
-                                                                                <div class="name allocate-details tree-child">
-                                                                                    <img src="~/Assets/01_Laptop.png" alt="Default Asset Image" />
-                                                                                    <div class="allocate-info">
-                                                                                        <div class="model"><span>Asset Name</span> asasa</div>
-                                                                                        <div class="assetid"><span>Asset ID</span> sdsad</div>
-                                                                                        <div class="allocatedby"><span>Allocated By</span>asdsadsa</div>
-                                                                                        <div class="allocateddate">
-                                                                                            <span>Allocated Date:</span>
-                                                                                            <span>No Date</span>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-
-
-
-                                    </div>
-                                </div>
-
-                                <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b2">
-                                    <div class="emp-ef-itclearenceview-title">Access & Permission</div>
-                                    <div class="emp-ef-itclearenceview-content">
-                                        <div class="col-lg-4 emp-ef-itclearenceview-access-permission">
-                                            <div class="emp-ef-itclearenceview-ms-access">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Microsoft Outlook Access</span>
-                                            </div>
-
-                                            <div class="emp-ef-itclearenceview-ms-access">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Microsoft Teams Access</span>
-                                            </div>
-
-                                            <div class="emp-ef-itclearenceview-ms-access inactive">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Microsoft OneDrive Access</span>
-                                            </div>
-
-                                            <div class="emp-ef-itclearenceview-ms-access">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Microsoft SharePoint Access</span>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4 emp-ef-itclearenceview-access-permission">
-                                            <div class="emp-ef-itclearenceview-group">
-                                                <div class="emp-ef-itclearenceview-group-title"><i class="fa-solid fa-circle-check"></i><span>Email Group</span></div>
-                                                <div class="emp-ef-itclearenceview-group-sub">tetsst</div>
-                                            </div>
-                                            <div class="emp-ef-itclearenceview-group inactive">
-                                                <div class="emp-ef-itclearenceview-group-title"><i class="fa-solid fa-circle-check"></i><span>Client Email ID & VPN Access</span></div>
-                                                <div class="emp-ef-itclearenceview-group-sub">sdasdad</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4 emp-ef-itclearenceview-access-permission">
-                                            <div class="emp-ef-itclearenceview-group">
-                                                <div class="emp-ef-itclearenceview-group-title"><i class="fa-solid fa-circle-check"></i><span>ID Card & Door Access</span></div>
-                                                <div class="emp-ef-itclearenceview-group-sub">sdweefsd</div>
-                                            </div>
-                                            <div class="emp-ef-itclearenceview-group inactive">
-                                                <div class="emp-ef-itclearenceview-group-title"><i class="fa-solid fa-circle-check"></i><span>TUP & Computer Policy</span></div>
-                                                <div class="emp-ef-itclearenceview-group-sub">seterds</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b3">
-                                    <div class="emp-ef-itclearenceview-title">Security Awarness Program</div>
-                                    <div class="emp-ef-itclearenceview-content">
-                                        <div class="col-lg-4 emp-ef-itclearenceview-access-permission">
-                                            <div class="emp-ef-itclearenceview-group ">
-                                                <div class="emp-ef-itclearenceview-group-title"><i class="fa-solid fa-circle-check"></i><span>Installed Application</span></div>
-                                                <div class="emp-ef-itclearenceview-group-sub">dgdfgdfg</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b4">
-                                    <div class="emp-ef-itclearenceview-textarea-block">
-                                        <textarea id="emp-ef-itclearenceview-textarea" name="emp-ef-itclearenceview-textarea" rows="3" cols="50"></textarea>
-                                    </div>
-                                    <div class="emp-ef-itclearenceview-savenext-block">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="emp-ef-itclearenceview-savenext">
-                                            <label class="form-check-label" for="emp-ef-itclearenceview-savenext">
-                                                I will be surrendering all the listed company assets and access permissions as shown above,
-                                            </label>
-                                        </div>
-                                        <button type="button" class="btn btn-primary emp-ef-itclearenceview-btn">Save & Next</button>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                        </div>
 
                         <div class="tab-pane fade emp-ef-exitagreementview" id="tab3" role="tabpanel" aria-labelledby="tab3-link">
 
