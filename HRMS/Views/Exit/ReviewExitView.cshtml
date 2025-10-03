@@ -24,36 +24,40 @@
 
     /* emp onboard add start */
 
-    .admin-emponboardview-header-info {
+    .admin-empexitreview-view {
+        font-size: 14px;
+    }
+
+    .admin-empexitreview-header-info {
         display: inline-flex;
     }
 
-    .admin-emponboardview-header-info .col-lg-4 {
-        display: inline-flex;
-    }
+        .admin-empexitreview-header-info .col-lg-4 {
+            display: inline-flex;
+        }
 
-    .admin-emponboardview-img img {
+    .admin-empexitreview-img img {
         width: 46px;
         height: 46px;
         border-radius: 50%;
     }
 
-    .admin-emponboardview-types {
+    .admin-empexitreview-types {
         font-weight: bold;
         font-size: 14px;
     }
 
-    .admin-emponboardview-name-designation {
+    .admin-empexitreview-name-designation {
         margin-left: 10px;
     }
 
-    .admin-emponboardview-content-info {
+    .admin-empexitreview-content-info {
         border: 1px solid #ccc;
         padding: 0;
         margin: 20px 0;
     }
 
-    .admin-emponboardview-content-info-title {
+    .admin-empexitreview-content-info-title {
         border-bottom: 1px solid #ccc;
         padding: 5px 15px;
         background: #D7E5FA66;
@@ -61,56 +65,67 @@
         font-size: 14px;
     }
 
-    .admin-emponboardview-content-info-fields {
+    .admin-empexitreview-content-info-fields {
         display: inline-flex;
         width: 100%;
         padding: 20px 0 10px 0;
     }
 
-    .emponboardview-content-b4 {
+    .empexitreview-content-b4 {
         /*border: none;*/
     }
 
-    #emponboardview-success-popup .modal-header {
+    #empexitreview-damaged-popup .modal-header {
         border-bottom: 1px solid transparent;
         position: absolute;
         right: 0;
         z-index: 999;
     }
 
-    .admin-emponboardview-leftarrow {
+    .admin-empexitreview-leftarrow {
         margin-right: 10px;
         align-items: center;
         display: inline-flex;
         cursor: pointer;
     }
 
-    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b1-f1 .form-check,
-    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b2-f1 .form-check,
-    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b3-f1 .form-check,
-    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b4-f1 .form-check {
+    .admin-empexitreview-blocks-ap.admin-empexitreview-block-b1-f1 .form-check,
+    .admin-empexitreview-blocks-ap.admin-empexitreview-block-b2-f1 .form-check,
+    .admin-empexitreview-blocks-ap.admin-empexitreview-block-b3-f1 .form-check,
+    .admin-empexitreview-blocks-ap.admin-empexitreview-block-b4-f1 .form-check {
         padding: 0;
     }
 
-        .admin-emponboardview-blocks-ap.admin-emponboardview-block-b1-f1 .form-check label,
-        .admin-emponboardview-blocks-ap.admin-emponboardview-block-b2-f1 .form-check label,
-        .admin-emponboardview-blocks-ap.admin-emponboardview-block-b3-f1 .form-check label,
-        .admin-emponboardview-blocks-ap.admin-emponboardview-block-b4-f1 .form-check label {
+        .admin-empexitreview-blocks-ap.admin-empexitreview-block-b1-f1 .form-check label,
+        .admin-empexitreview-blocks-ap.admin-empexitreview-block-b2-f1 .form-check label,
+        .admin-empexitreview-blocks-ap.admin-empexitreview-block-b3-f1 .form-check label,
+        .admin-empexitreview-blocks-ap.admin-empexitreview-block-b4-f1 .form-check label {
             width: 100%;
         }
 
-    .admin-emponboardview-blocks-ap .admin-emponboardview-block-title {
+    .admin-empexitreview-blocks-ap .admin-empexitreview-block-title {
         margin-bottom: 10px;
     }
 
-    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b4-f1 {
+    .admin-empexitreview-blocks-ap.admin-empexitreview-block-b4-f1 {
         display: inline-flex;
         justify-content: space-between;
         width: 92%;
         margin-left: 10px;
     }
 
-    .admin-emponboardview-content-info-fields-asset {
+    .admin-empexitreview-blocks-db {
+        padding: 0;
+    }
+
+        .admin-empexitreview-blocks-db.admin-empexitreview-block-b1-f1 .form-check,
+        .admin-empexitreview-blocks-db.admin-empexitreview-block-b2-f1 .form-check,
+        .admin-empexitreview-blocks-db.admin-empexitreview-block-b3-f1 .form-check,
+        .admin-empexitreview-blocks-db.admin-empexitreview-block-b4-f1 .form-check {
+            padding: 0;
+        }
+
+    .admin-empexitreview-content-info-fields-asset {
         flex: 0 0 20%;
         max-width: 20%;
     }
@@ -125,44 +140,119 @@
         max-width: 60%;
     }
 
-    .admin-emponboardview-content-fields-block {
+    .admin-empexitreview-content-fields-block {
         @*display: inline-flex;*@
     }
 
-    .admin-emponboardview-blocks-ap {
+    .admin-empexitreview-blocks-ap {
         padding: 0;
     }
 
-    .admin-emponboardview-block-fields-list {
+    .admin-empexitreview-block-fields-list {
         display: inline-flex;
         padding: 0;
         justify-content: space-between;
         width: 100%;
     }
 
-    .admin-emponboardview-block-fields-list input {
-        margin-left: 15px;
-        width: 100%;
+        .admin-empexitreview-block-fields-list input {
+            margin-left: 15px;
+            width: 100%;
+        }
+
+        .empexitreview-field-remarks textarea,
+        .empexitreview-field-others textarea,
+        .admin-empexitreview-block-fields-list input {
+            background: #F3F3F5;
+        }
+
+    .empexitreview-content-b5 {
+        border: 0px solid #ccc;
     }
+
+    .admin-empexitreview-block-confirm {
+        display: inline-flex;
+        justify-content: space-between;
+    }
+
+    .admin-empexitreview .admin-empexitreview-confirm-submit-btn {
+        padding: 0 30px;
+    }
+
+    .damaged-icon {
+        position: absolute;
+        top: 0;
+        background: #F8284A;
+        right: 15px;
+        text-align: center;
+        border-radius: 0 0 0 4px;
+        cursor: pointer;
+    }
+
+    .damaged-icon img {
+        width: 26px;
+        height: 26px;
+    }
+
+    #empexitreview-damaged-popup .empexitreview-damaged-info-list-b1 {
+        display: inline-flex;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    #empexitreview-damaged-popup .empexitreview-damaged-title {
+        margin-bottom: 15px;
+    }
+
+    #empexitreview-damaged-popup .empexitreview-damaged-center {
+        margin-top: 92px;
+    }
+
+    #empexitreview-damaged-popup .empexitreview-damaged-center img {
+        width: 30px;
+        height: 30px;
+    }
+
+    #empexitreview-damaged-popup .empexitreview-damaged-info-list-b2 {
+        display: inline-flex;
+        justify-content: right;
+        width: 100%;
+        margin-top: 20px;
+        padding-right: 15px;
+    }
+
+    #empexitreview-damaged-popup .admin-empexitreview-damaged-send-btn {
+        padding: 0px 25px;
+    }
+
+    #empexitreview-damaged-popup .empexitreview-damaged-info-list-b3 {
+        font-size: 12px;
+        margin-top: 15px;
+    }
+
+    #empexitreview-damaged-popup .empexitreview-damaged-info-list-b3 i {
+        color: #FF5A48;
+    }
+
 
     /* emp exit add end */
 
 
-    .admin-emponboardview-content-info-fields .admin-emponboardview-content-fields-info .form-switch {
+    .admin-empexitreview-content-info-fields .admin-empexitreview-content-fields-info .form-switch {
         display: inline-flex;
         justify-content: right;
         padding: 0;
         width: 100%;
     }
 
-        .admin-emponboardview-content-info-fields .admin-emponboardview-content-fields-info .form-switch label {
+        .admin-empexitreview-content-info-fields .admin-empexitreview-content-fields-info .form-switch label {
             font-weight: bold;
             width: 100%;
         }
 
-    .admin-emponboardview-content-info-fields .admin-emponboardview-content-fields-info .admin-emponboardview-ap-subtitle,
-    .emponboardview-submittedby-name,
-    .emponboardview-submitteddate-date {
+    .admin-empexitreview-content-info-fields .admin-empexitreview-content-fields-info .admin-empexitreview-ap-subtitle,
+    .empexitreview-submittedby-name,
+    .empexitreview-submitteddate-date {
         color: gray;
     }
 
@@ -198,6 +288,105 @@
     .allocate-info span {
         color: gray;
     }
+
+
+
+    :root {
+        --blue: #0071FF;
+        --light-blue: #B6DBF6;
+        --dark-blue: #005DD1;
+        --grey: #f2f2f2;
+    }
+
+    .container {
+        padding: 0;
+    }
+
+    .img-area {
+        position: relative;
+        width: 100%;
+        height: 150px;
+        background: var(--grey);
+        margin-bottom: 10px;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+        .img-area .icon {
+            font-size: 100px;
+        }
+
+        .img-area h3 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .img-area p {
+            color: #999;
+        }
+
+        .img-area p span {
+            font-weight: 600;
+        }
+
+    .img-area img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        z-index: 100;
+    }
+
+    .img-area::before {
+        content: attr(data-img);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, .5);
+        color: #fff;
+        font-weight: 500;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+        opacity: 0;
+        transition: all .3s ease;
+        z-index: 200;
+    }
+
+    .img-area.active:hover::before {
+        opacity: 1;
+    }
+
+    .select-image {
+        display: block;
+        width: 100%;
+        padding: 3px 0;
+        border-radius: 2px;
+        background: #fff !important;
+        color: #3E78CF;
+        font-size: 14px;
+        border: 1px solid #3E78CF;
+        cursor: pointer;
+        transition: all .3s ease;
+    }
+
+    .select-image:hover {
+        background: var(--dark-blue);
+    }
+
+
+
 </style>
 
 @Html.Partial("_NavBar")
@@ -205,14 +394,14 @@
 <div class="container-fluid">
     <div class="hiddenadmindashboard" style="display: none"></div>
     @Html.Partial("_adminsidemenu")
-    <div class="main-content container-fluid emponboardview-tab" style="width: 84%">
-        <div class="content admin-emponboardview-container" style="margin-left: -10px; ">
-            <div class="admin-emponboardview-view">
-                <div class="container-fluid top admin-emponboardview">
+    <div class="main-content container-fluid empexitreview-tab" style="width: 84%">
+        <div class="content admin-empexitreview-container" style="margin-left: -10px; ">
+            <div class="admin-empexitreview-view">
+                <div class="container-fluid top admin-empexitreview">
                     <div class="row navbar align-items-center">
                         <!-- asset column -->
                         <div class="col-lg-3 col-md-5 topic d-flex res-admin-title">
-                            <span class="admin-emponboardview-leftarrow"
+                            <span class="admin-empexitreview-leftarrow"
                                   onclick="window.location.href=''">
                                 <i class="fa-solid fa-arrow-left"></i>
                             </span>
@@ -220,46 +409,46 @@
                             <h4 class="header mb-0 text-right">Review</h4>
                         </div>
                     </div>
-                    <div class="col-lg-12 admin-emponboardview-header-info">
+                    <div class="col-lg-12 admin-empexitreview-header-info">
                         <div class="col-lg-4">
-                            <div class="admin-emponboardview-img">
+                            <div class="admin-empexitreview-img">
                                 <img src="~/Assets/EmpImages/1020.jpeg" alt="Emp" />
                             </div>
 
-                            <div class="admin-emponboardview-name-designation">
-                                <div class="admin-emponboardview-name">Test</div>
-                                <div class="admin-emponboardview-designation">sfdf</div>
+                            <div class="admin-empexitreview-name-designation">
+                                <div class="admin-empexitreview-name">Test</div>
+                                <div class="admin-empexitreview-designation">sfdf</div>
                             </div>
                             <input type="hidden" id="hdnEmployeeCode" value="44" />
                         </div>
 
                         <div class="col-lg-2">
-                            <div class="admin-emponboardview-types">DOJ</div>
-                            <div class="admin-emponboardview-types-info">04-09-2025</div>
+                            <div class="admin-empexitreview-types">DOJ</div>
+                            <div class="admin-empexitreview-types-info">04-09-2025</div>
                         </div>
 
                         <div class="col-lg-2">
-                            <div class="admin-emponboardview-types">Reporting Manager</div>
-                            <div class="admin-emponboardview-types-info">Test users</div>
+                            <div class="admin-empexitreview-types">Reporting Manager</div>
+                            <div class="admin-empexitreview-types-info">Test users</div>
                         </div>
 
                         <div class="col-lg-2">
-                            <div class="admin-emponboardview-types">Location</div>
-                            <div class="admin-emponboardview-types-info">Madurai</div>
+                            <div class="admin-empexitreview-types">Location</div>
+                            <div class="admin-empexitreview-types-info">Madurai</div>
                         </div>
 
                         <div class="col-lg-2">
-                            <div class="admin-emponboardview-types">Department</div>
-                            <div class="admin-emponboardview-types-info">Test dept</div>
+                            <div class="admin-empexitreview-types">Department</div>
+                            <div class="admin-empexitreview-types-info">Test dept</div>
                         </div>
                     </div>
 
-                    <div class="col-lg-12 admin-emponboardview-content-info emponboardadd-content-b1">
-                        <div class="admin-emponboardview-content-info-title">Asset Issuance</div>
+                    <div class="col-lg-12 admin-empexitreview-content-info empexitreview-content-b1">
+                        <div class="admin-empexitreview-content-info-title">Asset Issuance</div>
 
-                        <div class="admin-emponboardview-content-info-fields">
+                        <div class="admin-empexitreview-content-info-fields">
 
-                            <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                            <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
                                 <div class="family">
                                     <div class="person child male">
                                         <div class="name allocate-details tree-child">
@@ -297,7 +486,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                            <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
                                 <div class="family">
                                     <div class="person child male">
                                         <div class="name allocate-details tree-child">
@@ -313,6 +502,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div class="damaged-icon" title="damaged" data-toggle="modal" data-target="#empexitreview-damaged-popup"><img src="~/Assets/damaged.png"></div>
                                 </div>
                                 <div class="form-group empexitreview-refund-status-list">
                                     <select class="form-select empexitreview-refund-status" aria-label="Default select">
@@ -337,46 +527,7 @@
 
 
 
-                            <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
-                                <div class="family">
-                                    <div class="person child male">
-                                        <div class="name allocate-details tree-child">
-                                            <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
-
-                                            <div class="allocate-info">
-                                                <div class="model"><span>Model</span> Laptop</div>
-                                                <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
-                                                <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
-                                                <div class="allocateddate">
-                                                    <span>Allocated Date</span>04-09-2025
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-group empexitreview-refund-status-list">
-                                    <select class="form-select empexitreview-refund-status" aria-label="Default select">
-                                        <option selected>Select Refunded Status</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="form-group empexitreview-condition-list">
-                                    <select class="form-select empexitreview-condition" aria-label="Default select">
-                                        <option selected>Select Condition</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="empexitreview-field-remarks">
-                                    <textarea class="form-control empexitreview-remarks" rows="3"></textarea>
-                                </div>
-                            </div>
-
-
-                            <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                            <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
                                 <div class="family">
                                     <div class="person child male">
                                         <div class="name allocate-details tree-child">
@@ -415,7 +566,46 @@
                             </div>
 
 
-                            <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                            <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
+                                <div class="family">
+                                    <div class="person child male">
+                                        <div class="name allocate-details tree-child">
+                                            <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+
+                                            <div class="allocate-info">
+                                                <div class="model"><span>Model</span> Laptop</div>
+                                                <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
+                                                <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
+                                                <div class="allocateddate">
+                                                    <span>Allocated Date</span>04-09-2025
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group empexitreview-refund-status-list">
+                                    <select class="form-select empexitreview-refund-status" aria-label="Default select">
+                                        <option selected>Select Refunded Status</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="form-group empexitreview-condition-list">
+                                    <select class="form-select empexitreview-condition" aria-label="Default select">
+                                        <option selected>Select Condition</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="empexitreview-field-remarks">
+                                    <textarea class="form-control empexitreview-remarks" rows="3"></textarea>
+                                </div>
+                            </div>
+
+
+                            <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
                                 <div class="family">
                                     <div class="person child male">
                                         <div class="name allocate-details tree-child">
@@ -462,98 +652,320 @@
                     </div>
 
 
-                    <div class="col-lg-12 admin-emponboardview-content-info emponboardadd-content-b2">
-                        <div class="admin-emponboardview-content-info-title">Access & Permissions</div>
-                        <div class="admin-emponboardview-content-info-fields">
+                    <div class="col-lg-12 admin-empexitreview-content-info emponboardadd-content-b2">
+                        <div class="admin-empexitreview-content-info-title">Access & Permissions</div>
+                        <div class="admin-empexitreview-content-info-fields">
 
-                            <div class="col-lg-6 admin-emponboardview-content-fields-block admin-emponboardview-content-fields-b1">
+                            <div class="col-lg-6 admin-empexitreview-content-fields-block admin-empexitreview-content-fields-b1">
 
-                                <div class="col-lg-12 admin-emponboardview-blocks-ap admin-emponboardview-block-f1">
-                                    <div class="mb-4 form-group">
+                                <div class="col-lg-12 admin-empexitreview-blocks-ap admin-empexitreview-block-left-f1">
+                                    <div class="mb-1 form-group">
                                         <label class="form-label" for="email-account-disabled">Email Account Disabled*</label>
-                                        <div class="col-lg-11 admin-emponboardview-block-fields-list">
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select email-account-disabled mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
                                                 <option value="1">One</option>
                                                 <option value="2">Two</option>
                                                 <option value="3">Three</option>
                                             </select>
-                                            <input type="email" class="form-control" id="emponboardview-fields-textarea-f1" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-left-f1" placeholder="Remarks (If any)">
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="col-lg-12 admin-emponboardview-blocks-ap admin-emponboardview-block-f2">
-                                    <div class="mb-4 form-group">
+                                <div class="col-lg-12 admin-empexitreview-blocks-ap admin-emponboardview-block-left-f2">
+                                    <div class="mb-1 form-group">
                                         <label class="form-label" for="door-access-removal">Identity & Door Access Removal*</label>
-                                        <div class="col-lg-11 admin-emponboardview-block-fields-list">
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select door-access-removal mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
                                                 <option value="1">One</option>
                                                 <option value="2">Two</option>
                                                 <option value="3">Three</option>
                                             </select>
-                                            <input type="email" class="form-control" id="emponboardview-fields-textarea-f2" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-left-f2" placeholder="Remarks (If any)">
                                         </div>
                                     </div>
                                 </div>
 
-                            </div>
-
-                            <div class="col-lg-6 admin-emponboardview-content-fields-block admin-emponboardview-content-fields-b2">
-                                
-                            </div>
-
-
-
-
-                        </div>
-                    </div>
-
-                    <div class="col-lg-12 admin-emponboardview-content-info emponboardview-content-b3">
-                        <div class="admin-emponboardview-content-info-title">Awareness Program</div>
-                        <div class="admin-emponboardview-content-info-fields">
-
-                            <div class="col-lg-3 admin-emponboardview-content-fields-info">
-                                <div class="form-check form-switch">
-                                    <label class="form-check-label" for="tupPolicyCheckChecked">TUP Policy Documentation*</label>
-                                    <input class="form-check-input" type="checkbox" role="switch" id="tupPolicyCheckChecked">
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6 admin-emponboardview-content-fields-info">
-                                <div class="form-check form-switch">
-                                    <div class="admin-emponboardview-ap-block">
-                                        <label class="form-check-label" for="ITSecurityCheckChecked">Information Technology Security Awareness Program*</label>
-                                        <div class="admin-emponboardview-ap-subtitle">Mark as completed when the employee has finished the security awareness training</div>
+                                <div class="col-lg-12 admin-empexitreview-blocks-ap admin-emponboardview-block-left-f3">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="system-access-terminated">System/Network Access Terminated*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select system-access-terminated mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control empexitreview-fields-textarea-left-f3" placeholder="Remarks (If any)">
+                                        </div>
                                     </div>
-                                    <div class="admin-emponboardview-ap-block"><input class="form-check-input" type="checkbox" role="switch" id="ITSecurityCheckChecked"></div>
+                                </div>
 
+                                <div class="col-lg-12 admin-empexitreview-blocks-ap admin-empexitreview-block-left-f4">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="vpn-access-revoked">VPN Access Revoked*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select vpn-access-revoked mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control empexitreview-fields-textarea-left-f4" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12 admin-empexitreview-blocks-ap admin-empexitreview-block-left-f5">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="mfa-revoked">MFA / 2FA Revoked*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select mfa-revoked mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control empexitreview-fields-textarea-left-f5" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>                                
+
+                            </div>
+
+                            <div class="col-lg-6 admin-empexitreview-content-fields-block admin-empexitreview-content-fields-b2">
+                                <div class="col-lg-12 admin-empexitreview-blocks-ap admin-empexitreview-block-right-f1">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="returned-all-communication">Returned All Communication Platform*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select returned-all-communication mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f1" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 admin-empexitreview-blocks-ap admin-empexitreview-block-right-f2">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="project-tool">Project Management Tool If Any*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select project-tool mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f2" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 admin-empexitreview-blocks-ap admin-empexitreview-block-right-f3">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="cloud-access">Cloud Access(AWS, Azure etc.)*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select cloud-access mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f3" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 admin-empexitreview-blocks-ap admin-empexitreview-block-right-f4">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="email-groups">Email Groups*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select email-groups mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f4" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 admin-empexitreview-blocks-ap admin-empexitreview-block-right-f5">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="design-tools">Design/Development Tools If Any*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select design-tools mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f5" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-8 empexitreview-field-others">
+                            <textarea class="form-control empexitreview-others" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 admin-empexitreview-content-info emponboardview-content-b3">
+                        <div class="admin-empexitreview-content-info-title">Awareness Program</div>
+                        <div class="admin-empexitreview-content-info-fields">
+
+                            <div class="col-lg-6 admin-empexitreview-content-fields-block admin-empexitreview-content-fields-b1">
+                                <div class="col-lg-12 admin-empexitreview-blocks-db admin-empexitreview-block-left-f1">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="backup-files-data">Backup of files/data*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select backup-files-data mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control empexitreview-fields-textarea-left-f1" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12 admin-empexitreview-blocks-db admin-empexitreview-block-left-f2">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="personal-data-demoved">Personal Data Removed from Devices*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select personal-data-demoved mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control" id="empexitreview-fields-textarea-left-f2" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12 admin-empexitreview-blocks-db admin-empexitreview-block-left-f3">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="removal-access-management-system">Removal from Access Management System*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select removal-access-management-system mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control" id="empexitreview-fields-textarea-left-f3" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 admin-empexitreview-content-fields-block admin-empexitreview-content-fields-b2">
+                                <div class="col-lg-12 admin-empexitreview-blocks-db admin-empexitreview-block-right-f1">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="client-data-secured">Client/Project Data Secured*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select client-data-secured mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f1" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 admin-empexitreview-blocks-db admin-empexitreview-block-right-f2">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="data-wiping-devices">Data Wiping of Devices(Laptop, Mobile)*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select data-wiping-devices mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f2" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 admin-empexitreview-blocks-db admin-empexitreview-block-right-f3">
+                                    <div class="mb-1 form-group">
+                                        <label class="form-label" for="transfer-credentials">Transfer of Credentials (If required to team Members)*</label>
+                                        <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                            <select class="form-select transfer-credentials mb-3" aria-label="Large select example">
+                                                <option selected>Select Yes/No</option>
+                                                <option value="1">One</option>
+                                                <option value="2">Two</option>
+                                                <option value="3">Three</option>
+                                            </select>
+                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f3" placeholder="Remarks (If any)">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8 empexitreview-field-others">
+                            <textarea class="form-control empexitreview-others" rows="3"></textarea>
+                        </div>
+                    </div>
+
+
+                    <div class="col-lg-12 admin-empexitreview-content-info empexitreview-content-b4">
+                        <div class="admin-empexitreview-content-info-title">Submission Details</div>
+                        <div class="admin-empexitreview-content-info-fields">
+
+                            <div class="col-lg-3 col-md-3">
+                                <div class="form-group empexitreview-submittedby-tabs">
+                                    <label for="empexitreview-submittedby">Submitted By*</label>
+                                    <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                        <select class="form-select empexitreview-submittedby mb-3" aria-label="Large select example">
+                                            <option selected>Select Name</option>
+                                            <option value="1">One</option>
+                                            <option value="2">Two</option>
+                                            <option value="3">Three</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-3">
+                                <div class="form-group empexitreview-submitteddate-tabs">
+                                    <label for="empexitreview-submitteddate">Submitted Date*</label>
+                                    <input class="form-control" id="empexitreview-submitteddate" name="empexitreview-submitteddate" required="required" type="date" value="">
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-3">
+                                <div class="form-group empexitreview-status-tabs">
+                                    <label for="empexitreview-status">Status*</label>
+                                    <div class="col-lg-11 admin-empexitreview-block-fields-list">
+                                        <select class="form-select empexitreview-status mb-3" aria-label="Large select example">
+                                            <option selected>Select Name</option>
+                                            <option value="1">One</option>
+                                            <option value="2">Two</option>
+                                            <option value="3">Three</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
 
                         </div>
                     </div>
 
-
-                    <div class="col-lg-12 admin-emponboardview-content-info emponboardadd-content-b4">
-                        <div class="admin-emponboardview-content-info-title">Submission Details</div>
-                        <div class="admin-emponboardview-content-info-fields">
-
-                            <div class="col-lg-3 col-md-3">
-                                <div class="form-group emponboardview-submittedby-tabs">
-                                    <label for="emponboardview-submittedby">Submitted By*</label>
-                                    <div class="emponboardview-submittedby-name">Test users</div>
-                                </div>
-
+                    <div class="col-lg-12 admin-empexitreview-content-info empexitreview-content-b5">
+                        <div class="admin-empexitreview-block-confirm">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="admin-emponboardview-confirm-checkbox">
+                                <label class="form-check-label" for="admin-empexitreview-confirm-submit">
+                                    I confirm that all IT assets have been returned, and all access and data management tasks for Sriram Vivekanadan have been completed as per company policy
+                                </label>
                             </div>
-                            <div class="col-lg-3 col-md-3">
-                                <div class="form-group emponboardview-submitteddate-tabs">
-                                    <label for="emponboardview-submitteddate">Submitted Date*</label>
-                                    <div class="emponboardview-submitteddate-date">20-09-2025</div>
-                                </div>
-                            </div>
-
+                            <button type="button" class="btn btn-primary admin-empexitreview-confirm-submit-btn">Submit</button>
                         </div>
                     </div>
 
@@ -562,6 +974,90 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="empexitreview-damaged-popup" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="empexitreview-damaged-info-list empexitreview-damaged-info-list-b1">
+                    <div class="col-lg-5 empexitreview-damaged-left">
+                        <div class="empexitreview-original-info">
+                            <div class="empexitreview-damaged-title">Original</div>
+                            <img src="~/Assets/UPS.png">
+                        </div>
+                    </div>
+                    <div class="col-lg-2 empexitreview-damaged-center">
+                        <img src="~/Assets/arrow-right.png">
+                    </div>
+                    <div class="col-lg-5 empexitreview-damaged-right">
+                        <div class="empexitreview-damaged-info">
+                            <div class="mb-2 empexitreview-damaged-title">Damaged Photo</div>
+                            <div class="mb-2 empexitreview-damaged-img-upload container">
+                                <input type="file" id="file" accept="image/*" hidden>
+                                <div class="img-area" data-img="">
+                                    <img src="~/Assets/dummy-image.png">
+                                </div>
+                                <button class="select-image">Upload</button>
+                            </div>
+                            <div class="mb-2 empexitreview-damaged-cost">
+                                <input type="text" class="form-control empexitreview-fields-damaged-cost" placeholder="Enter Cost">
+                            </div>
+                            <div class="empexitreview-field-damaged-textarea">
+                                <textarea class="form-control empexitreview-damaged-textarea" rows="3" placeholder="Comments"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="empexitreview-damaged-info-list empexitreview-damaged-info-list-b2">
+                    <button type="button" class="btn admin-empexitreview-damaged-cancel-btn">Cancel</button>
+                    <button type="button" class="btn btn-primary admin-empexitreview-damaged-send-btn">Send</button>
+                </div>
+                <div class="empexitreview-damaged-info-list empexitreview-damaged-info-list-b3">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span class="empexitreview-damaged-info-desc">Once you click Send, damage details will be notified to HR and the concerned employee.</span>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const selectImage = document.querySelector('.select-image');
+    const inputFile = document.querySelector('#file');
+    const imgArea = document.querySelector('.img-area');
+
+    selectImage.addEventListener('click', function () {
+        inputFile.click();
+    })
+
+    inputFile.addEventListener('change', function () {
+        const image = this.files[0]
+        if (image.size < 2000000) {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const allImg = imgArea.querySelectorAll('img');
+                allImg.forEach(item => item.remove());
+                const imgUrl = reader.result;
+                const img = document.createElement('img');
+                img.src = imgUrl;
+                imgArea.appendChild(img);
+                imgArea.classList.add('active');
+                imgArea.dataset.img = image.name;
+            }
+            reader.readAsDataURL(image);
+        } else {
+            alert("Image size more than 2MB");
+        }
+    })
+</script>
 
 
 
