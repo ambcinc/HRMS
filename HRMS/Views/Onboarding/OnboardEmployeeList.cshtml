@@ -43,6 +43,23 @@
                             </div>
                         </div>
                         <div class="col-xl-5 col-lg-5 navbarl1 col-sm-12 col-md-8 res-admin-emponboardlist-header-right">
+                            <div class="col-lg-5 navbarl1 col-sm-7 col-md-6 res-admin-emponboardlist-add text-right">
+                                @*<div class="emponboardlist-bulk form-group">
+                                    <button name="bulkimport-emponboardlist" class="bulkimport-emponboardlist btn" id="bulkimport-emponboardlist">
+                                        Bulk Import
+                                    </button>
+                                </div>*@
+
+                                <div class="form-group res-emponboardlocation p-0">
+                                    <select class="form-control form-select" name="emponboardlistlocation" id="emponboardlist-location-dropdown">
+                                        <option value="" disabled selected>Location</option>
+                                        <option value="dfdf">aaa</option>
+                                        <option value="sdsd">sss</option>
+                                        <option value="asas">ssscc</option>
+                                    </select>
+                                </div>
+
+                            </div>
                             <div class="col-xl-3 col-lg-3 navbarl1 col-sm-5 col-xs-12 col-md-4 res-admin-emponboardlist-status p-0">
                                 <div class="form-group res-emponboardlist p-0">
                                     <select class="form-control form-select" name="emponboardliststatus" id="emponboardlist-status-dropdown">
@@ -54,13 +71,7 @@
                                 </div>
 
                             </div>
-                            <div class="col-lg-5 navbarl1 col-sm-7 col-md-6 res-admin-emponboardlist-add text-right">
-                                <div class="emponboardlist-bulk form-group">
-                                    <button name="bulkimport-emponboardlist" class="bulkimport-emponboardlist btn" id="bulkimport-emponboardlist">
-                                        Bulk Import
-                                    </button>
-                                </div>
-                            </div>
+
                         </div>
                     </div>
                 </div>
@@ -129,7 +140,9 @@
                                         <span class="emponboardlist-list-edit">
                                             <i class="fas fa-ellipsis-v emponboardlist-edit-dropdown" onclick="toggleEmpOnboardlistActionOptions(this)"></i>
                                             <div class="emponboardlist-options" style="display:none">
+                                                <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode">View</a>
                                                 <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">Edit</a>
+                                                <a class="dropdown-item emponboardlist-info-delete" data-empcode="@emp.EmployeeCode">Delete</a>
                                             </div>
                                         </span>
                                     }
