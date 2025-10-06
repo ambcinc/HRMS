@@ -12,35 +12,39 @@ namespace HRMS
     using System;
     using System.Collections.Generic;
     
-    public partial class EmployeeExitAdminDetail
+    public partial class EmployeeExitITAdminDetail
     {
-        public int AdminExitId { get; set; }
+        public int ExitId { get; set; }
         public string EmployeeID { get; set; }
         public string EmployeeName { get; set; }
         public string Designation { get; set; }
         public string Department { get; set; }
         public string EmpStatus { get; set; }
         public Nullable<System.DateTime> DOJ { get; set; }
-        public Nullable<System.DateTime> DOR { get; set; }
+        public Nullable<System.DateTime> DOE { get; set; }
         public string Location { get; set; }
         public string Address { get; set; }
         public string EmailAccountDisabled { get; set; }
         public string EmailAccountRemarks { get; set; }
+        public string IdentityAccessRemoved { get; set; }
+        public string IdentityAccessRemarks { get; set; }
         public string SystemNetworkAccessTerminated { get; set; }
         public string SystemNetworkRemarks { get; set; }
         public string VPNAccessRevoked { get; set; }
         public string VPNRemarks { get; set; }
+        public string MFARemoved { get; set; }
+        public string MFARemarks { get; set; }
         public string CommunicationPlatform { get; set; }
         public string CommunicationRemarks { get; set; }
         public string ProjectManagementTool { get; set; }
         public string ProjectToolRemarks { get; set; }
         public string CloudAccessRevoked { get; set; }
         public string CloudRemarks { get; set; }
-        public string DesignToolAccess { get; set; }
-        public string DesignToolRemarks { get; set; }
+        public string EmaiGroupsAccess { get; set; }
+        public string EmaiGroupsRemarks { get; set; }
         public string DevelopmentToolAccess { get; set; }
         public string DevelopmentToolRemarks { get; set; }
-        public string SystemApplicationOverallComments { get; set; }
+        public string AccesPermissionsOverallComments { get; set; }
         public string BackupData { get; set; }
         public string BackupDataRemarks { get; set; }
         public string ClientDataSecured { get; set; }
@@ -49,24 +53,19 @@ namespace HRMS
         public string PersonalDataRemarks { get; set; }
         public string DataWiping { get; set; }
         public string DataWipingRemarks { get; set; }
-        public string MultifactorRemoved { get; set; }
-        public string MultifactorRemarks { get; set; }
-        public string IdentityAccessRemoved { get; set; }
-        public string IdentityAccessRemarks { get; set; }
-        public string InternalEmailTeamsRemoved { get; set; }
-        public string InternalEmailTeamsRemarks { get; set; }
-        public string DevelopmentTools { get; set; }
-        public string DevelopmentToolsRemarks { get; set; }
-        public string DataBackupOverallComments { get; set; }
+        public string AccessManagementRemoval { get; set; }
+        public string AccessManagementRemarks { get; set; }
+        public string TransferCredentials { get; set; }
+        public string TransferCredentialRemarks { get; set; }
+        public string DataBackupTransferOverallComments { get; set; }
         public Nullable<bool> ItAdminAcknowledge { get; set; }
-        public string SubmittedBy { get; set; }
+        public string OverallAssetsComments { get; set; }
+        public string SubmittedByName { get; set; }
         public string SubmittedById { get; set; }
-        public Nullable<System.DateTime> SubmittedDate { get; set; }
+        public string ReviewStatus { get; set; }
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> CreatedDate { get; set; }
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> UpdatedDate { get; set; }
-        public string ReviewStatus { get; set; }
-        public string OverallAssetsComments { get; set; }
     }
 }

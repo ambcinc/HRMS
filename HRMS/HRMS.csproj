@@ -182,13 +182,16 @@
     <Compile Include="con_leaveupdate.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
+    <Compile Include="EmployeeAssetReturn.cs">
+      <DependentUpon>HRMS.tt</DependentUpon>
+    </Compile>
     <Compile Include="EmployeeBasedClient.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
-    <Compile Include="EmployeeExitAdminDetail.cs">
+    <Compile Include="EmployeeExitDetail.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
-    <Compile Include="EmployeeExitDetail.cs">
+    <Compile Include="EmployeeExitITAdminDetail.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
     <Compile Include="emp_info.cs">
@@ -421,6 +424,7 @@
     <Content Include="Rotativa\wkhtmltoimage.exe" />
     <Content Include="Rotativa\wkhtmltopdf.exe" />
     <Content Include="Scripts\4.5.2bootstrap.min.js" />
+    <Content Include="Scripts\z-AdminExitScript.js" />
     <Content Include="Scripts\z-exitScript.js" />
     <Content Include="Scripts\z-OnboardBulkScript.js" />
     <Content Include="Scripts\z-Onboardingscript.js" />
