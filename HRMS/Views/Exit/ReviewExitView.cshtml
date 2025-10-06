@@ -1,4 +1,5 @@
-﻿
+﻿@model HRMS.Models.EmployeeExitReviewViewModel
+
 <style>
     .profile-fallback {
         width: 50px;
@@ -412,34 +413,42 @@
                     <div class="col-lg-12 admin-empexitreview-header-info">
                         <div class="col-lg-4">
                             <div class="admin-empexitreview-img">
+
+                                @*@if (!string.IsNullOrWhiteSpace(Model.employeeData.imagepath))
+                                    {
+                                        var empImageURl = System.Configuration.ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + Model.employeeData.imagepath + "?" + System.DateTime.Now;
+                                        <img src="@empImageURl" alt="Image" class="emp-profileimage">
+                                    }*@
                                 <img src="~/Assets/EmpImages/1020.jpeg" alt="Emp" />
                             </div>
 
                             <div class="admin-empexitreview-name-designation">
-                                <div class="admin-empexitreview-name">Test</div>
-                                <div class="admin-empexitreview-designation">sfdf</div>
+                                <div class="admin-empexitreview-name">@Model.EmployeeName @Model.EmployeeID</div>
+                                <div class="admin-empexitreview-designation">@Model.Designation</div>
                             </div>
-                            <input type="hidden" id="hdnEmployeeCode" value="44" />
+                            <input type="hidden" id="hdnEmployeeCode" value="@Model.EmployeeID" />
                         </div>
 
                         <div class="col-lg-2">
                             <div class="admin-empexitreview-types">DOJ</div>
-                            <div class="admin-empexitreview-types-info">04-09-2025</div>
+                            <div class="admin-empexitreview-types-info">
+                                @(Model.DOJ.HasValue ? Model.DOJ.Value.ToString("dd-MM-yyyy") : "-")
+                            </div>
                         </div>
 
                         <div class="col-lg-2">
                             <div class="admin-empexitreview-types">Reporting Manager</div>
-                            <div class="admin-empexitreview-types-info">Test users</div>
+                            <div class="admin-empexitreview-types-info">reporting Manager</div>
                         </div>
 
                         <div class="col-lg-2">
                             <div class="admin-empexitreview-types">Location</div>
-                            <div class="admin-empexitreview-types-info">Madurai</div>
+                            <div class="admin-empexitreview-types-info">@Model.Location</div>
                         </div>
 
                         <div class="col-lg-2">
                             <div class="admin-empexitreview-types">Department</div>
-                            <div class="admin-empexitreview-types-info">Test dept</div>
+                            <div class="admin-empexitreview-types-info">@Model.Department</div>
                         </div>
                     </div>
 
@@ -447,208 +456,115 @@
                         <div class="admin-empexitreview-content-info-title">Asset Issuance</div>
 
                         <div class="admin-empexitreview-content-info-fields">
+                           
+                            @if (Model.MainAssets != null && Model.MainAssets.Any())
+                            {
+                                foreach (var asset in Model.MainAssets)
+                                {
+                                    <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1" data-sno="@asset.SNo"
+                                     data-assetid="@asset.AssetID">
+                                        <div class="family">
+                                            <div class="person child male">
+                                                <div class="name allocate-details tree-child">
+                                                    <img src="@(string.IsNullOrEmpty(asset.AssetImage) ? "/Assets/01_Laptop.png" : asset.AssetImage)" alt="Asset Image">
 
-                            <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
-                                <div class="family">
-                                    <div class="person child male">
-                                        <div class="name allocate-details tree-child">
-                                            <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+                                                    <div class="allocate-info">
+                                                        <div class="model"><span>Model</span> @asset.AssetType</div>
+                                                        <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
+                                                        <div class="assetid"><span>Serial No</span> @asset.AssetSerialNo</div>
+                                                        <div class="allocatedby"><span>Allocated By</span> @asset.AllocatedEmployeeName</div>
+                                                        <div class="allocateddate">
+                                                            <span>Allocated Date</span>
+                                                            @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "")
+                                                        </div>
 
-                                            <div class="allocate-info">
-                                                <div class="model"><span>Model</span> Laptop</div>
-                                                <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
-                                                <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
-                                                <div class="allocateddate">
-                                                    <span>Allocated Date</span>04-09-2025
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="damaged-icon" title="damaged" data-toggle="modal" data-target="#empexitreview-damaged-popup" hidden><img src="~/Assets/damaged.png"></div>
+                                        </div>
+
+                                        <div class="form-group empexitreview-refund-status-list">
+                                            <select class="form-select empexitreview-refund-status" aria-label="Returned Status">
+                                                <option value="" selected disabled>Select Returned Status</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group empexitreview-condition-list">
+                                            <select class="form-select empexitreview-condition" aria-label="Condition">
+                                                <option value="" selected disabled>Select Condition</option>
+                                                <option value="Good">Good</option>
+                                                <option value="Fair">Fair</option>
+                                                <option value="Damaged">Damaged</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="empexitreview-field-remarks">
+                                            <textarea class="form-control empexitreview-remarks" rows="3" placeholder="Remarks..."></textarea>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                         
+                            @if (Model.OtherAssets != null && Model.OtherAssets.Any())
+                            {
+                                foreach (var asset in Model.OtherAssets)
+                                {
+                                    <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
+                                        <div class="family">
+                                            <div class="person child male">
+                                                <div class="name allocate-details tree-child">
+                                                    <img src="@(string.IsNullOrEmpty(asset.AssetImage) ? "/Assets/01_Laptop.png" : asset.AssetImage)" alt="Asset Image">
+
+                                                    <div class="allocate-info">
+                                                        <div class="model"><span>Model</span> @asset.Model</div>
+                                                        <div class="assetid"><span>Asset Type</span> @asset.AssetType</div>
+                                                        <div class="assetid"><span>Serial No</span> @asset.AssetSerialNo</div>
+                                                        <div class="allocatedby"><span>Allocated By</span> @asset.AllocatedEmployeeName</div>
+                                                        <div class="allocateddate"><span>Allocated Date</span> @asset.AssignedDate?.ToString("dd-MM-yyyy")</div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                                <div class="form-group empexitreview-refund-status-list">
-                                    <select class="form-select empexitreview-refund-status" aria-label="Default select">
-                                        <option selected>Select Refunded Status</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="form-group empexitreview-condition-list">
-                                    <select class="form-select empexitreview-condition" aria-label="Default select">
-                                        <option selected>Select Condition</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="empexitreview-field-remarks">
-                                    <textarea class="form-control empexitreview-remarks" rows="3"></textarea>
-                                </div>
-                            </div>
 
-                            <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
-                                <div class="family">
-                                    <div class="person child male">
-                                        <div class="name allocate-details tree-child">
-                                            <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+                                        <div class="form-group empexitreview-refund-status-list">
+                                            <select class="form-select empexitreview-refund-status" aria-label="Returned Status">
+                                                <option value="" selected disabled>Select Returned Status</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
 
-                                            <div class="allocate-info">
-                                                <div class="model"><span>Model</span> Laptop</div>
-                                                <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
-                                                <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
-                                                <div class="allocateddate">
-                                                    <span>Allocated Date</span>04-09-2025
-                                                </div>
-                                            </div>
+                                        <div class="form-group empexitreview-condition-list">
+                                            <select class="form-select empexitreview-condition" aria-label="Condition">
+                                                <option value="" selected disabled>Select Condition</option>
+                                                <option value="Good">Good</option>
+                                                <option value="Fair">Fair</option>
+                                                <option value="Damaged">Damaged</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="empexitreview-field-remarks">
+                                            <textarea class="form-control empexitreview-remarks" rows="3" placeholder="Remarks..."></textarea>
                                         </div>
                                     </div>
-                                    <div class="damaged-icon" title="damaged" data-toggle="modal" data-target="#empexitreview-damaged-popup"><img src="~/Assets/damaged.png"></div>
-                                </div>
-                                <div class="form-group empexitreview-refund-status-list">
-                                    <select class="form-select empexitreview-refund-status" aria-label="Default select">
-                                        <option selected>Select Refunded Status</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="form-group empexitreview-condition-list">
-                                    <select class="form-select empexitreview-condition" aria-label="Default select">
-                                        <option selected>Select Condition</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="empexitreview-field-remarks">
-                                    <textarea class="form-control empexitreview-remarks" rows="3"></textarea>
-                                </div>
-                            </div>
+                                }
+                            }
 
-
-
-                            <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
-                                <div class="family">
-                                    <div class="person child male">
-                                        <div class="name allocate-details tree-child">
-                                            <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
-
-                                            <div class="allocate-info">
-                                                <div class="model"><span>Model</span> Laptop</div>
-                                                <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
-                                                <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
-                                                <div class="allocateddate">
-                                                    <span>Allocated Date</span>04-09-2025
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-group empexitreview-refund-status-list">
-                                    <select class="form-select empexitreview-refund-status" aria-label="Default select">
-                                        <option selected>Select Refunded Status</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="form-group empexitreview-condition-list">
-                                    <select class="form-select empexitreview-condition" aria-label="Default select">
-                                        <option selected>Select Condition</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="empexitreview-field-remarks">
-                                    <textarea class="form-control empexitreview-remarks" rows="3"></textarea>
-                                </div>
-                            </div>
-
-
-                            <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
-                                <div class="family">
-                                    <div class="person child male">
-                                        <div class="name allocate-details tree-child">
-                                            <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
-
-                                            <div class="allocate-info">
-                                                <div class="model"><span>Model</span> Laptop</div>
-                                                <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
-                                                <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
-                                                <div class="allocateddate">
-                                                    <span>Allocated Date</span>04-09-2025
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-group empexitreview-refund-status-list">
-                                    <select class="form-select empexitreview-refund-status" aria-label="Default select">
-                                        <option selected>Select Refunded Status</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="form-group empexitreview-condition-list">
-                                    <select class="form-select empexitreview-condition" aria-label="Default select">
-                                        <option selected>Select Condition</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="empexitreview-field-remarks">
-                                    <textarea class="form-control empexitreview-remarks" rows="3"></textarea>
-                                </div>
-                            </div>
-
-
-                            <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
-                                <div class="family">
-                                    <div class="person child male">
-                                        <div class="name allocate-details tree-child">
-                                            <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
-
-                                            <div class="allocate-info">
-                                                <div class="model"><span>Model</span> Laptop</div>
-                                                <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
-                                                <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
-                                                <div class="allocateddate">
-                                                    <span>Allocated Date</span>04-09-2025
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-group empexitreview-refund-status-list">
-                                    <select class="form-select empexitreview-refund-status" aria-label="Default select">
-                                        <option selected>Select Refunded Status</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="form-group empexitreview-condition-list">
-                                    <select class="form-select empexitreview-condition" aria-label="Default select">
-                                        <option selected>Select Condition</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="empexitreview-field-remarks">
-                                    <textarea class="form-control empexitreview-remarks" rows="3"></textarea>
-                                </div>
-                            </div>
+                            @* --- Fallback if no assets --- *@
+                            @if ((Model.MainAssets == null || !Model.MainAssets.Any()) &&
+                                 (Model.OtherAssets == null || !Model.OtherAssets.Any()))
+                            {
+                                <div class="text-muted">No assets allocated for this employee.</div>
+                            }
 
                         </div>
 
                         <div class="col-lg-8 empexitreview-field-others">
-                            <textarea class="form-control empexitreview-others" rows="3"></textarea>
+                            <textarea class="form-control empexitreview-others" rows="3" placeholder="Other Comments..."></textarea>
                         </div>
-
                     </div>
 
 
@@ -664,9 +580,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select email-account-disabled mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-left-f1" placeholder="Remarks (If any)">
                                         </div>
@@ -679,9 +594,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select door-access-removal mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-left-f2" placeholder="Remarks (If any)">
                                         </div>
@@ -694,9 +608,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select system-access-terminated mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-left-f3" placeholder="Remarks (If any)">
                                         </div>
@@ -709,9 +622,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select vpn-access-revoked mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-left-f4" placeholder="Remarks (If any)">
                                         </div>
@@ -724,14 +636,13 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select mfa-revoked mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-left-f5" placeholder="Remarks (If any)">
                                         </div>
                                     </div>
-                                </div>                                
+                                </div>
 
                             </div>
 
@@ -742,9 +653,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select returned-all-communication mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-right-f1" placeholder="Remarks (If any)">
                                         </div>
@@ -756,9 +666,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select project-tool mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-right-f2" placeholder="Remarks (If any)">
                                         </div>
@@ -770,9 +679,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select cloud-access mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-right-f3" placeholder="Remarks (If any)">
                                         </div>
@@ -784,9 +692,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select email-groups mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-right-f4" placeholder="Remarks (If any)">
                                         </div>
@@ -798,9 +705,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select design-tools mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-right-f5" placeholder="Remarks (If any)">
                                         </div>
@@ -825,9 +731,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select backup-files-data mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-left-f1" placeholder="Remarks (If any)">
                                         </div>
@@ -840,9 +745,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select personal-data-demoved mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control" id="empexitreview-fields-textarea-left-f2" placeholder="Remarks (If any)">
                                         </div>
@@ -855,9 +759,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select removal-access-management-system mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control" id="empexitreview-fields-textarea-left-f3" placeholder="Remarks (If any)">
                                         </div>
@@ -872,9 +775,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select client-data-secured mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-right-f1" placeholder="Remarks (If any)">
                                         </div>
@@ -886,9 +788,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select data-wiping-devices mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-right-f2" placeholder="Remarks (If any)">
                                         </div>
@@ -900,9 +801,8 @@
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select transfer-credentials mb-3" aria-label="Large select example">
                                                 <option selected>Select Yes/No</option>
-                                                <option value="1">One</option>
-                                                <option value="2">Two</option>
-                                                <option value="3">Three</option>
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
                                             </select>
                                             <input type="text" class="form-control empexitreview-fields-textarea-right-f3" placeholder="Remarks (If any)">
                                         </div>
@@ -927,9 +827,10 @@
                                     <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                         <select class="form-select empexitreview-submittedby mb-3" aria-label="Large select example">
                                             <option selected>Select Name</option>
-                                            <option value="1">One</option>
-                                            <option value="2">Two</option>
-                                            <option value="3">Three</option>
+                                            @foreach (var deptEmp in Model.ITDeptEmployees)
+                                            {
+                                                <option value="@deptEmp.EmployeeID">@deptEmp.EmployeeName</option>
+                                            }
                                         </select>
                                     </div>
                                 </div>
@@ -946,9 +847,8 @@
                                     <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                         <select class="form-select empexitreview-status mb-3" aria-label="Large select example">
                                             <option selected>Select Name</option>
-                                            <option value="1">One</option>
-                                            <option value="2">Two</option>
-                                            <option value="3">Three</option>
+                                            <option value="Pending">Pending</option>
+                                            <option value="Completed">Completed</option>
                                         </select>
                                     </div>
                                 </div>
@@ -998,7 +898,7 @@
                         <div class="empexitreview-damaged-info">
                             <div class="mb-2 empexitreview-damaged-title">Damaged Photo</div>
                             <div class="mb-2 empexitreview-damaged-img-upload container">
-                                <input type="file" id="file" accept="image/*" hidden>
+                                <input type="file" id="file" class="empexitreview-damage-file" accept="image/*" hidden>
                                 <div class="img-area" data-img="">
                                     <img src="~/Assets/dummy-image.png">
                                 </div>
@@ -1028,35 +928,40 @@
         </div>
     </div>
 </div>
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-AdminExitScript.js?v=@scriptVersion"></script>
 
 <script>
-    const selectImage = document.querySelector('.select-image');
-    const inputFile = document.querySelector('#file');
-    const imgArea = document.querySelector('.img-area');
+    ////const selectImage = document.querySelector('.select-image');
+    ////const inputFile = document.querySelector('#file');
+    ////const imgArea = document.querySelector('.img-area');
 
-    selectImage.addEventListener('click', function () {
-        inputFile.click();
-    })
+    ////selectImage.addEventListener('click', function () {
+    ////    inputFile.click();
+    ////})
 
-    inputFile.addEventListener('change', function () {
-        const image = this.files[0]
-        if (image.size < 2000000) {
-            const reader = new FileReader();
-            reader.onload = () => {
-                const allImg = imgArea.querySelectorAll('img');
-                allImg.forEach(item => item.remove());
-                const imgUrl = reader.result;
-                const img = document.createElement('img');
-                img.src = imgUrl;
-                imgArea.appendChild(img);
-                imgArea.classList.add('active');
-                imgArea.dataset.img = image.name;
-            }
-            reader.readAsDataURL(image);
-        } else {
-            alert("Image size more than 2MB");
-        }
-    })
+    ////inputFile.addEventListener('change', function () {
+    ////    const image = this.files[0]
+    ////    if (image.size < 2000000) {
+    ////        const reader = new FileReader();
+    ////        reader.onload = () => {
+    ////            const allImg = imgArea.querySelectorAll('img');
+    ////            allImg.forEach(item => item.remove());
+    ////            const imgUrl = reader.result;
+    ////            const img = document.createElement('img');
+    ////            img.src = imgUrl;
+    ////            imgArea.appendChild(img);
+    ////            imgArea.classList.add('active');
+    ////            imgArea.dataset.img = image.name;
+    ////        }
+    ////        reader.readAsDataURL(image);
+    ////    } else {
+    ////        alert("Image size more than 2MB");
+    ////    }
+    ////})
 </script>
 
 

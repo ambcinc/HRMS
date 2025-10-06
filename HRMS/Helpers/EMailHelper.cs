@@ -1,6 +1,7 @@
 ﻿using HRMS.Models.Employee;
 using System;
 using System.Configuration;
+using System.Linq;
 using System.Net;
 using System.Net.Mail;
 
@@ -38,6 +39,14 @@ namespace HRMS.Helpers
                 {
                     var attachment = new Attachment(request.AttachmentPath);
                     mail.Attachments.Add(attachment);
+                }               
+                            
+                if (request.InMemoryAttachments != null && request.InMemoryAttachments.Any())
+                {
+                    foreach (var attach in request.InMemoryAttachments)
+                    {
+                        mail.Attachments.Add(attach);
+                    }
                 }
 
                 smtpClient.Send(mail);

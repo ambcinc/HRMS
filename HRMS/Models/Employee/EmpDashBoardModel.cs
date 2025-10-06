@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using System.Net.Mail;
 
 
 namespace HRMS.Models.Employee
@@ -41,6 +42,8 @@ namespace HRMS.Models.Employee
         public string Body { get; set; }
         public string FromEmail { get; set; }
         public string AttachmentPath { get; set; }
+
+        public List<Attachment> InMemoryAttachments { get; set; }
 
         public JsonResponse JsonResponse { get; set; } = new JsonResponse();
     }

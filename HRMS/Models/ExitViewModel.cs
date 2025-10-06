@@ -26,7 +26,7 @@ namespace HRMS.Models
 
     public class EmpExitFormModel
     {
-        // Employee info
+       
         public string EmployeeID { get; set; }
         public string EmployeeName { get; set; }
         public string Designation { get; set; }
@@ -76,11 +76,9 @@ namespace HRMS.Models
 
         public string RecommendCompany { get; set; }
         public string RecommendCompany_Comments { get; set; }
-
-        // -------------------- IT Allocation / Assets --------------------
+      
         public List<EmployeeAssetModel> EmployeeAssets { get; set; } = new List<EmployeeAssetModel>();
-
-        // -------------------- Exit Agreement --------------------
+       
         public bool? AgreementSigned { get; set; }
         public DateTime? AgreementSignedDate { get; set; }
         public string AgreementDocumentPath { get; set; }
@@ -95,4 +93,63 @@ namespace HRMS.Models
         public string Remarks { get; set; }
     }
 
+
+    public class EmployeeExitReviewViewModel
+    {        
+        public string EmployeeID { get; set; }
+        public string EmployeeName { get; set; }
+        public string Designation { get; set; }
+        public string Department { get; set; }
+
+        public string ReportingManager { get; set; }
+        public string Location { get; set; }
+        public DateTime? DOJ { get; set; }
+        public DateTime? DOR { get; set; }
+        public string EmpStatus { get; set; }
+
+        public List<emp_info> ITDeptEmployees { get; set; } = new List<emp_info>();
+        public List<AssetViewModel> MainAssets { get; set; } = new List<AssetViewModel>();
+        public List<AssetViewModel> OtherAssets { get; set; } = new List<AssetViewModel>();
+       
+        public EmployeeExitITAdminDetail ExitDetails { get; set; }
+    }
+
+    public class AssetViewModel {
+        public int SNo { get; set; } 
+        public string AssetID { get; set; } 
+        public string AssetType { get; set; }
+
+        public string AllocatedEmployeeName { get; set; }
+
+        public string AllocatedEmployeeID { get; set; }
+        public string Model { get; set; }
+        public string AssetSerialNo { get; set; } 
+        public string AssetImage { get; set; } 
+        public string AllocatedStatus { get; set; } 
+        public string ConditionStatus { get; set; } 
+        public DateTime? AssignedDate { get; set; }
+        public string Remarks { get; set; } 
+    }
+
+    public class AssetExitPayload
+    {
+        public List<AssetReturnViewModel> assets { get; set; }
+        public EmployeeExitITAdminDetail exitDetails { get; set; }
+    }
+
+    // --- Asset ViewModel for AJAX ---
+    public class AssetReturnViewModel
+    {
+        public string EmployeeID { get; set; }
+        public string AssetID { get; set; }
+        public string AssetType { get; set; }
+        public string AssetSerialNo { get; set; }
+        public string ReturnedStatus { get; set; }
+        public string Condition { get; set; }
+        public string Remarks { get; set; }
+
+        public string DamageImageBase64 { get; set; }
+        public string DamageCost { get; set; }
+        public string DamageComments { get; set; }
+    }
 }

@@ -238,6 +238,24 @@
           <Property Name="IsLeaveRM" Type="bit" />
           <Property Name="IsReportingM" Type="bit" />
         </EntityType>
+        <EntityType Name="EmployeeAssetReturn">
+          <Key>
+            <PropertyRef Name="ReturnID" />
+          </Key>
+          <Property Name="ReturnID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmployeeID" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="AssetID" Type="varchar" MaxLength="250" />
+          <Property Name="AssetType" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="AssetSerialNo" Type="varchar" MaxLength="250" />
+          <Property Name="ReturnedStatus" Type="varchar" MaxLength="250" />
+          <Property Name="Condition" Type="varchar" MaxLength="250" />
+          <Property Name="Remarks" Type="nvarchar(max)" />
+          <Property Name="ReturnDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="varchar" MaxLength="250" />
+          <Property Name="DamageImagePath" Type="varchar(max)" />
+          <Property Name="DamageCost" Type="varchar" MaxLength="250" />
+          <Property Name="DamageComments" Type="varchar(max)" />
+        </EntityType>
         <EntityType Name="EmployeeBasedClients">
           <Key>
             <PropertyRef Name="Sno" />
@@ -256,65 +274,6 @@
           <Property Name="UpdatedBy" Type="varchar" MaxLength="255" />
           <Property Name="UpdatedDate" Type="datetime" />
           <Property Name="Location" Type="varchar" MaxLength="255" />
-        </EntityType>
-        <EntityType Name="EmployeeExitAdminDetails">
-          <Key>
-            <PropertyRef Name="AdminExitId" />
-          </Key>
-          <Property Name="AdminExitId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="EmployeeID" Type="varchar" MaxLength="100" Nullable="false" />
-          <Property Name="EmployeeName" Type="varchar" MaxLength="250" Nullable="false" />
-          <Property Name="Designation" Type="varchar" MaxLength="250" />
-          <Property Name="Department" Type="varchar" MaxLength="250" />
-          <Property Name="EmpStatus" Type="varchar" MaxLength="250" />
-          <Property Name="DOJ" Type="datetime" />
-          <Property Name="DOR" Type="datetime" />
-          <Property Name="Location" Type="varchar" MaxLength="200" />
-          <Property Name="Address" Type="varchar" MaxLength="1000" />
-          <Property Name="EmailAccountDisabled" Type="varchar" MaxLength="100" />
-          <Property Name="EmailAccountRemarks" Type="varchar(max)" />
-          <Property Name="SystemNetworkAccessTerminated" Type="varchar" MaxLength="100" />
-          <Property Name="SystemNetworkRemarks" Type="varchar(max)" />
-          <Property Name="VPNAccessRevoked" Type="varchar" MaxLength="100" />
-          <Property Name="VPNRemarks" Type="varchar(max)" />
-          <Property Name="CommunicationPlatform" Type="varchar" MaxLength="100" />
-          <Property Name="CommunicationRemarks" Type="varchar(max)" />
-          <Property Name="ProjectManagementTool" Type="varchar" MaxLength="100" />
-          <Property Name="ProjectToolRemarks" Type="varchar(max)" />
-          <Property Name="CloudAccessRevoked" Type="varchar" MaxLength="100" />
-          <Property Name="CloudRemarks" Type="varchar(max)" />
-          <Property Name="DesignToolAccess" Type="varchar" MaxLength="100" />
-          <Property Name="DesignToolRemarks" Type="varchar(max)" />
-          <Property Name="DevelopmentToolAccess" Type="varchar" MaxLength="100" />
-          <Property Name="DevelopmentToolRemarks" Type="varchar(max)" />
-          <Property Name="SystemApplicationOverallComments" Type="varchar(max)" />
-          <Property Name="BackupData" Type="varchar" MaxLength="100" />
-          <Property Name="BackupDataRemarks" Type="varchar(max)" />
-          <Property Name="ClientDataSecured" Type="varchar" MaxLength="100" />
-          <Property Name="ClientDataSecuredRemarks" Type="varchar(max)" />
-          <Property Name="PersonalData" Type="varchar" MaxLength="100" />
-          <Property Name="PersonalDataRemarks" Type="varchar(max)" />
-          <Property Name="DataWiping" Type="varchar" MaxLength="100" />
-          <Property Name="DataWipingRemarks" Type="varchar(max)" />
-          <Property Name="MultifactorRemoved" Type="varchar" MaxLength="100" />
-          <Property Name="MultifactorRemarks" Type="varchar(max)" />
-          <Property Name="IdentityAccessRemoved" Type="varchar" MaxLength="100" />
-          <Property Name="IdentityAccessRemarks" Type="varchar(max)" />
-          <Property Name="InternalEmailTeamsRemoved" Type="varchar" MaxLength="100" />
-          <Property Name="InternalEmailTeamsRemarks" Type="varchar(max)" />
-          <Property Name="DevelopmentTools" Type="varchar" MaxLength="100" />
-          <Property Name="DevelopmentToolsRemarks" Type="varchar(max)" />
-          <Property Name="DataBackupOverallComments" Type="varchar(max)" />
-          <Property Name="ItAdminAcknowledge" Type="bit" />
-          <Property Name="SubmittedBy" Type="varchar" MaxLength="200" />
-          <Property Name="SubmittedById" Type="varchar" MaxLength="200" />
-          <Property Name="SubmittedDate" Type="datetime" />
-          <Property Name="CreatedBy" Type="varchar" MaxLength="200" />
-          <Property Name="CreatedDate" Type="datetime" />
-          <Property Name="UpdatedBy" Type="varchar" MaxLength="200" />
-          <Property Name="UpdatedDate" Type="datetime" />
-          <Property Name="ReviewStatus" Type="varchar" MaxLength="100" />
-          <Property Name="OverallAssetsComments" Type="varchar(max)" />
         </EntityType>
         <EntityType Name="EmployeeExitDetails">
           <Key>
@@ -368,6 +327,64 @@
           <Property Name="CreatedDate" Type="datetime" />
           <Property Name="UpdatedDate" Type="datetime" />
           <Property Name="UpdatedByName" Type="varchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="EmployeeExitITAdminDetails">
+          <Key>
+            <PropertyRef Name="ExitId" />
+          </Key>
+          <Property Name="ExitId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmployeeID" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="EmployeeName" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="Designation" Type="varchar" MaxLength="250" />
+          <Property Name="Department" Type="varchar" MaxLength="250" />
+          <Property Name="EmpStatus" Type="varchar" MaxLength="250" />
+          <Property Name="DOJ" Type="datetime" />
+          <Property Name="DOE" Type="datetime" />
+          <Property Name="Location" Type="varchar" MaxLength="200" />
+          <Property Name="Address" Type="varchar" MaxLength="1000" />
+          <Property Name="EmailAccountDisabled" Type="varchar" MaxLength="100" />
+          <Property Name="EmailAccountRemarks" Type="varchar(max)" />
+          <Property Name="IdentityAccessRemoved" Type="varchar" MaxLength="100" />
+          <Property Name="IdentityAccessRemarks" Type="varchar(max)" />
+          <Property Name="SystemNetworkAccessTerminated" Type="varchar" MaxLength="100" />
+          <Property Name="SystemNetworkRemarks" Type="varchar(max)" />
+          <Property Name="VPNAccessRevoked" Type="varchar" MaxLength="100" />
+          <Property Name="VPNRemarks" Type="varchar(max)" />
+          <Property Name="MFARemoved" Type="varchar" MaxLength="100" />
+          <Property Name="MFARemarks" Type="varchar(max)" />
+          <Property Name="CommunicationPlatform" Type="varchar" MaxLength="100" />
+          <Property Name="CommunicationRemarks" Type="varchar(max)" />
+          <Property Name="ProjectManagementTool" Type="varchar" MaxLength="100" />
+          <Property Name="ProjectToolRemarks" Type="varchar(max)" />
+          <Property Name="CloudAccessRevoked" Type="varchar" MaxLength="100" />
+          <Property Name="CloudRemarks" Type="varchar(max)" />
+          <Property Name="EmaiGroupsAccess" Type="varchar" MaxLength="100" />
+          <Property Name="EmaiGroupsRemarks" Type="varchar(max)" />
+          <Property Name="DevelopmentToolAccess" Type="varchar" MaxLength="100" />
+          <Property Name="DevelopmentToolRemarks" Type="varchar(max)" />
+          <Property Name="AccesPermissionsOverallComments" Type="varchar(max)" />
+          <Property Name="BackupData" Type="varchar" MaxLength="100" />
+          <Property Name="BackupDataRemarks" Type="varchar(max)" />
+          <Property Name="ClientDataSecured" Type="varchar" MaxLength="100" />
+          <Property Name="ClientDataSecuredRemarks" Type="varchar(max)" />
+          <Property Name="PersonalData" Type="varchar" MaxLength="100" />
+          <Property Name="PersonalDataRemarks" Type="varchar(max)" />
+          <Property Name="DataWiping" Type="varchar" MaxLength="100" />
+          <Property Name="DataWipingRemarks" Type="varchar(max)" />
+          <Property Name="AccessManagementRemoval" Type="varchar" MaxLength="100" />
+          <Property Name="AccessManagementRemarks" Type="varchar(max)" />
+          <Property Name="TransferCredentials" Type="varchar" MaxLength="100" />
+          <Property Name="TransferCredentialRemarks" Type="varchar(max)" />
+          <Property Name="DataBackupTransferOverallComments" Type="varchar(max)" />
+          <Property Name="ItAdminAcknowledge" Type="bit" />
+          <Property Name="OverallAssetsComments" Type="varchar(max)" />
+          <Property Name="SubmittedByName" Type="varchar" MaxLength="200" />
+          <Property Name="SubmittedById" Type="varchar" MaxLength="200" />
+          <Property Name="ReviewStatus" Type="varchar" MaxLength="100" />
+          <Property Name="CreatedBy" Type="varchar" MaxLength="200" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="varchar" MaxLength="200" />
+          <Property Name="UpdatedDate" Type="datetime" />
         </EntityType>
         <EntityType Name="HandBook">
           <Key>
@@ -867,9 +884,10 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="Designation" EntityType="Self.Designation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="emp_info" EntityType="Self.emp_info" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="emplogin" EntityType="Self.emplogin" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EmployeeAssetReturn" EntityType="Self.EmployeeAssetReturn" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EmployeeBasedClients" EntityType="Self.EmployeeBasedClients" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="EmployeeExitAdminDetails" EntityType="Self.EmployeeExitAdminDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EmployeeExitDetails" EntityType="Self.EmployeeExitDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EmployeeExitITAdminDetails" EntityType="Self.EmployeeExitITAdminDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HandBook" EntityType="Self.HandBook" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HRAnnouncements" EntityType="Self.HRAnnouncements" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IT_Maintenance" EntityType="Self.IT_Maintenance" Schema="dbo" store:Type="Tables" />
@@ -970,7 +988,8 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="Onboardings" EntityType="HRMS_EntityModel.Onboarding" />
           <EntitySet Name="IT_Maintenance" EntityType="HRMS_EntityModel.IT_Maintenance" />
           <EntitySet Name="EmployeeExitDetails" EntityType="HRMS_EntityModel.EmployeeExitDetail" />
-          <EntitySet Name="EmployeeExitAdminDetails" EntityType="HRMS_EntityModel.EmployeeExitAdminDetail" />
+          <EntitySet Name="EmployeeExitITAdminDetails" EntityType="HRMS_EntityModel.EmployeeExitITAdminDetail" />
+          <EntitySet Name="EmployeeAssetReturns" EntityType="HRMS_EntityModel.EmployeeAssetReturn" />
         </EntityContainer>
         <EntityType Name="Client">
           <Key>
@@ -1743,37 +1762,41 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
           <Property Name="UpdatedByName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="EmployeeExitAdminDetail">
+        <EntityType Name="EmployeeExitITAdminDetail">
           <Key>
-            <PropertyRef Name="AdminExitId" />
+            <PropertyRef Name="ExitId" />
           </Key>
-          <Property Name="AdminExitId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ExitId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="EmployeeName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
           <Property Name="Designation" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
           <Property Name="Department" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
           <Property Name="EmpStatus" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
           <Property Name="DOJ" Type="DateTime" Precision="3" />
-          <Property Name="DOR" Type="DateTime" Precision="3" />
+          <Property Name="DOE" Type="DateTime" Precision="3" />
           <Property Name="Location" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="Address" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
           <Property Name="EmailAccountDisabled" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="EmailAccountRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="IdentityAccessRemoved" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IdentityAccessRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="SystemNetworkAccessTerminated" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="SystemNetworkRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="VPNAccessRevoked" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="VPNRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="MFARemoved" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="MFARemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="CommunicationPlatform" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="CommunicationRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="ProjectManagementTool" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="ProjectToolRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="CloudAccessRevoked" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="CloudRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="DesignToolAccess" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="DesignToolRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="EmaiGroupsAccess" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EmaiGroupsRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="DevelopmentToolAccess" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="DevelopmentToolRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="SystemApplicationOverallComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="AccesPermissionsOverallComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="BackupData" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="BackupDataRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="ClientDataSecured" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
@@ -1782,25 +1805,38 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="PersonalDataRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="DataWiping" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="DataWipingRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="MultifactorRemoved" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="MultifactorRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="IdentityAccessRemoved" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="IdentityAccessRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="InternalEmailTeamsRemoved" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="InternalEmailTeamsRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="DevelopmentTools" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="DevelopmentToolsRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="DataBackupOverallComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="AccessManagementRemoval" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="AccessManagementRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="TransferCredentials" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="TransferCredentialRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DataBackupTransferOverallComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="ItAdminAcknowledge" Type="Boolean" />
-          <Property Name="SubmittedBy" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="OverallAssetsComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="SubmittedByName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="SubmittedById" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="SubmittedDate" Type="DateTime" Precision="3" />
+          <Property Name="ReviewStatus" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="CreatedBy" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="CreatedDate" Type="DateTime" Precision="3" />
           <Property Name="UpdatedBy" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
-          <Property Name="ReviewStatus" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="OverallAssetsComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="EmployeeAssetReturn">
+          <Key>
+            <PropertyRef Name="ReturnID" />
+          </Key>
+          <Property Name="ReturnID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="AssetID" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="AssetType" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="AssetSerialNo" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="ReturnedStatus" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Condition" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Remarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ReturnDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="DamageImagePath" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DamageCost" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="DamageComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2627,28 +2663,23 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="EmployeeExitAdminDetails">
-            <EntityTypeMapping TypeName="HRMS_EntityModel.EmployeeExitAdminDetail">
-              <MappingFragment StoreEntitySet="EmployeeExitAdminDetails">
-                <ScalarProperty Name="OverallAssetsComments" ColumnName="OverallAssetsComments" />
-                <ScalarProperty Name="ReviewStatus" ColumnName="ReviewStatus" />
+          <EntitySetMapping Name="EmployeeExitITAdminDetails">
+            <EntityTypeMapping TypeName="HRMS_EntityModel.EmployeeExitITAdminDetail">
+              <MappingFragment StoreEntitySet="EmployeeExitITAdminDetails">
                 <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
                 <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
                 <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
                 <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
-                <ScalarProperty Name="SubmittedDate" ColumnName="SubmittedDate" />
+                <ScalarProperty Name="ReviewStatus" ColumnName="ReviewStatus" />
                 <ScalarProperty Name="SubmittedById" ColumnName="SubmittedById" />
-                <ScalarProperty Name="SubmittedBy" ColumnName="SubmittedBy" />
+                <ScalarProperty Name="SubmittedByName" ColumnName="SubmittedByName" />
+                <ScalarProperty Name="OverallAssetsComments" ColumnName="OverallAssetsComments" />
                 <ScalarProperty Name="ItAdminAcknowledge" ColumnName="ItAdminAcknowledge" />
-                <ScalarProperty Name="DataBackupOverallComments" ColumnName="DataBackupOverallComments" />
-                <ScalarProperty Name="DevelopmentToolsRemarks" ColumnName="DevelopmentToolsRemarks" />
-                <ScalarProperty Name="DevelopmentTools" ColumnName="DevelopmentTools" />
-                <ScalarProperty Name="InternalEmailTeamsRemarks" ColumnName="InternalEmailTeamsRemarks" />
-                <ScalarProperty Name="InternalEmailTeamsRemoved" ColumnName="InternalEmailTeamsRemoved" />
-                <ScalarProperty Name="IdentityAccessRemarks" ColumnName="IdentityAccessRemarks" />
-                <ScalarProperty Name="IdentityAccessRemoved" ColumnName="IdentityAccessRemoved" />
-                <ScalarProperty Name="MultifactorRemarks" ColumnName="MultifactorRemarks" />
-                <ScalarProperty Name="MultifactorRemoved" ColumnName="MultifactorRemoved" />
+                <ScalarProperty Name="DataBackupTransferOverallComments" ColumnName="DataBackupTransferOverallComments" />
+                <ScalarProperty Name="TransferCredentialRemarks" ColumnName="TransferCredentialRemarks" />
+                <ScalarProperty Name="TransferCredentials" ColumnName="TransferCredentials" />
+                <ScalarProperty Name="AccessManagementRemarks" ColumnName="AccessManagementRemarks" />
+                <ScalarProperty Name="AccessManagementRemoval" ColumnName="AccessManagementRemoval" />
                 <ScalarProperty Name="DataWipingRemarks" ColumnName="DataWipingRemarks" />
                 <ScalarProperty Name="DataWiping" ColumnName="DataWiping" />
                 <ScalarProperty Name="PersonalDataRemarks" ColumnName="PersonalDataRemarks" />
@@ -2657,33 +2688,56 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
                 <ScalarProperty Name="ClientDataSecured" ColumnName="ClientDataSecured" />
                 <ScalarProperty Name="BackupDataRemarks" ColumnName="BackupDataRemarks" />
                 <ScalarProperty Name="BackupData" ColumnName="BackupData" />
-                <ScalarProperty Name="SystemApplicationOverallComments" ColumnName="SystemApplicationOverallComments" />
+                <ScalarProperty Name="AccesPermissionsOverallComments" ColumnName="AccesPermissionsOverallComments" />
                 <ScalarProperty Name="DevelopmentToolRemarks" ColumnName="DevelopmentToolRemarks" />
                 <ScalarProperty Name="DevelopmentToolAccess" ColumnName="DevelopmentToolAccess" />
-                <ScalarProperty Name="DesignToolRemarks" ColumnName="DesignToolRemarks" />
-                <ScalarProperty Name="DesignToolAccess" ColumnName="DesignToolAccess" />
+                <ScalarProperty Name="EmaiGroupsRemarks" ColumnName="EmaiGroupsRemarks" />
+                <ScalarProperty Name="EmaiGroupsAccess" ColumnName="EmaiGroupsAccess" />
                 <ScalarProperty Name="CloudRemarks" ColumnName="CloudRemarks" />
                 <ScalarProperty Name="CloudAccessRevoked" ColumnName="CloudAccessRevoked" />
                 <ScalarProperty Name="ProjectToolRemarks" ColumnName="ProjectToolRemarks" />
                 <ScalarProperty Name="ProjectManagementTool" ColumnName="ProjectManagementTool" />
                 <ScalarProperty Name="CommunicationRemarks" ColumnName="CommunicationRemarks" />
                 <ScalarProperty Name="CommunicationPlatform" ColumnName="CommunicationPlatform" />
+                <ScalarProperty Name="MFARemarks" ColumnName="MFARemarks" />
+                <ScalarProperty Name="MFARemoved" ColumnName="MFARemoved" />
                 <ScalarProperty Name="VPNRemarks" ColumnName="VPNRemarks" />
                 <ScalarProperty Name="VPNAccessRevoked" ColumnName="VPNAccessRevoked" />
                 <ScalarProperty Name="SystemNetworkRemarks" ColumnName="SystemNetworkRemarks" />
                 <ScalarProperty Name="SystemNetworkAccessTerminated" ColumnName="SystemNetworkAccessTerminated" />
+                <ScalarProperty Name="IdentityAccessRemarks" ColumnName="IdentityAccessRemarks" />
+                <ScalarProperty Name="IdentityAccessRemoved" ColumnName="IdentityAccessRemoved" />
                 <ScalarProperty Name="EmailAccountRemarks" ColumnName="EmailAccountRemarks" />
                 <ScalarProperty Name="EmailAccountDisabled" ColumnName="EmailAccountDisabled" />
                 <ScalarProperty Name="Address" ColumnName="Address" />
                 <ScalarProperty Name="Location" ColumnName="Location" />
-                <ScalarProperty Name="DOR" ColumnName="DOR" />
+                <ScalarProperty Name="DOE" ColumnName="DOE" />
                 <ScalarProperty Name="DOJ" ColumnName="DOJ" />
                 <ScalarProperty Name="EmpStatus" ColumnName="EmpStatus" />
                 <ScalarProperty Name="Department" ColumnName="Department" />
                 <ScalarProperty Name="Designation" ColumnName="Designation" />
                 <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
                 <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
-                <ScalarProperty Name="AdminExitId" ColumnName="AdminExitId" />
+                <ScalarProperty Name="ExitId" ColumnName="ExitId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EmployeeAssetReturns">
+            <EntityTypeMapping TypeName="HRMS_EntityModel.EmployeeAssetReturn">
+              <MappingFragment StoreEntitySet="EmployeeAssetReturn">
+                <ScalarProperty Name="DamageComments" ColumnName="DamageComments" />
+                <ScalarProperty Name="DamageCost" ColumnName="DamageCost" />
+                <ScalarProperty Name="DamageImagePath" ColumnName="DamageImagePath" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ReturnDate" ColumnName="ReturnDate" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="Condition" ColumnName="Condition" />
+                <ScalarProperty Name="ReturnedStatus" ColumnName="ReturnedStatus" />
+                <ScalarProperty Name="AssetSerialNo" ColumnName="AssetSerialNo" />
+                <ScalarProperty Name="AssetType" ColumnName="AssetType" />
+                <ScalarProperty Name="AssetID" ColumnName="AssetID" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="ReturnID" ColumnName="ReturnID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
