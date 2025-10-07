@@ -1,5 +1,7 @@
 ﻿@model HRMS.Models.EmployeeExitReviewViewModel
 
+@using HRMS.Helpers
+
 <style>
     .profile-fallback {
         width: 50px;
@@ -12,6 +14,9 @@
         justify-content: center;
         font-size: 18px;
     }
+    .border-red {
+        border: 1px solid red !important;
+    }
 
     .is-invalid {
         border: 1px solid red !important;
@@ -22,6 +27,10 @@
         box-shadow: 0 0 3px red;
     }
 
+    select.is-invalid {
+        border: 1px solid red !important;       
+    }
+       
 
     /* emp onboard add start */
 
@@ -385,6 +394,11 @@
     .select-image:hover {
         background: var(--dark-blue);
     }
+    .admin-empexitreview-block-fields-list.is-invalid {
+        border: 1px solid red !important;
+        border-radius: 4px;
+        padding: 5px;
+    }
 
 
 
@@ -403,7 +417,7 @@
                         <!-- asset column -->
                         <div class="col-lg-3 col-md-5 topic d-flex res-admin-title">
                             <span class="admin-empexitreview-leftarrow"
-                                  onclick="window.location.href=''">
+                                  onclick="window.location.href='/Exit/index'">
                                 <i class="fa-solid fa-arrow-left"></i>
                             </span>
 
@@ -415,10 +429,10 @@
                             <div class="admin-empexitreview-img">
 
                                 @*@if (!string.IsNullOrWhiteSpace(Model.employeeData.imagepath))
-                                    {
-                                        var empImageURl = System.Configuration.ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + Model.employeeData.imagepath + "?" + System.DateTime.Now;
-                                        <img src="@empImageURl" alt="Image" class="emp-profileimage">
-                                    }*@
+                    {
+                        var empImageURl = System.Configuration.ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + Model.employeeData.imagepath + "?" + System.DateTime.Now;
+                        <img src="@empImageURl" alt="Image" class="emp-profileimage">
+                    }*@
                                 <img src="~/Assets/EmpImages/1020.jpeg" alt="Emp" />
                             </div>
 
@@ -454,19 +468,32 @@
 
                     <div class="col-lg-12 admin-empexitreview-content-info empexitreview-content-b1">
                         <div class="admin-empexitreview-content-info-title">Asset Issuance</div>
-
                         <div class="admin-empexitreview-content-info-fields">
-                           
                             @if (Model.MainAssets != null && Model.MainAssets.Any())
                             {
                                 foreach (var asset in Model.MainAssets)
                                 {
                                     <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1" data-sno="@asset.SNo"
-                                     data-assetid="@asset.AssetID">
+                                         data-assetid="@asset.AssetID">
                                         <div class="family">
                                             <div class="person child male">
                                                 <div class="name allocate-details tree-child">
-                                                    <img src="@(string.IsNullOrEmpty(asset.AssetImage) ? "/Assets/01_Laptop.png" : asset.AssetImage)" alt="Asset Image">
+                                                    @{
+                                                        string assetImageUrl;
+
+                                                        if (!string.IsNullOrWhiteSpace(asset.AssetImage))
+                                                        {
+                                                            var assetIDParts = asset.AssetID?.Split('#');
+                                                            var assetFolderID = assetIDParts != null && assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty;
+                                                            assetImageUrl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{asset.AssetImage}";
+                                                        }
+                                                        else
+                                                        {
+                                                            assetImageUrl = ImageHelper.GetDefaultAssetImage(asset.AssetType);
+                                                        }
+                                                    }
+
+                                                    <img src="@assetImageUrl" alt="Asset Image" class="asset-profileimage">
 
                                                     <div class="allocate-info">
                                                         <div class="model"><span>Model</span> @asset.AssetType</div>
@@ -477,37 +504,40 @@
                                                             <span>Allocated Date</span>
                                                             @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "")
                                                         </div>
-
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="damaged-icon" title="damaged" data-toggle="modal" data-target="#empexitreview-damaged-popup" hidden><img src="~/Assets/damaged.png"></div>
+                                            <div class="damaged-icon" title="Damaged" data-toggle="modal" data-target="#empexitreview-damaged-popup"
+                                                 @(asset.ConditionStatus == "Damaged" ? "" : "hidden")>
+                                                <img src="~/Assets/damaged.png">
+                                            </div>
                                         </div>
 
                                         <div class="form-group empexitreview-refund-status-list">
                                             <select class="form-select empexitreview-refund-status" aria-label="Returned Status">
-                                                <option value="" selected disabled>Select Returned Status</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(asset.ConditionStatus) ? "selected" : "")>Select Returned Status</option>
+                                                <option value="Yes" @(string.IsNullOrEmpty(asset.ConditionStatus) ? "" : "selected")>Yes</option>
+                                                <option value="No" @(string.IsNullOrEmpty(asset.ConditionStatus) ? "" : "")>No</option>
                                             </select>
                                         </div>
 
                                         <div class="form-group empexitreview-condition-list">
                                             <select class="form-select empexitreview-condition" aria-label="Condition">
-                                                <option value="" selected disabled>Select Condition</option>
-                                                <option value="Good">Good</option>
-                                                <option value="Fair">Fair</option>
-                                                <option value="Damaged">Damaged</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(asset.ConditionStatus) ? "selected" : "")>Select Condition</option>
+                                                <option value="Good" @(asset.ConditionStatus == "Good" ? "selected" : "")>Good</option>
+                                                <option value="Fair" @(asset.ConditionStatus == "Fair" ? "selected" : "")>Fair</option>
+                                                <option value="Damaged" @(asset.ConditionStatus == "Damaged" ? "selected" : "")>Damaged</option>
                                             </select>
                                         </div>
 
                                         <div class="empexitreview-field-remarks">
-                                            <textarea class="form-control empexitreview-remarks" rows="3" placeholder="Remarks..."></textarea>
+                                            <textarea class="form-control empexitreview-remarks" rows="3" placeholder="Remarks...">@asset.Remarks</textarea>
                                         </div>
                                     </div>
                                 }
                             }
-                         
+
+
                             @if (Model.OtherAssets != null && Model.OtherAssets.Any())
                             {
                                 foreach (var asset in Model.OtherAssets)
@@ -516,14 +546,32 @@
                                         <div class="family">
                                             <div class="person child male">
                                                 <div class="name allocate-details tree-child">
-                                                    <img src="@(string.IsNullOrEmpty(asset.AssetImage) ? "/Assets/01_Laptop.png" : asset.AssetImage)" alt="Asset Image">
+                                                    @{
+                                                        string assetImageUrl;
+
+                                                        if (!string.IsNullOrWhiteSpace(asset.AssetImage))
+                                                        {
+                                                            var assetIDParts = asset.AssetID?.Split('#');
+                                                            var assetFolderID = assetIDParts != null && assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty;
+                                                            assetImageUrl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{asset.AssetImage}";
+                                                        }
+                                                        else
+                                                        {
+                                                            assetImageUrl = ImageHelper.GetDefaultOtherAssetImage(asset.AssetType);
+                                                        }
+                                                    }
+
+                                                    <img src="@assetImageUrl" alt="Asset Image" class="asset-profileimage">
 
                                                     <div class="allocate-info">
-                                                        <div class="model"><span>Model</span> @asset.Model</div>
-                                                        <div class="assetid"><span>Asset Type</span> @asset.AssetType</div>
+                                                        <div class="model"><span>Model</span> @asset.AssetType</div>
+                                                        <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
                                                         <div class="assetid"><span>Serial No</span> @asset.AssetSerialNo</div>
                                                         <div class="allocatedby"><span>Allocated By</span> @asset.AllocatedEmployeeName</div>
-                                                        <div class="allocateddate"><span>Allocated Date</span> @asset.AssignedDate?.ToString("dd-MM-yyyy")</div>
+                                                        <div class="allocateddate">
+                                                            <span>Allocated Date</span>
+                                                            @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "")
+                                                        </div>                                                       
                                                     </div>
                                                 </div>
                                             </div>
@@ -531,23 +579,23 @@
 
                                         <div class="form-group empexitreview-refund-status-list">
                                             <select class="form-select empexitreview-refund-status" aria-label="Returned Status">
-                                                <option value="" selected disabled>Select Returned Status</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(asset.ConditionStatus) ? "selected" : "")>Select Returned Status</option>
+                                                <option value="Yes" @(string.IsNullOrEmpty(asset.ConditionStatus) ? "" : "selected")>Yes</option>
+                                                <option value="No" @(string.IsNullOrEmpty(asset.ConditionStatus) ? "" : "")>No</option>
                                             </select>
                                         </div>
 
                                         <div class="form-group empexitreview-condition-list">
                                             <select class="form-select empexitreview-condition" aria-label="Condition">
-                                                <option value="" selected disabled>Select Condition</option>
-                                                <option value="Good">Good</option>
-                                                <option value="Fair">Fair</option>
-                                                <option value="Damaged">Damaged</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(asset.ConditionStatus) ? "selected" : "")>Select Condition</option>
+                                                <option value="Good" @(asset.ConditionStatus == "Good" ? "selected" : "")>Good</option>
+                                                <option value="Fair" @(asset.ConditionStatus == "Fair" ? "selected" : "")>Fair</option>
+                                                <option value="Damaged" @(asset.ConditionStatus == "Damaged" ? "selected" : "")>Damaged</option>
                                             </select>
                                         </div>
 
                                         <div class="empexitreview-field-remarks">
-                                            <textarea class="form-control empexitreview-remarks" rows="3" placeholder="Remarks..."></textarea>
+                                            <textarea class="form-control empexitreview-remarks" rows="3" placeholder="Remarks...">@asset.Remarks</textarea>
                                         </div>
                                     </div>
                                 }
@@ -563,7 +611,7 @@
                         </div>
 
                         <div class="col-lg-8 empexitreview-field-others">
-                            <textarea class="form-control empexitreview-others" rows="3" placeholder="Other Comments..."></textarea>
+                            <textarea class="form-control empexitreview-others" rows="3" placeholder="Other Comments...">@Model.ExitDetails.OverallAssetsComments</textarea>
                         </div>
                     </div>
 
@@ -579,11 +627,11 @@
                                         <label class="form-label" for="email-account-disabled">Email Account Disabled*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select email-account-disabled mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(Model.ExitDetails?.EmailAccountDisabled) ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails?.EmailAccountDisabled == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails?.EmailAccountDisabled == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-left-f1" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-EmialAccount" placeholder="Remarks (If any)" value="@(Model.ExitDetails?.EmaiGroupsRemarks ?? "")">
                                         </div>
                                     </div>
                                 </div>
@@ -593,11 +641,11 @@
                                         <label class="form-label" for="door-access-removal">Identity & Door Access Removal*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select door-access-removal mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(Model.ExitDetails?.IdentityAccessRemoved) ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails?.IdentityAccessRemoved == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails?.IdentityAccessRemoved == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-left-f2" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-IdentityDoor" placeholder="Remarks (If any)" value="@(Model.ExitDetails?.IdentityAccessRemarks ?? "")">
                                         </div>
                                     </div>
                                 </div>
@@ -607,11 +655,11 @@
                                         <label class="form-label" for="system-access-terminated">System/Network Access Terminated*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select system-access-terminated mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(Model.ExitDetails?.SystemNetworkAccessTerminated) ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails?.SystemNetworkAccessTerminated == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails?.SystemNetworkAccessTerminated == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-left-f3" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-SystemAccess" placeholder="Remarks (If any)" value="@(Model.ExitDetails?.SystemNetworkRemarks ?? "")">
                                         </div>
                                     </div>
                                 </div>
@@ -621,11 +669,11 @@
                                         <label class="form-label" for="vpn-access-revoked">VPN Access Revoked*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select vpn-access-revoked mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(Model.ExitDetails?.VPNAccessRevoked) ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails?.VPNAccessRevoked == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails?.VPNAccessRevoked == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-left-f4" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-VPN" placeholder="Remarks (If any)" value="@(Model.ExitDetails?.VPNRemarks ?? "")">
                                         </div>
                                     </div>
                                 </div>
@@ -635,11 +683,11 @@
                                         <label class="form-label" for="mfa-revoked">MFA / 2FA Revoked*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select mfa-revoked mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(Model.ExitDetails?.MFARemoved) ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails?.MFARemoved == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails?.MFARemoved == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-left-f5" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-MFA" placeholder="Remarks (If any)" value="@(Model.ExitDetails?.MFARemarks ?? "")">
                                         </div>
                                     </div>
                                 </div>
@@ -652,63 +700,68 @@
                                         <label class="form-label" for="returned-all-communication">Returned All Communication Platform*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select returned-all-communication mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(Model.ExitDetails?.CommunicationPlatform) ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails?.CommunicationPlatform == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails?.CommunicationPlatform == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f1" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-Communication" placeholder="Remarks (If any)" value="@(Model.ExitDetails?.CommunicationRemarks ?? "")">
                                         </div>
                                     </div>
                                 </div>
+
                                 <div class="col-lg-12 admin-empexitreview-blocks-ap admin-empexitreview-block-right-f2">
                                     <div class="mb-1 form-group">
                                         <label class="form-label" for="project-tool">Project Management Tool If Any*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select project-tool mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(Model.ExitDetails?.ProjectManagementTool) ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails?.ProjectManagementTool == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails?.ProjectManagementTool == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f2" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-ProjectTool" placeholder="Remarks (If any)" value="@(Model.ExitDetails?.ProjectToolRemarks ?? "")">
                                         </div>
                                     </div>
                                 </div>
+
                                 <div class="col-lg-12 admin-empexitreview-blocks-ap admin-empexitreview-block-right-f3">
                                     <div class="mb-1 form-group">
                                         <label class="form-label" for="cloud-access">Cloud Access(AWS, Azure etc.)*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select cloud-access mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(Model.ExitDetails?.CloudAccessRevoked) ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails?.CloudAccessRevoked == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails?.CloudAccessRevoked == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f3" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-Cloud" placeholder="Remarks (If any)" value="@(Model.ExitDetails?.CloudRemarks ?? "")">
                                         </div>
                                     </div>
                                 </div>
+
                                 <div class="col-lg-12 admin-empexitreview-blocks-ap admin-empexitreview-block-right-f4">
                                     <div class="mb-1 form-group">
                                         <label class="form-label" for="email-groups">Email Groups*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select email-groups mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(Model.ExitDetails?.EmaiGroupsAccess) ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails?.EmaiGroupsAccess == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails?.EmaiGroupsAccess == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f4" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-EmailGroups" placeholder="Remarks (If any)" value="@(Model.ExitDetails?.EmaiGroupsRemarks ?? "")">
                                         </div>
                                     </div>
                                 </div>
+
                                 <div class="col-lg-12 admin-empexitreview-blocks-ap admin-empexitreview-block-right-f5">
                                     <div class="mb-1 form-group">
                                         <label class="form-label" for="design-tools">Design/Development Tools If Any*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select design-tools mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" disabled @(string.IsNullOrEmpty(Model.ExitDetails?.DevelopmentToolAccess) ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails?.DevelopmentToolAccess == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails?.DevelopmentToolAccess == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f5" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-DesignTools" placeholder="Remarks (If any)" value="@(Model.ExitDetails?.DevelopmentToolRemarks ?? "")"
+">
                                         </div>
                                     </div>
                                 </div>
@@ -716,105 +769,133 @@
 
                         </div>
                         <div class="col-lg-8 empexitreview-field-others">
-                            <textarea class="form-control empexitreview-others" rows="3"></textarea>
+                            <textarea class="form-control empexitreview-others-access" rows="3">@Model.ExitDetails.AccesPermissionsOverallComments</textarea>
                         </div>
                     </div>
+
 
                     <div class="col-lg-12 admin-empexitreview-content-info emponboardview-content-b3">
                         <div class="admin-empexitreview-content-info-title">Awareness Program</div>
                         <div class="admin-empexitreview-content-info-fields">
 
+                            <!-- Left Column -->
                             <div class="col-lg-6 admin-empexitreview-content-fields-block admin-empexitreview-content-fields-b1">
+
+                                <!-- Backup of Files/Data -->
                                 <div class="col-lg-12 admin-empexitreview-blocks-db admin-empexitreview-block-left-f1">
                                     <div class="mb-1 form-group">
-                                        <label class="form-label" for="backup-files-data">Backup of files/data*</label>
+                                        <label class="form-label">Backup of files/data*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select backup-files-data mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" @(Model.ExitDetails.BackupData == null ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails?.BackupData == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails.BackupData == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-left-f1" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-BackupFiles"
+                                                   value="@(Model.ExitDetails?.BackupDataRemarks ?? "")"
+                                                   placeholder="Remarks (If any)">
                                         </div>
                                     </div>
                                 </div>
 
+                                <!-- Personal Data Removed -->
                                 <div class="col-lg-12 admin-empexitreview-blocks-db admin-empexitreview-block-left-f2">
                                     <div class="mb-1 form-group">
-                                        <label class="form-label" for="personal-data-demoved">Personal Data Removed from Devices*</label>
+                                        <label class="form-label">Personal Data Removed from Devices*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select personal-data-demoved mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" @(Model.ExitDetails.PersonalData == null ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails.PersonalData == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails.PersonalData == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control" id="empexitreview-fields-textarea-left-f2" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control" id="empexitreview-fields-textarea-PersonalData"
+                                                   value="@(Model.ExitDetails?.PersonalDataRemarks ?? "")"
+                                                   placeholder="Remarks (If any)">
                                         </div>
                                     </div>
                                 </div>
 
+                                <!-- Removal from Access Management System -->
                                 <div class="col-lg-12 admin-empexitreview-blocks-db admin-empexitreview-block-left-f3">
                                     <div class="mb-1 form-group">
-                                        <label class="form-label" for="removal-access-management-system">Removal from Access Management System*</label>
+                                        <label class="form-label">Removal from Access Management System*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select removal-access-management-system mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" @(Model.ExitDetails.AccessManagementRemoval == null ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails.AccessManagementRemoval == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails.AccessManagementRemoval == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control" id="empexitreview-fields-textarea-left-f3" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control" id="empexitreview-fields-textarea-RemovalAccess"
+                                                   value="@(Model.ExitDetails?.AccessManagementRemarks ?? "")"
+                                                   placeholder="Remarks (If any)">
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
+                            <!-- Right Column -->
                             <div class="col-lg-6 admin-empexitreview-content-fields-block admin-empexitreview-content-fields-b2">
+
+                                <!-- Client Data Secured -->
                                 <div class="col-lg-12 admin-empexitreview-blocks-db admin-empexitreview-block-right-f1">
                                     <div class="mb-1 form-group">
-                                        <label class="form-label" for="client-data-secured">Client/Project Data Secured*</label>
+                                        <label class="form-label">Client/Project Data Secured*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select client-data-secured mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" @(Model.ExitDetails.ClientDataSecured == null ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails.ClientDataSecured == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails.ClientDataSecured == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f1" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-ClientData"
+                                                   value="@(Model.ExitDetails?.ClientDataSecuredRemarks ?? "")"
+                                                   placeholder="Remarks (If any)">
                                         </div>
                                     </div>
                                 </div>
+
+                                <!-- Data Wiping -->
                                 <div class="col-lg-12 admin-empexitreview-blocks-db admin-empexitreview-block-right-f2">
                                     <div class="mb-1 form-group">
-                                        <label class="form-label" for="data-wiping-devices">Data Wiping of Devices(Laptop, Mobile)*</label>
+                                        <label class="form-label">Data Wiping of Devices (Laptop, Mobile)*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select data-wiping-devices mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" @(Model.ExitDetails.DataWiping == null ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails.DataWiping == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails.DataWiping == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f2" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-DataWiping"
+                                                   value="@(Model.ExitDetails?.DataWipingRemarks ?? "")"
+                                                   placeholder="Remarks (If any)">
                                         </div>
                                     </div>
                                 </div>
+
+                                <!-- Transfer of Credentials -->
                                 <div class="col-lg-12 admin-empexitreview-blocks-db admin-empexitreview-block-right-f3">
                                     <div class="mb-1 form-group">
-                                        <label class="form-label" for="transfer-credentials">Transfer of Credentials (If required to team Members)*</label>
+                                        <label class="form-label">Transfer of Credentials (If required to team Members)*</label>
                                         <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                             <select class="form-select transfer-credentials mb-3" aria-label="Large select example">
-                                                <option selected>Select Yes/No</option>
-                                                <option value="Yes">Yes</option>
-                                                <option value="No">No</option>
+                                                <option value="" @(Model.ExitDetails.TransferCredentials == null ? "selected" : "")>Select Yes/No</option>
+                                                <option value="Yes" @(Model.ExitDetails.TransferCredentials == "Yes" ? "selected" : "")>Yes</option>
+                                                <option value="No" @(Model.ExitDetails.TransferCredentials == "No" ? "selected" : "")>No</option>
                                             </select>
-                                            <input type="text" class="form-control empexitreview-fields-textarea-right-f3" placeholder="Remarks (If any)">
+                                            <input type="text" class="form-control empexitreview-fields-textarea-TransferCredentials"
+                                                   value="@(Model.ExitDetails?.TransferCredentialRemarks ?? "")"
+                                                   placeholder="Remarks (If any)">
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
+                        <!-- Overall Comments -->
                         <div class="col-lg-8 empexitreview-field-others">
-                            <textarea class="form-control empexitreview-others" rows="3"></textarea>
+                            <textarea class="form-control empexitreview-others-awareness" rows="3"
+                                      placeholder="Overall Comments">@Model.ExitDetails.DataBackupTransferOverallComments</textarea>
                         </div>
                     </div>
+
 
 
                     <div class="col-lg-12 admin-empexitreview-content-info empexitreview-content-b4">
@@ -826,10 +907,13 @@
                                     <label for="empexitreview-submittedby">Submitted By*</label>
                                     <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                         <select class="form-select empexitreview-submittedby mb-3" aria-label="Large select example">
-                                            <option selected>Select Name</option>
+                                            <option value="" @(Model.ExitDetails.SubmittedById == null ? "selected" : "")>Select Name</option>
                                             @foreach (var deptEmp in Model.ITDeptEmployees)
                                             {
-                                                <option value="@deptEmp.EmployeeID">@deptEmp.EmployeeName</option>
+                                                <option value="@deptEmp.EmployeeID"
+                                                        @(Model.ExitDetails.SubmittedById == deptEmp.EmployeeID ? "selected" : "")>
+                                                    @deptEmp.EmployeeName
+                                                </option>
                                             }
                                         </select>
                                     </div>
@@ -838,31 +922,40 @@
                             <div class="col-lg-3 col-md-3">
                                 <div class="form-group empexitreview-submitteddate-tabs">
                                     <label for="empexitreview-submitteddate">Submitted Date*</label>
-                                    <input class="form-control" id="empexitreview-submitteddate" name="empexitreview-submitteddate" required="required" type="date" value="">
+                                    <input class="form-control"
+                                           id="empexitreview-submitteddate"
+                                           name="empexitreview-submitteddate"
+                                           required="required"
+                                           type="date"
+                                           value="@(Model.ExitDetails?.SubmissionDate.HasValue == true ? Model.ExitDetails.SubmissionDate.Value.ToString("yyyy-MM-dd") : "")" />
                                 </div>
                             </div>
+
                             <div class="col-lg-3 col-md-3">
                                 <div class="form-group empexitreview-status-tabs">
                                     <label for="empexitreview-status">Status*</label>
                                     <div class="col-lg-11 admin-empexitreview-block-fields-list">
                                         <select class="form-select empexitreview-status mb-3" aria-label="Large select example">
-                                            <option selected>Select Name</option>
-                                            <option value="Pending">Pending</option>
-                                            <option value="Completed">Completed</option>
+                                            <option value="" @(string.IsNullOrEmpty(Model.ExitDetails.ReviewStatus) ? "selected" : "")>Select Status</option>
+                                            <option value="Pending" @(Model.ExitDetails.ReviewStatus == "Pending" ? "selected" : "")>Pending</option>
+                                            <option value="Completed" @(Model.ExitDetails.ReviewStatus == "Completed" ? "selected" : "")>Completed</option>
                                         </select>
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
 
                     <div class="col-lg-12 admin-empexitreview-content-info empexitreview-content-b5">
                         <div class="admin-empexitreview-block-confirm">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="" id="admin-emponboardview-confirm-checkbox">
-                                <label class="form-check-label" for="admin-empexitreview-confirm-submit">
-                                    I confirm that all IT assets have been returned, and all access and data management tasks for Sriram Vivekanadan have been completed as per company policy
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       id="admin-emponboardview-confirm-checkbox"
+                                         @(Model.ExitDetails.ItAdminAcknowledge == true ? "checked" : "")>
+                                <label class="form-check-label" for="admin-emponboardview-confirm-checkbox">
+                                    I confirm that all IT assets have been returned, and all access and data management tasks
+                                    for <strong>@Model.EmployeeName</strong> have been completed as per company policy
                                 </label>
                             </div>
                             <button type="button" class="btn btn-primary admin-empexitreview-confirm-submit-btn">Submit</button>
@@ -928,6 +1021,27 @@
         </div>
     </div>
 </div>
+
+
+
+<!-- Exit Review Modal -->
+<div class="modal fade" id="exit-review-popup" tabindex="-1" role="dialog" aria-labelledby="exitReviewLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="exit-review-icon" src="/assets/correct.png" alt="Status" style="width:120px;color:green;padding:20px">
+                <h6 id="exit-review-message">Exit Review Submitted Successfully</h6>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 @{
     var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
 }

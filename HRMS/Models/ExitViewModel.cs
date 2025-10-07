@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -148,7 +149,10 @@ namespace HRMS.Models
         public string Condition { get; set; }
         public string Remarks { get; set; }
 
-        public string DamageImageBase64 { get; set; }
+        [JsonIgnore]  
+        public HttpPostedFileBase DamageFile { get; set; }
+
+        public string DamageFilePath { get; set; }        
         public string DamageCost { get; set; }
         public string DamageComments { get; set; }
     }

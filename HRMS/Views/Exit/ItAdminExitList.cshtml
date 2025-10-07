@@ -83,10 +83,44 @@
                                 <td class="empexitlist-userinfo">
                                     <div class="empexitlist-userinfo-name">
                                         <span class="empexitlist-image-btn">
-                                            <img src="~/Assets/EmpImages/@emp.EmpImage"
-                                                 alt="Emp"
-                                                 style="width: 25px; height: 25px; border-radius: 50%; object-fit: cover;" />
+                                            @{
+                                                string imagePath = "";
+                                                string initials = "";
+
+                                                if (!string.IsNullOrEmpty(emp.EmpImage))
+                                                {
+                                                    // Add timestamp to avoid caching
+                                                    imagePath = Url.Content("~/Assets/EmpImages/" + emp.EmpImage + "?" + DateTime.Now.Ticks);
+                                                }
+                                                else
+                                                {
+                                                    var words = (emp.EmployeName ?? "").Trim().Split(' ');
+                                                    if (words.Length >= 2)
+                                                    {
+                                                        initials = $"{words[0][0]}{words[1][0]}".ToUpper();
+                                                    }
+                                                    else if (words.Length == 1)
+                                                    {
+                                                        initials = $"{words[0][0]}".ToUpper();
+                                                    }
+                                                }
+                                            }
+
+                                            @if (!string.IsNullOrEmpty(imagePath))
+                                            {
+                                                <img src="@imagePath" alt="@emp.EmployeeID"
+                                                     style="width:25px; height:25px; border-radius:50%; object-fit:cover;" />
+                                            }
+                                            else
+                                            {
+                                                <div class="initials-circle"
+                                                     style="width:25px; height:25px; border-radius:50%; background-color:#3E78CF; color:white;
+                            display:flex; align-items:center; justify-content:center; font-size:12px;">
+                                                    @initials
+                                                </div>
+                                            }
                                         </span>
+
                                         <span class="empexitlist-id-select" data-empcode="@emp.EmployeeID"
                                               style="margin-left: 5px; color: #3E78CF; cursor:pointer;">
                                             @emp.EmployeName
@@ -153,6 +187,42 @@
             <option value="export">Export</option>
         </select>
     `);
+
+        $(document).on("change", "#empexitlistAction", function () {
+            var action = $(this).val();
+            if (action === "export") {
+                var selectedEmpIds = [];
+                $(".empexitlist-check:checked").each(function () {
+                    selectedEmpIds.push($(this).data("empcode"));
+                });
+
+                if (!selectedEmpIds.length) {
+                    alert("Please select at least one employee to export.");
+                    $(this).val("");
+                    return;
+                }
+
+               $.ajax({
+   url: '/Exit/ExportSelectedEmployees',
+    type: 'POST',
+    data: { empIds: selectedEmpIds.join(',') }, // send as comma-separated string
+    xhrFields: { responseType: 'blob' },
+    success: function (response) {
+        var blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+        var link = document.createElement('a');
+        link.href = window.URL.createObjectURL(blob);
+        link.download = "EmployeeExitDetails.xlsx";
+        link.click();
+        $("#empexitlistAction").val("");
+    },
+    error: function () {
+        alert("Error exporting employee details.");
+        $("#empexitlistAction").val("");
+    }
+});
+
+            }
+        });
 
         $("#empexitlist-selectAll").on("change", function () {
             $(".empexitlist-check").prop("checked", $(this).prop("checked"));

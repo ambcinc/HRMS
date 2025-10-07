@@ -1,6 +1,7 @@
 ﻿using HRMS.Helpers;
 using HRMS.Models;
 using HRMS.Models.Employee;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -54,13 +55,23 @@ namespace HRMS.Controllers
             if (string.IsNullOrEmpty(empId))
                 return RedirectToAction("Index", "Exit");
 
-            
+            // Get employee exit details
             var exitDetails = _dbContext.EmployeeExitITAdminDetails
                 .FirstOrDefault(e => e.EmployeeID == empId);
-            var ITemployees = _dbContext.emp_info.Where(x => x.Department.Contains("IT Support")).ToList();
-            
+
+            // Get IT department employees
+            var ITemployees = _dbContext.emp_info
+                .Where(x => x.Department.Contains("IT Support"))
+                .ToList();
+
+            // Get employee main assets
             var employeeAssets = _dbContext.Assets
                 .FirstOrDefault(a => a.AllocatedEmployeeID == empId);
+
+            // Get returned assets for this employee
+            var assetReturns = _dbContext.EmployeeAssetReturns
+                .Where(r => r.EmployeeID == empId)
+                .ToList();
 
             var mainAssets = new List<AssetViewModel>();
 
@@ -74,6 +85,12 @@ namespace HRMS.Controllers
 
                     if (!string.IsNullOrEmpty(type))
                     {
+                        // Find returned info for this asset
+                        var returned = assetReturns.FirstOrDefault(r =>
+                            r.AssetID == employeeAssets.AssetID &&
+                            r.AssetType == type &&
+                            r.AssetSerialNo == serial);
+
                         mainAssets.Add(new AssetViewModel
                         {
                             SNo = i,
@@ -82,8 +99,8 @@ namespace HRMS.Controllers
                             AssetSerialNo = serial,
                             AssetImage = image,
                             AllocatedStatus = employeeAssets.AllocatedStatus,
-                            ConditionStatus = "",
-                            Remarks = "",
+                            ConditionStatus = returned?.Condition ?? "",  // populate condition if returned
+                            Remarks = returned?.Remarks ?? "",           // populate remarks if returned
                             Model = employeeAssets.Model,
                             AllocatedEmployeeName = employeeAssets.AllocatedEmployeeName,
                             AllocatedEmployeeID = employeeAssets.AllocatedEmployeeID,
@@ -92,25 +109,37 @@ namespace HRMS.Controllers
                     }
                 }
             }
-                       
-            var otherAssets = _dbContext.OtherAssets
-                .Where(a => a.AllocatedEmployeeID == empId)
-                .Select(a => new AssetViewModel
+
+            // Get other assets and populate return info
+            var otherAssetsData = _dbContext.OtherAssets
+     .Where(a => a.AllocatedEmployeeID == empId)
+     .ToList(); // materialize first
+
+            var otherAssets = otherAssetsData
+                .Select(a =>
                 {
-                    SNo = a.SNo,
-                    AssetID = a.AssetID,
-                    AssetType = a.AssetType1,
-                    AssetSerialNo = a.AssetSerialNo1,
-                    AssetImage = a.AssetType1Image,
-                    AllocatedStatus = a.AllocatedStatus,
-                    ConditionStatus = "",
-                    Remarks = "",
-                    Model = a.Model,
-                    AllocatedEmployeeName = a.AllocatedEmployeeName,
-                    AllocatedEmployeeID = a.AllocatedEmployeeID,
-                    AssignedDate = a.AssignedDate
-                }).ToList();
-            
+                    var returned = assetReturns
+                        .FirstOrDefault(r => r.AssetID == a.AssetID && r.AssetType == a.AssetType1 && r.AssetSerialNo == a.AssetSerialNo1);
+
+                    return new AssetViewModel
+                    {
+                        SNo = a.SNo,
+                        AssetID = a.AssetID,
+                        AssetType = a.AssetType1,
+                        AssetSerialNo = a.AssetSerialNo1,
+                        AssetImage = a.AssetType1Image,
+                        AllocatedStatus = a.AllocatedStatus,
+                        Model = a.Model,
+                        AllocatedEmployeeName = a.AllocatedEmployeeName,
+                        AllocatedEmployeeID = a.AllocatedEmployeeID,
+                        AssignedDate = a.AssignedDate,
+                        ConditionStatus = returned != null ? returned.Condition : "",
+                        Remarks = returned != null ? returned.Remarks : ""
+                    };
+                })
+                .ToList();
+
+            // Prepare ViewModel
             var model = new EmployeeExitReviewViewModel
             {
                 EmployeeID = exitDetails?.EmployeeID,
@@ -130,6 +159,7 @@ namespace HRMS.Controllers
             return View("~/Views/Exit/ReviewExitView.cshtml", model);
         }
 
+
         private string SaveFile(HttpPostedFileBase file, string assetID)
         {
             if (file != null && file.ContentLength > 0)
@@ -140,72 +170,131 @@ namespace HRMS.Controllers
                 if (!Directory.Exists(assetsFolderPath))
                     Directory.CreateDirectory(assetsFolderPath);
 
-                string assetFolderPath = Path.Combine(assetsFolderPath, assetID);
+                // Sanitize assetID to remove invalid path chars
+                string safeAssetID = string.Concat(assetID.Split(Path.GetInvalidFileNameChars()));
+
+                string assetFolderPath = Path.Combine(assetsFolderPath, safeAssetID);
                 if (!Directory.Exists(assetFolderPath))
                     Directory.CreateDirectory(assetFolderPath);
 
-                string fileName = $"{DateTime.Now:yyyyMMddHHmmss}_{Path.GetFileName(file.FileName)}";
-                string filePath = Path.Combine(assetFolderPath, fileName);
+                // Sanitize file name
+                string safeFileName = $"{DateTime.Now:yyyyMMddHHmmss}_{string.Concat(Path.GetFileName(file.FileName).Split(Path.GetInvalidFileNameChars()))}";
+
+                string filePath = Path.Combine(assetFolderPath, safeFileName);
                 file.SaveAs(filePath);
 
-                return Path.Combine(assetID, fileName); // save relative path in DB
+                // Return relative path for DB storage
+                return Path.Combine(safeAssetID, safeFileName).Replace("\\", "/");
             }
             return null;
         }
 
 
-        [HttpPost]
-        public JsonResult SaveExitReview(List<HttpPostedFileBase> files, AssetExitPayload payload)
-        {
-            if (payload == null || string.IsNullOrEmpty(payload.exitDetails.EmployeeID))
-                return Json(new { success = false, message = "Invalid payload" });
 
-            using (var transaction = _dbContext.Database.BeginTransaction())
+        [HttpPost]
+        public JsonResult SaveExitReview()
+        {
+            try
             {
-                try
+                
+                var assetsJson = Request.Form["AssetsJson"];
+                var exitDetailsJson = Request.Form["ExitDetailsJson"];
+
+                if (string.IsNullOrEmpty(exitDetailsJson))
+                    return Json(new { success = false, message = "Exit details not received" });
+
+                // --- Deserialize JSON into models ---
+                var payload = new AssetExitPayload
+                {
+                    assets = !string.IsNullOrEmpty(assetsJson)
+                                ? JsonConvert.DeserializeObject<List<AssetReturnViewModel>>(assetsJson)
+                                : new List<AssetReturnViewModel>(),
+                    exitDetails = JsonConvert.DeserializeObject<EmployeeExitITAdminDetail>(exitDetailsJson)
+                };
+
+                var files = Request.Files; // All uploaded files
+
+                using (var transaction = _dbContext.Database.BeginTransaction())
                 {
                     // --- Save / Update Asset Returns ---
                     for (int i = 0; i < payload.assets.Count; i++)
                     {
                         var asset = payload.assets[i];
-                        var assetReturn = new EmployeeAssetReturn
-                        {
-                            EmployeeID = asset.EmployeeID,
-                            AssetID = asset.AssetID,
-                            AssetType = asset.AssetType,
-                            AssetSerialNo = asset.AssetSerialNo,
-                            ReturnedStatus = asset.ReturnedStatus,
-                            Condition = asset.Condition,
-                            Remarks = asset.Remarks,
-                            ReturnDate = DateTime.Now,
-                            CreatedBy = User.Identity.Name
-                        };
 
-                        if (files != null && i < files.Count && files[i] != null)
+                        // Try to find an existing asset return record for this employee + asset
+                        var existingAssetReturn = _dbContext.EmployeeAssetReturns
+                            .FirstOrDefault(a => a.EmployeeID == asset.EmployeeID && a.AssetID == asset.AssetID);
+
+                        if (existingAssetReturn != null)
                         {
-                            string savedFilePath = SaveFile(files[i], asset.AssetID);
-                            if (!string.IsNullOrEmpty(savedFilePath))
+                            // Update existing record
+                            existingAssetReturn.AssetType = asset.AssetType;
+                            existingAssetReturn.AssetSerialNo = asset.AssetSerialNo;
+                            existingAssetReturn.ReturnedStatus = asset.ReturnedStatus;
+                            existingAssetReturn.Condition = asset.Condition;
+                            existingAssetReturn.Remarks = asset.Remarks;
+                            existingAssetReturn.ReturnDate = DateTime.Now;
+                            existingAssetReturn.DamageCost = asset.DamageCost;
+                            existingAssetReturn.DamageComments = asset.DamageComments;
+
+                            // Handle damage image update if a new file is uploaded
+                            var expectedKey = $"Assets[{i}].DamageFile";
+                            var file = files[expectedKey];
+                            if (file != null && file.ContentLength > 0)
                             {
-                                assetReturn.DamageImagePath = "/DamagedAssets/" + savedFilePath;
-                                assetReturn.DamageCost = asset.DamageCost;
-                                assetReturn.DamageComments = asset.DamageComments;
+                                string relativePath = SaveFile(file, asset.AssetID);
+                                if (!string.IsNullOrEmpty(relativePath))
+                                {
+                                    existingAssetReturn.DamageImagePath = relativePath;
+                                }
                             }
-                        }
 
-                        _dbContext.EmployeeAssetReturns.Add(assetReturn);
+                            _dbContext.Entry(existingAssetReturn).State = System.Data.Entity.EntityState.Modified;
+                        }
+                        else
+                        {
+                            // Add new record
+                            var assetReturn = new EmployeeAssetReturn
+                            {
+                                EmployeeID = asset.EmployeeID,
+                                AssetID = asset.AssetID,
+                                AssetType = asset.AssetType,
+                                AssetSerialNo = asset.AssetSerialNo,
+                                ReturnedStatus = asset.ReturnedStatus,
+                                Condition = asset.Condition,
+                                Remarks = asset.Remarks,
+                                ReturnDate = DateTime.Now,
+                                CreatedBy = User.Identity.Name,
+                                DamageCost = asset.DamageCost,
+                                DamageComments = asset.DamageComments
+                            };
+
+                            var expectedKey = $"Assets[{i}].DamageFile";
+                            var file = files[expectedKey];
+                            if (file != null && file.ContentLength > 0)
+                            {
+                                string relativePath = SaveFile(file, asset.AssetID);
+                                if (!string.IsNullOrEmpty(relativePath))
+                                {
+                                    assetReturn.DamageImagePath = relativePath;
+                                }
+                            }
+
+                            _dbContext.EmployeeAssetReturns.Add(assetReturn);
+                        }
                     }
 
                     _dbContext.SaveChanges();
 
-                    // --- Fetch and update existing EmployeeExitITAdminDetail ---
+                    // --- Update Exit Admin Details ---
                     var form = payload.exitDetails;
                     var exitDetail = _dbContext.EmployeeExitITAdminDetails
-                                        .FirstOrDefault(x => x.EmployeeID == form.EmployeeID);
+                        .FirstOrDefault(x => x.EmployeeID == form.EmployeeID);
 
                     if (exitDetail == null)
-                        return Json(new { success = false, message = "Employee exit details not found." });
+                        return Json(new { success = false, message = "Employee record not found." });
 
-                    // Update existing record
+                    // 🔹 Update all fields
                     exitDetail.EmailAccountDisabled = form.EmailAccountDisabled;
                     exitDetail.EmailAccountRemarks = form.EmailAccountRemarks;
                     exitDetail.IdentityAccessRemoved = form.IdentityAccessRemoved;
@@ -240,9 +329,12 @@ namespace HRMS.Controllers
                     exitDetail.TransferCredentials = form.TransferCredentials;
                     exitDetail.TransferCredentialRemarks = form.TransferCredentialRemarks;
                     exitDetail.DataBackupTransferOverallComments = form.DataBackupTransferOverallComments;
+                    exitDetail.OverallAssetsComments = form.OverallAssetsComments;
                     exitDetail.SubmittedByName = form.SubmittedByName;
                     exitDetail.SubmittedById = form.SubmittedById;
-                    exitDetail.ReviewStatus = form.ReviewStatus;
+                    exitDetail.SubmissionDate = form.SubmissionDate;
+                    exitDetail.ReviewStatus = form.ReviewStatus;                   
+                    exitDetail.ItAdminAcknowledge = form.ItAdminAcknowledge; // ✅ checkbox
                     exitDetail.UpdatedBy = User.Identity.Name;
                     exitDetail.UpdatedDate = DateTime.Now;
 
@@ -252,14 +344,12 @@ namespace HRMS.Controllers
                     transaction.Commit();
                     return Json(new { success = true });
                 }
-                catch (Exception ex)
-                {
-                    transaction.Rollback();
-                    return Json(new { success = false, message = ex.Message });
-                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
             }
         }
-
 
 
         [HttpPost]
@@ -499,6 +589,148 @@ namespace HRMS.Controllers
             catch (Exception ex)
             {
                 return Json(new { success = false, message = ex.Message });
+            }
+        }
+
+
+        [HttpPost]
+        public ActionResult ExportSelectedEmployees(string empIds)
+        {
+            if (string.IsNullOrEmpty(empIds))
+                return new HttpStatusCodeResult(400, "No employees selected.");
+
+            // Convert comma-separated string to list
+            var selectedEmpIds = empIds.Split(',').ToList();
+
+            // Employee basic details
+            var basicDetails = _dbContext.EmployeeExitITAdminDetails
+                .Where(e => selectedEmpIds.Contains(e.EmployeeID))
+                .ToList();
+
+            // Asset details
+            var assetData = _dbContext.EmployeeAssetReturns
+                .Where(a => selectedEmpIds.Contains(a.EmployeeID))
+                .ToList();
+
+            using (var package = new OfficeOpenXml.ExcelPackage())
+            {
+                // --- Employee Details Sheet ---
+                var basicSheet = package.Workbook.Worksheets.Add("Employee Details");
+                basicSheet.Cells[1, 1].Value = "EmployeeID";
+                basicSheet.Cells[1, 2].Value = "EmployeeName";
+                basicSheet.Cells[1, 3].Value = "Designation";
+                basicSheet.Cells[1, 4].Value = "Department";
+                basicSheet.Cells[1, 5].Value = "EmpStatus";
+                basicSheet.Cells[1, 6].Value = "DOJ";
+                basicSheet.Cells[1, 7].Value = "DOE";
+                basicSheet.Cells[1, 8].Value = "Location";
+                basicSheet.Cells[1, 9].Value = "Address";
+
+                int row = 2;
+                foreach (var emp in basicDetails)
+                {
+                    basicSheet.Cells[row, 1].Value = emp.EmployeeID;
+                    basicSheet.Cells[row, 2].Value = emp.EmployeeName;
+                    basicSheet.Cells[row, 3].Value = emp.Designation;
+                    basicSheet.Cells[row, 4].Value = emp.Department;
+                    basicSheet.Cells[row, 5].Value = emp.EmpStatus;
+                    basicSheet.Cells[row, 6].Value = emp.DOJ?.ToString("dd-MM-yyyy");
+                    basicSheet.Cells[row, 7].Value = emp.DOE?.ToString("dd-MM-yyyy");
+                    basicSheet.Cells[row, 8].Value = emp.Location;
+                    basicSheet.Cells[row, 9].Value = emp.Address;
+                    row++;
+                }
+
+                // --- Asset Details Sheet ---
+                var assetSheet = package.Workbook.Worksheets.Add("Asset Details");
+                assetSheet.Cells[1, 1].Value = "EmployeeID";
+                assetSheet.Cells[1, 2].Value = "AssetID";
+                assetSheet.Cells[1, 3].Value = "AssetType";
+                assetSheet.Cells[1, 4].Value = "SerialNo";
+                assetSheet.Cells[1, 5].Value = "ReturnedStatus";
+                assetSheet.Cells[1, 6].Value = "Condition";
+                assetSheet.Cells[1, 7].Value = "Remarks";
+
+                int assetRow = 2;
+                foreach (var asset in assetData)
+                {
+                    assetSheet.Cells[assetRow, 1].Value = asset.EmployeeID;
+                    assetSheet.Cells[assetRow, 2].Value = asset.AssetID;
+                    assetSheet.Cells[assetRow, 3].Value = asset.AssetType;
+                    assetSheet.Cells[assetRow, 4].Value = asset.AssetSerialNo;
+                    assetSheet.Cells[assetRow, 5].Value = asset.ReturnedStatus;
+                    assetSheet.Cells[assetRow, 6].Value = asset.Condition;
+                    assetSheet.Cells[assetRow, 7].Value = asset.Remarks;
+                    assetRow++;
+                }
+
+                // --- Exit Details Sheet ---
+                var exitSheet = package.Workbook.Worksheets.Add("Exit Details");
+                var headers = new string[]
+                {
+            "EmployeeID","EmailAccountDisabled","EmailAccountRemarks","IdentityAccessRemoved","IdentityAccessRemarks",
+            "SystemNetworkAccessTerminated","SystemNetworkRemarks","VPNAccessRevoked","VPNRemarks","MFARemoved","MFARemarks",
+            "CommunicationPlatform","CommunicationRemarks","ProjectManagementTool","ProjectToolRemarks","CloudAccessRevoked",
+            "CloudRemarks","EmaiGroupsAccess","EmaiGroupsRemarks","DevelopmentToolAccess","DevelopmentToolRemarks",
+            "AccesPermissionsOverallComments","BackupData","BackupDataRemarks","ClientDataSecured","ClientDataSecuredRemarks",
+            "PersonalData","PersonalDataRemarks","DataWiping","DataWipingRemarks","AccessManagementRemoval","AccessManagementRemarks",
+            "TransferCredentials","TransferCredentialRemarks","DataBackupTransferOverallComments","ItAdminAcknowledge",
+            "OverallAssetsComments","SubmittedByName","SubmittedById","ReviewStatus","SubmissionDate"
+                };
+                for (int i = 0; i < headers.Length; i++)
+                    exitSheet.Cells[1, i + 1].Value = headers[i];
+
+                int exitRow = 2;
+                foreach (var e in basicDetails)
+                {
+                    exitSheet.Cells[exitRow, 1].Value = e.EmployeeID;
+                    exitSheet.Cells[exitRow, 2].Value = e.EmailAccountDisabled;
+                    exitSheet.Cells[exitRow, 3].Value = e.EmailAccountRemarks;
+                    exitSheet.Cells[exitRow, 4].Value = e.IdentityAccessRemoved;
+                    exitSheet.Cells[exitRow, 5].Value = e.IdentityAccessRemarks;
+                    exitSheet.Cells[exitRow, 6].Value = e.SystemNetworkAccessTerminated;
+                    exitSheet.Cells[exitRow, 7].Value = e.SystemNetworkRemarks;
+                    exitSheet.Cells[exitRow, 8].Value = e.VPNAccessRevoked;
+                    exitSheet.Cells[exitRow, 9].Value = e.VPNRemarks;
+                    exitSheet.Cells[exitRow, 10].Value = e.MFARemoved;
+                    exitSheet.Cells[exitRow, 11].Value = e.MFARemarks;
+                    exitSheet.Cells[exitRow, 12].Value = e.CommunicationPlatform;
+                    exitSheet.Cells[exitRow, 13].Value = e.CommunicationRemarks;
+                    exitSheet.Cells[exitRow, 14].Value = e.ProjectManagementTool;
+                    exitSheet.Cells[exitRow, 15].Value = e.ProjectToolRemarks;
+                    exitSheet.Cells[exitRow, 16].Value = e.CloudAccessRevoked;
+                    exitSheet.Cells[exitRow, 17].Value = e.CloudRemarks;
+                    exitSheet.Cells[exitRow, 18].Value = e.EmaiGroupsAccess;
+                    exitSheet.Cells[exitRow, 19].Value = e.EmaiGroupsRemarks;
+                    exitSheet.Cells[exitRow, 20].Value = e.DevelopmentToolAccess;
+                    exitSheet.Cells[exitRow, 21].Value = e.DevelopmentToolRemarks;
+                    exitSheet.Cells[exitRow, 22].Value = e.AccesPermissionsOverallComments;
+                    exitSheet.Cells[exitRow, 23].Value = e.BackupData;
+                    exitSheet.Cells[exitRow, 24].Value = e.BackupDataRemarks;
+                    exitSheet.Cells[exitRow, 25].Value = e.ClientDataSecured;
+                    exitSheet.Cells[exitRow, 26].Value = e.ClientDataSecuredRemarks;
+                    exitSheet.Cells[exitRow, 27].Value = e.PersonalData;
+                    exitSheet.Cells[exitRow, 28].Value = e.PersonalDataRemarks;
+                    exitSheet.Cells[exitRow, 29].Value = e.DataWiping;
+                    exitSheet.Cells[exitRow, 30].Value = e.DataWipingRemarks;
+                    exitSheet.Cells[exitRow, 31].Value = e.AccessManagementRemoval;
+                    exitSheet.Cells[exitRow, 32].Value = e.AccessManagementRemarks;
+                    exitSheet.Cells[exitRow, 33].Value = e.TransferCredentials;
+                    exitSheet.Cells[exitRow, 34].Value = e.TransferCredentialRemarks;
+                    exitSheet.Cells[exitRow, 35].Value = e.DataBackupTransferOverallComments;
+                    exitSheet.Cells[exitRow, 36].Value = e.ItAdminAcknowledge;
+                    exitSheet.Cells[exitRow, 37].Value = e.OverallAssetsComments;
+                    exitSheet.Cells[exitRow, 38].Value = e.SubmittedByName;
+                    exitSheet.Cells[exitRow, 39].Value = e.SubmittedById;
+                    exitSheet.Cells[exitRow, 40].Value = e.ReviewStatus;
+                    exitSheet.Cells[exitRow, 41].Value = e.SubmissionDate?.ToString("dd-MM-yyyy");
+                    exitRow++;
+                }
+
+                var stream = new MemoryStream();
+                package.SaveAs(stream);
+                stream.Position = 0;
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "EmployeeExitDetails.xlsx");
             }
         }
 
