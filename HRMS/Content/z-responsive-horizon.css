@@ -361,6 +361,21 @@
         margin-top: 15px;
     }
 
+    .emp-selfservice-list-horizon .emp-ss-assetview-info-block .parent {
+        display: inline-flex;
+        overflow-y: scroll;
+    }
+
+    .emp-selfservice-list-horizon .emp-ss-assetview-info-block .parent .family {
+        max-width: 100%;
+        flex: 0 0 100%;
+        margin-right: 10px;
+    }
+
+    .emp-ss-assetview-content .emp-ef-assetview-access-permission-blocks {
+        display: inline-block;
+    }
+
     /* emp selfservice end */
 
     /* emp maintenance acknowledge start */
@@ -897,6 +912,18 @@
         margin-top: 10px;
     }
 
+    .emp-exitform-list-horizon .admin-empexitreview-content-info-fields-asset {
+        margin-bottom: 10px;
+    }
+
+    .emp-ef-itclearenceview-content-details .emp-ef-itclearenceview-access-permission-blocks {
+        display: inline-block !important;
+    }
+
+    .emp-ef-itclearenceview-content-details .emp-ef-itclearenceview-access-permission-blocks .emp-ef-itclearenceview-access-permission {
+        margin-bottom: 10px;
+    }
+
     /* emp exit form end */
 
 }
@@ -1171,6 +1198,21 @@
         .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .btn-emp-ss-exit-process-submit {
             margin-top: 15px;
         }
+
+    .emp-selfservice-list-horizon .emp-ss-assetview-info-block .parent {
+        display: inline-flex;
+        overflow-y: scroll;
+    }
+
+    .emp-selfservice-list-horizon .emp-ss-assetview-info-block .parent .family {
+        max-width: 35%;
+        flex: 0 0 35%;
+        margin-right: 10px;
+    }
+
+    .emp-ss-assetview-content .emp-ef-assetview-access-permission-blocks {
+        display: inline-block;
+    }
 
     /* emp selfservice end */
 
@@ -1576,12 +1618,13 @@
     }
 
     .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content {
-        display: inline-block;
+        display: inline-flex;
+        overflow-y: overlay;
     }
 
-        .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content .emp-ef-itclearenceview-access-permission {
-            margin-bottom: 20px;
-        }
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content .emp-ef-itclearenceview-access-permission {
+        margin-bottom: 20px;
+    }
 
     .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 textarea {
         width: 100%;
@@ -1591,9 +1634,22 @@
         display: inline-block;
     }
 
-        .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 .emp-ef-itclearenceview-savenext-block button {
-            margin-top: 10px;
-        }
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-b4 .emp-ef-itclearenceview-savenext-block button {
+        margin-top: 10px;
+    }
+
+    .emp-ef-itclearenceview-info .admin-empexitreview-content-info-fields-asset {
+        max-width: 30%;
+        flex: 0 0 30%;
+    }
+
+    .emp-ef-itclearenceview-content-details .emp-ef-itclearenceview-access-permission-blocks {
+        display: inline-block !important;
+    }
+
+    .emp-ef-itclearenceview-content-details .emp-ef-itclearenceview-access-permission-blocks .emp-ef-itclearenceview-access-permission {
+        margin-bottom: 10px;
+    }
 
     /* emp exit form end */
 
@@ -2007,6 +2063,21 @@
         .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .btn-emp-ss-exit-process-submit {
             margin-top: 15px;
         }
+
+        .emp-selfservice-list-horizon .emp-ss-assetview-info-block .parent {
+            display: inline-flex;
+            overflow-y: scroll;
+        }
+
+            .emp-selfservice-list-horizon .emp-ss-assetview-info-block .parent .family {
+                max-width: 35%;
+                flex: 0 0 35%;
+                margin-right: 10px;
+            }
+
+    .emp-ss-assetview-content .emp-ef-assetview-access-permission-blocks {
+        display: inline-block;
+    }
 
     /* emp selfservice end */
 
@@ -2475,6 +2546,25 @@
             margin-top: 10px;
         }
 
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content {
+        display: inline-flex;
+        overflow-y: scroll;
+    }
+
+    .emp-exitform-list-horizon .admin-empexitreview-content-info-fields-asset {
+        margin-bottom: 10px;
+        max-width: 30%;
+        flex: 0 0 30%;
+    }
+
+    .emp-ef-itclearenceview-content-details .emp-ef-itclearenceview-access-permission-blocks {
+        display: inline-block !important;
+    }
+
+        .emp-ef-itclearenceview-content-details .emp-ef-itclearenceview-access-permission-blocks .emp-ef-itclearenceview-access-permission {
+            margin-bottom: 10px;
+        }
+
     /* emp exit form end */
 
 }
@@ -2639,6 +2729,21 @@
 
     .emp-selfservice-list-horizon .emp-ss-exit .emp-ss-exit-process-form .btn-emp-ss-exit-process-submit {
         margin-top: 15px;
+    }
+
+    .emp-selfservice-list-horizon .emp-ss-assetview-info-block .parent {
+        display: inline-flex;
+        overflow-y: scroll;
+    }
+
+        .emp-selfservice-list-horizon .emp-ss-assetview-info-block .parent .family {
+            max-width: 25%;
+            flex: 0 0 25%;
+            margin-right: 10px;
+        }
+
+    .emp-ss-assetview-content .emp-ef-assetview-access-permission-blocks {
+        display: inline-block;
     }
 
     /* emp selfservice end */
@@ -3098,6 +3203,15 @@
         right: 86px;
     }
 
+    .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-content {
+        display: inline-flex;
+        overflow-y: scroll;
+    }
+
+    .emp-exitform-list-horizon .admin-empexitreview-content-info-fields-asset {
+        margin-bottom: 10px;
+    }
+
     /* emp exit form end */
 
 }
@@ -3146,6 +3260,18 @@
     .emp-selfservice-list-horizon .emp-selfservice-details .emp-selfservice-details-left .emp-ss-details-block1 .emp-ss-details-block1-right {
         /*width: 68%;*/
     }
+
+    .emp-selfservice-list-horizon .emp-ss-assetview-info-block .parent {
+        display: inline-flex;
+        overflow-y: scroll;
+    }
+
+    .emp-selfservice-list-horizon .emp-ss-assetview-info-block .parent .family {
+        max-width: 22%;
+        flex: 0 0 22%;
+        margin-right: 10px;
+    }
+
 
     /* emp timesheet start */
 
@@ -3289,6 +3415,10 @@
             margin-top: 10px;
         }
 
+    .emp-ef-itclearenceview-content-details .emp-ef-itclearenceview-access-permission-blocks {
+        display: inline-flex !important;
+    }
+
     /* emp exit form end */
 
 }
@@ -3304,7 +3434,12 @@
     }
     .emp-dashboard-horizon .dashboard-body-block .emp-dash-calendar .emp-dash-block-header .header-dropdown {
         width: 25%;
-    }   
+    }
+
+    .emp-selfservice-list-horizon .emp-ss-assetview-info-block .parent {
+        display: inline-flex;
+        overflow-y: scroll;
+    }
 
 }
 
