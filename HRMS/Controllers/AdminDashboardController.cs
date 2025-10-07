@@ -602,6 +602,8 @@ namespace HRMS.Controllers
                                 EmpStatus= existingEmployee.EmployeeType,
                                 DOJ = existingEmployee.DOJ,
                                 DOE = existingEmployee.DateofExit,
+                                ReportingManager = existingEmployee.ReportingManager,
+                                EmployeeImage= existingEmployee.imagepath,
                                 Location = existingEmployee.Location,
                                 Address = existingEmployee.PresentAddress,
                                 ReviewStatus = "Pending", 

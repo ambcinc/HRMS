@@ -67,5 +67,8 @@ namespace HRMS
         public Nullable<System.DateTime> CreatedDate { get; set; }
         public string UpdatedBy { get; set; }
         public Nullable<System.DateTime> UpdatedDate { get; set; }
+        public string EmployeeImage { get; set; }
+        public string ReportingManager { get; set; }
+        public Nullable<System.DateTime> SubmissionDate { get; set; }
     }
 }

@@ -385,6 +385,9 @@
           <Property Name="CreatedDate" Type="datetime" />
           <Property Name="UpdatedBy" Type="varchar" MaxLength="200" />
           <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="EmployeeImage" Type="varchar" MaxLength="500" />
+          <Property Name="ReportingManager" Type="varchar" MaxLength="500" />
+          <Property Name="SubmissionDate" Type="date" />
         </EntityType>
         <EntityType Name="HandBook">
           <Key>
@@ -988,8 +991,8 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="Onboardings" EntityType="HRMS_EntityModel.Onboarding" />
           <EntitySet Name="IT_Maintenance" EntityType="HRMS_EntityModel.IT_Maintenance" />
           <EntitySet Name="EmployeeExitDetails" EntityType="HRMS_EntityModel.EmployeeExitDetail" />
-          <EntitySet Name="EmployeeExitITAdminDetails" EntityType="HRMS_EntityModel.EmployeeExitITAdminDetail" />
           <EntitySet Name="EmployeeAssetReturns" EntityType="HRMS_EntityModel.EmployeeAssetReturn" />
+          <EntitySet Name="EmployeeExitITAdminDetails" EntityType="HRMS_EntityModel.EmployeeExitITAdminDetail" />
         </EntityContainer>
         <EntityType Name="Client">
           <Key>
@@ -1762,6 +1765,24 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
           <Property Name="UpdatedByName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="EmployeeAssetReturn">
+          <Key>
+            <PropertyRef Name="ReturnID" />
+          </Key>
+          <Property Name="ReturnID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="AssetID" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="AssetType" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="AssetSerialNo" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="ReturnedStatus" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Condition" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Remarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ReturnDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="DamageImagePath" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DamageCost" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="DamageComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+        </EntityType>
         <EntityType Name="EmployeeExitITAdminDetail">
           <Key>
             <PropertyRef Name="ExitId" />
@@ -1819,24 +1840,9 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="CreatedDate" Type="DateTime" Precision="3" />
           <Property Name="UpdatedBy" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
-        </EntityType>
-        <EntityType Name="EmployeeAssetReturn">
-          <Key>
-            <PropertyRef Name="ReturnID" />
-          </Key>
-          <Property Name="ReturnID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="AssetID" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="AssetType" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="AssetSerialNo" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="ReturnedStatus" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="Condition" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="Remarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="ReturnDate" Type="DateTime" Precision="3" />
-          <Property Name="CreatedBy" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="DamageImagePath" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="DamageCost" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="DamageComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeImage" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ReportingManager" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="SubmissionDate" Type="DateTime" Precision="0" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2663,9 +2669,31 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="EmployeeAssetReturns">
+            <EntityTypeMapping TypeName="HRMS_EntityModel.EmployeeAssetReturn">
+              <MappingFragment StoreEntitySet="EmployeeAssetReturn">
+                <ScalarProperty Name="DamageComments" ColumnName="DamageComments" />
+                <ScalarProperty Name="DamageCost" ColumnName="DamageCost" />
+                <ScalarProperty Name="DamageImagePath" ColumnName="DamageImagePath" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="ReturnDate" ColumnName="ReturnDate" />
+                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
+                <ScalarProperty Name="Condition" ColumnName="Condition" />
+                <ScalarProperty Name="ReturnedStatus" ColumnName="ReturnedStatus" />
+                <ScalarProperty Name="AssetSerialNo" ColumnName="AssetSerialNo" />
+                <ScalarProperty Name="AssetType" ColumnName="AssetType" />
+                <ScalarProperty Name="AssetID" ColumnName="AssetID" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="ReturnID" ColumnName="ReturnID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="EmployeeExitITAdminDetails">
             <EntityTypeMapping TypeName="HRMS_EntityModel.EmployeeExitITAdminDetail">
               <MappingFragment StoreEntitySet="EmployeeExitITAdminDetails">
+                <ScalarProperty Name="SubmissionDate" ColumnName="SubmissionDate" />
+                <ScalarProperty Name="ReportingManager" ColumnName="ReportingManager" />
+                <ScalarProperty Name="EmployeeImage" ColumnName="EmployeeImage" />
                 <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
                 <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
                 <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
@@ -2719,25 +2747,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
                 <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
                 <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
                 <ScalarProperty Name="ExitId" ColumnName="ExitId" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="EmployeeAssetReturns">
-            <EntityTypeMapping TypeName="HRMS_EntityModel.EmployeeAssetReturn">
-              <MappingFragment StoreEntitySet="EmployeeAssetReturn">
-                <ScalarProperty Name="DamageComments" ColumnName="DamageComments" />
-                <ScalarProperty Name="DamageCost" ColumnName="DamageCost" />
-                <ScalarProperty Name="DamageImagePath" ColumnName="DamageImagePath" />
-                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
-                <ScalarProperty Name="ReturnDate" ColumnName="ReturnDate" />
-                <ScalarProperty Name="Remarks" ColumnName="Remarks" />
-                <ScalarProperty Name="Condition" ColumnName="Condition" />
-                <ScalarProperty Name="ReturnedStatus" ColumnName="ReturnedStatus" />
-                <ScalarProperty Name="AssetSerialNo" ColumnName="AssetSerialNo" />
-                <ScalarProperty Name="AssetType" ColumnName="AssetType" />
-                <ScalarProperty Name="AssetID" ColumnName="AssetID" />
-                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
-                <ScalarProperty Name="ReturnID" ColumnName="ReturnID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

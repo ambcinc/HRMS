@@ -1,204 +1,73 @@
-﻿$(document).on("click", ".admin-empexitreview-confirm-submit-btn", function () {
-    if (!$("#admin-emponboardview-confirm-checkbox").is(":checked")) {
-        alert("Please confirm before submitting.");
-        return;
-    }
-
-    var employeeId = $("#hdnEmployeeCode").val();
-
-    // --- Collect Asset Data ---
-    var assets = [];
-
-    $(".admin-empexitreview-content-info-fields-asset").each(function () {
-        var $asset = $(this);
-
-        var assetType = $asset.find(".model span").text().trim() === "Model"
-            ? $asset.find(".model").text().replace("Model", "").trim()
-            : $asset.find(".assetid span").text().trim() === "Asset Type"
-                ? $asset.find(".assetid").text().replace("Asset Type", "").trim()
-                : "";
-
-        var condition = $asset.find(".empexitreview-condition").val();
-        var damageImageBase64 = "";
-        var damageCost = "";
-        var damageComments = "";
-       
-        if (condition === "Damaged") {
-            var imgElement = $asset.find(".img-area img"); // uploaded image
-            if (imgElement.length && imgElement.attr("src").startsWith("data:image")) {
-                damageImageBase64 = imgElement.attr("src"); // full base64 string
-            }
-
-            damageCost = $asset.find(".empexitreview-fields-damaged-cost").val() || "";
-            damageComments = $asset.find(".empexitreview-damaged-textarea").val() || "";
-        }
-
-        assets.push({
-            EmployeeID: employeeId,
-            AssetID: $asset.find(".assetid span:contains('Asset ID')").length ?
-                $asset.find(".assetid").text().replace("Asset ID", "").trim() : "",
-            AssetType: assetType,
-            AssetSerialNo: $asset.find(".assetid span:contains('Serial No')").length ?
-                $asset.find(".assetid").text().replace("Serial No", "").trim() : "",
-            ReturnedStatus: $asset.find(".empexitreview-refund-status").val(),
-            Condition: condition,
-            Remarks: $asset.find(".empexitreview-remarks").val(),
-            DamageImageBase64: damageImageBase64,   // ✅ base64 image
-            DamageCost: damageCost,                 // ✅ cost from popup
-            DamageComments: damageComments          // ✅ comments from popup
-        });
-    });
-
-
-    // --- Collect Exit Details Individually ---
-    var exitDetails = {
-        EmployeeID: employeeId,
-        EmployeeName: $("#employeeName").val() || "", // optional
-        Designation: $("#designation").val() || "",
-        Department: $("#department").val() || "",
-        EmpStatus: "", // if available
-
-        DOJ: $("#doj").val() || null,
-        DOE: $("#dor").val() || null,
-        Location: $("#location").val() || "",
-
-        // Access & Permissions
-        EmailAccountDisabled: $(".email-account-disabled").val(),
-        EmailAccountRemarks: $(".empexitreview-fields-textarea-left-f1").val(),
-
-        IdentityAccessRemoved: $(".door-access-removal").val(),
-        IdentityAccessRemarks: $(".empexitreview-fields-textarea-left-f2").val(),
-
-        SystemNetworkAccessTerminated: $(".system-access-terminated").val(),
-        SystemNetworkRemarks: $(".empexitreview-fields-textarea-left-f3").val(),
-
-        VPNAccessRevoked: $(".vpn-access-revoked").val(),
-        VPNRemarks: $(".empexitreview-fields-textarea-left-f4").val(),
-
-        MFARemoved: $(".mfa-revoked").val(),
-        MFARemarks: $(".empexitreview-fields-textarea-left-f5").val(),
-
-        CommunicationPlatform: $(".returned-all-communication").val(),
-        CommunicationRemarks: $(".empexitreview-fields-textarea-right-f1").val(),
-
-        ProjectManagementTool: $(".project-tool").val(),
-        ProjectToolRemarks: $(".empexitreview-fields-textarea-right-f2").val(),
-
-        CloudAccessRevoked: $(".cloud-access").val(),
-        CloudRemarks: $(".empexitreview-fields-textarea-right-f3").val(),
-
-        EmaiGroupsAccess: $(".email-groups").val(),
-        EmaiGroupsRemarks: $(".empexitreview-fields-textarea-right-f4").val(),
-
-        DevelopmentToolAccess: $(".design-tools").val(),
-        DevelopmentToolRemarks: $(".empexitreview-fields-textarea-right-f5").val(),
-
-        AccesPermissionsOverallComments: $(".empexitreview-field-others").eq(0).val(),
-
-        // Awareness Program
-        BackupData: $(".backup-files-data").val(),
-        BackupDataRemarks: $("#empexitreview-fields-textarea-left-f1").val(),
-
-        ClientDataSecured: $(".client-data-secured").val(),
-        ClientDataSecuredRemarks: $(".empexitreview-fields-textarea-right-f1").val(),
-
-        PersonalData: $(".personal-data-demoved").val(),
-        PersonalDataRemarks: $("#empexitreview-fields-textarea-left-f2").val(),
-
-        DataWiping: $(".data-wiping-devices").val(),
-        DataWipingRemarks: $(".empexitreview-fields-textarea-right-f2").val(),
-
-        AccessManagementRemoval: $(".removal-access-management-system").val(),
-        AccessManagementRemarks: $("#empexitreview-fields-textarea-left-f3").val(),
-
-        TransferCredentials: $(".transfer-credentials").val(),
-        TransferCredentialRemarks: $(".empexitreview-fields-textarea-right-f3").val(),
-
-        DataBackupTransferOverallComments: $(".empexitreview-field-others").eq(1).val(),
-
-        // Submission Details
-        SubmittedByName: $(".empexitreview-submittedby").val(),
-        SubmittedById: "", // if available
-        ReviewStatus: $(".empexitreview-status").val(),
-        SubmissionDate: $("#empexitreview-submitteddate").val()
-    };
-
-    var payload = { assets: assets, exitDetails: exitDetails };
-
-    $.ajax({
-        url: '/Exit/SaveExitReview',
-        type: 'POST',
-        contentType: 'application/json',
-        data: JSON.stringify(payload),
-        success: function (res) {
-            if (res.success) {
-                alert("Saved successfully!");
-                location.reload();
-            } else {
-                alert("Error: " + res.message);
-            }
-        },
-        error: function (err) {
-            alert("Something went wrong.");
-        }
-    });
-});
-
-
-$(document).ready(function () {
+﻿$(document).ready(function () {
     var selectedSno = null;
-    var selectedAsset = {}; // Currently selected asset
-    var damagedAssets = {}; // To optionally keep a local cache
+    var selectedAsset = {};
 
- 
+    // --- Open popup when condition changes to Damaged ---
     $(document).on('change', '.empexitreview-condition', function () {
         var selectedValue = $(this).val();
-        var parentDiv = $(this).closest('.admin-empexitreview-content-info-fields-asset');
+        var $asset = $(this).closest('.admin-empexitreview-content-info-fields-asset');
 
         if (selectedValue === "Damaged") {
-            selectedSno = parentDiv.data('sno');
+            selectedSno = $asset.data('sno');
 
             selectedAsset = {
-                AssetID: parentDiv.data('assetid'),
-                AssetType: parentDiv.find('.model span').text().trim() === "Model"
-                    ? parentDiv.find('.model').text().replace("Model", "").trim()
-                    : "",
+                AssetID: $asset.data('assetid'),
+                AssetType: $asset.find('.model span').text().trim() === "Model"
+                    ? $asset.find('.model').text().replace("Model", "").trim()
+                    : $asset.find('.assetid span:contains("Asset Type")').text().replace("Asset Type", "").trim(),
+                OriginalImageSrc: $asset.find('img.asset-profileimage').attr('src') // get original image
             };
 
-            // Pre-fill popup with existing values if available
-            var existingCost = parentDiv.find('.empexitreview-fields-damaged-cost').val();
-            var existingRemarks = parentDiv.find('.empexitreview-damaged-textarea').val();
-            var existingImg = parentDiv.find('.img-area img').attr('src');
+            // ✅ Add fallback if original image is empty
+            if (!selectedAsset.OriginalImageSrc) {
+                // Use helper methods for fallback
+                selectedAsset.OriginalImageSrc = isOtherAsset(selectedAsset.AssetType)
+                    ? ImageHelper.GetDefaultOtherAssetImage(selectedAsset.AssetType)
+                    : ImageHelper.GetDefaultAssetImage(selectedAsset.AssetType);
+            }
 
-            $('.empexitreview-fields-damaged-cost').val(existingCost);
-            $('.empexitreview-damaged-textarea').val(existingRemarks);
-            $('.img-area img').attr('src', existingImg || '~/Assets/dummy-image.png');
+            // Populate popup
+            var $popup = $('#empexitreview-damaged-popup');
+            $popup.find('.empexitreview-original-info img').attr('src', selectedAsset.OriginalImageSrc);
 
-            $('#empexitreview-damaged-popup').modal('show');
+            // Populate existing damage info if any
+            var existingCost = $asset.find('.empexitreview-fields-damaged-cost').val();
+            var existingRemarks = $asset.find('.empexitreview-damaged-textarea').val();
+            var existingImg = $asset.find('.img-area img').attr('src');
+
+            $popup.find('.empexitreview-fields-damaged-cost').val(existingCost);
+            $popup.find('.empexitreview-damaged-textarea').val(existingRemarks);
+            $popup.find('.img-area img').attr('src', existingImg || '/Assets/dummy-image.png');
+
+            $popup.modal('show');
         }
     });
 
-   
+
+
+    // --- Trigger file input ---
     $(document).on('click', '.select-image', function (e) {
         e.preventDefault();
         $(this).siblings('.empexitreview-damage-file').click();
     });
-      
+
+    // --- Preview selected image in popup ---
     $(document).on('change', '.empexitreview-damage-file', function () {
         var reader = new FileReader();
-        var img = $(this).siblings('.img-area').find('img');
+        var $img = $(this).siblings('.img-area').find('img');
         reader.onload = function (e) {
-            img.attr('src', e.target.result);
+            $img.attr('src', e.target.result);
         };
         reader.readAsDataURL(this.files[0]);
     });
 
-  
+    // --- Send single damage image to HR ---
     $(document).on('click', '.admin-empexitreview-damaged-send-btn', function () {
-        var cost = $('.empexitreview-fields-damaged-cost').val();
-        var remarks = $('.empexitreview-damaged-textarea').val();
-        var fileInput = $('.empexitreview-damage-file')[0];
-        var imgSrc = $('.img-area img').attr('src');
+        var $popup = $('#empexitreview-damaged-popup');
+        var cost = $popup.find('.empexitreview-fields-damaged-cost').val();
+        var remarks = $popup.find('.empexitreview-damaged-textarea').val();
+        var fileInput = $popup.find('.empexitreview-damage-file')[0];
+        var imgSrc = $popup.find('.img-area img').attr('src');
 
         if (!cost || !remarks) {
             alert("Please enter cost and comments before sending.");
@@ -209,7 +78,8 @@ $(document).ready(function () {
             alert("Please select a damage image before sending.");
             return;
         }
-              
+
+        // --- AJAX to send single image ---
         var formData = new FormData();
         formData.append("EmployeeID", $('#hdnEmployeeCode').val());
         formData.append("AssetID", selectedAsset.AssetID);
@@ -228,26 +98,30 @@ $(document).ready(function () {
                 if (response.success) {
                     alert("Email notification sent successfully!");
 
-                    // -------------------------------
-                    // Save values back to main div
-                    // -------------------------------
+                    // --- Save values & file into the asset div for final submit ---
                     if (selectedSno) {
                         var $assetDiv = $('.admin-empexitreview-content-info-fields-asset[data-sno="' + selectedSno + '"]');
 
                         $assetDiv.find('.empexitreview-fields-damaged-cost').val(cost);
                         $assetDiv.find('.empexitreview-damaged-textarea').val(remarks);
                         $assetDiv.find('.img-area img').attr('src', imgSrc);
-
-                        // Optional: show damaged icon if hidden
                         $assetDiv.find('.damaged-icon').show();
+
+                        // --- Store the file in a hidden input for final submit ---
+                        var dt = new DataTransfer();
+                        dt.items.add(fileInput.files[0]);
+                        var $assetFileInput = $assetDiv.find('.empexitreview-damage-file');
+                        if ($assetFileInput.length === 0) {
+                            $assetFileInput = $('<input type="file" class="empexitreview-damage-file" hidden />').appendTo($assetDiv);
+                        }
+                        $assetFileInput[0].files = dt.files;
                     }
 
-                    // Hide popup & reset fields
-                    $('#empexitreview-damaged-popup').modal('hide');
-                    $('.empexitreview-fields-damaged-cost').val('');
-                    $('.empexitreview-damaged-textarea').val('');
-                    $('.empexitreview-damage-file').val('');
-                    $('.img-area img').attr('src', '~/Assets/dummy-image.png');
+                    $popup.modal('hide');
+                    $popup.find('.empexitreview-fields-damaged-cost').val('');
+                    $popup.find('.empexitreview-damaged-textarea').val('');
+                    $popup.find('.empexitreview-damage-file').val('');
+                    $popup.find('.img-area img').attr('src', '~/Assets/dummy-image.png');
                 } else {
                     alert("Error: " + response.message);
                 }
@@ -257,34 +131,312 @@ $(document).ready(function () {
             }
         });
     });
-  
+
+    // --- Copy popup values to asset div if modal closed without sending ---
     $(document).on('hidden.bs.modal', '#empexitreview-damaged-popup', function () {
         if (selectedSno) {
             var $assetDiv = $('.admin-empexitreview-content-info-fields-asset[data-sno="' + selectedSno + '"]');
+            var $popup = $('#empexitreview-damaged-popup');
 
-            var cost = $('.empexitreview-fields-damaged-cost').val();
-            var remarks = $('.empexitreview-damaged-textarea').val();
-            var imgSrc = $('.img-area img').attr('src');
+            var cost = $popup.find('.empexitreview-fields-damaged-cost').val();
+            var remarks = $popup.find('.empexitreview-damaged-textarea').val();
+            var imgSrc = $popup.find('.img-area img').attr('src');
+            var fileInput = $popup.find('.empexitreview-damage-file')[0];
 
             if (cost || remarks || (imgSrc && imgSrc.indexOf('dummy-image.png') === -1)) {
                 $assetDiv.find('.empexitreview-fields-damaged-cost').val(cost);
                 $assetDiv.find('.empexitreview-damaged-textarea').val(remarks);
                 $assetDiv.find('.img-area img').attr('src', imgSrc);
-
-                // Optional: show damaged icon
                 $assetDiv.find('.damaged-icon').show();
+
+                if (fileInput && fileInput.files.length > 0) {
+                    var dt = new DataTransfer();
+                    dt.items.add(fileInput.files[0]);
+                    var $assetFileInput = $assetDiv.find('.empexitreview-damage-file');
+                    if ($assetFileInput.length === 0) {
+                        $assetFileInput = $('<input type="file" class="empexitreview-damage-file" hidden />').appendTo($assetDiv);
+                    }
+                    $assetFileInput[0].files = dt.files;
+                }
             }
 
             selectedSno = null;
         }
     });
-   
+
     $(document).on('click', '.admin-empexitreview-damaged-cancel-btn', function () {
         $('#empexitreview-damaged-popup').modal('hide');
     });
+       
+    $(document).ready(function () {
+               
+        $(document).on("change keyup", "input, select, textarea", function () {
+            if ($(this).val()) {
+                $(this).removeClass("is-invalid").addClass("is-valid");
+            } else {
+                $(this).removeClass("is-valid");
+            }
+        });
+
+        $(document).on("click", ".admin-empexitreview-confirm-submit-btn", function () {
+
+            var isValid = true;
+
+            $(".admin-empexitreview-content-info-fields-asset").each(function () {
+                var $asset = $(this);               
+              
+                var returnedStatus = $asset.find(".empexitreview-refund-status").val();
+                if (!returnedStatus) {
+                    $asset.find(".empexitreview-refund-status").addClass("is-invalid");
+                    isValid = false;
+                } else {
+                    $asset.find(".empexitreview-refund-status").removeClass("is-invalid").addClass("is-valid");
+                }
+
+         
+                var condition = $asset.find(".empexitreview-condition").val();
+                if (!condition) {
+                    $asset.find(".empexitreview-condition").addClass("is-invalid");
+                    isValid = false;
+                } else {
+                    $asset.find(".empexitreview-condition").removeClass("is-invalid").addClass("is-valid");
+                }
+
+                var remarks = $asset.find(".empexitreview-remarks").val();
+                if (!remarks) {
+                    $asset.find(".empexitreview-remarks").addClass("is-invalid");
+                    isValid = false;
+                } else {
+                    $asset.find(".empexitreview-remarks").removeClass("is-invalid").addClass("is-valid");
+                }
+               
+            });
+             
+            var exitFields = [
+                ".email-account-disabled", ".empexitreview-fields-textarea-EmialAccount",
+                ".door-access-removal", ".empexitreview-fields-textarea-IdentityDoor",
+                ".system-access-terminated", ".empexitreview-fields-textarea-SystemAccess",
+                ".vpn-access-revoked", ".empexitreview-fields-textarea-VPN",
+                ".mfa-revoked", ".empexitreview-fields-textarea-MFA",
+                ".returned-all-communication", ".empexitreview-fields-textarea-Communication",
+                ".project-tool", ".empexitreview-fields-textarea-ProjectTool",
+                ".cloud-access", ".empexitreview-fields-textarea-Cloud",
+                ".email-groups", ".empexitreview-fields-textarea-EmailGroups",
+                ".design-tools", ".empexitreview-fields-textarea-DesignTools",
+                ".empexitreview-others-access",
+                ".backup-files-data", ".empexitreview-fields-textarea-BackupFiles",
+                ".client-data-secured", ".empexitreview-fields-textarea-ClientData",
+                ".personal-data-demoved", "#empexitreview-fields-textarea-PersonalData",
+                ".data-wiping-devices", ".empexitreview-fields-textarea-DataWiping",
+                ".removal-access-management-system", "#empexitreview-fields-textarea-RemovalAccess",
+                ".transfer-credentials", ".empexitreview-fields-textarea-TransferCredentials",
+                ".empexitreview-others-awareness",
+                ".empexitreview-others",
+                ".empexitreview-submittedby", ".empexitreview-status"
+            ];
+
+            exitFields.forEach(function (selector) {
+                $(selector).each(function () {
+                    var $field = $(this);
+                    var val = $field.val() ? $field.val().trim() : "";
+
+                    if (val === "" || val === "Select Yes/No" || val === "Select Name" || val === "Select Status") {
+                        $field.removeClass("is-valid").addClass("is-invalid");
+                        isValid = false;
+                    } else {
+                        $field.removeClass("is-invalid").addClass("is-valid");
+                    }
+                });
+            });
+
+            function validateSelect(selector) {
+                $(selector).each(function () {
+                    var $select = $(this);
+                    var val = $select.val() ? $select.val().trim() : "";
+                    if (val === "" || val === "Select Name" || val === "Select Status") {
+                        $select.removeClass("is-valid").addClass("is-invalid");
+                        isValid = false;
+                    } else {
+                        $select.removeClass("is-invalid").addClass("is-valid");
+                    }
+                });
+            }
+
+           
+            validateSelect(".empexitreview-submittedby");
+            validateSelect(".empexitreview-status");                       
+
+            var submittedDate = $("#empexitreview-submitteddate").val();
+            if (!submittedDate) {
+                $("#empexitreview-submitteddate").addClass("is-invalid");
+                isValid = false;
+            } else {
+                $("#empexitreview-submitteddate").removeClass("is-invalid").addClass("is-valid");
+            }
+
+            if (!$("#admin-emponboardview-confirm-checkbox").is(":checked")) {
+                $("#admin-emponboardview-confirm-checkbox").addClass("is-invalid");
+                isValid = false;
+            } else {
+                $("#admin-emponboardview-confirm-checkbox").removeClass("is-invalid").addClass("is-valid");
+            }
+
+            if (!isValid) {
+                $(".show-progress").hide();
+                showExitReviewPopup("warning", "Please fill all mandatory fields.");
+                return;
+            }
+
+            $(".show-progress").show();
+
+            var employeeId = $("#hdnEmployeeCode").val();
+            var formData = new FormData();
+            formData.append("EmployeeID", employeeId);
+                        
+            var assets = [];
+
+            $(".admin-empexitreview-content-info-fields-asset").each(function (index) {
+                var $asset = $(this);
+                var assetType = $asset.find('.model span').text().trim() === "Model"
+                    ? $asset.find('.model').contents().filter(function () { return this.nodeType === 3; }).text().trim()
+                    : "";
+
+                var assetID = "";
+                $asset.find(".assetid").each(function () {
+                    if ($(this).find("span").text().trim() === "Asset ID") {
+                        assetID = $(this).contents().filter(function () { return this.nodeType === 3; }).text().trim();
+                    }
+                });
+
+                var serialNo = "";
+                $asset.find(".assetid").each(function () {
+                    if ($(this).find("span").text().trim() === "Serial No") {
+                        serialNo = $(this).contents().filter(function () { return this.nodeType === 3; }).text().trim();
+                    }
+                });
+
+                var condition = $asset.find(".empexitreview-condition").val();
+                var damageCost = "";
+                var damageComments = "";
+
+                if (condition === "Damaged") {
+                    var fileInput = $asset.find(".empexitreview-damage-file")[0];
+                    if (fileInput && fileInput.files.length > 0) {
+                        formData.append(`Assets[${index}].DamageFile`, fileInput.files[0]);
+                    }
+
+                    damageCost = $asset.find(".empexitreview-fields-damaged-cost").val() || "";
+                    damageComments = $asset.find(".empexitreview-damaged-textarea").val() || "";
+                }
+
+                assets.push({
+                    EmployeeID: employeeId,
+                    AssetID: assetID,
+                    AssetType: assetType,
+                    AssetSerialNo: serialNo,
+                    ReturnedStatus: $asset.find(".empexitreview-refund-status").val(),
+                    Condition: condition,
+                    Remarks: $asset.find(".empexitreview-remarks").val(),
+                    DamageCost: damageCost,
+                    DamageComments: damageComments
+                });
+            });
+
+            var submittedBySelect = $(".empexitreview-submittedby");
+            var exitDetails = {
+                EmployeeID: employeeId,
+                EmailAccountDisabled: $(".email-account-disabled").val(),
+                EmailAccountRemarks: $(".empexitreview-fields-textarea-EmialAccount").val(),
+                IdentityAccessRemoved: $(".door-access-removal").val(),
+                IdentityAccessRemarks: $(".empexitreview-fields-textarea-IdentityDoor").val(),
+                SystemNetworkAccessTerminated: $(".system-access-terminated").val(),
+                SystemNetworkRemarks: $(".empexitreview-fields-textarea-SystemAccess").val(),
+                VPNAccessRevoked: $(".vpn-access-revoked").val(),
+                VPNRemarks: $(".empexitreview-fields-textarea-VPN").val(),
+                MFARemoved: $(".mfa-revoked").val(),
+                MFARemarks: $(".empexitreview-fields-textarea-MFA").val(),
+                CommunicationPlatform: $(".returned-all-communication").val(),
+                CommunicationRemarks: $(".empexitreview-fields-textarea-Communication").val(),
+                ProjectManagementTool: $(".project-tool").val(),
+                ProjectToolRemarks: $(".empexitreview-fields-textarea-ProjectTool").val(),
+                CloudAccessRevoked: $(".cloud-access").val(),
+                CloudRemarks: $(".empexitreview-fields-textarea-Cloud").val(),
+                EmaiGroupsAccess: $(".email-groups").val(),
+                EmaiGroupsRemarks: $(".empexitreview-fields-textarea-EmailGroups").val(),
+                DevelopmentToolAccess: $(".design-tools").val(),
+                DevelopmentToolRemarks: $(".empexitreview-fields-textarea-DesignTools").val(),
+                AccesPermissionsOverallComments: $(".empexitreview-others-access").val(),
+                BackupData: $(".backup-files-data").val(),
+                BackupDataRemarks: $(".empexitreview-fields-textarea-BackupFiles").val(),
+                ClientDataSecured: $(".client-data-secured").val(),
+                ClientDataSecuredRemarks: $(".empexitreview-fields-textarea-ClientData").val(),
+                PersonalData: $(".personal-data-demoved").val(),
+                PersonalDataRemarks: $("#empexitreview-fields-textarea-PersonalData").val(),
+                DataWiping: $(".data-wiping-devices").val(),
+                DataWipingRemarks: $(".empexitreview-fields-textarea-DataWiping").val(),
+                AccessManagementRemoval: $(".removal-access-management-system").val(),
+                AccessManagementRemarks: $("#empexitreview-fields-textarea-RemovalAccess").val(),
+                TransferCredentials: $(".transfer-credentials").val(),
+                TransferCredentialRemarks: $(".empexitreview-fields-textarea-TransferCredentials").val(),
+                DataBackupTransferOverallComments: $(".empexitreview-others-awareness").val(),
+                ItAdminAcknowledge: $("#admin-emponboardview-confirm-checkbox").is(":checked"),
+                OverallAssetsComments: $('.empexitreview-others').val(),
+                SubmittedById: submittedBySelect.val(),
+                SubmittedByName: submittedBySelect.find("option:selected").text(),
+                ReviewStatus: $(".empexitreview-status").val(),
+                SubmissionDate: $("#empexitreview-submitteddate").val()
+            };
+
+            formData.append("AssetsJson", JSON.stringify(assets));
+            formData.append("ExitDetailsJson", JSON.stringify(exitDetails));
+
+            $.ajax({
+                url: '/Exit/SaveExitReview',
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (res) {
+                    $(".show-progress").hide();
+                    if (res.success) {
+                        showExitReviewPopup("success", "Exit review submitted successfully!");
+                        setTimeout(function () { location.reload(); }, 1500);
+                    } else {
+                        showExitReviewPopup("warning", "Error: " + res.message);
+                    }
+                },
+                error: function () {
+                    $(".show-progress").hide();
+                    showExitReviewPopup("warning", "Something went wrong.");
+                }
+            });
+
+        });
+
+
+        function showExitReviewPopup(type, message) {
+            var $modal = $("#exit-review-popup");
+            if (type === "success") {
+                $modal.find("img").attr("src", "/assets/correct.png");
+            } else {
+                $modal.find("img").attr("src", "/assets/warning.png");
+            }
+            $modal.find("h6").text(message);
+            $modal.modal("show");
+        }     
+
+    });
+
+    $(document).on("change", "#admin-emponboardview-confirm-checkbox", function () {
+        if ($(this).is(":checked")) {
+            $(this).removeClass("is-invalid").addClass("is-valid");
+        } else {
+            $(this).removeClass("is-valid");
+        }
+    });
+
+
+    ////Export   JS
+
+  
 });
-
-
-
-
-

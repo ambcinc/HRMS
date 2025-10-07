@@ -40,8 +40,8 @@
         <EntityTypeShape EntityType="HRMS_EntityModel.Onboarding" Width="1.5" PointX="7.375" PointY="20.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.IT_Maintenance" Width="1.5" PointX="21.375" PointY="0.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.EmployeeExitDetail" Width="1.5" PointX="3.375" PointY="21.75" />
-        <EntityTypeShape EntityType="HRMS_EntityModel.EmployeeExitITAdminDetail" Width="1.5" PointX="21.375" PointY="7.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.EmployeeAssetReturn" Width="1.5" PointX="21.375" PointY="19.75" />
+        <EntityTypeShape EntityType="HRMS_EntityModel.EmployeeExitITAdminDetail" Width="1.5" PointX="9.375" PointY="22.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
