@@ -13,7 +13,7 @@ namespace HRMS.Models.Employee
 
         public IT_Maintenance EditableRecord = new IT_Maintenance();
 
-        public Onboarding empOnboardingDetails = new Onboarding();
+        public ITOnboarding empOnboardingDetails = new ITOnboarding();
 
         public List<EmployeeBasedClient> Empbasedclients { get; set; } = new List<EmployeeBasedClient>();
 

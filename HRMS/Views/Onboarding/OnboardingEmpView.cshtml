@@ -1,0 +1,675 @@
+﻿@model HRMS.Models.OnboardingModel
+
+@{
+    ViewBag.Title = "Sample1View";
+}
+
+
+<style>
+
+    /* emp onboard view start */
+
+    .admin-emponboardview-view {
+        font-size: 14px;
+    }
+
+    .profile-fallback {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #3E78CF; /* theme color */
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .admin-emponboardview-header-info {
+        display: inline-flex;
+    }
+
+        .admin-emponboardview-header-info .col-lg-4 {
+            display: inline-flex;
+        }
+
+    .admin-emponboardview-img img {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+    }
+
+    .admin-emponboardview-types {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .admin-emponboardview-name-designation {
+        margin-left: 10px;
+    }
+
+    .admin-emponboardview-content-info {
+        border: 1px solid #ccc;
+        padding: 0;
+        margin: 20px 0;
+    }
+
+    .admin-emponboardview-content-info-title {
+        border-bottom: 1px solid #ccc;
+        padding: 5px 15px;
+        background: #D7E5FA66;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .admin-emponboardview-content-info-fields {
+        display: inline-flex;
+        width: 100%;
+        padding: 20px 0 10px 0;
+    }
+
+    .emponboardview-content-b4 {
+        /*border: none;*/
+    }
+
+    .admin-emponboardview-leftarrow {
+        margin-right: 10px;
+        align-items: center;
+        display: inline-flex;
+        cursor: pointer;
+    }
+
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b1-f1 .form-check,
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b2-f1 .form-check,
+    .admin-emponboardview-blocks-ap.admin-emponboardviewblock-b3-f1 .form-check,
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b4-f1 .form-check {
+        padding: 0;
+    }
+
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b1-f1 .form-check label,
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b2-f1 .form-check label,
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b3-f1 .form-check label,
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b4-f1 .form-check label {
+        width: 100%;
+    }
+
+    .admin-emponboardview-blocks-ap .admin-emponboardview-block-title {
+        margin-bottom: 10px;
+    }
+
+    .admin-emponboardview-blocks-ap.admin-emponboardview-block-b4-f1 {
+        display: inline-flex;
+        justify-content: space-between;
+        width: 92%;
+        margin-left: 10px;
+    }
+
+
+    .admin-emponboardview-content-info-fields-asset {
+        flex: 0 0 20%;
+        max-width: 20%;
+    }
+
+    .emponboardview-field-others {
+        margin-bottom: 20px;
+        max-width: 60%;
+    }
+
+    .admin-emponboardview-content-fields-block {
+        @*display: inline-flex;*@
+    }
+
+    .admin-emponboardview-blocks-ap {
+        padding: 0;
+    }
+
+    .admin-emponboardview-block-fields-list {
+        display: inline-flex;
+        padding: 0;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+        .admin-emponboardview-block-fields-list input {
+            margin-left: 15px;
+            width: 100%;
+        }
+
+    .admin-emponboardview-content-info-fields {
+        display: inline-flex;
+        width: 100%;
+        padding: 20px 0 10px 0;
+    }
+
+    .admin-emponboardview-content-fields-info .form-switch {
+        display: inline-flex;
+        justify-content: end;
+        width: 100%;
+        padding: 0;
+    }
+
+        .admin-emponboardview-content-fields-info .form-switch label {
+            width: 100%;
+        }
+
+    .emp-ef-emponboardview-content-details {
+        padding: 15px 0;
+    }
+
+    .emp-ef-emponboardview-content-details .emp-ef-emponboardview-access-permission-blocks {
+        display: inline-flex;
+        margin-bottom: 15px;
+    }
+
+    .emp-ef-emponboardview-content-details i {
+        margin-right: 10px;
+        color: #4CAF50;
+    }
+
+    .emp-ef-emponboardview-content-details .emp-ef-emponboardview-ap-content {
+        margin-left: 29px;
+    }
+
+    /* emp onboard view end */
+
+
+    .admin-emponboardview-content-info-fields .admin-emponboardview-content-fields-info .form-switch {
+        display: inline-flex;
+        justify-content: right;
+        padding: 0;
+        width: 100%;
+    }
+
+        .admin-emponboardview-content-info-fields .admin-emponboardview-content-fields-info .form-switch label {
+            font-weight: bold;
+            width: 100%;
+        }
+
+    .admin-emponboardview-content-info-fields .admin-emponboardview-content-fields-info .admin-emponboardview-ap-subtitle,
+    .emponboardview-submittedby-name,
+    .emponboardview-submitteddate-date {
+        color: gray;
+    }
+
+    #ITSecurityCheckChecked {
+        margin-top: 20px;
+    }
+
+    .family {
+        @*padding: 0 0px 0 15px;*@
+        margin-bottom: 15px;
+    }
+
+    .person {
+        border: 1px solid #ccc;
+        padding: 10px;
+        background-color: #FFFFFF;
+        display: inline-block;
+        font-size: 12px;
+        width: 100%;
+    }
+
+    .tree-child img {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        margin-bottom: 10px;
+    }
+
+    .person div {
+        text-align: center;
+    }
+
+    .allocate-info span {
+        color: gray;
+    }
+
+
+
+    :root {
+        --blue: #0071FF;
+        --light-blue: #B6DBF6;
+        --dark-blue: #005DD1;
+        --grey: #f2f2f2;
+    }
+
+    .container {
+        padding: 0;
+    }
+
+    .img-area {
+        position: relative;
+        width: 100%;
+        height: 150px;
+        background: var(--grey);
+        margin-bottom: 10px;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+        .img-area .icon {
+            font-size: 100px;
+        }
+
+        .img-area h3 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .img-area p {
+            color: #999;
+        }
+
+        .img-area p span {
+            font-weight: 600;
+        }
+
+    .img-area img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        z-index: 100;
+    }
+
+    .img-area::before {
+        content: attr(data-img);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, .5);
+        color: #fff;
+        font-weight: 500;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+        opacity: 0;
+        transition: all .3s ease;
+        z-index: 200;
+    }
+
+    .img-area.active:hover::before {
+        opacity: 1;
+    }
+
+    .select-image {
+        display: block;
+        width: 100%;
+        padding: 3px 0;
+        border-radius: 2px;
+        background: #fff !important;
+        color: #3E78CF;
+        font-size: 14px;
+        border: 1px solid #3E78CF;
+        cursor: pointer;
+        transition: all .3s ease;
+    }
+
+    .select-image:hover {
+        background: var(--dark-blue);
+    }
+
+
+
+</style>
+
+@Html.Partial("_NavBar")
+
+<div class="container-fluid">
+    <div class="hiddenadmindashboard" style="display: none"></div>
+    @Html.Partial("_adminsidemenu")
+    <div class="main-content container-fluid emponboardview-tab" style="width: 84%">
+        <div class="content admin-emponboardview-container" style="margin-left: -10px; ">
+            <div class="admin-emponboardview-view">
+                <div class="container-fluid top admin-emponboardview">
+                    <div class="row navbar align-items-center">
+                        <!-- asset column -->
+                        <div class="col-lg-3 col-md-5 topic d-flex res-admin-title">
+                            <span class="admin-emponboardview-leftarrow"
+                                  onclick="window.location.href='@Url.Action("Index", "Onboarding")'">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </span>
+
+                            <h4 class="header mb-0 text-right">View</h4>
+                        </div>
+                    </div>
+                    <div class="col-lg-12 admin-emponboardview-header-info">
+                        <div class="col-lg-4">
+                            <div class="admin-emponboardview-img">
+                                @if (!string.IsNullOrEmpty(Model.EmpImagePath))
+                                {
+                                    <img src="~/Assets/EmpImages/@Model.EmpImagePath" alt="Emp" />
+                                }
+                                else
+                                {
+                                    <div class="profile-fallback">
+                                        @( !string.IsNullOrEmpty(Model.EmployeeName) ? Model.EmployeeName.Substring(0, 1).ToUpper() : "?" )
+                                    </div>
+                                }                                
+                            </div>
+
+                            <div class="admin-emponboardview-name-designation">
+                                <div class="admin-emponboardview-name">@Model.EmployeeName</div>
+                                <div class="admin-emponboardview-designation">@Model.Designation</div>
+                            </div>
+                            <input type="hidden" id="hdnEmployeeCode" value="@Model.EmployeeCode" />
+                        </div>
+
+                        <div class="col-lg-2">
+                            <div class="admin-emponboardview-types">DOJ</div>
+                            <div class="admin-emponboardview-types-info">  @(Model.DOJ.HasValue ? Model.DOJ.Value.ToString("dd-MM-yyyy") : "N/A")</div>
+                        </div>
+
+                        <div class="col-lg-2">
+                            <div class="admin-emponboardview-types">Reporting Manager</div>
+                            <div class="admin-emponboardview-types-info">@Model.ReportingManager</div>
+                        </div>
+
+                        <div class="col-lg-2">
+                            <div class="admin-emponboardview-types">Location</div>
+                            <div class="admin-emponboardview-types-info">@Model.Location</div>
+                        </div>
+
+                        <div class="col-lg-2">
+                            <div class="admin-emponboardview-types">Department</div>
+                            <div class="admin-emponboardview-types-info">@Model.Department</div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 admin-emponboardview-content-info emponboardview-content-b1">
+                        <div class="admin-emponboardview-content-info-title">Asset Issuance</div>
+
+                        <div class="admin-emponboardview-content-info-fields">
+
+                            @if ((Model.AllEmpAssets != null && Model.AllEmpAssets.Any()) || (Model.AllOtherAssets != null && Model.AllOtherAssets.Any()))
+                            {
+                               
+                                if (Model.AllEmpAssets != null && Model.AllEmpAssets.Any())
+                                {
+                                    foreach (var asset in Model.AllEmpAssets)
+                                    {
+                                        <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                                            <div class="family">
+                                                <div class="person child male">
+                                                    <div class="name allocate-details tree-child">
+                                                        <img src="@asset.AssetImage" alt="Asset Image">
+                                                        <div class="allocate-info">
+                                                            <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
+                                                            <div class="assettype"><span>Asset Type</span> @asset.AssetType</div>                                                            
+                                                            <div class="allocatedby"><span>Allocated By</span> @asset.AssignedBy</div>
+                                                            <div class="allocateddate">
+                                                                <span>Allocated Date</span> @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "-")
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+
+                               
+                                if (Model.AllOtherAssets != null && Model.AllOtherAssets.Any())
+                                {
+                                    foreach (var asset in Model.AllOtherAssets)
+                                    {
+                                        <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                                            <div class="family">
+                                                <div class="person child male">
+                                                    <div class="name allocate-details tree-child">
+                                                        <img src="@asset.AssetType1Image ?? " /Assets/01_Laptop.png"" alt="Asset Image">
+                                                        <div class="allocate-info">
+                                                            <div class="model"><span>Model</span> @asset.AssetType1</div>
+                                                            <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
+                                                            <div class="allocatedby"><span>Allocated By</span> @asset.AssignedBy</div>
+                                                            <div class="allocateddate">
+                                                                <span>Allocated Date</span> @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "-")
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                <div class="col-12 text-center text-muted">
+                                    No assets assigned.
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 admin-emponboardview-content-info emponboardview-content-b2">
+                        <div class="admin-emponboardview-content-info-title">Access & Permissions</div>
+                        <div class="emp-ef-emponboardview-content-details">
+
+                            <div class="col-lg-12 emp-ef-emponboardview-access-permission-blocks">
+
+                                @if (Model.EmailAccountAccess == true)
+                                {
+                                    <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Email Account Access</span>
+                                    </div>
+                                }
+
+                                @if (Model.IdentityDoorAccess == true)
+                                {
+                                    <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Identity & Door Access</span>
+                                    </div>
+                                }
+
+                                @if (Model.SysNetworkAccess == true)
+                                {
+                                    <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>System & Network Access</span>
+                                    </div>
+                                }
+
+                                @if (Model.VPNAccess == true)
+                                {
+                                    <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>VPN</span>
+                                    </div>
+                                }
+
+                                @if (Model.MFA2FAAccess == true)
+                                {
+                                    <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>MFA/2FA</span>
+                                    </div>
+                                }
+
+                            </div>
+
+
+                            <div class="col-lg-12 emp-ef-emponboardview-access-permission-blocks">
+                                <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                    <div class="emp-ef-emponboardview-ap-title">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Communication Platform</span>
+                                    </div>
+                                    <div class="emp-ef-emponboardview-ap-content">
+                                        @if (Model.OutlookAccess == true)
+                                        {
+                                            <div class="emp-ef-emponboardview-ap-content-list">Microsoft Outlook Access</div>
+                                        }
+                                        @if (Model.TeamsAccess == true)
+                                        {
+                                            <div class="emp-ef-emponboardview-ap-content-list">Microsoft Teams Access</div>
+                                        }
+                                        @if (Model.OneDriveAccess == true)
+                                        {
+                                            <div class="emp-ef-emponboardview-ap-content-list">Microsoft OneDrive Access</div>
+                                        }
+                                        @if (Model.SharePointAccess == true)
+                                        {
+                                            <div class="emp-ef-emponboardview-ap-content-list">Microsoft SharePoint Access</div>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                    <div class="emp-ef-emponboardview-ap-title">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Project Management Tools</span>
+                                    </div>
+                                    <div class="emp-ef-emponboardview-ap-content">
+                                        @if (Model.Jira == true)
+                                        {
+                                            <div class="emp-ef-emponboardview-ap-content-list">Jira</div>
+                                        }
+                                        @if (Model.Asana == true)
+                                        {
+                                            <div class="emp-ef-emponboardview-ap-content-list">Asana</div>
+                                        }
+                                        @if (Model.Trello == true)
+                                        {
+                                            <div class="emp-ef-emponboardview-ap-content-list">Trello</div>
+                                        }
+                                        @if (Model.ProjectManageNA == true)
+                                        {
+                                            <div class="emp-ef-emponboardview-ap-content-list">Not Applicable</div>
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                    <div class="emp-ef-emponboardview-ap-title">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Cloud Access</span>
+                                    </div>
+                                    <div class="emp-ef-emponboardview-ap-content">
+                                        @if (Model.AWS == true)
+                                        {
+                                            <div class="emp-ef-emponboardview-ap-content-list">AWS</div>
+                                        }
+                                        @if (Model.Azure == true)
+                                        {
+                                            <div class="emp-ef-emponboardview-ap-content-list">Azure</div>
+                                        }
+                                        @if (Model.CloudFlare == true)
+                                        {
+                                            <div class="emp-ef-emponboardview-ap-content-list">Cloud Flare</div>
+                                        }
+                                        @if (Model.CloudNotApplicable == true)
+                                        {
+                                            <div class="emp-ef-emponboardview-ap-content-list">Not Applicable</div>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                    <div class="emp-ef-emponboardview-ap-title">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Email Group</span>
+                                    </div>
+                                    <div class="emp-ef-emponboardview-ap-content">
+                                        <div class="emp-ef-emponboardview-ap-content-list">@Model.EmailGroupNames</div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                    <div class="emp-ef-emponboardview-ap-title">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Design Tools</span>
+                                    </div>
+                                    <div class="emp-ef-emponboardview-ap-content">
+                                        <div class="emp-ef-emponboardview-ap-content-list">@Model.DesignToolNames</div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                    <div class="emp-ef-emponboardview-ap-title">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>Development</span>
+                                    </div>
+                                    <div class="emp-ef-emponboardview-ap-content">
+                                        <div class="emp-ef-emponboardview-ap-content-list">@Model.DevelopmentToolNames</div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 admin-emponboardview-content-info emponboardview-content-b3">
+                        <div class="admin-emponboardview-content-info-title">Awareness Program</div>
+                        <div class="admin-emponboardview-content-info-fields">
+                            <div class="col-lg-3 admin-emponboardview-content-fields-info">
+                                <div class="form-check form-switch">
+                                    <label class="form-check-label" for="tupPolicyCheckChecked">TUP Policy Documentation*</label>
+                                    <input class="form-check-input" type="checkbox" role="switch" id="tupPolicyCheckChecked"  @(Model.TupPolicyDocument == true ? "checked" : "")>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 admin-emponboardview-content-fields-info">
+                                <div class="form-check form-switch">
+                                    <div class="admin-emponboardview-ap-block">
+                                        <label class="form-check-label" for="ITSecurityCheckChecked">Information Technology Security Awareness Program*</label>
+                                        <div class="admin-emponboardview-ap-subtitle">Mark as completed when the employee has finished the security awareness training</div>
+                                    </div>
+                                    <div class="admin-emponboardview-ap-block"><input class="form-check-input" type="checkbox" role="switch" id="ITSecurityCheckChecked"  @(Model.InformationSecurityAwareness == true ? "checked" : "")></div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-12 admin-emponboardview-content-info emponboardview-content-b4">
+                        <div class="admin-emponboardview-content-info-title">Submission Details</div>
+                        <div class="admin-emponboardview-content-info-fields">
+
+                            <div class="col-lg-3 col-md-3">
+                                <div class="form-group emponboardview-submittedby-tabs">
+                                    <label for="emponboardview-submittedby">Submitted By*</label>
+                                    <div class="col-lg-11 admin-emponboardview-block-fields-list emponboardview-submittedby-name">
+                                        @Model.SubmittedByName
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-3">
+                                <div class="form-group emponboardview-submitteddate-tabs">
+                                    <label for="emponboardview-submitteddate">Submitted Date*</label>
+                                    <div class="col-lg-11 admin-emponboardview-block-fields-list emponboardview-submitteddate-date">
+                                        @(Model.SubmittedDate.HasValue ? Model.SubmittedDate.Value.ToString("dd-MM-yyyy") : "N/A")
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-3">
+                                <div class="form-group emponboardview-submitteddate-tabs">
+                                    <label for="emponboardview-submitteddate">Onboarding Status</label>
+                                    <div class="col-lg-11 admin-emponboardview-block-fields-list emponboardview-submitteddate-date">
+                                        @Model.OnboardingStatus
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

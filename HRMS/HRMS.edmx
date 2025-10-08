@@ -488,6 +488,57 @@
           <Property Name="TicketcloseImage2" Type="varchar" MaxLength="255" />
           <Property Name="TicketcloseImage3" Type="varchar" MaxLength="255" />
         </EntityType>
+        <EntityType Name="ITOnboarding">
+          <Key>
+            <PropertyRef Name="OnboardingID" />
+          </Key>
+          <Property Name="OnboardingID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmployeeCode" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="EmployeeName" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="EmployeeEmailID" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="DOJ" Type="datetime" />
+          <Property Name="EmpImagePath" Type="varchar" MaxLength="500" />
+          <Property Name="ReportingManager" Type="varchar" MaxLength="200" />
+          <Property Name="EmploymentType" Type="varchar" MaxLength="100" />
+          <Property Name="Location" Type="varchar" MaxLength="250" />
+          <Property Name="Department" Type="varchar" MaxLength="250" />
+          <Property Name="Designation" Type="varchar" MaxLength="250" />
+          <Property Name="CapitalAsset" Type="varchar" MaxLength="500" />
+          <Property Name="OtherAsset" Type="varchar" MaxLength="500" />
+          <Property Name="EmailAccountAccess" Type="bit" />
+          <Property Name="IdentityDoorAccess" Type="bit" />
+          <Property Name="SysNetworkAccess" Type="bit" />
+          <Property Name="VPNAccess" Type="bit" />
+          <Property Name="MFA2FAAccess" Type="bit" />
+          <Property Name="TeamsAccess" Type="bit" />
+          <Property Name="OutlookAccess" Type="bit" />
+          <Property Name="OneDriveAccess" Type="bit" />
+          <Property Name="SharePointAccess" Type="bit" />
+          <Property Name="CommunicationRemarks" Type="varchar(max)" />
+          <Property Name="Jira" Type="bit" />
+          <Property Name="Asana" Type="bit" />
+          <Property Name="Trello" Type="bit" />
+          <Property Name="ProjectManageNA" Type="bit" />
+          <Property Name="ProjectManageRemarks" Type="varchar(max)" />
+          <Property Name="AWS" Type="bit" />
+          <Property Name="Azure" Type="bit" />
+          <Property Name="CloudFlare" Type="bit" />
+          <Property Name="CloudNotApplicable" Type="bit" />
+          <Property Name="CloudAccessRemarks" Type="varchar(max)" />
+          <Property Name="EmailGroupNames" Type="varchar" MaxLength="1000" />
+          <Property Name="DesignToolNames" Type="varchar" MaxLength="1000" />
+          <Property Name="DevelopmentToolNames" Type="varchar" MaxLength="1000" />
+          <Property Name="TupPolicyDocument" Type="bit" />
+          <Property Name="InformationSecurityAwareness" Type="bit" />
+          <Property Name="OnboardingStatus" Type="varchar" MaxLength="250" />
+          <Property Name="SubmittedByID" Type="varchar" MaxLength="250" />
+          <Property Name="SubmittedByName" Type="varchar" MaxLength="250" />
+          <Property Name="SubmittedDate" Type="datetime" />
+          <Property Name="CreatedDate" Type="datetime" />
+          <Property Name="CreatedBy" Type="varchar" MaxLength="200" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="UpdatedBy" Type="varchar" MaxLength="200" />
+        </EntityType>
         <EntityType Name="JobDetails">
           <Key>
             <PropertyRef Name="JobID" />
@@ -579,46 +630,6 @@
           <Property Name="ReplyComments" Type="varchar" MaxLength="1000" />
           <Property Name="Notification replyDate" Type="datetime" />
           <Property Name="RepiedSno" Type="int" />
-        </EntityType>
-        <EntityType Name="Onboarding">
-          <Key>
-            <PropertyRef Name="EmployeeCode" />
-          </Key>
-          <Property Name="OnboardingID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="EmployeeCode" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="EmployeeName" Type="varchar" MaxLength="150" />
-          <Property Name="DOJ" Type="date" />
-          <Property Name="EmploymentType" Type="varchar" MaxLength="250" />
-          <Property Name="Location" Type="varchar" MaxLength="250" />
-          <Property Name="Department" Type="varchar" MaxLength="250" />
-          <Property Name="Designation" Type="varchar" MaxLength="250" />
-          <Property Name="CapitalAsset" Type="varchar" MaxLength="250" />
-          <Property Name="OtherAsset" Type="varchar" MaxLength="250" />
-          <Property Name="OutlookAccess" Type="bit" />
-          <Property Name="TeamsAccess" Type="bit" />
-          <Property Name="OneDriveAccess" Type="bit" />
-          <Property Name="SharePointAccess" Type="bit" />
-          <Property Name="EmailGroupAdd" Type="bit" />
-          <Property Name="EmailGroupComments" Type="varchar(max)" />
-          <Property Name="ClientEmailVPNAccess" Type="bit" />
-          <Property Name="ClientEmailComments" Type="varchar(max)" />
-          <Property Name="IDCardDoorAccess" Type="varchar" MaxLength="250" />
-          <Property Name="TUPComputerPolicy" Type="varchar" MaxLength="100" />
-          <Property Name="PhysicalAssetSecurity" Type="bit" />
-          <Property Name="PhysicalAssetSecurityComments" Type="varchar(max)" />
-          <Property Name="EmailCommunicationSecurity" Type="bit" />
-          <Property Name="EmailCommunicationSecurityComments" Type="varchar(max)" />
-          <Property Name="InstalledApplications" Type="bit" />
-          <Property Name="InstalledApplicationsComments" Type="varchar(max)" />
-          <Property Name="Status" Type="varchar" MaxLength="50" />
-          <Property Name="SubmittedBy" Type="varchar" MaxLength="100" />
-          <Property Name="SubmittedDate" Type="date" />
-          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
-          <Property Name="CreatedBy" Type="varchar" MaxLength="100" Nullable="false" />
-          <Property Name="UpdatedDate" Type="datetime" />
-          <Property Name="UpdatedBy" Type="varchar" MaxLength="100" />
-          <Property Name="Empimagepath" Type="varchar" MaxLength="1000" />
-          <Property Name="SubmittedByName" Type="varchar" MaxLength="250" />
         </EntityType>
         <EntityType Name="OtherAssets">
           <Key>
@@ -895,13 +906,13 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="HRAnnouncements" EntityType="Self.HRAnnouncements" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IT_Maintenance" EntityType="Self.IT_Maintenance" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IT_Ticket" EntityType="Self.IT_Ticket" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ITOnboarding" EntityType="Self.ITOnboarding" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="JobDetails" EntityType="Self.JobDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="JobReferral" EntityType="Self.JobReferral" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LeaveBalance" EntityType="Self.LeaveBalance" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LeaveRM" EntityType="Self.LeaveRM" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Location" EntityType="Self.Location" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Notifications" EntityType="Self.Notifications" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Onboarding" EntityType="Self.Onboarding" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OtherAssets" EntityType="Self.OtherAssets" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="otherAssetTransfer" EntityType="Self.otherAssetTransfer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PurchaseRequest" EntityType="Self.PurchaseRequest" Schema="dbo" store:Type="Tables" />
@@ -988,11 +999,11 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="IT_Ticket" EntityType="HRMS_EntityModel.IT_Ticket" />
           <EntitySet Name="OtherAssets" EntityType="HRMS_EntityModel.OtherAsset" />
           <EntitySet Name="otherAssetTransfers" EntityType="HRMS_EntityModel.otherAssetTransfer" />
-          <EntitySet Name="Onboardings" EntityType="HRMS_EntityModel.Onboarding" />
           <EntitySet Name="IT_Maintenance" EntityType="HRMS_EntityModel.IT_Maintenance" />
           <EntitySet Name="EmployeeExitDetails" EntityType="HRMS_EntityModel.EmployeeExitDetail" />
           <EntitySet Name="EmployeeAssetReturns" EntityType="HRMS_EntityModel.EmployeeAssetReturn" />
           <EntitySet Name="EmployeeExitITAdminDetails" EntityType="HRMS_EntityModel.EmployeeExitITAdminDetail" />
+          <EntitySet Name="ITOnboardings" EntityType="HRMS_EntityModel.ITOnboarding" />
         </EntityContainer>
         <EntityType Name="Client">
           <Key>
@@ -1643,46 +1654,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="CreatedDate" Type="DateTime" Precision="3" />
           <Property Name="CreatedBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="Onboarding">
-          <Key>
-            <PropertyRef Name="EmployeeCode" />
-          </Key>
-          <Property Name="OnboardingID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="EmployeeCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="EmployeeName" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
-          <Property Name="DOJ" Type="DateTime" Precision="0" />
-          <Property Name="EmploymentType" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="Location" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="Department" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="Designation" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="CapitalAsset" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="OtherAsset" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="OutlookAccess" Type="Boolean" />
-          <Property Name="TeamsAccess" Type="Boolean" />
-          <Property Name="OneDriveAccess" Type="Boolean" />
-          <Property Name="SharePointAccess" Type="Boolean" />
-          <Property Name="EmailGroupAdd" Type="Boolean" />
-          <Property Name="EmailGroupComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="ClientEmailVPNAccess" Type="Boolean" />
-          <Property Name="ClientEmailComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="IDCardDoorAccess" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="TUPComputerPolicy" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="PhysicalAssetSecurity" Type="Boolean" />
-          <Property Name="PhysicalAssetSecurityComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="EmailCommunicationSecurity" Type="Boolean" />
-          <Property Name="EmailCommunicationSecurityComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="InstalledApplications" Type="Boolean" />
-          <Property Name="InstalledApplicationsComments" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="SubmittedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="SubmittedDate" Type="DateTime" Precision="0" />
-          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
-          <Property Name="UpdatedBy" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="Empimagepath" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
-          <Property Name="SubmittedByName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="IT_Maintenance">
           <Key>
             <PropertyRef Name="Sno" />
@@ -1843,6 +1814,57 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="EmployeeImage" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="ReportingManager" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="SubmissionDate" Type="DateTime" Precision="0" />
+        </EntityType>
+        <EntityType Name="ITOnboarding">
+          <Key>
+            <PropertyRef Name="OnboardingID" />
+          </Key>
+          <Property Name="OnboardingID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmployeeCode" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeName" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeEmailID" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="DOJ" Type="DateTime" Precision="3" />
+          <Property Name="EmpImagePath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ReportingManager" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="EmploymentType" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Location" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Department" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Designation" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="CapitalAsset" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="OtherAsset" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="EmailAccountAccess" Type="Boolean" />
+          <Property Name="IdentityDoorAccess" Type="Boolean" />
+          <Property Name="SysNetworkAccess" Type="Boolean" />
+          <Property Name="VPNAccess" Type="Boolean" />
+          <Property Name="MFA2FAAccess" Type="Boolean" />
+          <Property Name="TeamsAccess" Type="Boolean" />
+          <Property Name="OutlookAccess" Type="Boolean" />
+          <Property Name="OneDriveAccess" Type="Boolean" />
+          <Property Name="SharePointAccess" Type="Boolean" />
+          <Property Name="CommunicationRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Jira" Type="Boolean" />
+          <Property Name="Asana" Type="Boolean" />
+          <Property Name="Trello" Type="Boolean" />
+          <Property Name="ProjectManageNA" Type="Boolean" />
+          <Property Name="ProjectManageRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="AWS" Type="Boolean" />
+          <Property Name="Azure" Type="Boolean" />
+          <Property Name="CloudFlare" Type="Boolean" />
+          <Property Name="CloudNotApplicable" Type="Boolean" />
+          <Property Name="CloudAccessRemarks" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="EmailGroupNames" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="DesignToolNames" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="DevelopmentToolNames" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="TupPolicyDocument" Type="Boolean" />
+          <Property Name="InformationSecurityAwareness" Type="Boolean" />
+          <Property Name="OnboardingStatus" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="SubmittedByID" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="SubmittedByName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="SubmittedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2544,47 +2566,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Onboardings">
-            <EntityTypeMapping TypeName="HRMS_EntityModel.Onboarding">
-              <MappingFragment StoreEntitySet="Onboarding">
-                <ScalarProperty Name="SubmittedByName" ColumnName="SubmittedByName" />
-                <ScalarProperty Name="Empimagepath" ColumnName="Empimagepath" />
-                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
-                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
-                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
-                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
-                <ScalarProperty Name="SubmittedDate" ColumnName="SubmittedDate" />
-                <ScalarProperty Name="SubmittedBy" ColumnName="SubmittedBy" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
-                <ScalarProperty Name="InstalledApplicationsComments" ColumnName="InstalledApplicationsComments" />
-                <ScalarProperty Name="InstalledApplications" ColumnName="InstalledApplications" />
-                <ScalarProperty Name="EmailCommunicationSecurityComments" ColumnName="EmailCommunicationSecurityComments" />
-                <ScalarProperty Name="EmailCommunicationSecurity" ColumnName="EmailCommunicationSecurity" />
-                <ScalarProperty Name="PhysicalAssetSecurityComments" ColumnName="PhysicalAssetSecurityComments" />
-                <ScalarProperty Name="PhysicalAssetSecurity" ColumnName="PhysicalAssetSecurity" />
-                <ScalarProperty Name="TUPComputerPolicy" ColumnName="TUPComputerPolicy" />
-                <ScalarProperty Name="IDCardDoorAccess" ColumnName="IDCardDoorAccess" />
-                <ScalarProperty Name="ClientEmailComments" ColumnName="ClientEmailComments" />
-                <ScalarProperty Name="ClientEmailVPNAccess" ColumnName="ClientEmailVPNAccess" />
-                <ScalarProperty Name="EmailGroupComments" ColumnName="EmailGroupComments" />
-                <ScalarProperty Name="EmailGroupAdd" ColumnName="EmailGroupAdd" />
-                <ScalarProperty Name="SharePointAccess" ColumnName="SharePointAccess" />
-                <ScalarProperty Name="OneDriveAccess" ColumnName="OneDriveAccess" />
-                <ScalarProperty Name="TeamsAccess" ColumnName="TeamsAccess" />
-                <ScalarProperty Name="OutlookAccess" ColumnName="OutlookAccess" />
-                <ScalarProperty Name="OtherAsset" ColumnName="OtherAsset" />
-                <ScalarProperty Name="CapitalAsset" ColumnName="CapitalAsset" />
-                <ScalarProperty Name="Designation" ColumnName="Designation" />
-                <ScalarProperty Name="Department" ColumnName="Department" />
-                <ScalarProperty Name="Location" ColumnName="Location" />
-                <ScalarProperty Name="EmploymentType" ColumnName="EmploymentType" />
-                <ScalarProperty Name="DOJ" ColumnName="DOJ" />
-                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
-                <ScalarProperty Name="EmployeeCode" ColumnName="EmployeeCode" />
-                <ScalarProperty Name="OnboardingID" ColumnName="OnboardingID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="IT_Maintenance">
             <EntityTypeMapping TypeName="HRMS_EntityModel.IT_Maintenance">
               <MappingFragment StoreEntitySet="IT_Maintenance">
@@ -2747,6 +2728,58 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
                 <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
                 <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
                 <ScalarProperty Name="ExitId" ColumnName="ExitId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ITOnboardings">
+            <EntityTypeMapping TypeName="HRMS_EntityModel.ITOnboarding">
+              <MappingFragment StoreEntitySet="ITOnboarding">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="SubmittedDate" ColumnName="SubmittedDate" />
+                <ScalarProperty Name="SubmittedByName" ColumnName="SubmittedByName" />
+                <ScalarProperty Name="SubmittedByID" ColumnName="SubmittedByID" />
+                <ScalarProperty Name="OnboardingStatus" ColumnName="OnboardingStatus" />
+                <ScalarProperty Name="InformationSecurityAwareness" ColumnName="InformationSecurityAwareness" />
+                <ScalarProperty Name="TupPolicyDocument" ColumnName="TupPolicyDocument" />
+                <ScalarProperty Name="DevelopmentToolNames" ColumnName="DevelopmentToolNames" />
+                <ScalarProperty Name="DesignToolNames" ColumnName="DesignToolNames" />
+                <ScalarProperty Name="EmailGroupNames" ColumnName="EmailGroupNames" />
+                <ScalarProperty Name="CloudAccessRemarks" ColumnName="CloudAccessRemarks" />
+                <ScalarProperty Name="CloudNotApplicable" ColumnName="CloudNotApplicable" />
+                <ScalarProperty Name="CloudFlare" ColumnName="CloudFlare" />
+                <ScalarProperty Name="Azure" ColumnName="Azure" />
+                <ScalarProperty Name="AWS" ColumnName="AWS" />
+                <ScalarProperty Name="ProjectManageRemarks" ColumnName="ProjectManageRemarks" />
+                <ScalarProperty Name="ProjectManageNA" ColumnName="ProjectManageNA" />
+                <ScalarProperty Name="Trello" ColumnName="Trello" />
+                <ScalarProperty Name="Asana" ColumnName="Asana" />
+                <ScalarProperty Name="Jira" ColumnName="Jira" />
+                <ScalarProperty Name="CommunicationRemarks" ColumnName="CommunicationRemarks" />
+                <ScalarProperty Name="SharePointAccess" ColumnName="SharePointAccess" />
+                <ScalarProperty Name="OneDriveAccess" ColumnName="OneDriveAccess" />
+                <ScalarProperty Name="OutlookAccess" ColumnName="OutlookAccess" />
+                <ScalarProperty Name="TeamsAccess" ColumnName="TeamsAccess" />
+                <ScalarProperty Name="MFA2FAAccess" ColumnName="MFA2FAAccess" />
+                <ScalarProperty Name="VPNAccess" ColumnName="VPNAccess" />
+                <ScalarProperty Name="SysNetworkAccess" ColumnName="SysNetworkAccess" />
+                <ScalarProperty Name="IdentityDoorAccess" ColumnName="IdentityDoorAccess" />
+                <ScalarProperty Name="EmailAccountAccess" ColumnName="EmailAccountAccess" />
+                <ScalarProperty Name="OtherAsset" ColumnName="OtherAsset" />
+                <ScalarProperty Name="CapitalAsset" ColumnName="CapitalAsset" />
+                <ScalarProperty Name="Designation" ColumnName="Designation" />
+                <ScalarProperty Name="Department" ColumnName="Department" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="EmploymentType" ColumnName="EmploymentType" />
+                <ScalarProperty Name="ReportingManager" ColumnName="ReportingManager" />
+                <ScalarProperty Name="EmpImagePath" ColumnName="EmpImagePath" />
+                <ScalarProperty Name="DOJ" ColumnName="DOJ" />
+                <ScalarProperty Name="EmployeeEmailID" ColumnName="EmployeeEmailID" />
+                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+                <ScalarProperty Name="EmployeeCode" ColumnName="EmployeeCode" />
+                <ScalarProperty Name="OnboardingID" ColumnName="OnboardingID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

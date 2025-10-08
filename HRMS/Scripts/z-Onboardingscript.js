@@ -20,80 +20,79 @@
 
         var isValid = true;
 
-        $(".form-control, .form-select, input[type=checkbox]").removeClass("is-invalid");
+        // Clear previous states
+        $(".form-control, .form-select").removeClass("is-invalid is-valid");
 
-        if ($("#emponboardadd-capitalasset").val().trim() === "") {
+        // --- Validation for required fields ---
+        if ($("#emponboardadd-capitalasset").val() === "") {
             $("#emponboardadd-capitalasset").addClass("is-invalid");
             isValid = false;
-        }
-
-        // Outlook, Teams, OneDrive, SharePoint - at least one must be checked
-        var msCheckboxes = $("#ms-outlook-access, #ms-teams-access, #ms-onedrive-access, #ms-sharepoint-access");
-
-        msCheckboxes.each(function () {
-            if (!$(this).is(":checked")) {
-                $(this).addClass("is-invalid");   // mark this particular checkbox only
-                isValid = false;
-            } else {
-                $(this).removeClass("is-invalid");
-            }
-        });
-
-
-        if (!$("#email-group-add").is(":checked")) {
-            $("#email-group-add").addClass("is-invalid");
-            isValid = false;
+        } else {
+            $("#emponboardadd-capitalasset").addClass("is-valid");
         }
 
         if ($("#emponboardadd-submittedby").val() === "") {
             $("#emponboardadd-submittedby").addClass("is-invalid");
             isValid = false;
+        } else {
+            $("#emponboardadd-submittedby").addClass("is-valid");
         }
 
-        if ($("#emponboardadd-submitteddate").val().trim() === "") {
+        if ($("#emponboardadd-submitteddate").val() === "") {
             $("#emponboardadd-submitteddate").addClass("is-invalid");
             isValid = false;
+        } else {
+            $("#emponboardadd-submitteddate").addClass("is-valid");
         }
 
-        if (!isValid) {
-            return;
-        }
+        if (!isValid) return; // Stop if validation fails
 
+        // --- Build data object ---
         var onboardingData = {
-            EmployeeCode: $("#hdnEmployeeCode").val(),
 
+            EmployeeCode: $("#hdnEmployeeCode").val(),
             CapitalAsset: $("#emponboardadd-capitalasset").val(),
             OtherAsset: $("#emponboardadd-otherasset").val(),
 
+            // Access & Permissions
+            EmailAccountAccess: $("#email-account-access").is(":checked"),
             OutlookAccess: $("#ms-outlook-access").is(":checked"),
             TeamsAccess: $("#ms-teams-access").is(":checked"),
             OneDriveAccess: $("#ms-onedrive-access").is(":checked"),
             SharePointAccess: $("#ms-sharepoint-access").is(":checked"),
+            CommunicationRemarks: $("#commnumication-paltform-add-comments").val(),
 
-            EmailGroupAdd: $("#email-group-add").is(":checked"),
-            EmailGroupComments: $("#email-group-add-comments").val(),
+            IdentityDoorAccess: $("#identity-door-access").is(":checked"),
+            Jira: $("#jira-access").is(":checked"),
+            Asana: $("#asana-access").is(":checked"),
+            Trello: $("#trello-access").is(":checked"),
+            ProjectManageNA: $("#pmt-not-applicable").is(":checked"),
+            ProjectManageRemarks: $("#cp-add-comments").val(),
 
-            ClientEmailVPNAccess: $("#client-email-vpn-access").is(":checked"),
-            ClientEmailComments: $("#client-email-vpn-access-comments").val(),
+            SysNetworkAccess: $("#system-network-access").is(":checked"),
+            AWS: $("#aws-access").is(":checked"),
+            Azure: $("#azure-access").is(":checked"),
+            CloudFlare: $("#cloud-flare-access").is(":checked"),
+            CloudNotApplicable: $("#ca-not-applicable").is(":checked"),
+            CloudAccessRemarks: $("#ca-add-comments").val(),
 
-            IDCardDoorAccess: $("#emponboardadd-idcard").val(),
-            TUPComputerPolicy: $("#emponboardadd-tup").val(),
+            VPNAccess: $("#vpn-access").is(":checked"),
+            MFA2FAAccess: $("#mfa-access").is(":checked"),
 
-            PhysicalAssetSecurity: $("#physical-assest-security").is(":checked"),
-            PhysicalAssetSecurityComments: $("#physical-assest-security-comments").val(),
+            EmailGroupNames: $("#emponboardadd-field-email-groups").val(),
+            DesignToolNames: $("#emponboardadd-field-design-tools").val(),
+            DevelopmentToolNames: $("#emponboardadd-field-development").val(),
 
-            EmailCommunicationSecurity: $("#email-communication-security").is(":checked"),
-            EmailCommunicationSecurityComments: $("#email-communication-security-comments").val(),
+            // Awareness Program
+            TupPolicyDocument: $("#tupPolicyCheckChecked").is(":checked"),
+            InformationSecurityAwareness: $("#ITSecurityCheckChecked").is(":checked"),
 
-            InstalledApplications: $("#installed-applications").is(":checked"),
-            InstalledApplicationsComments: $("#installed-applications-comments").val(),
-
-            Status: $("#emponboardadd-status").val(),
-            SubmittedBy: $("#emponboardadd-submittedby").val(),
-            SubmittedDate: $("#emponboardadd-submitteddate").val(),
-
-            SubmittedByName: $("#emponboardadd-submittedby option:selected").text()
+            // Submission Details
+            OnboardingStatus: $(".emponboardadd-status").val(),
+            SubmittedByID: $("#emponboardadd-submittedby").val(),
+            SubmittedDate: $("#emponboardadd-submitteddate").val()
         };
+
 
         $.ajax({
             url: '/Onboarding/SaveOnboarding',

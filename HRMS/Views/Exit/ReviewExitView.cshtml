@@ -473,67 +473,79 @@
                             {
                                 foreach (var asset in Model.MainAssets)
                                 {
-                                    <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1" data-sno="@asset.SNo"
-                                         data-assetid="@asset.AssetID">
-                                        <div class="family">
-                                            <div class="person child male">
-                                                <div class="name allocate-details tree-child">
-                                                    @{
-                                                        string assetImageUrl;
+                            <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1" data-sno="@asset.SNo"
+                                 data-assetid="@asset.AssetID">
+                                <div class="family">
+                                    <div class="person child male">
+                                        <div class="name allocate-details tree-child">
+                                            @{
+                                                string assetImageUrl;
 
-                                                        if (!string.IsNullOrWhiteSpace(asset.AssetImage))
-                                                        {
-                                                            var assetIDParts = asset.AssetID?.Split('#');
-                                                            var assetFolderID = assetIDParts != null && assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty;
-                                                            assetImageUrl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{asset.AssetImage}";
-                                                        }
-                                                        else
-                                                        {
-                                                            assetImageUrl = ImageHelper.GetDefaultAssetImage(asset.AssetType);
-                                                        }
-                                                    }
+                                                if (!string.IsNullOrWhiteSpace(asset.AssetImage))
+                                                {
+                                                    var assetIDParts = asset.AssetID?.Split('#');
+                                                    var assetFolderID = assetIDParts != null && assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty;
+                                                    assetImageUrl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{asset.AssetImage}";
+                                                }
+                                                else
+                                                {
+                                                    assetImageUrl = ImageHelper.GetDefaultAssetImage(asset.AssetType);
+                                                }
+                                            }
 
-                                                    <img src="@assetImageUrl" alt="Asset Image" class="asset-profileimage">
+                                            <img src="@assetImageUrl" alt="Asset Image" class="asset-profileimage">
 
-                                                    <div class="allocate-info">
-                                                        <div class="model"><span>Model</span> @asset.AssetType</div>
-                                                        <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
-                                                        <div class="assetid"><span>Serial No</span> @asset.AssetSerialNo</div>
-                                                        <div class="allocatedby"><span>Allocated By</span> @asset.AllocatedEmployeeName</div>
-                                                        <div class="allocateddate">
-                                                            <span>Allocated Date</span>
-                                                            @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "")
-                                                        </div>
-                                                    </div>
+                                            <div class="allocate-info">
+                                                <div class="model"><span>Model</span> @asset.AssetType</div>
+                                                <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
+                                                <div class="assetid"><span>Serial No</span> @asset.AssetSerialNo</div>
+                                                <div class="allocatedby"><span>Allocated By</span> @asset.AllocatedEmployeeName</div>
+                                                <div class="allocateddate">
+                                                    <span>Allocated Date</span>
+                                                    @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "")
                                                 </div>
                                             </div>
-                                            <div class="damaged-icon" title="Damaged" data-toggle="modal" data-target="#empexitreview-damaged-popup"
-                                                 @(asset.ConditionStatus == "Damaged" ? "" : "hidden")>
-                                                <img src="~/Assets/damaged.png">
-                                            </div>
-                                        </div>
-
-                                        <div class="form-group empexitreview-refund-status-list">
-                                            <select class="form-select empexitreview-refund-status" aria-label="Returned Status">
-                                                <option value="" disabled @(string.IsNullOrEmpty(asset.ConditionStatus) ? "selected" : "")>Select Returned Status</option>
-                                                <option value="Yes" @(string.IsNullOrEmpty(asset.ConditionStatus) ? "" : "selected")>Yes</option>
-                                                <option value="No" @(string.IsNullOrEmpty(asset.ConditionStatus) ? "" : "")>No</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="form-group empexitreview-condition-list">
-                                            <select class="form-select empexitreview-condition" aria-label="Condition">
-                                                <option value="" disabled @(string.IsNullOrEmpty(asset.ConditionStatus) ? "selected" : "")>Select Condition</option>
-                                                <option value="Good" @(asset.ConditionStatus == "Good" ? "selected" : "")>Good</option>
-                                                <option value="Fair" @(asset.ConditionStatus == "Fair" ? "selected" : "")>Fair</option>
-                                                <option value="Damaged" @(asset.ConditionStatus == "Damaged" ? "selected" : "")>Damaged</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="empexitreview-field-remarks">
-                                            <textarea class="form-control empexitreview-remarks" rows="3" placeholder="Remarks...">@asset.Remarks</textarea>
                                         </div>
                                     </div>
+
+                                    <div class="damaged-icon"
+                                         title="Damaged"                                         
+                                         @(asset.ConditionStatus == "Damaged" ? "" : "hidden")>
+                                        <img src="~/Assets/damaged.png">
+                                    </div>
+                                </div>
+
+                                <div class="form-group empexitreview-refund-status-list">
+                                    <select class="form-select empexitreview-refund-status" aria-label="Returned Status">
+                                        <option value="" disabled @(string.IsNullOrEmpty(asset.ConditionStatus) ? "selected" : "")>Select Returned Status</option>
+                                        <option value="Yes" @(string.IsNullOrEmpty(asset.ConditionStatus) ? "" : "selected")>Yes</option>
+                                        <option value="No" @(string.IsNullOrEmpty(asset.ConditionStatus) ? "" : "")>No</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group empexitreview-condition-list">
+                                    <select class="form-select empexitreview-condition" aria-label="Condition">
+                                        <option value="" disabled @(string.IsNullOrEmpty(asset.ConditionStatus) ? "selected" : "")>Select Condition</option>
+                                        <option value="Good" @(asset.ConditionStatus == "Good" ? "selected" : "")>Good</option>
+                                        <option value="Fair" @(asset.ConditionStatus == "Fair" ? "selected" : "")>Fair</option>
+                                        <option value="Damaged" @(asset.ConditionStatus == "Damaged" ? "selected" : "")>Damaged</option>
+                                    </select>
+                                </div>
+
+                                <div class="empexitreview-field-remarks">
+                                    <textarea class="form-control empexitreview-remarks" rows="3" placeholder="Remarks...">@asset.Remarks</textarea>
+                                </div>
+
+                                <input type="hidden" class="empexitreview-fields-damaged-cost" value="@asset.DamageCost" />
+                                <input type="hidden" class="empexitreview-damaged-textarea" value="@asset.DamageComments" />
+                                <input type="file" class="empexitreview-damage-file" hidden />
+                                   <div class="damage-image" hidden>
+                                        <img src="@($"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/{asset.DamageImagePath}")"
+                                             alt="Damage Image"
+                                             style="width:100px;height:100px;border-radius:8px;border:1px solid #ccc;" />
+                                    </div>
+                                
+                            </div>
                                 }
                             }
 
@@ -542,62 +554,73 @@
                             {
                                 foreach (var asset in Model.OtherAssets)
                                 {
-                                    <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
-                                        <div class="family">
-                                            <div class="person child male">
-                                                <div class="name allocate-details tree-child">
-                                                    @{
-                                                        string assetImageUrl;
+                        <div class="col-lg-3 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
+                            <div class="family">
+                                <div class="person child male">
+                                    <div class="name allocate-details tree-child">
+                                        @{
+                                            string assetImageUrl;
 
-                                                        if (!string.IsNullOrWhiteSpace(asset.AssetImage))
-                                                        {
-                                                            var assetIDParts = asset.AssetID?.Split('#');
-                                                            var assetFolderID = assetIDParts != null && assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty;
-                                                            assetImageUrl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{asset.AssetImage}";
-                                                        }
-                                                        else
-                                                        {
-                                                            assetImageUrl = ImageHelper.GetDefaultOtherAssetImage(asset.AssetType);
-                                                        }
-                                                    }
+                                            if (!string.IsNullOrWhiteSpace(asset.AssetImage))
+                                            {
+                                                var assetIDParts = asset.AssetID?.Split('#');
+                                                var assetFolderID = assetIDParts != null && assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty;
+                                                assetImageUrl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{asset.AssetImage}";
+                                            }
+                                            else
+                                            {
+                                                assetImageUrl = ImageHelper.GetDefaultOtherAssetImage(asset.AssetType);
+                                            }
+                                        }
 
-                                                    <img src="@assetImageUrl" alt="Asset Image" class="asset-profileimage">
+                                        <img src="@assetImageUrl" alt="Asset Image" class="asset-profileimage">
 
-                                                    <div class="allocate-info">
-                                                        <div class="model"><span>Model</span> @asset.AssetType</div>
-                                                        <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
-                                                        <div class="assetid"><span>Serial No</span> @asset.AssetSerialNo</div>
-                                                        <div class="allocatedby"><span>Allocated By</span> @asset.AllocatedEmployeeName</div>
-                                                        <div class="allocateddate">
-                                                            <span>Allocated Date</span>
-                                                            @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "")
-                                                        </div>                                                       
-                                                    </div>
-                                                </div>
+                                        <div class="allocate-info">
+                                            <div class="model"><span>Model</span> @asset.AssetType</div>
+                                            <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
+                                            <div class="assetid"><span>Serial No</span> @asset.AssetSerialNo</div>
+                                            <div class="allocatedby"><span>Allocated By</span> @asset.AllocatedEmployeeName</div>
+                                            <div class="allocateddate">
+                                                <span>Allocated Date</span>
+                                                @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "")
                                             </div>
                                         </div>
-
-                                        <div class="form-group empexitreview-refund-status-list">
-                                            <select class="form-select empexitreview-refund-status" aria-label="Returned Status">
-                                                <option value="" disabled @(string.IsNullOrEmpty(asset.ConditionStatus) ? "selected" : "")>Select Returned Status</option>
-                                                <option value="Yes" @(string.IsNullOrEmpty(asset.ConditionStatus) ? "" : "selected")>Yes</option>
-                                                <option value="No" @(string.IsNullOrEmpty(asset.ConditionStatus) ? "" : "")>No</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="form-group empexitreview-condition-list">
-                                            <select class="form-select empexitreview-condition" aria-label="Condition">
-                                                <option value="" disabled @(string.IsNullOrEmpty(asset.ConditionStatus) ? "selected" : "")>Select Condition</option>
-                                                <option value="Good" @(asset.ConditionStatus == "Good" ? "selected" : "")>Good</option>
-                                                <option value="Fair" @(asset.ConditionStatus == "Fair" ? "selected" : "")>Fair</option>
-                                                <option value="Damaged" @(asset.ConditionStatus == "Damaged" ? "selected" : "")>Damaged</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="empexitreview-field-remarks">
-                                            <textarea class="form-control empexitreview-remarks" rows="3" placeholder="Remarks...">@asset.Remarks</textarea>
-                                        </div>
                                     </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group empexitreview-refund-status-list">
+                                <select class="form-select empexitreview-refund-status" aria-label="Returned Status">
+                                    <option value="" disabled @(string.IsNullOrEmpty(asset.ConditionStatus) ? "selected" : "")>Select Returned Status</option>
+                                    <option value="Yes" @(string.IsNullOrEmpty(asset.ConditionStatus) ? "" : "selected")>Yes</option>
+                                    <option value="No" @(string.IsNullOrEmpty(asset.ConditionStatus) ? "" : "")>No</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group empexitreview-condition-list">
+                                <select class="form-select empexitreview-condition" aria-label="Condition">
+                                    <option value="" disabled @(string.IsNullOrEmpty(asset.ConditionStatus) ? "selected" : "")>Select Condition</option>
+                                    <option value="Good" @(asset.ConditionStatus == "Good" ? "selected" : "")>Good</option>
+                                    <option value="Fair" @(asset.ConditionStatus == "Fair" ? "selected" : "")>Fair</option>
+                                    <option value="Damaged" @(asset.ConditionStatus == "Damaged" ? "selected" : "")>Damaged</option>
+                                </select>
+                            </div>
+
+                            <div class="empexitreview-field-remarks">
+                                <textarea class="form-control empexitreview-remarks" rows="3" placeholder="Remarks...">@asset.Remarks</textarea>
+                            </div>
+                            <input type="hidden" class="empexitreview-fields-damaged-cost" value="@asset.DamageCost" />
+                            <input type="hidden" class="empexitreview-damaged-textarea" value="@asset.DamageComments" />
+                            <input type="file" class="empexitreview-damage-file" hidden />
+                            @if (!string.IsNullOrEmpty(asset.DamageImagePath))
+                            {
+                                <div class="damage-image">
+                                    <img src="@($"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/{asset.DamageImagePath}")"
+                                         alt="Damage Image"
+                                         style="width:100px;height:100px;border-radius:8px;border:1px solid #ccc;" />
+                                </div>
+                            }
+                        </div>
                                 }
                             }
 
@@ -1015,8 +1038,9 @@
                     <i class="fa-solid fa-circle-info"></i>
                     <span class="empexitreview-damaged-info-desc">Once you click Send, damage details will be notified to HR and the concerned employee.</span>
                 </div>
-
-
+                <div class="success-message">
+                    <p class="successtext"></p>
+                </div>
             </div>
         </div>
     </div>
@@ -1049,33 +1073,13 @@
 <script src="~/Scripts/z-AdminExitScript.js?v=@scriptVersion"></script>
 
 <script>
-    ////const selectImage = document.querySelector('.select-image');
-    ////const inputFile = document.querySelector('#file');
-    ////const imgArea = document.querySelector('.img-area');
 
-    ////selectImage.addEventListener('click', function () {
-    ////    inputFile.click();
-    ////})
 
-    ////inputFile.addEventListener('change', function () {
-    ////    const image = this.files[0]
-    ////    if (image.size < 2000000) {
-    ////        const reader = new FileReader();
-    ////        reader.onload = () => {
-    ////            const allImg = imgArea.querySelectorAll('img');
-    ////            allImg.forEach(item => item.remove());
-    ////            const imgUrl = reader.result;
-    ////            const img = document.createElement('img');
-    ////            img.src = imgUrl;
-    ////            imgArea.appendChild(img);
-    ////            imgArea.classList.add('active');
-    ////            imgArea.dataset.img = image.name;
-    ////        }
-    ////        reader.readAsDataURL(image);
-    ////    } else {
-    ////        alert("Image size more than 2MB");
-    ////    }
-    ////})
+    $('#empexitreview-damaged-popup').on('hidden.bs.modal', function () {
+        $(this).find("img").attr("src", "~/Assets/dummy-image.png");
+        $(this).find("input, textarea").val("");
+    });
+
 </script>
 
 

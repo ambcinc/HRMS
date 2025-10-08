@@ -215,6 +215,7 @@
     <Compile Include="HRAnnouncement.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
+    <Compile Include="ITOnboarding.cs" />
     <Compile Include="IT_Maintenance.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
@@ -265,9 +266,6 @@
     <Compile Include="Notification.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
-    <Compile Include="Onboarding.cs">
-      <DependentUpon>HRMS.tt</DependentUpon>
-    </Compile>
     <Compile Include="OtherAsset.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
@@ -311,9 +309,11 @@
     <Content Include="Assets\01_Keyboard.png" />
     <Content Include="Assets\01_Laptop.png" />
     <Content Include="Assets\01_Mouse.png" />
+    <Content Include="Assets\AMBC-logo-iso.png" />
     <Content Include="Assets\AMBC_Logo1.png" />
     <Content Include="Assets\Announcement.png" />
     <Content Include="Assets\Approve.png" />
+    <Content Include="Assets\arrow-right.png" />
     <Content Include="Assets\asset-icon-1.png" />
     <Content Include="Assets\asset-icon-2.png" />
     <Content Include="Assets\asset-icon-3.png" />
@@ -326,6 +326,7 @@
     <Content Include="Assets\Charger.png" />
     <Content Include="Assets\clarity_notification-line.png" />
     <Content Include="Assets\correct.png" />
+    <Content Include="Assets\damaged.png" />
     <Content Include="Assets\dashboard\birthday.png" />
     <Content Include="Assets\dashboard\circum_laptop-old.png" />
     <Content Include="Assets\dashboard\circum_laptop.png" />
@@ -339,6 +340,7 @@
     <Content Include="Assets\dashboard\Madurai.jfif" />
     <Content Include="Assets\dashboard\new-joiners.png" />
     <Content Include="Assets\dashboard\work-anniversary.png" />
+    <Content Include="Assets\dummy-image.png" />
     <Content Include="Assets\edit-icon.png" />
     <Content Include="Assets\ei_user.png" />
     <Content Include="Assets\EMBackground.png" />
@@ -348,6 +350,7 @@
     <Content Include="Assets\EmpImages\1155.jpeg" />
     <Content Include="Assets\EmpImages\1261.jpeg" />
     <Content Include="Assets\EmpImages\1311.jpeg" />
+    <Content Include="Assets\exit-banner.png" />
     <Content Include="Assets\Export.png" />
     <Content Include="Assets\Fonts\familyMaterial.css" />
     <Content Include="Assets\Fonts\familyRoboto.css" />
@@ -753,7 +756,7 @@
     <Content Include="Views\Shared\_ExitEmployeeNotification.cshtml" />
     <Content Include="Views\Shared\ExitFeedbackPDF.cshtml" />
     <Content Include="Views\Exit\AdminExitView.cshtml" />
-    <Content Include="Views\Exit\Sample2View.cshtml" />
+    <Content Include="Views\Onboarding\OnboardingEmpView.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

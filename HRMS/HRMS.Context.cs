@@ -57,10 +57,10 @@ namespace HRMS
         public virtual DbSet<IT_Ticket> IT_Ticket { get; set; }
         public virtual DbSet<OtherAsset> OtherAssets { get; set; }
         public virtual DbSet<otherAssetTransfer> otherAssetTransfers { get; set; }
-        public virtual DbSet<Onboarding> Onboardings { get; set; }
         public virtual DbSet<IT_Maintenance> IT_Maintenance { get; set; }
         public virtual DbSet<EmployeeExitDetail> EmployeeExitDetails { get; set; }
         public virtual DbSet<EmployeeAssetReturn> EmployeeAssetReturns { get; set; }
         public virtual DbSet<EmployeeExitITAdminDetail> EmployeeExitITAdminDetails { get; set; }
+        public virtual DbSet<ITOnboarding> ITOnboardings { get; set; }
     }
 }
