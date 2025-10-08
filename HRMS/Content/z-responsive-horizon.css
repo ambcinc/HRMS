@@ -926,6 +926,74 @@
 
     /* emp exit form end */
 
+    /* onboarding add page start */
+
+    .admin-emponboardadd-view .admin-emponboardadd {
+        margin-top: 60px;
+    }
+
+    .admin-emponboardadd-header-info {
+        display: inline-block;
+    }
+
+    .admin-emponboardadd-header-info .col-lg-4 {
+        margin-bottom: 5px;
+    }
+
+    .admin-emponboardadd-header-info .col-lg-2 {
+        margin-bottom: 5px;
+    }
+
+    .admin-emponboardadd-content-info-fields {
+        display: inline-block;
+    }
+
+    .admin-emponboardadd-content-fields-info {
+        margin-bottom: 10px;
+    }
+
+    /* onboarding add page end */
+
+    /* exit review page start */
+
+    .admin-empexitreview-view .admin-empexitreview {
+        margin-top: 60px;
+    }
+
+    .admin-empexitreview-view .admin-empexitreview-header-info {
+        display: inline-block;
+    }
+
+    .admin-empexitreview-view .admin-empexitreview-header-info .col-lg-4 {
+        margin-bottom: 5px;
+    }
+
+    .admin-empexitreview-view .admin-empexitreview-header-info .col-lg-2 {
+        margin-bottom: 5px;
+    }
+
+    .admin-empexitreview-view .admin-empexitreview-content-info-fields {
+        display: inline-block;
+        width: 100%;
+        padding: 20px 0 10px 0;
+    }
+
+    .admin-empexitreview-view .admin-empexitreview-content-info-fields-asset {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .admin-empexitreview-view .admin-empexitreview-block-confirm {
+        display: inline-block;
+    }
+
+    .admin-empexitreview-view .admin-empexitreview .admin-empexitreview-confirm-submit-btn {
+        padding: 10px 30px;
+        margin-top: 10px;
+    }
+
+    /* exit review page end */
+
 }
 
 @media only screen and (min-width:360px) and (max-width:740px) and (orientation: landscape) {
@@ -1652,6 +1720,66 @@
     }
 
     /* emp exit form end */
+
+    /* onboarding add page start */
+
+    .admin-emponboardadd-view .admin-emponboardadd {
+        margin-top: 120px;
+    }
+
+    .admin-emponboardadd-header-info {
+        display: inline-flex;
+    }
+
+    .emponboardadd-content-b2 .admin-emponboardadd-content-info-fields {
+        display: inline-block;
+    }
+
+    /* onboarding add page end */
+
+    /* exit review page start */
+
+    .admin-empexitreview-view .admin-empexitreview {
+        margin-top: 60px;
+    }
+
+    .admin-empexitreview-view .admin-empexitreview-header-info {
+        display: inline-block;
+    }
+
+        .admin-empexitreview-view .admin-empexitreview-header-info .col-lg-4 {
+            margin-bottom: 5px;
+        }
+
+        .admin-empexitreview-view .admin-empexitreview-header-info .col-lg-2 {
+            margin-bottom: 5px;
+        }
+
+    .admin-empexitreview-view .admin-empexitreview-content-info-fields {
+        display: inline-block;
+        width: 100%;
+        padding: 20px 0 10px 0;
+    }
+
+    .admin-empexitreview-view .admin-empexitreview-content-info-fields-asset {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .admin-empexitreview-view .admin-empexitreview-block-confirm {
+        display: inline-block;
+    }
+
+    .admin-empexitreview-view .admin-empexitreview .admin-empexitreview-confirm-submit-btn {
+        padding: 5px 30px;
+        margin-top: 10px;
+    }
+
+    .admin-empexitreview-view .empexitreview-content-b4 .admin-empexitreview-content-info-fields {
+        display: inline-flex;
+    }
+
+    /* exit review page end */
 
 }
 
@@ -2567,6 +2695,27 @@
 
     /* emp exit form end */
 
+    /* onboarding add page start */
+
+    .emponboardadd-content-b2 .admin-emponboardadd-content-info-fields {
+        display: inline-block;
+    }
+
+    /* onboarding add page end */
+
+    /* exit review page start */
+
+    .admin-empexitreview-view .empexitreview-content-b1 .admin-empexitreview-content-info-fields {
+        display: inline-block;
+    }
+
+    .admin-empexitreview-view .empexitreview-content-b1 .admin-empexitreview-content-info-fields-asset {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* exit review page end */
+
 }
 
 /* Media Query for Tablets Ipads landscape mode start */
@@ -3214,6 +3363,19 @@
 
     /* emp exit form end */
 
+    /* exit review page start */
+
+    .admin-empexitreview-view .empexitreview-content-b1 .admin-empexitreview-content-info-fields {
+        display: inline-block;
+    }
+
+    .admin-empexitreview-view .empexitreview-content-b1 .admin-empexitreview-content-info-fields-asset {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* exit review page end */
+
 }
 
 /* iPad Air (Portrait) start */
@@ -3280,6 +3442,19 @@
     }
 
     /* emp timesheet end */
+
+    /* exit review page start */
+
+    .admin-empexitreview-view .empexitreview-content-b1 .admin-empexitreview-content-info-fields {
+        display: inline-block;
+    }
+
+    .admin-empexitreview-view .empexitreview-content-b1 .admin-empexitreview-content-info-fields-asset {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* exit review page end */
 
 }
 
@@ -3421,6 +3596,14 @@
 
     /* emp exit form end */
 
+    /* onboarding add page start */
+
+    .emponboardadd-content-b2 .admin-emponboardadd-content-info-fields {
+        display: inline-flex;
+    }
+
+    /* onboarding add page end */
+
 }
 
 /* iPad Pro (Landscape) */
@@ -3440,6 +3623,19 @@
         display: inline-flex;
         overflow-y: scroll;
     }
+
+    /* exit review page start */
+
+    .admin-empexitreview-view .empexitreview-content-b1 .admin-empexitreview-content-info-fields {
+        display: inline-block;
+    }
+
+    .admin-empexitreview-view .empexitreview-content-b1 .admin-empexitreview-content-info-fields-asset {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* exit review page end */
 
 }
 
