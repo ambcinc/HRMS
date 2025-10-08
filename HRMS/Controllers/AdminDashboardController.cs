@@ -325,7 +325,7 @@ namespace HRMS.Controllers
                 _dbContext.SaveChanges();
 
 
-                var emponboarding = new Onboarding()
+                var emponboarding = new ITOnboarding()
                 {
                     EmployeeCode = formData.EmployeeID,   
                     EmployeeName = formData.EmployeeName,
@@ -334,12 +334,15 @@ namespace HRMS.Controllers
                     Location = formData.Location,
                     Department = formData.Department,
                     Designation = formData.Designation,
-                    Status = "Pending",
+                    ReportingManager= formData.ReportingManager,
+                    EmployeeEmailID= formData.OfficalEmailid,
+                    EmpImagePath= formData.imagepath,
+                    OnboardingStatus = "Pending",
                     CreatedBy= cuserContext.EmpInfo.EmployeeName,
                     CreatedDate=DateTime.Now
                 };
 
-                _dbContext.Onboardings.Add(emponboarding);
+                _dbContext.ITOnboardings.Add(emponboarding);
                 _dbContext.SaveChanges();
 
 

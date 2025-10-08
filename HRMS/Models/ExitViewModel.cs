@@ -129,7 +129,11 @@ namespace HRMS.Models
         public string AllocatedStatus { get; set; } 
         public string ConditionStatus { get; set; } 
         public DateTime? AssignedDate { get; set; }
-        public string Remarks { get; set; } 
+        public string Remarks { get; set; }
+
+        public string DamageCost { get; set; }
+        public string DamageComments { get; set; }
+        public string DamageImagePath { get; set; }
     }
 
     public class AssetExitPayload

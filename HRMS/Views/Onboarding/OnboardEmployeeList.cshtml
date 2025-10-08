@@ -103,9 +103,9 @@
                                 <td class="emponboardlist-userinfo">
                                     <div class="emponboardlist-userinfo-name">
                                         <span class="emponboardlist-image-btn">
-                                            @if (!string.IsNullOrEmpty(emp.Empimagepath))
+                                            @if (!string.IsNullOrEmpty(emp.EmpImagePath))
                                             {
-                                                <img src="~/Assets/EmpImages/@emp.Empimagepath"
+                                                <img src="~/Assets/EmpImages/@emp.EmpImagePath"
                                                      alt="Emp"
                                                      style="width: 25px; height: 25px; border-radius: 50%; object-fit: cover;" />
                                             }
@@ -130,23 +130,23 @@
                                 <td>@emp.Department</td>
                                 <td>@emp.Location</td>
                                 <td>@emp.CapitalAsset</td>
-                                <td class="@(emp.Status == "Completed" ? "status-completed" : "status-pending")">
-                                    @emp.Status
+                                <td class="@(emp.OnboardingStatus == "Completed" ? "status-completed" : "status-pending")">
+                                    @emp.OnboardingStatus
                                 </td>
                                 <td>@emp.SubmittedByName</td>
                                 <td style="text-align:center;">
-                                    @if (emp.Status == "Completed")
+                                    @if (emp.OnboardingStatus == "Completed")
                                     {
                                         <span class="emponboardlist-list-edit">
                                             <i class="fas fa-ellipsis-v emponboardlist-edit-dropdown" onclick="toggleEmpOnboardlistActionOptions(this)"></i>
                                             <div class="emponboardlist-options" style="display:none">
-                                                <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode">View</a>
+                                                <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("ViewEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">View</a>
                                                 <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">Edit</a>
                                                 <a class="dropdown-item emponboardlist-info-delete" data-empcode="@emp.EmployeeCode">Delete</a>
                                             </div>
                                         </span>
                                     }
-                                    else if (emp.Status == "Pending")
+                                    else if (emp.OnboardingStatus == "Pending")
                                     {
                                         <button class="btn btn-sm emponboardlist-add"
                                                 onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">

@@ -1,8 +1,7 @@
 ﻿$(document).ready(function () {
     var selectedSno = null;
     var selectedAsset = {};
-
-    // --- Open popup when condition changes to Damaged ---
+   
     $(document).on('change', '.empexitreview-condition', function () {
         var selectedValue = $(this).val();
         var $asset = $(this).closest('.admin-empexitreview-content-info-fields-asset');
@@ -15,12 +14,11 @@
                 AssetType: $asset.find('.model span').text().trim() === "Model"
                     ? $asset.find('.model').text().replace("Model", "").trim()
                     : $asset.find('.assetid span:contains("Asset Type")').text().replace("Asset Type", "").trim(),
-                OriginalImageSrc: $asset.find('img.asset-profileimage').attr('src') // get original image
+                OriginalImageSrc: $asset.find('img.asset-profileimage').attr('src')
             };
 
-            // ✅ Add fallback if original image is empty
-            if (!selectedAsset.OriginalImageSrc) {
-                // Use helper methods for fallback
+          
+            if (!selectedAsset.OriginalImageSrc) {               
                 selectedAsset.OriginalImageSrc = isOtherAsset(selectedAsset.AssetType)
                     ? ImageHelper.GetDefaultOtherAssetImage(selectedAsset.AssetType)
                     : ImageHelper.GetDefaultAssetImage(selectedAsset.AssetType);
@@ -45,13 +43,13 @@
 
 
 
-    // --- Trigger file input ---
+    
     $(document).on('click', '.select-image', function (e) {
         e.preventDefault();
         $(this).siblings('.empexitreview-damage-file').click();
     });
 
-    // --- Preview selected image in popup ---
+  
     $(document).on('change', '.empexitreview-damage-file', function () {
         var reader = new FileReader();
         var $img = $(this).siblings('.img-area').find('img');
@@ -95,39 +93,55 @@
             contentType: false,
             processData: false,
             success: function (response) {
-                if (response.success) {
-                    alert("Email notification sent successfully!");
+                var $messageBox = $popup.find('.success-message .successtext');
 
-                    // --- Save values & file into the asset div for final submit ---
+                if (response.success) {
+                    $messageBox
+                        .text("Email notification sent successfully!")
+                        .css({ color: "green", display: "block" });
+
                     if (selectedSno) {
                         var $assetDiv = $('.admin-empexitreview-content-info-fields-asset[data-sno="' + selectedSno + '"]');
 
-                        $assetDiv.find('.empexitreview-fields-damaged-cost').val(cost);
-                        $assetDiv.find('.empexitreview-damaged-textarea').val(remarks);
-                        $assetDiv.find('.img-area img').attr('src', imgSrc);
-                        $assetDiv.find('.damaged-icon').show();
+                        $assetDiv.find(".empexitreview-condition").val("Damaged").trigger("change");
 
-                        // --- Store the file in a hidden input for final submit ---
-                        var dt = new DataTransfer();
-                        dt.items.add(fileInput.files[0]);
-                        var $assetFileInput = $assetDiv.find('.empexitreview-damage-file');
-                        if ($assetFileInput.length === 0) {
-                            $assetFileInput = $('<input type="file" class="empexitreview-damage-file" hidden />').appendTo($assetDiv);
+                        $assetDiv.find(".empexitreview-fields-damaged-cost").val(cost);
+                        $assetDiv.find(".empexitreview-damaged-textarea").val(remarks);
+
+                        $assetDiv.find(".img-area img").attr("src", imgSrc);
+                        $assetDiv.find(".damaged-icon").show();
+
+                        if (fileInput && fileInput.files.length > 0) {
+                            var dt = new DataTransfer();
+                            dt.items.add(fileInput.files[0]);
+                            var $assetFileInput = $assetDiv.find('.empexitreview-damage-file');
+                            if ($assetFileInput.length === 0) {
+                                $assetFileInput = $('<input type="file" class="empexitreview-damage-file" hidden />').appendTo($assetDiv);
+                            }
+                            $assetFileInput[0].files = dt.files;
                         }
-                        $assetFileInput[0].files = dt.files;
                     }
 
-                    $popup.modal('hide');
-                    $popup.find('.empexitreview-fields-damaged-cost').val('');
-                    $popup.find('.empexitreview-damaged-textarea').val('');
-                    $popup.find('.empexitreview-damage-file').val('');
-                    $popup.find('.img-area img').attr('src', '~/Assets/dummy-image.png');
+                    setTimeout(function () {
+                        $popup.modal('hide');
+                        $popup.find('.empexitreview-fields-damaged-cost').val('');
+                        $popup.find('.empexitreview-damaged-textarea').val('');
+                        $popup.find('.empexitreview-damage-file').val('');
+                        $popup.find('.img-area img').attr('src', '~/Assets/dummy-image.png');
+                        $messageBox.text('').hide();
+                    }, 2000);
+
                 } else {
-                    alert("Error: " + response.message);
+                    $messageBox
+                        .text("Error: " + response.message)
+                        .css({ color: "red", display: "block" });
                 }
             },
             error: function () {
-                alert("Error sending damage notification.");
+                var $messageBox = $popup.find('.success-message .successtext');
+                $messageBox
+                    .text("Error sending damage notification.")
+                    .css({ color: "red", display: "block" });
             }
         });
     });
@@ -434,9 +448,5 @@
             $(this).removeClass("is-valid");
         }
     });
-
-
-    ////Export   JS
-
   
 });

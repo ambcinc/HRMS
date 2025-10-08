@@ -54,26 +54,23 @@ namespace HRMS.Controllers
         {
             if (string.IsNullOrEmpty(empId))
                 return RedirectToAction("Index", "Exit");
-
-            // Get employee exit details
+            
             var exitDetails = _dbContext.EmployeeExitITAdminDetails
                 .FirstOrDefault(e => e.EmployeeID == empId);
-
-            // Get IT department employees
+         
             var ITemployees = _dbContext.emp_info
                 .Where(x => x.Department.Contains("IT Support"))
                 .ToList();
-
-            // Get employee main assets
+          
             var employeeAssets = _dbContext.Assets
                 .FirstOrDefault(a => a.AllocatedEmployeeID == empId);
-
-            // Get returned assets for this employee
+                       
             var assetReturns = _dbContext.EmployeeAssetReturns
                 .Where(r => r.EmployeeID == empId)
                 .ToList();
 
             var mainAssets = new List<AssetViewModel>();
+            var otherAssets = new List<AssetViewModel>();
 
             if (employeeAssets != null)
             {
@@ -85,7 +82,6 @@ namespace HRMS.Controllers
 
                     if (!string.IsNullOrEmpty(type))
                     {
-                        // Find returned info for this asset
                         var returned = assetReturns.FirstOrDefault(r =>
                             r.AssetID == employeeAssets.AssetID &&
                             r.AssetType == type &&
@@ -99,48 +95,55 @@ namespace HRMS.Controllers
                             AssetSerialNo = serial,
                             AssetImage = image,
                             AllocatedStatus = employeeAssets.AllocatedStatus,
-                            ConditionStatus = returned?.Condition ?? "",  // populate condition if returned
-                            Remarks = returned?.Remarks ?? "",           // populate remarks if returned
+                            ConditionStatus = returned?.Condition ?? "",
+                            Remarks = returned?.Remarks ?? "",
                             Model = employeeAssets.Model,
                             AllocatedEmployeeName = employeeAssets.AllocatedEmployeeName,
                             AllocatedEmployeeID = employeeAssets.AllocatedEmployeeID,
-                            AssignedDate = employeeAssets.AssignedDate
+                            AssignedDate = employeeAssets.AssignedDate,
+
+                            // New fields from EmployeeAssetReturns
+                            DamageCost = returned?.DamageCost,
+                            DamageComments = returned?.DamageComments,
+                            DamageImagePath = returned?.DamageImagePath
                         });
                     }
                 }
             }
 
-            // Get other assets and populate return info
-            var otherAssetsData = _dbContext.OtherAssets
-     .Where(a => a.AllocatedEmployeeID == empId)
-     .ToList(); // materialize first
+            var employeeOtherAssets = _dbContext.OtherAssets
+            .Where(o => o.AllocatedEmployeeID == empId)
+            .ToList();
 
-            var otherAssets = otherAssetsData
-                .Select(a =>
+            foreach (var other in employeeOtherAssets)
+            {
+                var returned = assetReturns.FirstOrDefault(r =>
+                    r.AssetID == other.AssetID &&
+                    r.AssetType == other.AssetType1 &&
+                    r.AssetSerialNo == other.AssetSerialNo1);
+
+                otherAssets.Add(new AssetViewModel
                 {
-                    var returned = assetReturns
-                        .FirstOrDefault(r => r.AssetID == a.AssetID && r.AssetType == a.AssetType1 && r.AssetSerialNo == a.AssetSerialNo1);
+                    SNo = otherAssets.Count + 1,
+                    AssetID = other.AssetID,
+                    AssetType = other.AssetType1,
+                    AssetSerialNo = other.AssetSerialNo1,
+                    AssetImage = other.AssetType1Image,
+                    AllocatedStatus = other.AllocatedStatus,
+                    Model = other.Model,
+                    AllocatedEmployeeName = other.AllocatedEmployeeName,
+                    AllocatedEmployeeID = other.AllocatedEmployeeID,
+                    AssignedDate = other.AssignedDate,
+                    ConditionStatus = returned?.Condition ?? "",
+                    Remarks = returned?.Remarks ?? "",
+                    DamageCost = returned?.DamageCost,
+                    DamageComments = returned?.DamageComments,
+                    DamageImagePath = returned?.DamageImagePath
+                });
+            }
+        
 
-                    return new AssetViewModel
-                    {
-                        SNo = a.SNo,
-                        AssetID = a.AssetID,
-                        AssetType = a.AssetType1,
-                        AssetSerialNo = a.AssetSerialNo1,
-                        AssetImage = a.AssetType1Image,
-                        AllocatedStatus = a.AllocatedStatus,
-                        Model = a.Model,
-                        AllocatedEmployeeName = a.AllocatedEmployeeName,
-                        AllocatedEmployeeID = a.AllocatedEmployeeID,
-                        AssignedDate = a.AssignedDate,
-                        ConditionStatus = returned != null ? returned.Condition : "",
-                        Remarks = returned != null ? returned.Remarks : ""
-                    };
-                })
-                .ToList();
-
-            // Prepare ViewModel
-            var model = new EmployeeExitReviewViewModel
+        var model = new EmployeeExitReviewViewModel
             {
                 EmployeeID = exitDetails?.EmployeeID,
                 EmployeeName = exitDetails?.EmployeeName,
@@ -203,7 +206,7 @@ namespace HRMS.Controllers
                 if (string.IsNullOrEmpty(exitDetailsJson))
                     return Json(new { success = false, message = "Exit details not received" });
 
-                // --- Deserialize JSON into models ---
+                
                 var payload = new AssetExitPayload
                 {
                     assets = !string.IsNullOrEmpty(assetsJson)
@@ -223,7 +226,7 @@ namespace HRMS.Controllers
 
                         // Try to find an existing asset return record for this employee + asset
                         var existingAssetReturn = _dbContext.EmployeeAssetReturns
-                            .FirstOrDefault(a => a.EmployeeID == asset.EmployeeID && a.AssetID == asset.AssetID);
+                            .FirstOrDefault(a => a.EmployeeID == asset.EmployeeID && a.AssetType == asset.AssetType);
 
                         if (existingAssetReturn != null)
                         {
@@ -236,8 +239,7 @@ namespace HRMS.Controllers
                             existingAssetReturn.ReturnDate = DateTime.Now;
                             existingAssetReturn.DamageCost = asset.DamageCost;
                             existingAssetReturn.DamageComments = asset.DamageComments;
-
-                            // Handle damage image update if a new file is uploaded
+                            
                             var expectedKey = $"Assets[{i}].DamageFile";
                             var file = files[expectedKey];
                             if (file != null && file.ContentLength > 0)
