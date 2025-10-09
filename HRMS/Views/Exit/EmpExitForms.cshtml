@@ -1,7 +1,6 @@
 ﻿@model HRMS.Models.EmpExitFormModel
-@{
-    ViewBag.Title = "ExitListingView";
-}
+
+@using HRMS.Helpers 
 
 @Html.Partial("_EmployeeNavbar")
 <style>
@@ -380,106 +379,90 @@
                                 <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b1">
                                     <div class="emp-ef-itclearenceview-title">Asset Issuance</div>
                                     <div class="emp-ef-itclearenceview-content">
+                                        @if ((Model.EmployeeAssets != null && Model.EmployeeAssets.Any()) ||
+                                             (Model.EmpOtherAssets != null && Model.EmpOtherAssets.Any()))
+                                        {
+                                            
+                                            if (Model.EmployeeAssets != null && Model.EmployeeAssets.Any())
+                                            {
+                                                foreach (var asset in Model.EmployeeAssets)
+                                                {
+                                                    <div class="col-lg-2 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
+                                                        <div class="family">
+                                                            <div class="person child male">
+                                                                <div class="name allocate-details tree-child">
 
-                                        <div class="col-lg-2 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
-                                            <div class="family">
-                                                <div class="person child male">
-                                                    <div class="name allocate-details tree-child">
-                                                        <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
+                                                                    @if (!string.IsNullOrWhiteSpace(asset.AssetImage))
+                                                                    {
+                                                                        var assetIDParts = asset.AssetID.Split('#');
+                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty;                                                                        
+                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{asset.AssetImage}";                                                                        
+                                                                        <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage" />
+                                                                    }
+                                                                    else
+                                                                    {                                                                        
+                                                                        var defaultImagePath = ImageHelper.GetDefaultAssetImage(asset.AssetType);
+                                                                        <img src="@defaultImagePath" alt="Asset Image" />
+                                                                    }
 
-                                                        <div class="allocate-info">
-                                                            <div class="model"><span>Model</span> Laptop</div>
-                                                            <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
-                                                            <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
-                                                            <div class="allocateddate">
-                                                                <span>Allocated Date</span>04-09-2025
+                                                                    <div class="allocate-info">
+                                                                        <div class="model"><span>Asset Type</span> @asset.AssetType</div>
+                                                                        <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
+                                                                        <div class="allocatedby"><span>Allocated By</span> @asset.AllocatedBy</div>
+                                                                        <div class="allocateddate">
+                                                                            <span>Allocated Date</span> @(asset.AssignedDate?.ToString("dd-MM-yyyy") ?? "-")
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                                }
+                                            }
 
-                                        <div class="col-lg-2 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
-                                            <div class="family">
-                                                <div class="person child male">
-                                                    <div class="name allocate-details tree-child">
-                                                        <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
-
-                                                        <div class="allocate-info">
-                                                            <div class="model"><span>Model</span> Laptop</div>
-                                                            <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
-                                                            <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
-                                                            <div class="allocateddate">
-                                                                <span>Allocated Date</span>04-09-2025
+                                            if (Model.EmpOtherAssets != null && Model.EmpOtherAssets.Any())
+                                            {
+                                                foreach (var asset in Model.EmpOtherAssets)
+                                                {
+                                                    <div class="col-lg-2 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
+                                                        <div class="family">
+                                                            <div class="person child male">
+                                                                <div class="name allocate-details tree-child">
+                                                                    @if (!string.IsNullOrWhiteSpace(asset.AssetType1Image))
+                                                                    {
+                                                                        var assetIDParts = asset.AssetID.Split('#');
+                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty;
+                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{asset.AssetType1Image}";
+                                                                        <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage" />
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        var defaultImagePath = ImageHelper.GetDefaultOtherAssetImage(asset.AssetType1);
+                                                                        <img src="@defaultImagePath" alt="Asset Image" />
+                                                                    }
+                                                                    <div class="allocate-info">
+                                                                        <div class="model"><span>Asset Type</span> @asset.AssetType1</div>
+                                                                        <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
+                                                                        <div class="allocatedby"><span>Allocated By</span> @asset.AssignedBy</div>
+                                                                        <div class="allocateddate">
+                                                                            <span>Allocated Date</span> @(asset.AssignedDate?.ToString("dd-MM-yyyy") ?? "-")
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>
+                                                }
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <div class="col-lg-12 text-center text-muted py-3">
+                                                No assets allocated.
                                             </div>
-                                        </div>
-
-
-                                        <div class="col-lg-2 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
-                                            <div class="family">
-                                                <div class="person child male">
-                                                    <div class="name allocate-details tree-child">
-                                                        <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
-
-                                                        <div class="allocate-info">
-                                                            <div class="model"><span>Model</span> Laptop</div>
-                                                            <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
-                                                            <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
-                                                            <div class="allocateddate">
-                                                                <span>Allocated Date</span>04-09-2025
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-
-                                        <div class="col-lg-2 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
-                                            <div class="family">
-                                                <div class="person child male">
-                                                    <div class="name allocate-details tree-child">
-                                                        <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
-
-                                                        <div class="allocate-info">
-                                                            <div class="model"><span>Model</span> Laptop</div>
-                                                            <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
-                                                            <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
-                                                            <div class="allocateddate">
-                                                                <span>Allocated Date</span>04-09-2025
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="col-lg-2 admin-empexitreview-content-info-fields-asset admin-empexitreview-asset-1">
-                                            <div class="family">
-                                                <div class="person child male">
-                                                    <div class="name allocate-details tree-child">
-                                                        <img src="/Assets/01_Laptop.png" alt="Default Asset Image">
-
-                                                        <div class="allocate-info">
-                                                            <div class="model"><span>Model</span> Laptop</div>
-                                                            <div class="assetid"><span>Asset ID</span> AMBC/MDU/#0224</div>
-                                                            <div class="allocatedby"><span>Allocated By</span> Mohammed</div>
-                                                            <div class="allocateddate">
-                                                                <span>Allocated Date</span>04-09-2025
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-
+                                        }
                                     </div>
+
                                 </div>
 
                                 <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b2">
@@ -487,23 +470,42 @@
                                     <div class="emp-ef-itclearenceview-content-details">
                                         
                                         <div class="col-lg-12 emp-ef-itclearenceview-access-permission-blocks">
-                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Email Account Access</span>
+                                            @if (Model.empOnboardingDetails.EmailAccountAccess == true)
+                                            {
+                                                <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>Email Account Access</span>
+                                                </div>
+                                            }
+                                            @if (Model.empOnboardingDetails.EmailAccountAccess == true)
+                                            {
+                                                <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>Identity & Door Access</span>
+                                                </div>
+                                            }
+                                            @if (Model.empOnboardingDetails.EmailAccountAccess == true)
+                                            {
+                                                <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>System & Network Access</span>
+                                                </div>
+                                            }
+                                            @if (Model.empOnboardingDetails.EmailAccountAccess == true)
+                                            {
+                                                <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>VPN</span>
+                                                </div>
+                                            }
+                                            @if (Model.empOnboardingDetails.EmailAccountAccess == true)
+                                            {
+                                                <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>MFA/2FA</span>
+                                                </div>
+                                            }
                                             </div>
-                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Identity & Door Access</span>
-                                            </div>
-                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>System & Network Access</span>
-                                            </div>
-                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>MFA/2FA</span>
-                                            </div>
-                                        </div>
 
                                         <div class="col-lg-12 emp-ef-itclearenceview-access-permission-blocks">
                                             <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
@@ -512,11 +514,71 @@
                                                     <span>Communication Platform</span>
                                                 </div>
                                                 <div class="emp-ef-itclearenceview-ap-content">
-                                                    <div class="emp-ef-itclearenceview-ap-content-list">Microsoft Teams</div>
-                                                    <div class="emp-ef-itclearenceview-ap-content-list">Microsoft Teams</div>
-                                                    <div class="emp-ef-itclearenceview-ap-content-list">Microsoft Teams</div>
-                                                    <div class="emp-ef-itclearenceview-ap-content-list">Microsoft Teams</div>
-                                                    <div class="emp-ef-itclearenceview-ap-content-list">Microsoft Teams</div>
+                                                    @if (Model.empOnboardingDetails.TeamsAccess == true)
+                                                    {
+                                                        <div class="emp-ef-itclearenceview-ap-content-list">Microsoft Teams</div>
+                                                    }
+                                                    @if (Model.empOnboardingDetails.OutlookAccess == true)
+                                                    {
+                                                        <div class="emp-ef-itclearenceview-ap-content-list">Microsoft Outlook</div>
+                                                    }
+                                                    @if (Model.empOnboardingDetails.OneDriveAccess == true)
+                                                    {
+                                                        <div class="emp-ef-itclearenceview-ap-content-list">Microsoft OneDrive</div>
+                                                    }
+                                                    @if (Model.empOnboardingDetails.SharePointAccess == true)
+                                                    {
+                                                        <div class="emp-ef-itclearenceview-ap-content-list">Microsoft SharePoint</div>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                <div class="emp-ef-itclearenceview-ap-title">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>Cloud Access</span>
+                                                </div>
+                                                <div class="emp-ef-itclearenceview-ap-content">
+
+                                                    @if (Model.empOnboardingDetails.Jira == true)
+                                                    {
+                                                        <div class="emp-ef-itclearenceview-ap-content-list">Jira</div>
+                                                    }
+                                                    @if (Model.empOnboardingDetails.Asana == true)
+                                                    {
+                                                        <div class="emp-ef-itclearenceview-ap-content-list">Asana</div>
+                                                    }
+                                                    @if (Model.empOnboardingDetails.Trello == true)
+                                                    {
+                                                        <div class="emp-ef-itclearenceview-ap-content-list">Trello</div>
+                                                    }
+                                                    @if (Model.empOnboardingDetails.ProjectManageNA == true)
+                                                    {
+                                                        <div class="emp-ef-itclearenceview-ap-content-list">Not Applicable</div>
+                                                    }
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                <div class="emp-ef-itclearenceview-ap-title">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>Communication Platform</span>
+                                                </div>
+                                                <div class="emp-ef-itclearenceview-ap-content">
+                                                    @if (Model.empOnboardingDetails.AWS == true)
+                                                    {
+                                                        <div class="emp-ef-itclearenceview-ap-content-list">AWS</div>
+                                                    }
+                                                    @if (Model.empOnboardingDetails.Azure == true)
+                                                    {
+                                                        <div class="emp-ef-itclearenceview-ap-content-list">Azure</div>
+                                                    }
+                                                    @if (Model.empOnboardingDetails.CloudFlare == true)
+                                                    {
+                                                        <div class="emp-ef-itclearenceview-ap-content-list">Cloud Flare</div>
+                                                    }
+                                                    @if (Model.empOnboardingDetails.CloudNotApplicable == true)
+                                                    {
+                                                        <div class="emp-ef-itclearenceview-ap-content-list">Not Applicable</div>
+                                                    }
                                                 </div>
                                             </div>
                                             <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
@@ -525,37 +587,35 @@
                                                     <span>Email Group</span>
                                                 </div>
                                                 <div class="emp-ef-itclearenceview-ap-content">
-                                                    <div class="emp-ef-itclearenceview-ap-content-list">Madurai, DGM</div>
-                                                    <div class="emp-ef-itclearenceview-ap-content-list">Others</div>
+                                                    <div class="emp-ef-itclearenceview-ap-content-list">@Model.empOnboardingDetails.EmailGroupNames</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                <div class="emp-ef-itclearenceview-ap-title">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>Design Tools</span>
+                                                </div>
+                                                <div class="emp-ef-itclearenceview-ap-content">
+                                                    <div class="emp-ef-itclearenceview-ap-content-list">@Model.empOnboardingDetails.DesignToolNames</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
+                                                <div class="emp-ef-itclearenceview-ap-title">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>Development Tools</span>
+                                                </div>
+                                                <div class="emp-ef-itclearenceview-ap-content">
+                                                    <div class="emp-ef-itclearenceview-ap-content-list">@Model.empOnboardingDetails.DevelopmentToolNames</div>
                                                 </div>
                                             </div>
                                         </div>
-                                        
-                                        
-
-
                                     </div>
                                 </div>
-
-                                @*<div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b3">
-                                    <div class="emp-ef-itclearenceview-title">Security Awarness Program</div>
-                                    <div class="emp-ef-itclearenceview-content">
-                                        <div class="col-lg-4 emp-ef-itclearenceview-access-permission">
-                                            <div class="emp-ef-itclearenceview-group ">
-                                                <div class="emp-ef-itclearenceview-group-title"><i class="fa-solid fa-circle-check"></i><span>Installed Application</span></div>
-                                                <div class="emp-ef-itclearenceview-group-sub">dgdfgdfg</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>*@
-
-                                <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b4">
-                                    @*<div class="emp-ef-itclearenceview-textarea-block">
-                                        <textarea id="emp-ef-itclearenceview-textarea" name="emp-ef-itclearenceview-textarea" rows="3" cols="50"></textarea>
-                                    </div>*@
+                             
+                                <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b4">                                   
                                     <div class="emp-ef-itclearenceview-savenext-block">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="" id="emp-ef-itclearenceview-savenext">
+                                            <input class="form-check-input" type="checkbox" value="" id="emp-ef-itclearenceview-savenext" @(Model.IT_Acknowledge ? "checked" : "")>
                                             <label class="form-check-label" for="emp-ef-itclearenceview-savenext">
                                                 I acknowledge that I am surrendering the listed company assets, access permissions as shown above.
                                             </label>
@@ -750,12 +810,12 @@
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="jobeffective" id="jobeffective-yes" value="1"
-                                                   @(Model.ResourcesProvided == "1" ? "checked" : "") />
+                                                   @(Model.ResourcesProvided == "Yes" ? "checked" : "") />
                                             <label class="form-check-label" for="jobeffective-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="jobeffective" id="jobeffective-no" value="0"
-                                                   @(Model.ResourcesProvided == "0" ? "checked" : "") />
+                                                   @(Model.ResourcesProvided == "No" ? "checked" : "") />
                                             <label class="form-check-label" for="jobeffective-no">No</label>
                                         </div>
                                     </div>
@@ -775,12 +835,12 @@
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="exitfeedbackview-role" id="exitfeedbackview-role-yes" value="1"
-                                                   @(Model.TeamSupport == "1" ? "checked" : "") />
+                                                   @(Model.TeamSupport == "Yes" ? "checked" : "") />
                                             <label class="form-check-label" for="exitfeedbackview-role-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="exitfeedbackview-role" id="exitfeedbackview-role-no" value="0"
-                                                   @(Model.TeamSupport == "0" ? "checked" : "") />
+                                                   @(Model.TeamSupport == "No" ? "checked" : "") />
                                             <label class="form-check-label" for="exitfeedbackview-role-no">No</label>
                                         </div>
                                     </div>
@@ -800,12 +860,12 @@
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="exitfeedbackview-skill" id="exitfeedbackview-skill-yes" value="1"
-                                                   @(Model.SkillsUtilized == "1" ? "checked" : "") />
+                                                   @(Model.SkillsUtilized == "Yes" ? "checked" : "") />
                                             <label class="form-check-label" for="exitfeedbackview-skill-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="exitfeedbackview-skill" id="exitfeedbackview-skill-no" value="0"
-                                                   @(Model.SkillsUtilized == "0" ? "checked" : "") />
+                                                   @(Model.SkillsUtilized == "No" ? "checked" : "") />
                                             <label class="form-check-label" for="exitfeedbackview-skill-no">No</label>
                                         </div>
                                     </div>
@@ -825,12 +885,12 @@
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="exitfeedbackview-benefits" id="exitfeedbackview-benefits-yes" value="1"
-                                                   @(Model.CompensationSatisfaction == "1" ? "checked" : "") />
+                                                   @(Model.CompensationSatisfaction == "Yes" ? "checked" : "") />
                                             <label class="form-check-label" for="exitfeedbackview-benefits-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="exitfeedbackview-benefits" id="exitfeedbackview-benefits-no" value="0"
-                                                   @(Model.CompensationSatisfaction == "0" ? "checked" : "") />
+                                                   @(Model.CompensationSatisfaction == "No" ? "checked" : "") />
                                             <label class="form-check-label" for="exitfeedbackview-benefits-no">No</label>
                                         </div>
                                     </div>
@@ -848,12 +908,12 @@
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="exitfeedbackview-appreciated" id="exitfeedbackview-appreciated-yes" value="1"
-                                                   @(Model.WorkAcknowledged == "1" ? "checked" : "") />
+                                                   @(Model.WorkAcknowledged == "Yes" ? "checked" : "") />
                                             <label class="form-check-label" for="exitfeedbackview-appreciated-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="exitfeedbackview-appreciated" id="exitfeedbackview-appreciated-no" value="0"
-                                                   @(Model.WorkAcknowledged == "0" ? "checked" : "") />
+                                                   @(Model.WorkAcknowledged == "No" ? "checked" : "") />
                                             <label class="form-check-label" for="exitfeedbackview-appreciated-no">No</label>
                                         </div>
                                     </div>
@@ -870,12 +930,12 @@
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="exitfeedbackview-future" id="exitfeedbackview-future-yes" value="1"
-                                                   @(Model.RejoinFuture == "1" ? "checked" : "") />
+                                                   @(Model.RejoinFuture == "Yes" ? "checked" : "") />
                                             <label class="form-check-label" for="exitfeedbackview-future-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="exitfeedbackview-future" id="exitfeedbackview-future-no" value="0"
-                                                   @(Model.RejoinFuture == "0" ? "checked" : "") />
+                                                   @(Model.RejoinFuture == "No" ? "checked" : "") />
                                             <label class="form-check-label" for="exitfeedbackview-future-no">No</label>
                                         </div>
                                     </div>
@@ -892,12 +952,12 @@
                                     <div class="col-lg-6 exitfeedbackview-yes-no">
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="exitfeedbackview-recommend" id="exitfeedbackview-recommend-yes" value="1"
-                                                   @(Model.RecommendCompany == "1" ? "checked" : "") />
+                                                   @(Model.RecommendCompany == "Yes" ? "checked" : "") />
                                             <label class="form-check-label" for="exitfeedbackview-recommend-yes">Yes</label>
                                         </div>
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="exitfeedbackview-recommend" id="exitfeedbackview-recommend-no" value="0"
-                                                   @(Model.RecommendCompany == "0" ? "checked" : "") />
+                                                   @(Model.RecommendCompany == "No" ? "checked" : "") />
                                             <label class="form-check-label" for="exitfeedbackview-recommend-no">No</label>
                                         </div>
                                     </div>
@@ -923,9 +983,12 @@
                                     <div class="emp-ef-exitagreementview-icon"><img src="~/Assets/AMBC-logo-iso.png"></div>
                                 </div>
                                 <div class="mb-4 emp-ef-exitagreementview-info-block emp-ef-exitagreementview-info-b2">
-                                    <div class="emp-ef-exitagreementview-block-content">This agreement is made at <span class="text-bold">Madurai</span> on DD/MM/YY between</div>
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        This agreement is made at <span class="text-bold">Madurai</span> on @(Model.DOJ?.ToString("dd-MMM-yyyy") ?? "-")
+                                        between
+                                    </div>
                                     <div class="emp-ef-exitagreementview-block-content"><span class="text-bold">M/s. AMBC Technologies P Limited</span>, a Company incorporated under the Companies Act, 1956 and having its administrative office at No 19, Jawahar Street, Gandhi Nagar, Madurai - 625 019, India (hereinafter called “the Company”) as First Party.</div>
-                                    <div class="emp-ef-exitagreementview-block-content">Mr. SRIRAM VIVEKANANDAN (Employee code: 1155, has been employed as DESIGNATION at AMBC Technologies (P) Ltd from DOJ to DOR & residing at: XXXXX.</div>
+                                    <div class="emp-ef-exitagreementview-block-content">@Model.EmployeeName (Employee code: @Model.EmployeeID, has been employed as DESIGNATION at AMBC Technologies (P) Ltd from DOJ to DOR & residing at: XXXXX.</div>
                                 </div>
                                 <div class="mb-4 emp-ef-exitagreementview-info-block emp-ef-exitagreementview-info-b3">
                                     <div class="emp-ef-exitagreementview-block-content-part">PART I: Confidential Information</div>
@@ -991,7 +1054,7 @@
                                     <div class="col-lg-4">
                                         <div class="form-group">
                                             <label for="emp-ef-exitagreementview-empname">Name of Employee</label>
-                                            <input type="text" class="form-control" id="emp-ef-exitagreementview-empname">
+                                            <input type="text" class="form-control" id="emp-ef-exitagreementview-empname" value="@Model.EmployeeName">
                                         </div>
                                         <div class="form-group">
                                             <label for="emp-ef-exitagreementview-digitalsign">Digital Signature</label>
@@ -1104,6 +1167,47 @@
         });
 
     });
+
+
+    $(document).ready(function () {
+    $(".emp-ef-itclearenceview-btn").click(function () {
+        var empId = "@Model.EmployeeID";
+        var isChecked = $("#emp-ef-itclearenceview-savenext").is(":checked");
+
+        if (!isChecked) {
+            alert("Please acknowledge before proceeding.");
+            return;
+        }
+
+        $(".show-progress").show();
+        $(".progress-message").text("Processing IT Clearance, please wait...");
+
+        $.ajax({
+            url: '@Url.Action("SubmitITClearance", "Exit")',
+            type: 'POST',
+            data: { empId: empId, itAcknowledge: true },
+            success: function (response) {
+                if (response.success) {
+                    $(".progress-message").text("IT Clearance submitted and email sent successfully!");
+                                        
+                    setTimeout(function () {
+                        $('#tab2-link').tab('show');
+                        $(".show-progress").hide(); 
+                    }, 1500);
+                } else {
+                    alert(response.message);
+                    $(".show-progress").hide(); 
+                }
+            },
+            error: function () {
+                alert("Error processing IT Clearance.");
+                $(".show-progress").hide(); 
+            }
+        });
+    });
+});
+
+
 </script>
 
 @{

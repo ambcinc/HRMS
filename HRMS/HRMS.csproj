@@ -754,9 +754,11 @@
     <Content Include="Views\Exit\ItAdminExitList.cshtml" />
     <Content Include="Views\Exit\ReviewExitView.cshtml" />
     <Content Include="Views\Shared\_ExitEmployeeNotification.cshtml" />
-    <Content Include="Views\Shared\ExitFeedbackPDF.cshtml" />
+    <Content Include="Views\Exit\ExitFeedbackPDF.cshtml" />
     <Content Include="Views\Exit\AdminExitView.cshtml" />
     <Content Include="Views\Onboarding\OnboardingEmpView.cshtml" />
+    <Content Include="Views\Exit\ITClearancePDF.cshtml" />
+    <Content Include="Views\Exit\ExitAgreementPDF.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -355,13 +355,8 @@ namespace HRMS.Controllers
 
 
         [HttpPost]
-        public JsonResult SendDamageNotification(
-     string EmployeeID,
-     string AssetID,
-     string AssetType,
-     string Remarks,
-     string Cost,
-     HttpPostedFileBase DamageImageFile)  // <-- use file instead of Base64
+        public JsonResult SendDamageNotification(string EmployeeID, string AssetID, string AssetType, string Remarks, string Cost,
+         HttpPostedFileBase DamageImageFile) 
         {
             try
             {
@@ -369,10 +364,8 @@ namespace HRMS.Controllers
 
                 if (DamageImageFile != null && DamageImageFile.ContentLength > 0)
                 {
-                    // Optional: save the file to server
                     string savedFilePath = SaveFile(DamageImageFile, AssetID);
 
-                    // Attach file directly from stream
                     var stream = DamageImageFile.InputStream;
                     imageAttachment = new Attachment(stream, $"{AssetID}_DamageImage{Path.GetExtension(DamageImageFile.FileName)}");
                 }
@@ -414,6 +407,110 @@ namespace HRMS.Controllers
         }
 
 
+        [HttpPost]
+        public ActionResult SubmitITClearance(string empId, bool itAcknowledge)
+        {
+            if (string.IsNullOrEmpty(empId))
+                return Json(new { success = false, message = "Employee ID missing" });
+
+           
+            var exitDetail = _dbContext.EmployeeExitDetails.FirstOrDefault(e => e.EmployeeID == empId);
+            if (exitDetail != null)
+            {
+                exitDetail.IT_Acknowledge = itAcknowledge;
+                _dbContext.SaveChanges();
+            }
+
+            var empOnboardDetails = _dbContext.ITOnboardings.FirstOrDefault(e => e.EmployeeCode == empId);
+            var employeeAssets = _dbContext.Assets.FirstOrDefault(a => a.AllocatedEmployeeID == empId);
+            var mainAssets = new List<EmployeeAssetModel>();
+
+            if (employeeAssets != null)
+            {
+                for (int i = 1; i <= 7; i++)
+                {
+                    var type = (string)employeeAssets.GetType().GetProperty($"AssetType{i}")?.GetValue(employeeAssets);
+                    var serial = (string)employeeAssets.GetType().GetProperty($"AssetSerialNo{i}")?.GetValue(employeeAssets);
+                    var image = (string)employeeAssets.GetType().GetProperty($"AssetType{i}Image")?.GetValue(employeeAssets);
+
+                    if (!string.IsNullOrEmpty(type))
+                    {
+                        mainAssets.Add(new EmployeeAssetModel
+                        {
+                            AssetID = employeeAssets.AssetID,
+                            AssetType = type,
+                            AssetSerialNo = serial,
+                            AssetImage = image,
+                            AllocatedBy = employeeAssets.AllocatedEmployeeName,
+                            AssignedDate = employeeAssets.AssignedDate
+                        });
+                    }
+                }
+            }
+
+            var otherAssets = _dbContext.OtherAssets
+                .Where(a => a.AllocatedEmployeeID == empId)
+                .ToList();
+          
+            var model = new EmpExitFormModel
+            {
+                EmployeeID = empId,
+                EmployeeName = exitDetail?.EmployeeName,
+                EmployeeAssets = mainAssets,
+                EmpOtherAssets = otherAssets,
+                empOnboardingDetails = empOnboardDetails,
+                IT_Acknowledge = itAcknowledge
+            };
+                      
+            var pdfResult = new Rotativa.ViewAsPdf("~/Views/Exit/ITClearancePDF.cshtml", model)
+            {
+                FileName = $"IT_Clearance_{empId}.pdf"
+            };
+            byte[] pdfBytes = pdfResult.BuildFile(ControllerContext);
+            
+            var ticketingFolderPath = ConfigurationManager.AppSettings["TicketingFolderPath"];
+            var pdfFolder = Path.Combine(ticketingFolderPath, "ExitDocuments");
+            if (!Directory.Exists(pdfFolder))
+                Directory.CreateDirectory(pdfFolder);
+
+            var pdfFileName = $"IT_Clearance_{empId}.pdf";
+            var pdfFullPath = Path.Combine(pdfFolder, pdfFileName);
+            System.IO.File.WriteAllBytes(pdfFullPath, pdfBytes);
+                        
+            {
+                exitDetail.ITClearancePDFPath = pdfFullPath; // <-- store path
+                _dbContext.SaveChanges();
+            }
+           
+            using (var ms = new MemoryStream(pdfBytes))
+            {
+                var pdfAttachment = new Attachment(ms, $"IT_Clearance_{empId}.pdf", "application/pdf");
+
+                var toEmail = ConfigurationManager.AppSettings["ITOnboardingToEmail"];                
+                var subject = $"IT Clearance Completed - {empId}";
+                var acknowledgeText = itAcknowledge
+                    ? $"Employee <b>{empOnboardDetails?.EmployeeName}</b> has acknowledged IT Clearance."
+                    : $"Employee <b>{empOnboardDetails?.EmployeeName}</b> has NOT yet acknowledged IT Clearance.";
+                var body = $@"
+Dear Team,<br/><br/>
+Please find attached the IT Clearance form for Employee ID: <b>{empId}</b>.<br/>
+<b>Acknowledgement Status:</b> {acknowledgeText}<br/><br/>";
+
+                var emailRequest = new EmailRequest
+                {
+                    ToEmail = toEmail,
+                    Subject = subject,
+                    Body = body,
+                    InMemoryAttachments = new List<Attachment> { pdfAttachment }
+                };
+
+                EMailHelper.SendEmail(emailRequest);
+            }
+
+            return Json(new { success = true, message = "IT Clearance submitted, email sent, and PDF path saved successfully." });
+        }
+
+
         public ActionResult EmpExitForms(string empId)
         {
             if (string.IsNullOrEmpty(empId))
@@ -422,17 +519,16 @@ namespace HRMS.Controllers
             var empInfo = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == empId);
             if (empInfo == null)
                 return HttpNotFound();
-            
+
             var exitFeedback = _dbContext.EmployeeExitDetails.FirstOrDefault(e => e.EmployeeID == empId);
-          
+
             var assets = _dbContext.Assets
-                        .Where(a => a.AllocatedEmployeeID == empId)
-                        .Select(a => new EmployeeAssetModel
-                        {
-                            AssetID = a.AssetID,                           
-                            AssetType = a.AssetType1,                            
-                            Remarks = a.Remarks
-                        }).ToList();
+                .Where(a => a.AllocatedEmployeeID == empId && a.AllocatedStatus == "Assigned")
+                .ToList();
+
+            var otherAssetsData = _dbContext.OtherAssets
+                .Where(o => o.AllocatedEmployeeID == empId && o.AllocatedStatus == "Assigned")
+                .ToList();
 
             var model = new EmpExitFormModel
             {
@@ -483,13 +579,50 @@ namespace HRMS.Controllers
                 RecommendCompany = exitFeedback?.RecommendCompany,
                 RecommendCompany_Comments = exitFeedback?.RecommendCompany_Comments,
 
-                // IT / Assets
-                EmployeeAssets = assets                
-               
+                IT_Acknowledge = exitFeedback != null && exitFeedback.IT_Acknowledge.GetValueOrDefault(),
+
+            EmpOtherAssets = otherAssetsData.Select(o => new OtherAsset
+                {
+                    AssetID = o.AssetID,
+                    AssetType1 = o.AssetType1,
+                    AssetSerialNo1 = o.AssetSerialNo1,
+                    AssetType1Image = string.IsNullOrEmpty(o.AssetType1Image) ? "/Assets/01_Laptop.png" : o.AssetType1Image,
+                    Model = o.Model,
+                    AssignedBy = o.AssignedBy,
+                    AssignedDate = o.AssignedDate
+                }).ToList()
             };
+
+            // Assets Loop
+            model.EmployeeAssets = new List<EmployeeAssetModel>();
+
+            foreach (var a in assets)
+            {
+                for (int i = 1; i <= 7; i++)
+                {
+                    var assetType = a.GetType().GetProperty($"AssetType{i}")?.GetValue(a)?.ToString();
+                    var assetSerial = a.GetType().GetProperty($"AssetSerialNo{i}")?.GetValue(a)?.ToString();
+                    var assetImage = a.GetType().GetProperty($"AssetType{i}Image")?.GetValue(a)?.ToString();
+
+                    if (!string.IsNullOrEmpty(assetType))
+                    {
+                        model.EmployeeAssets.Add(new EmployeeAssetModel
+                        {
+                            AssetType = assetType,
+                            AssetID = a.AssetID,
+                            AssetSerialNo = assetSerial,
+                            AssetImage = assetImage,                            
+                            AllocatedBy = a.AssignedBy,
+                            AssignedDate = a.AssignedDate
+                        });
+                    }
+                }
+            }
+            model.empOnboardingDetails = _dbContext.ITOnboardings.FirstOrDefault(x => x.EmployeeCode == empId);            
 
             return View("~/Views/Exit/EmpExitForms.cshtml", model);
         }
+
 
 
         [HttpPost]
@@ -527,8 +660,7 @@ namespace HRMS.Controllers
                     feedback.UpdatedDate = DateTime.Now;
                     feedback.UpdatedByName = empInfo.EmployeeName;
                 }
-
-                // ✅ Map feedback fields
+                
                 feedback.Reason_HigherStudies = formData.Reason_HigherStudies;
                 feedback.Reason_HealthFactors = formData.Reason_HealthFactors;
                 feedback.Reason_BetterOpportunity = formData.Reason_BetterOpportunity;
@@ -744,7 +876,7 @@ namespace HRMS.Controllers
 
         public ActionResult Sample2()
         {
-            return View("~/Views/Exit/Sample2View.cshtml");
+            return View("~/Views/Exit/ExitAgreementPDF.cshtml");
         }
     }
 }

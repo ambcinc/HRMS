@@ -434,8 +434,7 @@ namespace HRMS.Controllers
             emp.AllEmpAssets = new List<EmployeeAsset>();
 
             foreach (var a in assets)
-            {
-                // Manually loop through AssetType1 to AssetType7
+            {              
                 for (int i = 1; i <= 7; i++)
                 {
                     var assetType = a.GetType().GetProperty($"AssetType{i}")?.GetValue(a)?.ToString();
