@@ -8468,14 +8468,17 @@ width: 100%;*/
 .admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b3-f1 .form-check,
 .admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b4-f1 .form-check {
     padding: 0;
+    display: inline-flex;
+    justify-content: right;
 }
 
-.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b1-f1 .form-check label,
-.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b2-f1 .form-check label,
-.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b3-f1 .form-check label,
-.admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b4-f1 .form-check label {
-    width: 100%;
-}
+    .admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b1-f1 .form-check label,
+    .admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b2-f1 .form-check label,
+    .admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b3-f1 .form-check label,
+    .admin-emponboardadd-blocks-ap.admin-emponboardadd-block-b4-f1 .form-check label {
+        /*width: 100%;*/
+        margin-right: 20px;
+    }
 
 .admin-emponboardadd-blocks-ap .admin-emponboardadd-block-title {
     margin-bottom: 10px;

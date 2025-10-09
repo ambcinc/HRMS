@@ -140,9 +140,9 @@
                                         <span class="emponboardlist-list-edit">
                                             <i class="fas fa-ellipsis-v emponboardlist-edit-dropdown" onclick="toggleEmpOnboardlistActionOptions(this)"></i>
                                             <div class="emponboardlist-options" style="display:none">
-                                                <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("ViewEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">View</a>
+                                                <a class="dropdown-item emponboardlist-info-view" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("ViewEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">View</a>
                                                 <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">Edit</a>
-                                                <a class="dropdown-item emponboardlist-info-delete" data-empcode="@emp.EmployeeCode">Delete</a>
+                                                <a class="dropdown-item emponboardlist-info-delete" data-empcode="@emp.EmployeeCode" data-toggle="modal" data-target="#adminOnboardDeleteModal">Delete</a>
                                             </div>
                                         </span>
                                     }
@@ -162,6 +162,26 @@
                 </div>
             </div>
 
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="adminOnboardDeleteModal" tabindex="-1" role="dialog" aria-labelledby="adminOnboardDeleteModal" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="border-bottom:0px;">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="text-align: center; padding: 0px; font-size: 18px;">
+                <p class="delete-message">Are you sure you want to delete?</p>
+
+            </div>
+            <div class="modal-footer" style="border-top: 0px;padding-top:0px;">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
+                <button type="button" class="btn btn-danger delete-onboarddelete">Yes</button>
+            </div>
         </div>
     </div>
 </div>
