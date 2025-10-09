@@ -380,7 +380,7 @@
                                 <div class="form-group emponboardadd-status-tabs">
                                     <label for="emponboardadd-status">Status*</label>
                                     <div class="col-lg-11 emponboardadd-block-fields-list">
-                                        <select class="form-select emponboardadd-status mb-3" aria-label="Large select example">
+                                        <select class="form-select emponboardadd-status form-control form-select mb-3"  aria-label="Large select example">
                                             <option value="" @(string.IsNullOrEmpty(Model.OnboardingStatus) ? "selected" : "")>Select Status</option>
                                             <option value="Pending" @(Model.OnboardingStatus == "Pending" ? "selected" : "")>Pending</option>
                                             <option value="Completed" @(Model.OnboardingStatus == "Completed" ? "selected" : "")>Completed</option>

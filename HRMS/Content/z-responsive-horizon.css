@@ -3624,19 +3624,6 @@
         overflow-y: scroll;
     }
 
-    /* exit review page start */
-
-    .admin-empexitreview-view .empexitreview-content-b1 .admin-empexitreview-content-info-fields {
-        display: inline-block;
-    }
-
-    .admin-empexitreview-view .empexitreview-content-b1 .admin-empexitreview-content-info-fields-asset {
-        flex: 0 0 100%;
-        max-width: 100%;
-    }
-
-    /* exit review page end */
-
 }
 
 @media only screen and (min-width:1400px) and (max-width: 2560px) {
