@@ -1,0 +1,310 @@
+﻿@model HRMS.Models.EmpExitFormModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>IT Clearance - @Model.EmployeeID</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 30px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: #000;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        .section-title {
+            font-weight: bold;
+            text-decoration: underline;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            margin-top: 40px;
+            width: 100%;
+        }
+
+            .signature td {
+                border: none;
+                padding-top: 40px;
+            }
+
+        .tick {
+            color: green;
+            font-weight: bold;
+        }
+
+        .grid-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .grid-item {
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            padding: 6px 10px;
+            width: 30%;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .sub-section {
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .sub-title {
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 6px;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h3>IT Clearance Form</h3>
+    </div>
+
+    <table>
+        <tr>
+            <th>Employee ID</th>
+            <td>@Model.EmployeeID</td>
+            <th>Employee Name</th>
+            <td>@Model.EmployeeName</td>
+            <th>Date</th>
+            <td>@DateTime.Now.ToString("dd-MMM-yyyy")</td>
+        </tr>
+    </table>
+
+
+    <div class="section-title">IT Clearance Acknowledgement</div>
+    <div style="padding:8px; border-radius:5px; margin-bottom:15px;
+     background-color:@(Model.IT_Acknowledge ? "#d4edda" : "#f8d7da");
+     color:@(Model.IT_Acknowledge ? "#155724" : "#721c24");
+     border:1px solid @(Model.IT_Acknowledge ? "#c3e6cb" : "#f5c6cb");
+     font-weight:bold;">
+        @Html.Raw(Model.IT_Acknowledge
+            ? $"Employee <b>{Model.EmployeeName}</b> has acknowledged IT Clearance."
+            : $"Employee <b>{Model.EmployeeName}</b> has NOT yet acknowledged IT Clearance.")
+    </div>
+
+
+
+    <!-- Main Assets -->
+    <div class="section-title">Assigned IT Assets</div>
+    @if (Model.EmployeeAssets.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Asset ID</th>
+                    <th>Asset Type</th>
+                    <th>Serial No</th>
+                    <th>Assigned Date</th>
+                    <th>Allocated By</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.EmployeeAssets.Count; i++)
+                {
+                    var asset = Model.EmployeeAssets[i];
+                    <tr>
+                        <td>@(i + 1)</td>
+                        <td>@asset.AssetID</td>
+                        <td>@asset.AssetType</td>
+                        <td>@asset.AssetSerialNo</td>
+                        <td>@(asset.AssignedDate?.ToString("dd-MMM-yyyy") ?? "-")</td>
+                        <td>@asset.AllocatedBy</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p><i>No IT assets assigned to this employee.</i></p>
+    }
+
+    <div class="section-title">Other Assets</div>
+    @if (Model.EmpOtherAssets.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Asset ID</th>
+                    <th>Asset Type</th>
+                    <th>Serial No</th>
+                    <th>Allocated By</th>
+                    <th>Assigned Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var otherAsset in Model.EmpOtherAssets)
+                {
+
+
+                    <tr>
+                        <td>@otherAsset.AssetID</td>
+                        <td>@otherAsset.AssetType1</td>
+                        <td>@otherAsset.AssetSerialNo1</td>
+                        <td>@otherAsset.AllocatedEmployeeName</td>
+                        <td>@(otherAsset.AssignedDate?.ToString("dd-MMM-yyyy") ?? "-")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p><i>No other assets assigned to this employee.</i></p>
+    }
+
+    <!-- Access & Permission -->
+    <div class="section-title">Access & Permissions</div>
+
+    <div class="grid-container">
+        @if (Model.empOnboardingDetails.EmailAccountAccess == true)
+        {
+            <div class="grid-item"><span class="tick">✔</span> Email Account Access</div>
+        }
+        @if (Model.empOnboardingDetails.IdentityDoorAccess == true)
+        {
+            <div class="grid-item"><span class="tick">✔</span> Identity & Door Access</div>
+        }
+        @if (Model.empOnboardingDetails.SysNetworkAccess == true)
+        {
+            <div class="grid-item"><span class="tick">✔</span> System & Network Access</div>
+        }
+        @if (Model.empOnboardingDetails.VPNAccess == true)
+        {
+            <div class="grid-item"><span class="tick">✔</span> VPN</div>
+        }
+        @if (Model.empOnboardingDetails.MFA2FAAccess == true)
+        {
+            <div class="grid-item"><span class="tick">✔</span> MFA / 2FA</div>
+        }
+    </div>
+
+    <div class="sub-section">
+        <div class="sub-title">Communication Platform</div>
+        <ul>
+            @if (Model.empOnboardingDetails.TeamsAccess == true)
+            {
+                <li>Microsoft Teams</li>
+            }
+            @if (Model.empOnboardingDetails.OutlookAccess == true)
+            {
+                <li>Microsoft Outlook</li>
+            }
+            @if (Model.empOnboardingDetails.OneDriveAccess == true)
+            {
+                <li>Microsoft OneDrive</li>
+            }
+            @if (Model.empOnboardingDetails.SharePointAccess == true)
+            {
+                <li>Microsoft SharePoint</li>
+            }
+        </ul>
+    </div>
+
+    <div class="sub-section">
+        <div class="sub-title">Cloud Access</div>
+        <ul>
+            @if (Model.empOnboardingDetails.Jira == true)
+            {
+                <li>Jira</li>
+            }
+            @if (Model.empOnboardingDetails.Asana == true)
+            {
+                <li>Asana</li>
+            }
+            @if (Model.empOnboardingDetails.Trello == true)
+            {
+                <li>Trello</li>
+            }
+            @if (Model.empOnboardingDetails.ProjectManageNA == true)
+            {
+                <li>Not Applicable</li>
+            }
+        </ul>
+    </div>
+
+    <div class="sub-section">
+        <div class="sub-title">Communication Platform</div>
+        <ul>
+            @if (Model.empOnboardingDetails.AWS == true)
+            {
+                <li>AWS</li>
+            }
+            @if (Model.empOnboardingDetails.Azure == true)
+            {
+                <li>Azure</li>
+            }
+            @if (Model.empOnboardingDetails.CloudFlare == true)
+            {
+                <li>Cloud Flare</li>
+            }
+            @if (Model.empOnboardingDetails.CloudNotApplicable == true)
+            {
+                <li>Not Applicable</li>
+            }
+        </ul>
+    </div>
+
+    <div class="sub-section">
+        <div class="sub-title">Email Groups</div>
+        <div>@Model.empOnboardingDetails.EmailGroupNames</div>
+    </div>
+
+    <div class="sub-section">
+        <div class="sub-title">Design Tools</div>
+        <div>@Model.empOnboardingDetails.DesignToolNames</div>
+    </div>
+
+    <div class="sub-section">
+        <div class="sub-title">Development Tools</div>
+        <div>@Model.empOnboardingDetails.DevelopmentToolNames</div>
+    </div>
+</body>
+</html>

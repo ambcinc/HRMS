@@ -35,9 +35,7 @@ namespace HRMS.Models
         public DateTime? DOR { get; set; }
         public string Location { get; set; }
         public string Address { get; set; }
-
-        // -------------------- Exit Feedback --------------------
-        // Reasons
+              
         public bool Reason_HigherStudies { get; set; }
         public bool Reason_HealthFactors { get; set; }
         public bool Reason_BetterOpportunity { get; set; }
@@ -47,16 +45,14 @@ namespace HRMS.Models
         public bool Reason_OverseasOpportunity { get; set; }
         public bool Reason_Others { get; set; }
         public string Reason_OthersText { get; set; }
-
-        // Ratings
+               
         public int? Rating_WorkEnvironment { get; set; }
         public int? Rating_CompanyCulture { get; set; }
         public int? Rating_RoleResponsibilities { get; set; }
         public int? Rating_CareerGrowth { get; set; }
         public int? Rating_WorkLifeBalance { get; set; }
         public int? Rating_Recognition { get; set; }
-
-        // Yes/No + Comments
+                
         public string ResourcesProvided { get; set; }
         public string ResourcesProvided_Comments { get; set; }
 
@@ -77,9 +73,14 @@ namespace HRMS.Models
 
         public string RecommendCompany { get; set; }
         public string RecommendCompany_Comments { get; set; }
-      
+
+        public bool IT_Acknowledge { get; set; }
+
         public List<EmployeeAssetModel> EmployeeAssets { get; set; } = new List<EmployeeAssetModel>();
-       
+
+        public List<OtherAsset> EmpOtherAssets { get; set; } = new List<OtherAsset>();
+
+        public ITOnboarding empOnboardingDetails = new ITOnboarding();
         public bool? AgreementSigned { get; set; }
         public DateTime? AgreementSignedDate { get; set; }
         public string AgreementDocumentPath { get; set; }
@@ -90,7 +91,10 @@ namespace HRMS.Models
     {
         public string AssetID { get; set; }
         public string AssetType { get; set; }
-        public string AssetCondition { get; set; }
+        public string AssetSerialNo { get; set; }
+        public string AssetImage { get; set; }
+        public string AllocatedBy { get; set; }
+        public DateTime? AssignedDate { get; set; }
         public string Remarks { get; set; }
     }
 

@@ -49,29 +49,29 @@
    
     function validateYesNo(name, commentSelector, objField, commentField, errorId) {
         var selected = $("input[name='" + name + "']:checked");
-        var comment = $(commentSelector).val() || ""; // always take the value, default to ""
+        var comment = $(commentSelector).val() || "";
 
         if (selected.length === 0) {
             $("#" + errorId).show();
             isValid = false;
-            formData[objField] = null; // No selection
+            formData[objField] = null;
         } else {
             $("#" + errorId).hide();
-            var value = selected.val(); // Use the value attribute, not id
-            formData[objField] = value === "1" ? 1 : 0;
+            var value = selected.val();
+            formData[objField] = value === "1" ? "Yes" : "No";  // ✅ store Yes or No
         }
 
         formData[commentField] = comment;
     }
 
 
-    validateYesNo("jobeffective", "#exitfeedbackview-b3-comment", "JobEffective", "JobEffectiveComment", "yesNoError1");
-    validateYesNo("exitfeedbackview-role", "#exitfeedbackview-b4-comment", "TeamSupport", "TeamSupportComment", "yesNoError2");
-    validateYesNo("exitfeedbackview-skill", "#exitfeedbackview-b5-comment", "SkillsUtilized", "SkillsUtilizedComment", "yesNoError3");
-    validateYesNo("exitfeedbackview-benefits", "#exitfeedbackview-b6-comment", "CompBenefits", "CompBenefitsComment", "yesNoError4");
-    validateYesNo("exitfeedbackview-appreciated", "#exitfeedbackview-b7-comment", "Acknowledged", "AcknowledgedComment", "yesNoError5");
-    validateYesNo("exitfeedbackview-future", "#exitfeedbackview-b8-comment", "FutureReturn", "FutureReturnComment", "yesNoError6");
-    validateYesNo("exitfeedbackview-recommend", "#exitfeedbackview-b9-comment", "RecommendCompany", "RecommendCompanyComment", "yesNoError7");
+    validateYesNo("jobeffective", "#exitfeedbackview-b3-comment", "ResourcesProvided", "ResourcesProvided_Comments", "yesNoError1");
+    validateYesNo("exitfeedbackview-role", "#exitfeedbackview-b4-comment", "TeamSupport", "TeamSupport_Comments", "yesNoError2");
+    validateYesNo("exitfeedbackview-skill", "#exitfeedbackview-b5-comment", "SkillsUtilized", "SkillsUtilized_Comments", "yesNoError3");
+    validateYesNo("exitfeedbackview-benefits", "#exitfeedbackview-b6-comment", "CompensationSatisfaction", "CompensationSatisfaction_Comments", "yesNoError4");
+    validateYesNo("exitfeedbackview-appreciated", "#exitfeedbackview-b7-comment", "WorkAcknowledged", "WorkAcknowledged_Comments", "yesNoError5");
+    validateYesNo("exitfeedbackview-future", "#exitfeedbackview-b8-comment", "RejoinFuture", "RejoinFuture_Comments", "yesNoError6");
+    validateYesNo("exitfeedbackview-recommend", "#exitfeedbackview-b9-comment", "RecommendCompany", "RecommendCompany_Comments", "yesNoError7");
 
 
    
@@ -80,24 +80,33 @@
     if (!isValid) {
         return;
     }
-        
+
+    $(".show-progress").show();
+
     $.ajax({
         url: '/Exit/SaveFeedback',
         type: 'POST',
         data: JSON.stringify(formData),
         contentType: "application/json; charset=utf-8",
         success: function (response) {
+            $(".show-progress").hide();
             if (response.success) {
-                $('#tab1').removeClass('show active');
-                $('#tab2').addClass('show active');
-                $('#tab1-link').removeClass('active').attr("aria-selected", "false");
-                $('#tab2-link').addClass('active').attr("aria-selected", "true");
+                alert("Feedback saved successfully. Moving to Exit Agreement tab.");
+
+                // --- Switch to Tab 3 ---
+                $('#tab1, #tab2').removeClass('show active');
+                $('#tab3').addClass('show active');
+
+                $('#tab1-link, #tab2-link').removeClass('active').attr("aria-selected", "false");
+                $('#tab3-link').addClass('active').attr("aria-selected", "true");
             } else {
                 alert("Error: " + response.message);
             }
         },
         error: function (xhr, status, error) {
+            $(".show-progress").hide();
             console.error("Save failed:", error);
+            alert("Error saving feedback. Please try again.");
         }
     });
 });
@@ -123,3 +132,5 @@ $(document).on("change", "input[type=radio]", function () {
     yesNoBlock.find(".invalid-feedback").hide(); 
     yesNoBlock.find("label").removeClass("text-danger");
 });
+
+
