@@ -1,0 +1,27 @@
+﻿@model HRMS.ITOnboarding
+
+<p>Hello Team,</p>
+
+<p>This is to inform you that the following employee has successfully acknowledged their onboarding details in the HRMS portal.</p>
+
+<table>
+    <tr>
+        <td><strong>Employee Name:</strong></td>
+        <td>@Model.EmployeeName</td>
+    </tr>
+    <tr>
+        <td><strong>Employee ID:</strong></td>
+        <td>@Model.EmployeeCode</td>
+    </tr>
+    <tr>
+        <td><strong>Date of Joining:</strong></td>
+        <td>@(Model.DOJ.HasValue ? Model.DOJ.Value.ToString("dd-MM-yyyy") : "N/A")</td>
+    </tr>
+    <tr>
+        <td><strong>Acknowledgment Date & Time:</strong></td>
+        <td>@(Model.EmpAcknowledgeDate.HasValue ? Model.EmpAcknowledgeDate.Value.ToString("dd-MM-yyyy HH:mm:ss") : "-")</td>
+    </tr>
+
+</table>
+
+

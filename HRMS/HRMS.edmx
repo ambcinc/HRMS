@@ -538,6 +538,8 @@
           <Property Name="CreatedBy" Type="varchar" MaxLength="200" />
           <Property Name="UpdatedDate" Type="datetime" />
           <Property Name="UpdatedBy" Type="varchar" MaxLength="200" />
+          <Property Name="EmpAcknowledge" Type="bit" />
+          <Property Name="EmpAcknowledgeDate" Type="datetime" />
         </EntityType>
         <EntityType Name="JobDetails">
           <Key>
@@ -1865,6 +1867,8 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="CreatedBy" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
           <Property Name="UpdatedBy" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="EmpAcknowledge" Type="Boolean" />
+          <Property Name="EmpAcknowledgeDate" Type="DateTime" Precision="3" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2734,6 +2738,8 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySetMapping Name="ITOnboardings">
             <EntityTypeMapping TypeName="HRMS_EntityModel.ITOnboarding">
               <MappingFragment StoreEntitySet="ITOnboarding">
+                <ScalarProperty Name="EmpAcknowledgeDate" ColumnName="EmpAcknowledgeDate" />
+                <ScalarProperty Name="EmpAcknowledge" ColumnName="EmpAcknowledge" />
                 <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
                 <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
                 <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />

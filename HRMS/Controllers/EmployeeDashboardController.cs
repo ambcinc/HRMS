@@ -8,7 +8,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Configuration;
-
+using System.Data.Entity;
 
 namespace HRMS.Controllers
 {    
@@ -69,6 +69,50 @@ namespace HRMS.Controllers
             return null;
         }
 
+        [HttpPost]
+        public JsonResult EmpOnboardAcknowledge(string employeeCode)
+        {
+            try
+            {
+                using (var _dbContext = new HRMS_EntityFramework())
+                {
+                    var employee = _dbContext.ITOnboardings
+                                             .FirstOrDefault(e => e.EmployeeCode == employeeCode);
+                    if (employee == null)
+                    {
+                        return Json(new { success = false, message = "Employee not found." });
+                    }
+
+                    employee.EmpAcknowledge = true;
+                    employee.EmpAcknowledgeDate = DateTime.Now;
+                    _dbContext.Entry(employee).State = EntityState.Modified;
+                    _dbContext.SaveChanges();
+                                       
+                    var emailBody = RenderPartialToString(
+                        this,
+                        "_EmployeeOnboardAcknowledgeEmail",
+                        employee,
+                        ViewData,
+                        TempData
+                    );
+
+                    var emailRequest = new EmailRequest
+                    {
+                        Body = emailBody,
+                        ToEmail = ConfigurationManager.AppSettings["ITOnboardingCCEmail"], 
+                        Subject = $"Onboarding Acknowledgment Completed – {employee.EmployeeName}"
+                    };
+
+                    EMailHelper.SendEmail(emailRequest);
+
+                    return Json(new { success = true });
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
 
         public SelfServiceViewModel GetMaintenanceDataForYear(int year, string empID)
         {

@@ -156,8 +156,8 @@
                             <div class="col-lg-3 admin-emponboardadd-content-fields-b1">
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b1-f1">
                                     <div class="mb-4 form-check">
-                                        <label class="form-check-label" for="email-account-access">Email Account Access*</label>
-                                        <input class="form-check-input" type="checkbox" id="email-account-access" />
+                                        <label class="form-check-label" for="email-account-access">Email Account Access</label>
+                                        <input class="form-check-input" type="checkbox" id="email-account-access" @(Model.EmailAccountAccess == true ? "checked" : "") />
                                     </div>
                                 </div>
 
@@ -186,6 +186,8 @@
                                                @(Model.SharePointAccess == true ? "checked" : "") />
                                         <label class="form-check-label" for="ms-sharepoint-access">Microsoft SharePoint Access</label>
                                     </div>
+
+                                    <div class="text-danger d-none" id="comm-platform-feedback">Please select at least one option.</div>
                                 </div>
 
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b1-f3">
@@ -201,7 +203,7 @@
 
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b2-f1">
                                     <div class="mb-4 form-check">
-                                        <label class="form-check-label" for="identity-door-access">Identity & Door Access*</label>
+                                        <label class="form-check-label" for="identity-door-access">Identity & Door Access</label>
                                         <input class="form-check-input" type="checkbox" id="identity-door-access" @(Model.IdentityDoorAccess == true ? "checked" : "")/>
                                     </div>
                                 </div>
@@ -209,24 +211,25 @@
 
                                     <div class="admin-emponboardadd-block-title">Project Management Tools*</div>
                                     <div class="mb-3 form-check">
-                                        <input class="form-check-input" type="checkbox" id="jira-access" @(Model.Jira == true ? "checked" : "")/>
+                                        <input class="form-check-input" type="checkbox" id="jira-access" @(Model.Jira == true ? "checked" : "") />
                                         <label class="form-check-label" for="jira-access">Jira</label>
                                     </div>
 
                                     <div class="mb-3 form-check">
-                                        <input class="form-check-input" type="checkbox" id="asana-access" @(Model.Asana == true ? "checked" : "")/>
+                                        <input class="form-check-input" type="checkbox" id="asana-access" @(Model.Asana == true ? "checked" : "") />
                                         <label class="form-check-label" for="asana-access">Asana</label>
                                     </div>
 
                                     <div class="mb-3 form-check">
-                                        <input class="form-check-input" type="checkbox" id="trello-access" @(Model.Trello == true ? "checked" : "")/>
+                                        <input class="form-check-input" type="checkbox" id="trello-access" @(Model.Trello == true ? "checked" : "") />
                                         <label class="form-check-label" for="trello-access">Trello</label>
                                     </div>
 
                                     <div class="mb-3 form-check">
-                                        <input class="form-check-input" type="checkbox" id="pmt-not-applicable" @(Model.ProjectManageNA == true ? "checked" : "")/>
+                                        <input class="form-check-input" type="checkbox" id="pmt-not-applicable" @(Model.ProjectManageNA == true ? "checked" : "") />
                                         <label class="form-check-label" for="pmt-not-applicable">Not Applicable</label>
                                     </div>
+                                    <div class="text-danger d-none" id="pm-tools-feedback">Please select at least one option.</div>
                                 </div>
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b2-f3">
                                     <div class="mb-3">
@@ -240,7 +243,7 @@
 
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b3-f1">
                                     <div class="mb-4 form-check">
-                                        <label class="form-check-label" for="system-network-access">System & Network Access*</label>
+                                        <label class="form-check-label" for="system-network-access">System & Network Access</label>
                                         <input class="form-check-input" type="checkbox" id="system-network-access" @(Model.SysNetworkAccess == true ? "checked" : "")/>
                                     </div>
                                 </div>
@@ -266,7 +269,7 @@
                                         <input class="form-check-input" type="checkbox" id="ca-not-applicable" @(Model.CloudNotApplicable == true ? "checked" : "") />
                                         <label class="form-check-label" for="ca-not-applicable">Not Applicable</label>
                                     </div>
-                                    
+                                    <div class="text-danger d-none" id="sys-cloud-feedback">Please select at least one option.</div>
                                 </div>
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b3-f3">
                                     <div class="mb-3">
@@ -280,18 +283,18 @@
 
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b4-f1">
                                     <div class="mb-4 col-lg-4 form-check">
-                                        <label class="form-check-label" for="vpn-access">VPN*</label>
+                                        <label class="form-check-label" for="vpn-access">VPN</label>
                                         <input class="form-check-input" type="checkbox" id="vpn-access" @(Model.VPNAccess == true ? "checked" : "")/>
                                     </div>
                                     <div class="mb-4 col-lg-6 form-check">
-                                        <label class="form-check-label" for="mfa-access">MFA/2FA*</label>
-                                        <input class="form-check-input" type="checkbox" id="mfa-access" />
+                                        <label class="form-check-label" for="mfa-access">MFA/2FA</label>
+                                        <input class="form-check-input" type="checkbox" id="mfa-access" @(Model.MFA2FAAccess == true ? "checked" : "")/>
                                     </div>
                                 </div>
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b4-f2">
                                     <div class="mb-4 col-lg-12 col-md-12">
                                         <div class="form-group emponboardadd-email-groups">
-                                            <label for="emponboardadd-field-email-groups">Email Groups*</label>
+                                            <label for="emponboardadd-field-email-groups">Email Groups</label>
                                             <input class="form-control" type="text" id="emponboardadd-field-email-groups"
                                                    placeholder="Enter group name"
                                                    value="@(Model.EmailGroupNames ?? "")" />
@@ -300,7 +303,7 @@
 
                                     <div class="mb-4 col-lg-12 col-md-12">
                                         <div class="form-group emponboardadd-design-tools">
-                                            <label for="emponboardadd-field-design-tools">Design Tools*</label>
+                                            <label for="emponboardadd-field-design-tools">Design Tools</label>
                                             <input class="form-control" type="text" id="emponboardadd-field-design-tools"
                                                    placeholder="Enter design tools (eg. Figma, Adobe)"
                                                    value="@(Model.DesignToolNames ?? "")" />
@@ -309,7 +312,7 @@
 
                                     <div class="mb-4 col-lg-12 col-md-12">
                                         <div class="form-group emponboardadd-development">
-                                            <label for="emponboardadd-field-development">Development*</label>
+                                            <label for="emponboardadd-field-development">Development</label>
                                             <input class="form-control" type="text" id="emponboardadd-field-development"
                                                    placeholder="Enter development tool"
                                                    value="@(Model.DevelopmentToolNames ?? "")" />
@@ -328,7 +331,7 @@
 
                             <div class="col-lg-3 admin-emponboardadd-content-fields-info">
                                 <div class="form-check form-switch">
-                                    <label class="form-check-label" for="tupPolicyCheckChecked">TUP Policy Documentation*</label>
+                                    <label class="form-check-label" for="tupPolicyCheckChecked">TUP Policy Documentation</label>
                                     <input class="form-check-input" type="checkbox" role="switch" id="tupPolicyCheckChecked" @(Model.TupPolicyDocument == true ? "checked" : "") >
                                 </div>
                             </div>
@@ -336,7 +339,7 @@
                             <div class="col-lg-6 admin-emponboardadd-content-fields-info">
                                 <div class="form-check form-switch">
                                     <div class="admin-emponboardadd-ap-block">
-                                        <label class="form-check-label" for="ITSecurityCheckChecked">Information Technology Security Awareness Program*</label>
+                                        <label class="form-check-label" for="ITSecurityCheckChecked">Information Technology Security Awareness Program</label>
                                         <div class="admin-emponboardadd-ap-subtitle">Mark as completed when the employee has finished the security awareness training</div>
                                     </div>
                                     <div class="admin-emponboardadd-ap-block"><input class="form-check-input" type="checkbox" role="switch" id="ITSecurityCheckChecked" @(Model.InformationSecurityAwareness == true ? "checked" : "") ></div>                                    
@@ -366,7 +369,6 @@
                                         }
                                     </select>
                                 </div>
-
                             </div>
                             <div class="col-lg-4 col-md-4">
                                 <div class="form-group emponboardadd-submitteddate-tabs">

@@ -215,7 +215,9 @@
     <Compile Include="HRAnnouncement.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
-    <Compile Include="ITOnboarding.cs" />
+    <Compile Include="ITOnboarding.cs">
+      <DependentUpon>HRMS.tt</DependentUpon>
+    </Compile>
     <Compile Include="IT_Maintenance.cs">
       <DependentUpon>HRMS.tt</DependentUpon>
     </Compile>
@@ -759,6 +761,8 @@
     <Content Include="Views\Onboarding\OnboardingEmpView.cshtml" />
     <Content Include="Views\Exit\ITClearancePDF.cshtml" />
     <Content Include="Views\Exit\ExitAgreementPDF.cshtml" />
+    <Content Include="Views\Shared\_EmployeeOnboardingNotification.cshtml" />
+    <Content Include="Views\Shared\_EmployeeOnboardAcknowledgeEmail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
