@@ -1,15 +1,13 @@
 ﻿$(document).ready(function () {
-
-
-    // Remove red border once user fixes input/selection
+      
     $(document).on("input change", ".form-control, .form-select, .form-check-input", function () {
         if ($(this).is(":checkbox")) {
-            // for checkboxes: remove red if checked
+           
             if ($(this).is(":checked")) {
                 $(this).removeClass("is-invalid");
             }
         } else {
-            // for text, date, select
+           
             if ($(this).val().trim() !== "") {
                 $(this).removeClass("is-invalid");
             }
@@ -18,12 +16,34 @@
 
     $(".emponboardadd-submit").click(function () {
 
-        var isValid = true;
+       var isValid = true;
+        
+        if ($("#ms-outlook-access:checked, #ms-teams-access:checked, #ms-onedrive-access:checked, #ms-sharepoint-access:checked").length === 0) {
+            $("#comm-platform-feedback").removeClass("d-none"); // show message
+            isValid = false;
+        } else {
+            $("#comm-platform-feedback").addClass("d-none"); // hide message
+        }
 
-        // Clear previous states
+        // Project Management Tools
+        if ($("#jira-access:checked, #asana-access:checked, #trello-access:checked, #pmt-not-applicable:checked").length === 0) {
+            $("#pm-tools-feedback").removeClass("d-none");
+            isValid = false;
+        } else {
+            $("#pm-tools-feedback").addClass("d-none"); // hide message
+        }
+
+        // Cloud / System Access
+        if ($("#system-network-access:checked, #aws-access:checked, #azure-access:checked, #cloud-flare-access:checked, #ca-not-applicable:checked").length === 0) {
+            $("#sys-cloud-feedback").removeClass("d-none");
+            isValid = false;
+        } else {
+            $("#sys-cloud-feedback").addClass("d-none"); // hide message
+        }
+
+       
         $(".form-control, .form-select").removeClass("is-invalid is-valid");
 
-        // --- Validation for required fields ---
         if ($("#emponboardadd-capitalasset").val() === "") {
             $("#emponboardadd-capitalasset").addClass("is-invalid");
             isValid = false;
@@ -44,17 +64,15 @@
         } else {
             $("#emponboardadd-submitteddate").addClass("is-valid");
         }
-
-        if (!isValid) return; // Stop if validation fails
-
-        // --- Build data object ---
+             
+        if (!isValid) return; 
         var onboardingData = {
 
             EmployeeCode: $("#hdnEmployeeCode").val(),
             CapitalAsset: $("#emponboardadd-capitalasset").val(),
             OtherAsset: $("#emponboardadd-otherasset").val(),
 
-            // Access & Permissions
+           
             EmailAccountAccess: $("#email-account-access").is(":checked"),
             OutlookAccess: $("#ms-outlook-access").is(":checked"),
             TeamsAccess: $("#ms-teams-access").is(":checked"),
@@ -83,11 +101,11 @@
             DesignToolNames: $("#emponboardadd-field-design-tools").val(),
             DevelopmentToolNames: $("#emponboardadd-field-development").val(),
 
-            // Awareness Program
+           
             TupPolicyDocument: $("#tupPolicyCheckChecked").is(":checked"),
             InformationSecurityAwareness: $("#ITSecurityCheckChecked").is(":checked"),
 
-            // Submission Details
+           
             OnboardingStatus: $(".emponboardadd-status").val(),
             SubmittedByID: $("#emponboardadd-submittedby").val(),
             SubmittedDate: $("#emponboardadd-submitteddate").val()
@@ -100,28 +118,26 @@
             data: JSON.stringify(onboardingData),
             contentType: 'application/json; charset=utf-8',
             beforeSend: function () {
-                // Show loader before request
                 $('.show-progress').show();
             },
             success: function (response) {
-                $('.show-progress').hide(); // hide loader
+                $('.show-progress').hide(); 
 
                 if (response.success) {
-                    // Show success popup
+                 
                     $("#emponboardadd-success-popup .modal-body").html(`
             <img src="/assets/correct.png" alt="Approved" style="width:120px;color:green;padding:20px">
             <h6>${response.message || "Onboarding Submitted Successfully"}</h6>
         `);
                     $("#emponboardadd-success-popup").modal("show");
-
-                    // Auto-close and redirect after 3 sec
+                                      
                     setTimeout(function () {
                         $("#emponboardadd-success-popup").modal("hide");
                         window.location.href = "/Onboarding/Index";
                     }, 3000);
 
                 } else {
-                    // Show warning/error popup
+                
                     $("#emponboardadd-success-popup .modal-body").html(`
             <img src="/assets/warning.png" alt="Warning" style="width:120px;padding:20px">
             <h6>Failed: ${response.message}</h6>
@@ -130,9 +146,8 @@
                 }
             },
             error: function (xhr, status, error) {
-                $('.show-progress').hide(); // hide loader
+                $('.show-progress').hide();
 
-                // Show error popup
                 $("#emponboardadd-success-popup .modal-body").html(`
             <img src="/assets/error.png" alt="Error" style="width:120px;padding:20px">
             <h6>Error: ${error}</h6>
@@ -144,38 +159,6 @@
     });
 
 
-    $(document).on("change", "#emponboardlistAction", function () {
-        var action = $(this).val();
-        if (action === "export") {
-            var selected = $(".emponboardlist-check:checked").map(function () {
-                return $(this).data("empcode");
-            }).get();
+    
 
-            if (selected.length === 0) {
-                alert("Please select at least one employee.");
-                return;
-            }
-
-            $.ajax({
-                url: 'Onboarding/ExportEmployees',
-                type: "POST",
-                data: JSON.stringify({ employeeCodes: selected }),
-                contentType: "application/json; charset=utf-8",
-                xhrFields: {
-                    responseType: 'blob'
-                },
-                success: function (data, status, xhr) {
-                    var blob = new Blob([data], { type: xhr.getResponseHeader("Content-Type") });
-                    var link = document.createElement('a');
-                    link.href = window.URL.createObjectURL(blob);
-                    link.download = "EmployeesOnBoardDetails.xlsx";
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                }
-            });
-        }
-
-        $(this).val("");
-    });
 });

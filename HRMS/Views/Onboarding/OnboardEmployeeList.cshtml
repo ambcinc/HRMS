@@ -18,8 +18,6 @@
     #adminemponboardlisttable_filter {
         display: none;
     }
-
-
 </style>
 <div class="container-fluid">
     <div class="hiddenadmindashboard" style="display: none"></div>
@@ -28,10 +26,10 @@
         <div class="content admin-emponboardlist-container" style="margin-left: -10px; ">
             <div class="admin-emponboardlist-view">
                 <div class="container-fluid top admin-emponboardlist">
-                    <div class="row navbar align-items-center">                      
+                    <div class="row navbar align-items-center">
                         <div class="col-lg-3 col-md-5 topic d-flex res-admin-title">
                             <h4 class="header mb-0 text-right">Onboarding</h4>
-                        </div>                       
+                        </div>
                         <div class="col-xl-4 col-lg-6 navbarl1 col-sm-12 col-md-7 res-admin-emponboardlist-search">
                             <div class="search-container">
                                 <div class="input-group" style="border-radius: 20px;">
@@ -45,17 +43,17 @@
                         <div class="col-xl-5 col-lg-5 navbarl1 col-sm-12 col-md-8 res-admin-emponboardlist-header-right">
                             <div class="col-lg-5 navbarl1 col-sm-7 col-md-6 res-admin-emponboardlist-add text-right">
                                 @*<div class="emponboardlist-bulk form-group">
-                                    <button name="bulkimport-emponboardlist" class="bulkimport-emponboardlist btn" id="bulkimport-emponboardlist">
-                                        Bulk Import
-                                    </button>
-                                </div>*@
+                                        <button name="bulkimport-emponboardlist" class="bulkimport-emponboardlist btn" id="bulkimport-emponboardlist">
+                                            Bulk Import
+                                        </button>
+                                    </div>*@
 
                                 <div class="form-group res-emponboardlocation p-0">
                                     <select class="form-control form-select" name="emponboardlistlocation" id="emponboardlist-location-dropdown">
                                         <option value="" disabled selected>Location</option>
-                                        <option value="dfdf">aaa</option>
-                                        <option value="sdsd">sss</option>
-                                        <option value="asas">ssscc</option>
+                                        <option value="Hyderabad">Hyderabad</option>
+                                        <option value="Madurai">Madurai</option>
+                                        <option value="All">All</option>
                                     </select>
                                 </div>
 
@@ -97,67 +95,67 @@
                         <tbody>
                             @foreach (var emp in Model.OnboardingEmployees)
                             {
-                            <tr>
-                                <td><input type="checkbox" class="emponboardlist-check" data-empcode="@emp.EmployeeCode"></td>
-                                <td>@emp.EmployeeCode</td>
-                                <td class="emponboardlist-userinfo">
-                                    <div class="emponboardlist-userinfo-name">
-                                        <span class="emponboardlist-image-btn">
-                                            @if (!string.IsNullOrEmpty(emp.EmpImagePath))
-                                            {
-                                                <img src="~/Assets/EmpImages/@emp.EmpImagePath"
-                                                     alt="Emp"
-                                                     style="width: 25px; height: 25px; border-radius: 50%; object-fit: cover;" />
-                                            }
-                                            else
-                                            {
-                                                <div class="profile-fallback">
-                                                    @(!string.IsNullOrEmpty(emp.EmployeeName) ? emp.EmployeeName.Substring(0, 1).ToUpper() : "?")
-                                                </div>
-                                            }
-                                        </span>
+                                <tr>
+                                    <td><input type="checkbox" class="emponboardlist-check" data-empcode="@emp.EmployeeCode"></td>
+                                    <td>@emp.EmployeeCode</td>
+                                    <td class="emponboardlist-userinfo">
+                                        <div class="emponboardlist-userinfo-name">
+                                            <span class="emponboardlist-image-btn">
+                                                @if (!string.IsNullOrEmpty(emp.EmpImagePath))
+                                                {
+                                                    <img src="~/Assets/EmpImages/@emp.EmpImagePath"
+                                                         alt="Emp"
+                                                         style="width: 25px; height: 25px; border-radius: 50%; object-fit: cover;" />
+                                                }
+                                                else
+                                                {
+                                                    <div class="profile-fallback">
+                                                        @(!string.IsNullOrEmpty(emp.EmployeeName) ? emp.EmployeeName.Substring(0, 1).ToUpper() : "?")
+                                                    </div>
+                                                }
+                                            </span>
 
-                                        <span class="emponboardlist-id-select" data-empcode="@emp.EmployeeCode" style="margin-left: 5px; color: #3E78CF; cursor:pointer;">
-                                            @emp.EmployeeName
-                                        </span>
-                                    </div>
-                                    
-                                </td>
-                                <td>
-                                    @(emp.DOJ.HasValue ? emp.DOJ.Value.ToString("dd-MM-yyyy") : "N/A")
-                                </td>
-                                <td>@emp.EmploymentType</td>
-                                <td>@emp.Department</td>
-                                <td>@emp.Location</td>
-                                <td>@emp.CapitalAsset</td>
-                                <td class="@(emp.OnboardingStatus == "Completed" ? "status-completed" : "status-pending")">
-                                    @emp.OnboardingStatus
-                                </td>
-                                <td>@emp.SubmittedByName</td>
-                                <td style="text-align:center;">
-                                    @if (emp.OnboardingStatus == "Completed")
-                                    {
-                                        <span class="emponboardlist-list-edit">
-                                            <i class="fas fa-ellipsis-v emponboardlist-edit-dropdown" onclick="toggleEmpOnboardlistActionOptions(this)"></i>
-                                            <div class="emponboardlist-options" style="display:none">
-                                                <a class="dropdown-item emponboardlist-info-view" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("ViewEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">View</a>
-                                                <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">Edit</a>
-                                                <a class="dropdown-item emponboardlist-info-delete" data-empcode="@emp.EmployeeCode" data-toggle="modal" data-target="#adminOnboardDeleteModal">Delete</a>
-                                            </div>
-                                        </span>
-                                    }
-                                    else if (emp.OnboardingStatus == "Pending")
-                                    {
-                                        <button class="btn btn-sm emponboardlist-add"
-                                                onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">
-                                            Add
-                                        </button>
-                                    }
-                                </td>
-                            </tr>
+                                            <span class="emponboardlist-id-select" data-empcode="@emp.EmployeeCode" style="margin-left: 5px; color: #3E78CF; cursor:pointer;">
+                                                @emp.EmployeeName
+                                            </span>
+                                        </div>
+
+                                    </td>
+                                    <td>
+                                        @(emp.DOJ.HasValue ? emp.DOJ.Value.ToString("dd-MM-yyyy") : "N/A")
+                                    </td>
+                                    <td>@emp.EmploymentType</td>
+                                    <td>@emp.Department</td>
+                                    <td>@emp.Location</td>
+                                    <td>@emp.CapitalAsset</td>
+                                    <td class="@(emp.OnboardingStatus == "Completed" ? "status-completed" : "status-pending")">
+                                        @emp.OnboardingStatus
+                                    </td>
+                                    <td>@emp.SubmittedByName</td>
+                                    <td style="text-align:center;">
+                                        @if (emp.OnboardingStatus == "Completed")
+                                        {
+                                            <span class="emponboardlist-list-edit">
+                                                <i class="fas fa-ellipsis-v emponboardlist-edit-dropdown" onclick="toggleEmpOnboardlistActionOptions(this)"></i>
+                                                <div class="emponboardlist-options" style="display:none">
+                                                    <a class="dropdown-item emponboardlist-info-view" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("ViewEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">View</a>
+                                                    <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">Edit</a>
+                                                    <a class="dropdown-item emponboardlist-info-delete" data-empcode="@emp.EmployeeCode" data-toggle="modal" data-target="#adminOnboardDeleteModal">Delete</a>
+                                                </div>
+                                            </span>
+                                        }
+                                        else if (emp.OnboardingStatus == "Pending")
+                                        {
+                                            <button class="btn btn-sm emponboardlist-add"
+                                                    onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">
+                                                Add
+                                            </button>
+                                        }
+                                    </td>
+                                </tr>
                             }
                         </tbody>
-                      
+
                     </table>
                 </div>
             </div>
@@ -166,7 +164,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="adminOnboardDeleteModal" tabindex="-1" role="dialog" aria-labelledby="adminOnboardDeleteModal" aria-hidden="true">
+<div class="modal fade" id="adminOnboardDeleteModal" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header" style="border-bottom:0px;">
@@ -176,7 +174,6 @@
             </div>
             <div class="modal-body" style="text-align: center; padding: 0px; font-size: 18px;">
                 <p class="delete-message">Are you sure you want to delete?</p>
-
             </div>
             <div class="modal-footer" style="border-top: 0px;padding-top:0px;">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
@@ -187,48 +184,101 @@
 </div>
 
 <script>
-  $(document).ready(function () {
-      if (!$.fn.DataTable.isDataTable('#adminemponboardlisttable')) {
-          var table = $('#adminemponboardlisttable').DataTable({
-              "responsive": true,
-              "paging": true,
-              "searching": true, 
-              "ordering": false,
-              "info": true,
-              "autoWidth": false,
-              "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
-          });
-                   
-          $('.emponboardlist-advancesearch').on('keyup', function () {
-              table.search(this.value).draw();
-          });
+    $(document).ready(function () {
+        if (!$.fn.DataTable.isDataTable('#adminemponboardlisttable')) {
+            var table = $('#adminemponboardlisttable').DataTable({
+                "responsive": true,
+                "paging": true,
+                "searching": true,
+                "ordering": false,
+                "info": true,
+                "autoWidth": false,
+                "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
+            });
 
-          
-          $(document).on('change', '#emponboardlist-status-dropdown', function () {
-              var status = $(this).val();
+            $('.emponboardlist-advancesearch').on('keyup', function () {
+                table.search(this.value).draw();
+            });
 
-              if (status === "All" || !status) {
-                  table.column(8).search('').draw();
-              } else {
-                  table.column(8).search('^' + status + '$', true, false).draw();                  
-              }
-          });
-      }
 
-    $('.dataTables_length').append(`
+            $(document).on('change', '#emponboardlist-status-dropdown', function () {
+                var status = $(this).val();
+
+                if (status === "All" || !status) {
+                    table.column(8).search('').draw();
+                } else {
+                    table.column(8).search('^' + status + '$', true, false).draw();
+                }
+            });
+
+            $(document).on('change', '#emponboardlist-location-dropdown', function () {
+                var status = $(this).val();
+
+                if (status === "All" || !status) {
+                    table.column(6).search('').draw();
+                } else {
+                    table.column(6).search('^' + status + '$', true, false).draw();
+                }
+            });
+        }
+
+        $('.dataTables_length').append(`
         <select id="emponboardlistAction" style="display:inline-block; margin-left:10px; padding:4px;">
             <option value="" disabled selected>Action</option>
             <option value="export">Export</option>
         </select>
     `);
-   
-    $("#emponboardlist-selectAll").on("change", function () {
-        $(".emponboardlist-check").prop("checked", $(this).prop("checked"));
-    });         
-   
-});
+        $(document).on("change", "#emponboardlistAction", function () {
+            var action = $(this).val();
+            if (action === "export") {
+                var selected = $(".emponboardlist-check:checked").map(function () {
+                    return $(this).data("empcode");
+                }).get();
 
-    $('#bulkimport-emponboardlist').on('click', function () {       
+                if (selected.length === 0) {
+                    alert("Please select at least one employee.");
+                    return;
+                }
+
+                $('.show-progress').show();
+
+                $.ajax({
+                    url: '/Onboarding/ExportEmployees',
+                    type: "POST",
+                    data: JSON.stringify({ employeeCodes: selected }),
+                    contentType: "application/json; charset=utf-8",
+                    xhrFields: {
+                        responseType: 'blob'
+                    },
+                    success: function (data, status, xhr) {
+                        var blob = new Blob([data], { type: xhr.getResponseHeader("Content-Type") });
+                        var link = document.createElement('a');
+                        link.href = window.URL.createObjectURL(blob);
+                        link.download = "EmployeesOnBoardDetails.xlsx";
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    },
+                    error: function () {
+                        alert("Something went wrong while exporting.");
+                    },
+                    complete: function () {
+                        $('.show-progress').hide();
+                    }
+                });
+            }
+
+            $(this).val("");
+        });
+
+        $("#emponboardlist-selectAll").on("change", function () {
+            $(".emponboardlist-check").prop("checked", $(this).prop("checked"));
+        });
+
+
+    });
+
+    $('#bulkimport-emponboardlist').on('click', function () {
         window.location.href = '/Onboarding/BulkImport';
     });
 
@@ -237,6 +287,73 @@
         $('.emponboardlist-options').not(optionsMenu).hide();
         optionsMenu.toggle();
     }
+
+
+    let employeeCodeToDelete = null;
+
+    $(document).on('click', '.emponboardlist-info-delete', function () {
+        employeeCodeToDelete = $(this).data('empcode');
+
+        // Reset modal
+        $('#adminOnboardDeleteModal .delete-message')
+            .text('Are you sure you want to delete?')
+            .css('color', 'black');
+
+        $('#adminOnboardDeleteModal .delete-onboarddelete').show();
+    });
+
+    $(document).on('click', '.delete-onboarddelete', function () {
+        if (!employeeCodeToDelete) return;
+
+        $('.popup-spinner-container').show();
+
+        $.ajax({
+            url: '/Onboarding/DeleteEmployee',
+            type: 'POST',
+            data: { employeeCode: employeeCodeToDelete },
+            success: function (response) {
+                $('.popup-spinner-container').hide();
+
+                if (response.success) {
+                    // Show success message in green with employee name
+                    $('#adminOnboardDeleteModal .delete-message')
+                        .text(response.message)
+                        .css('color', 'green');
+
+                    $('#adminOnboardDeleteModal .delete-onboarddelete').hide();
+
+                    // Remove row
+                    $(`tr[data-employeecode='${employeeCodeToDelete}']`).remove();
+
+                    // Refresh after 2s
+                    setTimeout(function () {
+                        location.reload();
+                    }, 2000);
+                } else {
+                    // Show error message in red
+                    $('#adminOnboardDeleteModal .delete-message')
+                        .text(response.message || 'Failed to delete employee.')
+                        .css('color', 'red');
+                }
+
+                employeeCodeToDelete = null;
+            },
+            error: function () {
+                $('.popup-spinner-container').hide();
+                $('#adminOnboardDeleteModal .delete-message')
+                    .text('Something went wrong!')
+                    .css('color', 'red');
+
+                employeeCodeToDelete = null;
+            }
+        });
+    });
+
+    $('#adminOnboardDeleteModal').on('hidden.bs.modal', function () {
+        location.reload();
+    });
+
+
 </script>
 
 

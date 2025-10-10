@@ -60,5 +60,7 @@ namespace HRMS
         public string CreatedBy { get; set; }
         public Nullable<System.DateTime> UpdatedDate { get; set; }
         public string UpdatedBy { get; set; }
+        public Nullable<bool> EmpAcknowledge { get; set; }
+        public Nullable<System.DateTime> EmpAcknowledgeDate { get; set; }
     }
 }

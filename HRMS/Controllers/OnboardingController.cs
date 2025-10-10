@@ -1,10 +1,12 @@
 ﻿using HRMS.Helpers;
 using HRMS.Models;
+using HRMS.Models.Employee;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
 using System.Data.Entity;
 using System.Drawing;
@@ -15,6 +17,7 @@ using System.Web.Mvc;
 
 namespace HRMS.Controllers
 {
+    using static HRMS.Helpers.PartialViewHelper;
     public class OnboardingController : Controller
     {
 
@@ -196,7 +199,7 @@ namespace HRMS.Controllers
                 .Where(e => e.EmployeeCode == employeeCode)
                 .Select(e => new OnboardingModel
                 {
-            // Basic Info
+            
             EmployeeCode = e.EmployeeCode,
                     EmployeeName = e.EmployeeName,
                     DOJ = e.DOJ,
@@ -279,11 +282,10 @@ namespace HRMS.Controllers
                     if (model == null)
                         return Json(new { success = false, message = "Invalid onboarding data received." });
 
-                    // --- Check existing record ---
+                   
                     var existingOnboarding = _dbContext.ITOnboardings
                         .FirstOrDefault(o => o.EmployeeCode == model.EmployeeCode);
-
-                    // If not found, return (because it should already exist)
+                                      
                     if (existingOnboarding == null)
                     {
                         return Json(new
@@ -292,8 +294,7 @@ namespace HRMS.Controllers
                             message = "Onboarding record not found for this employee. Please verify employee details."
                         });
                     }
-
-                    // --- Update existing record ---
+                 
                     existingOnboarding.CapitalAsset = model.CapitalAsset;
                     existingOnboarding.OtherAsset = model.OtherAsset;
 
@@ -335,12 +336,38 @@ namespace HRMS.Controllers
                         .FirstOrDefault();
                     existingOnboarding.SubmittedDate = model.SubmittedDate;
 
+                    var previousStatus = existingOnboarding.OnboardingStatus;                    
                     existingOnboarding.OnboardingStatus = model.OnboardingStatus;
                     existingOnboarding.UpdatedDate = DateTime.Now;
                     existingOnboarding.UpdatedBy = model.SubmittedByID;
 
                     _dbContext.Entry(existingOnboarding).State = EntityState.Modified;
                     _dbContext.SaveChanges();
+
+
+                    if (model.OnboardingStatus.Equals("Completed", StringComparison.OrdinalIgnoreCase) &&
+                              !string.Equals(previousStatus, "Completed", StringComparison.OrdinalIgnoreCase) &&
+                              !string.IsNullOrEmpty(existingOnboarding.EmployeeEmailID))
+                    {
+                        
+                        var emailBody = RenderPartialToString(
+                            this,
+                            "_EmployeeOnboardingNotification",
+                            existingOnboarding,
+                            ViewData,
+                            TempData
+                        );
+
+                        var emailRequest = new EmailRequest
+                        {
+                            Body = emailBody,
+                            ToEmail = existingOnboarding.EmployeeEmailID, 
+                            CCEmail = ConfigurationManager.AppSettings["ITOnboardingCCEmail"],
+                            Subject = $"Acknowledge Your Onboarding Details - {existingOnboarding.EmployeeName}"
+                        };
+
+                        EMailHelper.SendEmail(emailRequest);
+                    }
 
                     return Json(new { success = true, message = "Onboarding details updated successfully." });
                 }
@@ -350,6 +377,8 @@ namespace HRMS.Controllers
                 return Json(new { success = false, message = "Error updating onboarding: " + ex.Message });
             }
         }
+
+
         [HttpGet]
         public ActionResult ViewEmployee(string employeeCode)
         {
@@ -358,12 +387,11 @@ namespace HRMS.Controllers
                 return HttpNotFound("Employee code is required");
             }
 
-            // Fetch employee onboarding details
             var emp = _dbContext.ITOnboardings
                 .Where(e => e.EmployeeCode == employeeCode)
                 .Select(e => new OnboardingModel
                 {
-            // Basic Info
+           
             EmployeeCode = e.EmployeeCode,
                     EmployeeName = e.EmployeeName,
                     DOJ = e.DOJ,
@@ -376,8 +404,7 @@ namespace HRMS.Controllers
                     EmployeeEmialId = e.EmployeeEmailID,
                     CapitalAsset = e.CapitalAsset,
                     OtherAsset = e.OtherAsset,
-
-            // Access & Permissions
+            
             EmailAccountAccess = e.EmailAccountAccess,
                     IdentityDoorAccess = e.IdentityDoorAccess,
                     SysNetworkAccess = e.SysNetworkAccess,
@@ -420,13 +447,11 @@ namespace HRMS.Controllers
             {
                 return HttpNotFound("Employee not found");
             }
-
-            // Fetch IT Employees list
+                        
             emp.ITEmployees = _dbContext.emp_info
                 .Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support"))
                 .ToList();
-
-            // Populate AllAssets
+            
             var assets = _dbContext.Assets
      .Where(a => a.AllocatedEmployeeID == employeeCode && a.AllocatedStatus == "Assigned")
      .ToList();
@@ -473,117 +498,147 @@ namespace HRMS.Controllers
                 AssignedDate = o.AssignedDate
             }).ToList();
 
-
-            // Return the view with employee onboarding model
             return View("~/Views/Onboarding/OnboardingEmpView.cshtml", emp);
+        }
+
+        [HttpPost]
+        public JsonResult DeleteEmployee(string employeeCode)
+        {
+            try
+            {
+                var employee = _dbContext.ITOnboardings
+                                         .FirstOrDefault(e => e.EmployeeCode == employeeCode);
+
+                if (employee != null)
+                {
+                    string name = employee.EmployeeName;
+
+                    _dbContext.ITOnboardings.Remove(employee);
+                    _dbContext.SaveChanges();
+
+                    return Json(new { success = true, employeeName = name, message = $"Employee {name} deleted successfully!" });
+                }
+
+                return Json(new { success = false, message = "Employee not found" });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
         }
 
 
 
-        //[HttpPost]
-        //public ActionResult ExportEmployees(List<string> employeeCodes)
-        //{
-        //    if (employeeCodes == null || employeeCodes.Count == 0)
-        //    {
-        //        return new HttpStatusCodeResult(400, "No employees selected");
-        //    }
+        [HttpPost]
+        public ActionResult ExportEmployees(List<string> employeeCodes)
+        {
+            if (employeeCodes == null || employeeCodes.Count == 0)
+            {
+                return new HttpStatusCodeResult(400, "No employees selected");
+            }
 
-        //    var employees = _dbContext.ITOnboardings
-        //        .Where(e => employeeCodes.Contains(e.EmployeeCode))
-        //        .ToList();
+            var employees = _dbContext.ITOnboardings
+                .Where(e => employeeCodes.Contains(e.EmployeeCode))
+                .ToList();
 
-        //    using (var package = new ExcelPackage())
-        //    {
-        //        var ws = package.Workbook.Worksheets.Add("Employees");
+            using (var package = new ExcelPackage())
+            {
+                var ws = package.Workbook.Worksheets.Add("Onboarding Export");
 
-        //        string[] headers = new string[]
-        //        {
-        //    "Employee Code", "Employee Name", "Date of Joining", "Employment Type", "Department", "Location", "Status",
-        //    "Capital Asset", "Other Asset",
-        //    "Outlook Access", "Teams Access", "OneDrive Access", "SharePoint Access",
-        //    "Email Group Add", "Email Group Comments",
-        //    "Client Email VPN Access", "Client Email Comments",
-        //    "ID Card / Door Access", "TUP Computer Policy",
-        //    "Physical Asset Security", "Physical Asset Security Comments",
-        //    "Email Communication Security", "Email Communication Security Comments",
-        //    "Installed Applications", "Installed Applications Comments",
-        //    "Submitted By", "Submitted Date"
-        //        };
+                
+                ws.Cells[1, 1].Value = "Employee Code";
+                ws.Cells[1, 2].Value = "Employee Name";
+                ws.Cells[1, 3].Value = "Email";
+                ws.Cells[1, 4].Value = "DOJ";
+                ws.Cells[1, 5].Value = "Location";
+                ws.Cells[1, 6].Value = "Department";
+                ws.Cells[1, 7].Value = "Designation";
+                ws.Cells[1, 8].Value = "Assets";
+                ws.Cells[1, 9].Value = "Access Permissions";
+                ws.Cells[1, 10].Value = "Communication Platform";
+                ws.Cells[1, 11].Value = "Project Management Tools";
+                ws.Cells[1, 12].Value = "Cloud Access";
+                ws.Cells[1, 13].Value = "Policy Documents";
+                ws.Cells[1, 14].Value = "Email Groups";
+                ws.Cells[1, 15].Value = "Design Tools";
+                ws.Cells[1, 16].Value = "Development Tools";
+                ws.Cells[1, 17].Value = "Status";
 
-        //        for (int i = 0; i < headers.Length; i++)
-        //        {
-        //            ws.Cells[1, i + 1].Value = headers[i];
-        //        }
+                
+                using (var headerRange = ws.Cells[1, 1, 1, 17])
+                {
+                    headerRange.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
+                    headerRange.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.FromArgb(0, 70, 127)); // Hard Blue
+                    headerRange.Style.Font.Color.SetColor(System.Drawing.Color.White);
+                    headerRange.Style.Font.Bold = true;
+                    headerRange.Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
+                    headerRange.Style.VerticalAlignment = OfficeOpenXml.Style.ExcelVerticalAlignment.Center;
+                }
 
-        //        using (var range = ws.Cells[1, 1, 1, headers.Length])
-        //        {
-        //            range.Style.Font.Bold = true;
-        //            range.Style.Font.Color.SetColor(Color.White);
-        //            range.Style.Fill.PatternType = ExcelFillStyle.Solid;
-        //            range.Style.Fill.BackgroundColor.SetColor(Color.SkyBlue);
-        //            range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-        //        }
+                int row = 2;
+                foreach (var emp in employees)
+                {
+                    ws.Cells[row, 1].Value = emp.EmployeeCode;
+                    ws.Cells[row, 2].Value = emp.EmployeeName;
+                    ws.Cells[row, 3].Value = emp.EmployeeEmailID;
+                    ws.Cells[row, 4].Value = emp.DOJ?.ToString("dd-MM-yyyy");
+                    ws.Cells[row, 5].Value = emp.Location;
+                    ws.Cells[row, 6].Value = emp.Department;
+                    ws.Cells[row, 7].Value = emp.Designation;
+                    ws.Cells[row, 8].Value = $"{emp.CapitalAsset ?? ""} {(string.IsNullOrEmpty(emp.OtherAsset) ? "" : ", " + emp.OtherAsset)}";
 
+                    
+                    var accessPermissions = new List<string>();
+                    if (emp.EmailAccountAccess == true) accessPermissions.Add("Email Account Access");
+                    if (emp.IdentityDoorAccess == true) accessPermissions.Add("Identity & Door Access");
+                    if (emp.SysNetworkAccess == true) accessPermissions.Add("System & Network Access");
+                    if (emp.VPNAccess == true) accessPermissions.Add("VPN");
+                    if (emp.MFA2FAAccess == true) accessPermissions.Add("MFA/2FA");
+                    ws.Cells[row, 9].Value = string.Join(", ", accessPermissions);
+                                        
+                    var communication = new List<string>();
+                    if (emp.OutlookAccess == true) communication.Add("Microsoft Outlook");
+                    if (emp.TeamsAccess == true) communication.Add("Microsoft Teams");
+                    if (emp.OneDriveAccess == true) communication.Add("Microsoft OneDrive");
+                    if (emp.SharePointAccess == true) communication.Add("Microsoft SharePoint");
+                    ws.Cells[row, 10].Value = string.Join(", ", communication);
+                                        
+                    var projectTools = new List<string>();
+                    if (emp.Jira == true) projectTools.Add("Jira");
+                    if (emp.Asana == true) projectTools.Add("Asana");
+                    if (emp.Trello == true) projectTools.Add("Trello");
+                    if (emp.ProjectManageNA == true) projectTools.Add("Not Applicable");
+                    ws.Cells[row, 11].Value = string.Join(", ", projectTools);
+                  
+                    var cloud = new List<string>();
+                    if (emp.AWS == true) cloud.Add("AWS");
+                    if (emp.Azure == true) cloud.Add("Azure");
+                    if (emp.CloudFlare == true) cloud.Add("Cloud Flare");
+                    if (emp.CloudNotApplicable == true) cloud.Add("Not Applicable");
+                    ws.Cells[row, 12].Value = string.Join(", ", cloud);
+                    
+                    var policies = new List<string>();
+                    if (emp.TupPolicyDocument == true) policies.Add("TUP Policy Document");
+                    if (emp.InformationSecurityAwareness == true) policies.Add("Information Security Awareness");
+                    ws.Cells[row, 13].Value = string.Join(", ", policies);
+                                       
+                    ws.Cells[row, 14].Value = emp.EmailGroupNames;
+                    ws.Cells[row, 15].Value = emp.DesignToolNames;
+                    ws.Cells[row, 16].Value = emp.DevelopmentToolNames;
+                    ws.Cells[row, 17].Value = emp.OnboardingStatus;
 
-        //        int row = 2;
-        //        foreach (var emp in employees)
-        //        {
-        //            ws.Cells[row, 1].Value = emp.EmployeeCode;
-        //            ws.Cells[row, 2].Value = emp.EmployeeName;
-        //            ws.Cells[row, 3].Value = emp.DOJ?.ToString("dd-MM-yyyy");
-        //            ws.Cells[row, 4].Value = emp.EmploymentType;
-        //            ws.Cells[row, 5].Value = emp.Department;
-        //            ws.Cells[row, 6].Value = emp.Location;
-        //            ws.Cells[row, 7].Value = emp.Status;
+                    row++;
+                }
 
-
-        //            ws.Cells[row, 8].Value = emp.CapitalAsset;
-        //            ws.Cells[row, 9].Value = emp.OtherAsset;
-
-
-        //            ws.Cells[row, 10].Value = emp.OutlookAccess.HasValue ? (emp.OutlookAccess.Value ? "Yes" : "No") : "";
-        //            ws.Cells[row, 11].Value = emp.TeamsAccess.HasValue ? (emp.TeamsAccess.Value ? "Yes" : "No") : "";
-        //            ws.Cells[row, 12].Value = emp.OneDriveAccess.HasValue ? (emp.OneDriveAccess.Value ? "Yes" : "No") : "";
-        //            ws.Cells[row, 13].Value = emp.SharePointAccess.HasValue ? (emp.SharePointAccess.Value ? "Yes" : "No") : "";
-
-        //            ws.Cells[row, 14].Value = emp.EmailGroupAdd.HasValue ? (emp.EmailGroupAdd.Value ? "Yes" : "No") : "";
-        //            ws.Cells[row, 15].Value = emp.EmailGroupComments;
-
-        //            ws.Cells[row, 16].Value = emp.ClientEmailVPNAccess.HasValue ? (emp.ClientEmailVPNAccess.Value ? "Yes" : "No") : "";
-        //            ws.Cells[row, 17].Value = emp.ClientEmailComments;
-
-        //            ws.Cells[row, 18].Value = emp.IDCardDoorAccess;
-        //            ws.Cells[row, 19].Value = emp.TUPComputerPolicy;
-
-
-        //            ws.Cells[row, 20].Value = emp.PhysicalAssetSecurity.HasValue ? (emp.PhysicalAssetSecurity.Value ? "Yes" : "No") : "";
-        //            ws.Cells[row, 21].Value = emp.PhysicalAssetSecurityComments;
-
-        //            ws.Cells[row, 22].Value = emp.EmailCommunicationSecurity.HasValue ? (emp.EmailCommunicationSecurity.Value ? "Yes" : "No") : "";
-        //            ws.Cells[row, 23].Value = emp.EmailCommunicationSecurityComments;
-
-        //            ws.Cells[row, 24].Value = emp.InstalledApplications.HasValue ? (emp.InstalledApplications.Value ? "Yes" : "No") : "";
-        //            ws.Cells[row, 25].Value = emp.InstalledApplicationsComments;
-
-
-        //            ws.Cells[row, 26].Value = emp.SubmittedBy;
-        //            ws.Cells[row, 27].Value = emp.SubmittedDate?.ToString("dd-MM-yyyy");
-
-        //            row++;
-        //        }
-
-        //        ws.Cells.AutoFitColumns();
-
-        //        var stream = new MemoryStream();
-        //        package.SaveAs(stream);
-        //        stream.Position = 0;
-
-        //        return File(stream,
-        //            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        //            "EmployeesOnBoardDetails.xlsx");
-        //    }
-        //}
-
+                ws.Cells[ws.Dimension.Address].AutoFitColumns();
+                var fileBytes = package.GetAsByteArray();
+                return File(
+                    fileBytes,
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "EmployeesOnBoardDetails.xlsx"
+                );
+            }
+        }
 
     }
 }
