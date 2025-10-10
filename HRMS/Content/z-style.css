@@ -8643,6 +8643,7 @@ width: 100%;*/
     display: inline-flex;
     width: 100%;
     padding: 20px 10px;
+    overflow-y: scroll;
 }
 
 .emp-exitform-list-horizon .emp-ef-itclearenceview-info .emp-ef-itclearenceview-info-block .emp-ef-itclearenceview-ms-access {
