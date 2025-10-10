@@ -285,6 +285,13 @@
         border-radius: 20px;
     }
 
+    .emp-selfservice-list-horizon .emp-selfservice-details-all .emp-ef-assetview-access-permission {
+        display: inline-block;
+        max-width: 24%;
+        vertical-align: text-top;
+        margin-bottom: 10px;
+    }
+
 </style>
 <script src="https://cdn.tiny.cloud/1/a8r9jj8t9yk0l2hgejaoyglumbdcfozlfeogwxxq03lyrsrr/tinymce/5/tinymce.min.js"></script>
 <div class="container-fluid emp-selfservice-list-horizon">
@@ -1016,108 +1023,107 @@
                                     }
 
 
-                                    <div class="col-lg-12 emp-ef-assetview-access-permission-blocks">
-                                        <div class="col-lg-3 emp-ef-assetview-access-permission">
-                                            <div class="emp-ef-assetview-ap-title">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Communication Platform</span>
-                                            </div>
-                                            <div class="emp-ef-assetview-ap-content">
-                                                @if (Model.empOnboardingDetails.TeamsAccess == true)
-                                                {
-                                                    <div class="emp-ef-assetview-ap-content-list">Microsoft Teams</div>
-                                                }
-                                                @if (Model.empOnboardingDetails.OutlookAccess == true)
-                                                {
-                                                    <div class="emp-ef-assetview-ap-content-list">Microsoft Outlook</div>
-                                                }
-                                                @if (Model.empOnboardingDetails.OneDriveAccess == true)
-                                                {
-                                                    <div class="emp-ef-assetview-ap-content-list">Microsoft OneDrive</div>
-                                                }
-                                                @if (Model.empOnboardingDetails.SharePointAccess == true)
-                                                {
-                                                    <div class="emp-ef-assetview-ap-content-list">Microsoft SharePoint</div>
-                                                }
-                                            </div>
+                                    <div class="col-lg-3 emp-ef-assetview-access-permission">
+                                        <div class="emp-ef-assetview-ap-title">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Communication Platform</span>
                                         </div>
-
-                                        <div class="col-lg-3 emp-ef-assetview-access-permission">
-                                            <div class="emp-ef-assetview-ap-title">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Project Management Tools</span>
-                                            </div>
-                                            <div class="emp-ef-assetview-ap-content">
-                                                @if (Model.empOnboardingDetails.Jira == true)
-                                                {
-                                                    <div class="emp-ef-assetview-ap-content-list">Jira</div>
-                                                }
-                                                @if (Model.empOnboardingDetails.Asana == true)
-                                                {
-                                                    <div class="emp-ef-assetview-ap-content-list">Asana</div>
-                                                }
-                                                @if (Model.empOnboardingDetails.Trello == true)
-                                                {
-                                                    <div class="emp-ef-assetview-ap-content-list">Trello</div>
-                                                }
-                                                @if (Model.empOnboardingDetails.ProjectManageNA == true)
-                                                {
-                                                    <div class="emp-ef-assetview-ap-content-list">Not Applicable</div>
-                                                }
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 emp-ef-assetview-access-permission">
-                                            <div class="emp-ef-assetview-ap-title">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Cloud Access</span>
-                                            </div>
-                                            <div class="emp-ef-assetview-ap-content">
-                                                @if (Model.empOnboardingDetails.AWS == true)
-                                                {
-                                                    <div class="emp-ef-assetview-ap-content-list">AWS</div>
-                                                }
-                                                @if (Model.empOnboardingDetails.Azure == true)
-                                                {
-                                                    <div class="emp-ef-assetview-ap-content-list">Azure</div>
-                                                }
-                                                @if (Model.empOnboardingDetails.CloudFlare == true)
-                                                {
-                                                    <div class="emp-ef-assetview-ap-content-list">Cloud Flare</div>
-                                                }
-                                                @if (Model.empOnboardingDetails.CloudNotApplicable == true)
-                                                {
-                                                    <div class="emp-ef-assetview-ap-content-list">Not Applicable</div>
-                                                }
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 emp-ef-assetview-access-permission">
-                                            <div class="emp-ef-assetview-ap-title">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Email Groups</span>
-                                            </div>
-                                            <div class="emp-ef-assetview-ap-content">
-                                                <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.EmailGroupNames</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 emp-ef-assetview-access-permission">
-                                            <div class="emp-ef-assetview-ap-title">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Design Tools</span>
-                                            </div>
-                                            <div class="emp-ef-assetview-ap-content">
-                                                <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.DesignToolNames</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 emp-ef-assetview-access-permission">
-                                            <div class="emp-ef-assetview-ap-title">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Development Tools</span>
-                                            </div>
-                                            <div class="emp-ef-assetview-ap-content">
-                                                <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.DevelopmentToolNames</div>
-                                            </div>
+                                        <div class="emp-ef-assetview-ap-content">
+                                            @if (Model.empOnboardingDetails.TeamsAccess == true)
+                                            {
+                                                <div class="emp-ef-assetview-ap-content-list">Microsoft Teams</div>
+                                            }
+                                            @if (Model.empOnboardingDetails.OutlookAccess == true)
+                                            {
+                                                <div class="emp-ef-assetview-ap-content-list">Microsoft Outlook</div>
+                                            }
+                                            @if (Model.empOnboardingDetails.OneDriveAccess == true)
+                                            {
+                                                <div class="emp-ef-assetview-ap-content-list">Microsoft OneDrive</div>
+                                            }
+                                            @if (Model.empOnboardingDetails.SharePointAccess == true)
+                                            {
+                                                <div class="emp-ef-assetview-ap-content-list">Microsoft SharePoint</div>
+                                            }
                                         </div>
                                     </div>
+
+                                    <div class="col-lg-3 emp-ef-assetview-access-permission">
+                                        <div class="emp-ef-assetview-ap-title">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Project Management Tools</span>
+                                        </div>
+                                        <div class="emp-ef-assetview-ap-content">
+                                            @if (Model.empOnboardingDetails.Jira == true)
+                                            {
+                                                <div class="emp-ef-assetview-ap-content-list">Jira</div>
+                                            }
+                                            @if (Model.empOnboardingDetails.Asana == true)
+                                            {
+                                                <div class="emp-ef-assetview-ap-content-list">Asana</div>
+                                            }
+                                            @if (Model.empOnboardingDetails.Trello == true)
+                                            {
+                                                <div class="emp-ef-assetview-ap-content-list">Trello</div>
+                                            }
+                                            @if (Model.empOnboardingDetails.ProjectManageNA == true)
+                                            {
+                                                <div class="emp-ef-assetview-ap-content-list">Not Applicable</div>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 emp-ef-assetview-access-permission">
+                                        <div class="emp-ef-assetview-ap-title">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Cloud Access</span>
+                                        </div>
+                                        <div class="emp-ef-assetview-ap-content">
+                                            @if (Model.empOnboardingDetails.AWS == true)
+                                            {
+                                                <div class="emp-ef-assetview-ap-content-list">AWS</div>
+                                            }
+                                            @if (Model.empOnboardingDetails.Azure == true)
+                                            {
+                                                <div class="emp-ef-assetview-ap-content-list">Azure</div>
+                                            }
+                                            @if (Model.empOnboardingDetails.CloudFlare == true)
+                                            {
+                                                <div class="emp-ef-assetview-ap-content-list">Cloud Flare</div>
+                                            }
+                                            @if (Model.empOnboardingDetails.CloudNotApplicable == true)
+                                            {
+                                                <div class="emp-ef-assetview-ap-content-list">Not Applicable</div>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 emp-ef-assetview-access-permission">
+                                        <div class="emp-ef-assetview-ap-title">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Email Groups</span>
+                                        </div>
+                                        <div class="emp-ef-assetview-ap-content">
+                                            <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.EmailGroupNames</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 emp-ef-assetview-access-permission">
+                                        <div class="emp-ef-assetview-ap-title">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Design Tools</span>
+                                        </div>
+                                        <div class="emp-ef-assetview-ap-content">
+                                            <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.DesignToolNames</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 emp-ef-assetview-access-permission">
+                                        <div class="emp-ef-assetview-ap-title">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Development Tools</span>
+                                        </div>
+                                        <div class="emp-ef-assetview-ap-content">
+                                            <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.DevelopmentToolNames</div>
+                                        </div>
+                                    </div>
+                                    
 
                                 </div>
                             </div>
