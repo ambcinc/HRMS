@@ -8703,7 +8703,7 @@ width: 100%;*/
         padding: 10px 20px;
         align-items: center;
         background: url(../Assets/exit-banner.png);
-        background-size: 1300px 100px;
+        background-size: 100% 100px;
         background-repeat: no-repeat;
         border-radius: 0px !important;
     }
