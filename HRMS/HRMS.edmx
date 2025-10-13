@@ -217,6 +217,7 @@
           <Property Name="ShiftStartTime" Type="time" Precision="7" />
           <Property Name="ShiftEndTime" Type="time" Precision="7" />
           <Property Name="Roles&amp;Responsibilities" Type="varchar(max)" />
+          <Property Name="ExitReminderSent" Type="bit" />
         </EntityType>
         <EntityType Name="emplogin">
           <Key>
@@ -327,6 +328,10 @@
           <Property Name="CreatedDate" Type="datetime" />
           <Property Name="UpdatedDate" Type="datetime" />
           <Property Name="UpdatedByName" Type="varchar" MaxLength="250" />
+          <Property Name="EmpExitFeedbackform" Type="bit" />
+          <Property Name="EmpExitITclearance" Type="bit" />
+          <Property Name="EmpExitAgreement" Type="bit" />
+          <Property Name="EmpExitDocumentSent" Type="bit" />
         </EntityType>
         <EntityType Name="EmployeeExitITAdminDetails">
           <Key>
@@ -993,7 +998,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="JobReferrals" EntityType="HRMS_EntityModel.JobReferral" />
           <EntitySet Name="TimeSheetCategories" EntityType="HRMS_EntityModel.TimeSheetCategory" />
           <EntitySet Name="TimeSheets" EntityType="HRMS_EntityModel.TimeSheet" />
-          <EntitySet Name="emp_info" EntityType="HRMS_EntityModel.emp_info" />
           <EntitySet Name="EmployeeBasedClients" EntityType="HRMS_EntityModel.EmployeeBasedClient" />
           <EntitySet Name="HandBooks" EntityType="HRMS_EntityModel.HandBook" />
           <EntitySet Name="HRAnnouncements" EntityType="HRMS_EntityModel.HRAnnouncement" />
@@ -1002,10 +1006,11 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySet Name="OtherAssets" EntityType="HRMS_EntityModel.OtherAsset" />
           <EntitySet Name="otherAssetTransfers" EntityType="HRMS_EntityModel.otherAssetTransfer" />
           <EntitySet Name="IT_Maintenance" EntityType="HRMS_EntityModel.IT_Maintenance" />
-          <EntitySet Name="EmployeeExitDetails" EntityType="HRMS_EntityModel.EmployeeExitDetail" />
           <EntitySet Name="EmployeeAssetReturns" EntityType="HRMS_EntityModel.EmployeeAssetReturn" />
           <EntitySet Name="EmployeeExitITAdminDetails" EntityType="HRMS_EntityModel.EmployeeExitITAdminDetail" />
           <EntitySet Name="ITOnboardings" EntityType="HRMS_EntityModel.ITOnboarding" />
+          <EntitySet Name="emp_info" EntityType="HRMS_EntityModel.emp_info" />
+          <EntitySet Name="EmployeeExitDetails" EntityType="HRMS_EntityModel.EmployeeExitDetail" />
         </EntityContainer>
         <EntityType Name="Client">
           <Key>
@@ -1437,70 +1442,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="WeekNo" Type="Int32" />
           <Property Name="submissionstatus" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="emp_info">
-          <Key>
-            <PropertyRef Name="EmployeeID" />
-          </Key>
-          <Property Name="Sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="EmployeeStatus" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="EmployeeName" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="FatherName" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Gender" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="BloodGroup" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DOB" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="DOJ" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="Age" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="MaritalStatus" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="Designation" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="ShiftTimings" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="Department" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Client" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="EmployeeType" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Location" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="ReportingManager" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="LeavereportingManager" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="MobileNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Personal_Emailid" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="OfficalEmailid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="PresentAddress" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
-          <Property Name="Permanent_Address" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
-          <Property Name="RelationName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Relationship" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="FamilyMobileNumber" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="BankName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="AccountNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Branch" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="TypeofAccount" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="IFSCcode" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="PANnumber" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="AadharNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="Passport" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="DOEofPassport" Type="DateTime" Precision="0" />
-          <Property Name="UANNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="PFNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="ESICNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="LatestDegree" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="College_Name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="Specialization" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="YearofCompletion" Type="Int32" />
-          <Property Name="Employer_name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="JobTitle" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="From_date" Type="DateTime" Precision="0" />
-          <Property Name="To_date" Type="DateTime" Precision="0" />
-          <Property Name="ReasonforRelieving" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="DateofExit" Type="DateTime" Precision="0" />
-          <Property Name="Reason" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="EligibleforRehire" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="CreatedBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="CreatedDate" Type="DateTime" Precision="0" />
-          <Property Name="UpdatedBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
-          <Property Name="UpdatedDate" Type="DateTime" Precision="0" />
-          <Property Name="imagepath" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
-          <Property Name="ShiftStartTime" Type="Time" Precision="7" />
-          <Property Name="ShiftEndTime" Type="Time" Precision="7" />
-          <Property Name="Roles_Responsibilities" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="EmployeeBasedClient">
           <Key>
             <PropertyRef Name="Sno" />
@@ -1685,59 +1626,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="ImagePath3" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="ImagePath4" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="EmployeeExitDetail">
-          <Key>
-            <PropertyRef Name="SNo" />
-          </Key>
-          <Property Name="SNo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="EmployeeName" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="Designation" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="DOJ" Type="DateTime" Precision="3" />
-          <Property Name="DOR" Type="DateTime" Precision="3" />
-          <Property Name="Location" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="Reason_HigherStudies" Type="Boolean" />
-          <Property Name="Reason_HealthFactors" Type="Boolean" />
-          <Property Name="Reason_BetterOpportunity" Type="Boolean" />
-          <Property Name="Reason_Relocation" Type="Boolean" />
-          <Property Name="Reason_PersonalReasons" Type="Boolean" />
-          <Property Name="Reason_JobDifferent" Type="Boolean" />
-          <Property Name="Reason_OverseasOpportunity" Type="Boolean" />
-          <Property Name="Reason_Others" Type="Boolean" />
-          <Property Name="Reason_OthersText" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="Rating_WorkEnvironment" Type="Int32" />
-          <Property Name="Rating_CompanyCulture" Type="Int32" />
-          <Property Name="Rating_RoleResponsibilities" Type="Int32" />
-          <Property Name="Rating_CareerGrowth" Type="Int32" />
-          <Property Name="Rating_WorkLifeBalance" Type="Int32" />
-          <Property Name="Rating_Recognition" Type="Int32" />
-          <Property Name="ResourcesProvided" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="ResourcesProvided_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="TeamSupport" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="TeamSupport_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="SkillsUtilized" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="SkillsUtilized_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="CompensationSatisfaction" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="CompensationSatisfaction_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="WorkAcknowledged" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="WorkAcknowledged_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="RejoinFuture" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="RejoinFuture_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="RecommendCompany" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="RecommendCompany_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="IT_Acknowledge" Type="Boolean" />
-          <Property Name="IT_Acknowledge_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="AgreementName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="AgreementSignatureImagePath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="ExitFeedbackPDFPath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="ITClearancePDFPath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="ExitAgreementPDFPath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
-          <Property Name="ExitStatus" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
-          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
-          <Property Name="UpdatedByName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="EmployeeAssetReturn">
           <Key>
             <PropertyRef Name="ReturnID" />
@@ -1869,6 +1757,128 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="UpdatedBy" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
           <Property Name="EmpAcknowledge" Type="Boolean" />
           <Property Name="EmpAcknowledgeDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="emp_info">
+          <Key>
+            <PropertyRef Name="EmployeeID" />
+          </Key>
+          <Property Name="Sno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeStatus" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeName" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="FatherName" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Gender" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BloodGroup" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DOB" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DOJ" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Age" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MaritalStatus" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Designation" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="ShiftTimings" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Department" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Client" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeType" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Location" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ReportingManager" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="LeavereportingManager" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="MobileNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Personal_Emailid" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="OfficalEmailid" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="PresentAddress" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="Permanent_Address" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="RelationName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Relationship" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="FamilyMobileNumber" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="BankName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="AccountNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Branch" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="TypeofAccount" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IFSCcode" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="PANnumber" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="AadharNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Passport" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DOEofPassport" Type="DateTime" Precision="0" />
+          <Property Name="UANNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="PFNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ESICNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="LatestDegree" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="College_Name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Specialization" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="YearofCompletion" Type="Int32" />
+          <Property Name="Employer_name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="JobTitle" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="From_date" Type="DateTime" Precision="0" />
+          <Property Name="To_date" Type="DateTime" Precision="0" />
+          <Property Name="ReasonforRelieving" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="DateofExit" Type="DateTime" Precision="0" />
+          <Property Name="Reason" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="EligibleforRehire" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="0" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="0" />
+          <Property Name="imagepath" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="ShiftStartTime" Type="Time" Precision="7" />
+          <Property Name="ShiftEndTime" Type="Time" Precision="7" />
+          <Property Name="Roles_Responsibilities" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ExitReminderSent" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="EmployeeExitDetail">
+          <Key>
+            <PropertyRef Name="SNo" />
+          </Key>
+          <Property Name="SNo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmployeeID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="EmployeeName" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Designation" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DOJ" Type="DateTime" Precision="3" />
+          <Property Name="DOR" Type="DateTime" Precision="3" />
+          <Property Name="Location" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Reason_HigherStudies" Type="Boolean" />
+          <Property Name="Reason_HealthFactors" Type="Boolean" />
+          <Property Name="Reason_BetterOpportunity" Type="Boolean" />
+          <Property Name="Reason_Relocation" Type="Boolean" />
+          <Property Name="Reason_PersonalReasons" Type="Boolean" />
+          <Property Name="Reason_JobDifferent" Type="Boolean" />
+          <Property Name="Reason_OverseasOpportunity" Type="Boolean" />
+          <Property Name="Reason_Others" Type="Boolean" />
+          <Property Name="Reason_OthersText" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Rating_WorkEnvironment" Type="Int32" />
+          <Property Name="Rating_CompanyCulture" Type="Int32" />
+          <Property Name="Rating_RoleResponsibilities" Type="Int32" />
+          <Property Name="Rating_CareerGrowth" Type="Int32" />
+          <Property Name="Rating_WorkLifeBalance" Type="Int32" />
+          <Property Name="Rating_Recognition" Type="Int32" />
+          <Property Name="ResourcesProvided" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ResourcesProvided_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="TeamSupport" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TeamSupport_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="SkillsUtilized" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SkillsUtilized_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="CompensationSatisfaction" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CompensationSatisfaction_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="WorkAcknowledged" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="WorkAcknowledged_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="RejoinFuture" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="RejoinFuture_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="RecommendCompany" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="RecommendCompany_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="IT_Acknowledge" Type="Boolean" />
+          <Property Name="IT_Acknowledge_Comments" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="AgreementName" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="AgreementSignatureImagePath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ExitFeedbackPDFPath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ITClearancePDFPath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ExitAgreementPDFPath" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="ExitStatus" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedByName" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="EmpExitFeedbackform" Type="Boolean" />
+          <Property Name="EmpExitITclearance" Type="Boolean" />
+          <Property Name="EmpExitAgreement" Type="Boolean" />
+          <Property Name="EmpExitDocumentSent" Type="Boolean" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2343,71 +2353,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="emp_info">
-            <EntityTypeMapping TypeName="HRMS_EntityModel.emp_info">
-              <MappingFragment StoreEntitySet="emp_info">
-                <ScalarProperty Name="Roles_Responsibilities" ColumnName="Roles&amp;Responsibilities" />
-                <ScalarProperty Name="ShiftEndTime" ColumnName="ShiftEndTime" />
-                <ScalarProperty Name="ShiftStartTime" ColumnName="ShiftStartTime" />
-                <ScalarProperty Name="imagepath" ColumnName="imagepath" />
-                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
-                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
-                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
-                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
-                <ScalarProperty Name="EligibleforRehire" ColumnName="EligibleforRehire" />
-                <ScalarProperty Name="Reason" ColumnName="Reason" />
-                <ScalarProperty Name="DateofExit" ColumnName="DateofExit" />
-                <ScalarProperty Name="ReasonforRelieving" ColumnName="ReasonforRelieving" />
-                <ScalarProperty Name="To_date" ColumnName="To_date" />
-                <ScalarProperty Name="From_date" ColumnName="From_date" />
-                <ScalarProperty Name="JobTitle" ColumnName="JobTitle" />
-                <ScalarProperty Name="Employer_name" ColumnName="Employer_name" />
-                <ScalarProperty Name="YearofCompletion" ColumnName="YearofCompletion" />
-                <ScalarProperty Name="Specialization" ColumnName="Specialization" />
-                <ScalarProperty Name="College_Name" ColumnName="College_Name" />
-                <ScalarProperty Name="LatestDegree" ColumnName="LatestDegree" />
-                <ScalarProperty Name="ESICNumber" ColumnName="ESICNumber" />
-                <ScalarProperty Name="PFNumber" ColumnName="PFNumber" />
-                <ScalarProperty Name="UANNumber" ColumnName="UANNumber" />
-                <ScalarProperty Name="DOEofPassport" ColumnName="DOEofPassport" />
-                <ScalarProperty Name="Passport" ColumnName="Passport" />
-                <ScalarProperty Name="AadharNumber" ColumnName="AadharNumber" />
-                <ScalarProperty Name="PANnumber" ColumnName="PANnumber" />
-                <ScalarProperty Name="IFSCcode" ColumnName="IFSCcode" />
-                <ScalarProperty Name="TypeofAccount" ColumnName="TypeofAccount" />
-                <ScalarProperty Name="Branch" ColumnName="Branch" />
-                <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
-                <ScalarProperty Name="BankName" ColumnName="BankName" />
-                <ScalarProperty Name="FamilyMobileNumber" ColumnName="FamilyMobileNumber" />
-                <ScalarProperty Name="Relationship" ColumnName="Relationship" />
-                <ScalarProperty Name="RelationName" ColumnName="RelationName" />
-                <ScalarProperty Name="Permanent_Address" ColumnName="Permanent_Address" />
-                <ScalarProperty Name="PresentAddress" ColumnName="PresentAddress" />
-                <ScalarProperty Name="OfficalEmailid" ColumnName="OfficalEmailid" />
-                <ScalarProperty Name="Personal_Emailid" ColumnName="Personal_Emailid" />
-                <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
-                <ScalarProperty Name="LeavereportingManager" ColumnName="LeavereportingManager" />
-                <ScalarProperty Name="ReportingManager" ColumnName="ReportingManager" />
-                <ScalarProperty Name="Location" ColumnName="Location" />
-                <ScalarProperty Name="EmployeeType" ColumnName="EmployeeType" />
-                <ScalarProperty Name="Client" ColumnName="Client" />
-                <ScalarProperty Name="Department" ColumnName="Department" />
-                <ScalarProperty Name="ShiftTimings" ColumnName="ShiftTimings" />
-                <ScalarProperty Name="Designation" ColumnName="Designation" />
-                <ScalarProperty Name="MaritalStatus" ColumnName="MaritalStatus" />
-                <ScalarProperty Name="Age" ColumnName="Age" />
-                <ScalarProperty Name="DOJ" ColumnName="DOJ" />
-                <ScalarProperty Name="DOB" ColumnName="DOB" />
-                <ScalarProperty Name="BloodGroup" ColumnName="BloodGroup" />
-                <ScalarProperty Name="Gender" ColumnName="Gender" />
-                <ScalarProperty Name="FatherName" ColumnName="FatherName" />
-                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
-                <ScalarProperty Name="EmployeeStatus" ColumnName="EmployeeStatus" />
-                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
-                <ScalarProperty Name="Sno" ColumnName="Sno" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="EmployeeBasedClients">
             <EntityTypeMapping TypeName="HRMS_EntityModel.EmployeeBasedClient">
               <MappingFragment StoreEntitySet="EmployeeBasedClients">
@@ -2600,60 +2545,6 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="EmployeeExitDetails">
-            <EntityTypeMapping TypeName="HRMS_EntityModel.EmployeeExitDetail">
-              <MappingFragment StoreEntitySet="EmployeeExitDetails">
-                <ScalarProperty Name="UpdatedByName" ColumnName="UpdatedByName" />
-                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
-                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
-                <ScalarProperty Name="ExitStatus" ColumnName="ExitStatus" />
-                <ScalarProperty Name="ExitAgreementPDFPath" ColumnName="ExitAgreementPDFPath" />
-                <ScalarProperty Name="ITClearancePDFPath" ColumnName="ITClearancePDFPath" />
-                <ScalarProperty Name="ExitFeedbackPDFPath" ColumnName="ExitFeedbackPDFPath" />
-                <ScalarProperty Name="AgreementSignatureImagePath" ColumnName="AgreementSignatureImagePath" />
-                <ScalarProperty Name="AgreementName" ColumnName="AgreementName" />
-                <ScalarProperty Name="IT_Acknowledge_Comments" ColumnName="IT_Acknowledge_Comments" />
-                <ScalarProperty Name="IT_Acknowledge" ColumnName="IT_Acknowledge" />
-                <ScalarProperty Name="RecommendCompany_Comments" ColumnName="RecommendCompany_Comments" />
-                <ScalarProperty Name="RecommendCompany" ColumnName="RecommendCompany" />
-                <ScalarProperty Name="RejoinFuture_Comments" ColumnName="RejoinFuture_Comments" />
-                <ScalarProperty Name="RejoinFuture" ColumnName="RejoinFuture" />
-                <ScalarProperty Name="WorkAcknowledged_Comments" ColumnName="WorkAcknowledged_Comments" />
-                <ScalarProperty Name="WorkAcknowledged" ColumnName="WorkAcknowledged" />
-                <ScalarProperty Name="CompensationSatisfaction_Comments" ColumnName="CompensationSatisfaction_Comments" />
-                <ScalarProperty Name="CompensationSatisfaction" ColumnName="CompensationSatisfaction" />
-                <ScalarProperty Name="SkillsUtilized_Comments" ColumnName="SkillsUtilized_Comments" />
-                <ScalarProperty Name="SkillsUtilized" ColumnName="SkillsUtilized" />
-                <ScalarProperty Name="TeamSupport_Comments" ColumnName="TeamSupport_Comments" />
-                <ScalarProperty Name="TeamSupport" ColumnName="TeamSupport" />
-                <ScalarProperty Name="ResourcesProvided_Comments" ColumnName="ResourcesProvided_Comments" />
-                <ScalarProperty Name="ResourcesProvided" ColumnName="ResourcesProvided" />
-                <ScalarProperty Name="Rating_Recognition" ColumnName="Rating_Recognition" />
-                <ScalarProperty Name="Rating_WorkLifeBalance" ColumnName="Rating_WorkLifeBalance" />
-                <ScalarProperty Name="Rating_CareerGrowth" ColumnName="Rating_CareerGrowth" />
-                <ScalarProperty Name="Rating_RoleResponsibilities" ColumnName="Rating_RoleResponsibilities" />
-                <ScalarProperty Name="Rating_CompanyCulture" ColumnName="Rating_CompanyCulture" />
-                <ScalarProperty Name="Rating_WorkEnvironment" ColumnName="Rating_WorkEnvironment" />
-                <ScalarProperty Name="Reason_OthersText" ColumnName="Reason_OthersText" />
-                <ScalarProperty Name="Reason_Others" ColumnName="Reason_Others" />
-                <ScalarProperty Name="Reason_OverseasOpportunity" ColumnName="Reason_OverseasOpportunity" />
-                <ScalarProperty Name="Reason_JobDifferent" ColumnName="Reason_JobDifferent" />
-                <ScalarProperty Name="Reason_PersonalReasons" ColumnName="Reason_PersonalReasons" />
-                <ScalarProperty Name="Reason_Relocation" ColumnName="Reason_Relocation" />
-                <ScalarProperty Name="Reason_BetterOpportunity" ColumnName="Reason_BetterOpportunity" />
-                <ScalarProperty Name="Reason_HealthFactors" ColumnName="Reason_HealthFactors" />
-                <ScalarProperty Name="Reason_HigherStudies" ColumnName="Reason_HigherStudies" />
-                <ScalarProperty Name="Address" ColumnName="Address" />
-                <ScalarProperty Name="Location" ColumnName="Location" />
-                <ScalarProperty Name="DOR" ColumnName="DOR" />
-                <ScalarProperty Name="DOJ" ColumnName="DOJ" />
-                <ScalarProperty Name="Designation" ColumnName="Designation" />
-                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
-                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
-                <ScalarProperty Name="SNo" ColumnName="SNo" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="EmployeeAssetReturns">
             <EntityTypeMapping TypeName="HRMS_EntityModel.EmployeeAssetReturn">
               <MappingFragment StoreEntitySet="EmployeeAssetReturn">
@@ -2786,6 +2677,130 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
                 <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
                 <ScalarProperty Name="EmployeeCode" ColumnName="EmployeeCode" />
                 <ScalarProperty Name="OnboardingID" ColumnName="OnboardingID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="emp_info">
+            <EntityTypeMapping TypeName="HRMS_EntityModel.emp_info">
+              <MappingFragment StoreEntitySet="emp_info">
+                <ScalarProperty Name="ExitReminderSent" ColumnName="ExitReminderSent" />
+                <ScalarProperty Name="Roles_Responsibilities" ColumnName="Roles&amp;Responsibilities" />
+                <ScalarProperty Name="ShiftEndTime" ColumnName="ShiftEndTime" />
+                <ScalarProperty Name="ShiftStartTime" ColumnName="ShiftStartTime" />
+                <ScalarProperty Name="imagepath" ColumnName="imagepath" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="EligibleforRehire" ColumnName="EligibleforRehire" />
+                <ScalarProperty Name="Reason" ColumnName="Reason" />
+                <ScalarProperty Name="DateofExit" ColumnName="DateofExit" />
+                <ScalarProperty Name="ReasonforRelieving" ColumnName="ReasonforRelieving" />
+                <ScalarProperty Name="To_date" ColumnName="To_date" />
+                <ScalarProperty Name="From_date" ColumnName="From_date" />
+                <ScalarProperty Name="JobTitle" ColumnName="JobTitle" />
+                <ScalarProperty Name="Employer_name" ColumnName="Employer_name" />
+                <ScalarProperty Name="YearofCompletion" ColumnName="YearofCompletion" />
+                <ScalarProperty Name="Specialization" ColumnName="Specialization" />
+                <ScalarProperty Name="College_Name" ColumnName="College_Name" />
+                <ScalarProperty Name="LatestDegree" ColumnName="LatestDegree" />
+                <ScalarProperty Name="ESICNumber" ColumnName="ESICNumber" />
+                <ScalarProperty Name="PFNumber" ColumnName="PFNumber" />
+                <ScalarProperty Name="UANNumber" ColumnName="UANNumber" />
+                <ScalarProperty Name="DOEofPassport" ColumnName="DOEofPassport" />
+                <ScalarProperty Name="Passport" ColumnName="Passport" />
+                <ScalarProperty Name="AadharNumber" ColumnName="AadharNumber" />
+                <ScalarProperty Name="PANnumber" ColumnName="PANnumber" />
+                <ScalarProperty Name="IFSCcode" ColumnName="IFSCcode" />
+                <ScalarProperty Name="TypeofAccount" ColumnName="TypeofAccount" />
+                <ScalarProperty Name="Branch" ColumnName="Branch" />
+                <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
+                <ScalarProperty Name="BankName" ColumnName="BankName" />
+                <ScalarProperty Name="FamilyMobileNumber" ColumnName="FamilyMobileNumber" />
+                <ScalarProperty Name="Relationship" ColumnName="Relationship" />
+                <ScalarProperty Name="RelationName" ColumnName="RelationName" />
+                <ScalarProperty Name="Permanent_Address" ColumnName="Permanent_Address" />
+                <ScalarProperty Name="PresentAddress" ColumnName="PresentAddress" />
+                <ScalarProperty Name="OfficalEmailid" ColumnName="OfficalEmailid" />
+                <ScalarProperty Name="Personal_Emailid" ColumnName="Personal_Emailid" />
+                <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+                <ScalarProperty Name="LeavereportingManager" ColumnName="LeavereportingManager" />
+                <ScalarProperty Name="ReportingManager" ColumnName="ReportingManager" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="EmployeeType" ColumnName="EmployeeType" />
+                <ScalarProperty Name="Client" ColumnName="Client" />
+                <ScalarProperty Name="Department" ColumnName="Department" />
+                <ScalarProperty Name="ShiftTimings" ColumnName="ShiftTimings" />
+                <ScalarProperty Name="Designation" ColumnName="Designation" />
+                <ScalarProperty Name="MaritalStatus" ColumnName="MaritalStatus" />
+                <ScalarProperty Name="Age" ColumnName="Age" />
+                <ScalarProperty Name="DOJ" ColumnName="DOJ" />
+                <ScalarProperty Name="DOB" ColumnName="DOB" />
+                <ScalarProperty Name="BloodGroup" ColumnName="BloodGroup" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+                <ScalarProperty Name="EmployeeStatus" ColumnName="EmployeeStatus" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Sno" ColumnName="Sno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EmployeeExitDetails">
+            <EntityTypeMapping TypeName="HRMS_EntityModel.EmployeeExitDetail">
+              <MappingFragment StoreEntitySet="EmployeeExitDetails">
+                <ScalarProperty Name="EmpExitDocumentSent" ColumnName="EmpExitDocumentSent" />
+                <ScalarProperty Name="EmpExitAgreement" ColumnName="EmpExitAgreement" />
+                <ScalarProperty Name="EmpExitITclearance" ColumnName="EmpExitITclearance" />
+                <ScalarProperty Name="EmpExitFeedbackform" ColumnName="EmpExitFeedbackform" />
+                <ScalarProperty Name="UpdatedByName" ColumnName="UpdatedByName" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="ExitStatus" ColumnName="ExitStatus" />
+                <ScalarProperty Name="ExitAgreementPDFPath" ColumnName="ExitAgreementPDFPath" />
+                <ScalarProperty Name="ITClearancePDFPath" ColumnName="ITClearancePDFPath" />
+                <ScalarProperty Name="ExitFeedbackPDFPath" ColumnName="ExitFeedbackPDFPath" />
+                <ScalarProperty Name="AgreementSignatureImagePath" ColumnName="AgreementSignatureImagePath" />
+                <ScalarProperty Name="AgreementName" ColumnName="AgreementName" />
+                <ScalarProperty Name="IT_Acknowledge_Comments" ColumnName="IT_Acknowledge_Comments" />
+                <ScalarProperty Name="IT_Acknowledge" ColumnName="IT_Acknowledge" />
+                <ScalarProperty Name="RecommendCompany_Comments" ColumnName="RecommendCompany_Comments" />
+                <ScalarProperty Name="RecommendCompany" ColumnName="RecommendCompany" />
+                <ScalarProperty Name="RejoinFuture_Comments" ColumnName="RejoinFuture_Comments" />
+                <ScalarProperty Name="RejoinFuture" ColumnName="RejoinFuture" />
+                <ScalarProperty Name="WorkAcknowledged_Comments" ColumnName="WorkAcknowledged_Comments" />
+                <ScalarProperty Name="WorkAcknowledged" ColumnName="WorkAcknowledged" />
+                <ScalarProperty Name="CompensationSatisfaction_Comments" ColumnName="CompensationSatisfaction_Comments" />
+                <ScalarProperty Name="CompensationSatisfaction" ColumnName="CompensationSatisfaction" />
+                <ScalarProperty Name="SkillsUtilized_Comments" ColumnName="SkillsUtilized_Comments" />
+                <ScalarProperty Name="SkillsUtilized" ColumnName="SkillsUtilized" />
+                <ScalarProperty Name="TeamSupport_Comments" ColumnName="TeamSupport_Comments" />
+                <ScalarProperty Name="TeamSupport" ColumnName="TeamSupport" />
+                <ScalarProperty Name="ResourcesProvided_Comments" ColumnName="ResourcesProvided_Comments" />
+                <ScalarProperty Name="ResourcesProvided" ColumnName="ResourcesProvided" />
+                <ScalarProperty Name="Rating_Recognition" ColumnName="Rating_Recognition" />
+                <ScalarProperty Name="Rating_WorkLifeBalance" ColumnName="Rating_WorkLifeBalance" />
+                <ScalarProperty Name="Rating_CareerGrowth" ColumnName="Rating_CareerGrowth" />
+                <ScalarProperty Name="Rating_RoleResponsibilities" ColumnName="Rating_RoleResponsibilities" />
+                <ScalarProperty Name="Rating_CompanyCulture" ColumnName="Rating_CompanyCulture" />
+                <ScalarProperty Name="Rating_WorkEnvironment" ColumnName="Rating_WorkEnvironment" />
+                <ScalarProperty Name="Reason_OthersText" ColumnName="Reason_OthersText" />
+                <ScalarProperty Name="Reason_Others" ColumnName="Reason_Others" />
+                <ScalarProperty Name="Reason_OverseasOpportunity" ColumnName="Reason_OverseasOpportunity" />
+                <ScalarProperty Name="Reason_JobDifferent" ColumnName="Reason_JobDifferent" />
+                <ScalarProperty Name="Reason_PersonalReasons" ColumnName="Reason_PersonalReasons" />
+                <ScalarProperty Name="Reason_Relocation" ColumnName="Reason_Relocation" />
+                <ScalarProperty Name="Reason_BetterOpportunity" ColumnName="Reason_BetterOpportunity" />
+                <ScalarProperty Name="Reason_HealthFactors" ColumnName="Reason_HealthFactors" />
+                <ScalarProperty Name="Reason_HigherStudies" ColumnName="Reason_HigherStudies" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="DOR" ColumnName="DOR" />
+                <ScalarProperty Name="DOJ" ColumnName="DOJ" />
+                <ScalarProperty Name="Designation" ColumnName="Designation" />
+                <ScalarProperty Name="EmployeeName" ColumnName="EmployeeName" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="SNo" ColumnName="SNo" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

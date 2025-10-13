@@ -62,5 +62,9 @@ namespace HRMS
         public Nullable<System.DateTime> CreatedDate { get; set; }
         public Nullable<System.DateTime> UpdatedDate { get; set; }
         public string UpdatedByName { get; set; }
+        public Nullable<bool> EmpExitFeedbackform { get; set; }
+        public Nullable<bool> EmpExitITclearance { get; set; }
+        public Nullable<bool> EmpExitAgreement { get; set; }
+        public Nullable<bool> EmpExitDocumentSent { get; set; }
     }
 }

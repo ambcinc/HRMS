@@ -15,60 +15,53 @@ namespace HRMS
         {
             using (var _dbContext = new HRMS_EntityFramework())
             {
-               
                 var holidays = _dbContext.tblambcholidays
-                          .Select(h => h.holiday_date)
-                          .Where(d => d.HasValue)
-                          .Select(d => d.Value)
-                          .ToList();
+                    .Where(h => h.holiday_date.HasValue)
+                    .Select(h => h.holiday_date.Value)
+                    .ToList();
 
                 DateTime today = DateTime.Today;
-                               
+                
                 var employeesToNotify = _dbContext.emp_info
-                    .Where(e => e.DateofExit != null)
+                    .Where(e => e.DateofExit != null && (e.ExitReminderSent == null || e.ExitReminderSent == false))
                     .AsEnumerable()
                     .Where(e => GetReminderDate(e.DateofExit.Value, holidays) == today)
                     .ToList();
 
-           //     var employeesToNotify = _dbContext.emp_info
-           //.Where(e => e.DateofExit != null && !e.ReminderSent)
-           //.AsEnumerable()
-           //.Where(e => GetReminderDate(e.DateofExit.Value, holidays) == today)
-           //.ToList();
-
                 foreach (var emp in employeesToNotify)
                 {
-
                     var ccEmails = string.Join(",",
-                          ConfigurationManager.AppSettings["ITOnboardingToEmail"],
-                          ConfigurationManager.AppSettings["HRExitCCEmail"]);
-                    // Build your email body
-                    var emailBody = $"Dear {emp.EmployeeName},<br/>" +
-                                    $"This is a reminder that your exit formalities are scheduled on {emp.DateofExit:dd-MMM-yyyy}.<br/>" +
-                                    "Please complete all formalities accordingly.";
+                        ConfigurationManager.AppSettings["ITOnboardingToEmail"],
+                        ConfigurationManager.AppSettings["HRExitCCEmail"]);
+
+                    var emailBody = $@"
+                Dear {emp.EmployeeName},<br/>
+                This is a reminder that your exit formalities are scheduled on {emp.DateofExit:dd-MMM-yyyy}.<br/>
+                Please complete all formalities accordingly.
+            ";
 
                     var emailRequest = new EmailRequest
                     {
-                        ToEmail = emp.OfficalEmailid,  
-                        CCEmail= ccEmails,
+                        ToEmail = emp.OfficalEmailid,
+                        CCEmail = ccEmails,
                         Subject = $"Exit Formalities Reminder - {emp.EmployeeName}",
                         Body = emailBody
                     };
 
                     EMailHelper.SendEmail(emailRequest);
-
-                    EMailHelper.SendEmail(emailRequest);
-
-                    
-                    ////emp.ReminderSent = true;
                    
-                    //_dbContext.SaveChanges();
+                    emp.ExitReminderSent = true;
+                }
+
+                if (employeesToNotify.Any())
+                {
+                    _dbContext.SaveChanges();
                 }
             }
 
             await Task.CompletedTask;
         }
-        
+
         private DateTime GetReminderDate(DateTime exitDate, List<DateTime> holidays)
         {
             DateTime reminderDate = exitDate;

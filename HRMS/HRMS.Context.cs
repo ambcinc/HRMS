@@ -49,7 +49,6 @@ namespace HRMS
         public virtual DbSet<JobReferral> JobReferrals { get; set; }
         public virtual DbSet<TimeSheetCategory> TimeSheetCategories { get; set; }
         public virtual DbSet<TimeSheet> TimeSheets { get; set; }
-        public virtual DbSet<emp_info> emp_info { get; set; }
         public virtual DbSet<EmployeeBasedClient> EmployeeBasedClients { get; set; }
         public virtual DbSet<HandBook> HandBooks { get; set; }
         public virtual DbSet<HRAnnouncement> HRAnnouncements { get; set; }
@@ -58,9 +57,10 @@ namespace HRMS
         public virtual DbSet<OtherAsset> OtherAssets { get; set; }
         public virtual DbSet<otherAssetTransfer> otherAssetTransfers { get; set; }
         public virtual DbSet<IT_Maintenance> IT_Maintenance { get; set; }
-        public virtual DbSet<EmployeeExitDetail> EmployeeExitDetails { get; set; }
         public virtual DbSet<EmployeeAssetReturn> EmployeeAssetReturns { get; set; }
         public virtual DbSet<EmployeeExitITAdminDetail> EmployeeExitITAdminDetails { get; set; }
         public virtual DbSet<ITOnboarding> ITOnboardings { get; set; }
+        public virtual DbSet<emp_info> emp_info { get; set; }
+        public virtual DbSet<EmployeeExitDetail> EmployeeExitDetails { get; set; }
     }
 }

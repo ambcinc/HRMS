@@ -101,8 +101,7 @@ namespace HRMS.Controllers
                             AllocatedEmployeeName = employeeAssets.AllocatedEmployeeName,
                             AllocatedEmployeeID = employeeAssets.AllocatedEmployeeID,
                             AssignedDate = employeeAssets.AssignedDate,
-
-                            // New fields from EmployeeAssetReturns
+                          
                             DamageCost = returned?.DamageCost,
                             DamageComments = returned?.DamageComments,
                             DamageImagePath = returned?.DamageImagePath
@@ -172,21 +171,18 @@ namespace HRMS.Controllers
 
                 if (!Directory.Exists(assetsFolderPath))
                     Directory.CreateDirectory(assetsFolderPath);
-
-                // Sanitize assetID to remove invalid path chars
+                
                 string safeAssetID = string.Concat(assetID.Split(Path.GetInvalidFileNameChars()));
 
                 string assetFolderPath = Path.Combine(assetsFolderPath, safeAssetID);
                 if (!Directory.Exists(assetFolderPath))
                     Directory.CreateDirectory(assetFolderPath);
-
-                // Sanitize file name
+                            
                 string safeFileName = $"{DateTime.Now:yyyyMMddHHmmss}_{string.Concat(Path.GetFileName(file.FileName).Split(Path.GetInvalidFileNameChars()))}";
 
                 string filePath = Path.Combine(assetFolderPath, safeFileName);
                 file.SaveAs(filePath);
-
-                // Return relative path for DB storage
+                               
                 return Path.Combine(safeAssetID, safeFileName).Replace("\\", "/");
             }
             return null;
@@ -215,22 +211,19 @@ namespace HRMS.Controllers
                     exitDetails = JsonConvert.DeserializeObject<EmployeeExitITAdminDetail>(exitDetailsJson)
                 };
 
-                var files = Request.Files; // All uploaded files
+                var files = Request.Files; 
 
                 using (var transaction = _dbContext.Database.BeginTransaction())
-                {
-                    // --- Save / Update Asset Returns ---
+                {                
                     for (int i = 0; i < payload.assets.Count; i++)
                     {
                         var asset = payload.assets[i];
-
-                        // Try to find an existing asset return record for this employee + asset
+                                             
                         var existingAssetReturn = _dbContext.EmployeeAssetReturns
                             .FirstOrDefault(a => a.EmployeeID == asset.EmployeeID && a.AssetType == asset.AssetType);
 
                         if (existingAssetReturn != null)
-                        {
-                            // Update existing record
+                        {                           
                             existingAssetReturn.AssetType = asset.AssetType;
                             existingAssetReturn.AssetSerialNo = asset.AssetSerialNo;
                             existingAssetReturn.ReturnedStatus = asset.ReturnedStatus;
@@ -254,8 +247,7 @@ namespace HRMS.Controllers
                             _dbContext.Entry(existingAssetReturn).State = System.Data.Entity.EntityState.Modified;
                         }
                         else
-                        {
-                            // Add new record
+                        {                            
                             var assetReturn = new EmployeeAssetReturn
                             {
                                 EmployeeID = asset.EmployeeID,
@@ -288,7 +280,6 @@ namespace HRMS.Controllers
 
                     _dbContext.SaveChanges();
 
-                    // --- Update Exit Admin Details ---
                     var form = payload.exitDetails;
                     var exitDetail = _dbContext.EmployeeExitITAdminDetails
                         .FirstOrDefault(x => x.EmployeeID == form.EmployeeID);
@@ -296,7 +287,6 @@ namespace HRMS.Controllers
                     if (exitDetail == null)
                         return Json(new { success = false, message = "Employee record not found." });
 
-                    // 🔹 Update all fields
                     exitDetail.EmailAccountDisabled = form.EmailAccountDisabled;
                     exitDetail.EmailAccountRemarks = form.EmailAccountRemarks;
                     exitDetail.IdentityAccessRemoved = form.IdentityAccessRemoved;
@@ -336,7 +326,7 @@ namespace HRMS.Controllers
                     exitDetail.SubmittedById = form.SubmittedById;
                     exitDetail.SubmissionDate = form.SubmissionDate;
                     exitDetail.ReviewStatus = form.ReviewStatus;                   
-                    exitDetail.ItAdminAcknowledge = form.ItAdminAcknowledge; // ✅ checkbox
+                    exitDetail.ItAdminAcknowledge = form.ItAdminAcknowledge;
                     exitDetail.UpdatedBy = User.Identity.Name;
                     exitDetail.UpdatedDate = DateTime.Now;
 
@@ -351,6 +341,72 @@ namespace HRMS.Controllers
             {
                 return Json(new { success = false, message = ex.Message });
             }
+        }
+
+        [HttpPost]
+        public ActionResult UploadSignatureAndGeneratePdf(string empId, HttpPostedFileBase SignatureFile)
+        {
+            if (SignatureFile == null || SignatureFile.ContentLength == 0)
+                return Json(new { success = false, message = "Please upload a signature file." });
+           
+            string signatureFolder = Server.MapPath("~/Assets/EmpSignatures/");
+            if (!Directory.Exists(signatureFolder))
+                Directory.CreateDirectory(signatureFolder);
+            
+            string fileExtension = Path.GetExtension(SignatureFile.FileName);
+            string signatureFileName = $"Emp_{empId}{fileExtension}";
+            string signatureFilePath = Path.Combine(signatureFolder, signatureFileName);
+                        
+            if (System.IO.File.Exists(signatureFilePath))
+                System.IO.File.Delete(signatureFilePath);
+         
+            SignatureFile.SaveAs(signatureFilePath);
+         
+            var emp = _dbContext.EmployeeExitDetails.FirstOrDefault(e => e.EmployeeID == empId);
+
+            if (emp == null)
+                return Json(new { success = false, message = "Employee not found." });
+
+            emp.AgreementSignatureImagePath = "/Assets/EmpSignatures/" + signatureFileName;
+            _dbContext.SaveChanges();
+           
+            var model = new EmpExitFormModel
+            {
+                EmployeeName = emp.EmployeeName,
+                DOR = emp.DOR,
+                Designation = emp.Designation,
+                DOJ = emp.DOJ,
+                Location= emp.Location,
+                EmployeeID= emp.EmployeeID,
+                AgreementSignatureImagePath = emp.AgreementSignatureImagePath               
+            };
+                      
+            var pdfResult = new Rotativa.ViewAsPdf("~/Views/Exit/ExitAgreementPDF.cshtml", model)
+            {
+                FileName = $"Exit_Agreement_{empId}.pdf"
+            };
+            byte[] pdfBytes = pdfResult.BuildFile(ControllerContext);
+
+            var ticketingFolderPath = ConfigurationManager.AppSettings["TicketingFolderPath"];
+            var pdfFolder = Path.Combine(ticketingFolderPath, "ExitDocuments");
+            if (!Directory.Exists(pdfFolder))
+                Directory.CreateDirectory(pdfFolder);
+
+            var pdfFileName = $"Exit_Agreement_{empId}.pdf";
+            var pdfFullPath = Path.Combine(pdfFolder, pdfFileName);
+            System.IO.File.WriteAllBytes(pdfFullPath, pdfBytes);
+
+            {
+                emp.ExitAgreementPDFPath = pdfFullPath;
+                _dbContext.SaveChanges();
+            }                
+                   
+            return Json(new
+            {
+                success = true,
+                imagePath = emp.AgreementSignatureImagePath,
+                pdfPath = emp.ExitAgreementPDFPath
+            });
         }
 
 
@@ -405,6 +461,65 @@ namespace HRMS.Controllers
                 return Json(new { success = false, message = ex.Message });
             }
         }
+
+        [HttpPost]
+        public ActionResult SendExitCompletionEmail(string empId)
+        {
+            try
+            {
+                using (var _dbContext = new HRMS_EntityFramework())
+                {                    
+                    var exitDetail = _dbContext.EmployeeExitDetails
+                        .FirstOrDefault(e => e.EmployeeID == empId);
+
+                    if (exitDetail == null)
+                        return Json(new { success = false, message = "Employee exit details not found." });
+
+                    var attachments = new List<Attachment>();
+
+                    if (!string.IsNullOrEmpty(exitDetail.ExitFeedbackPDFPath) && System.IO.File.Exists(exitDetail.ExitFeedbackPDFPath))
+                        attachments.Add(new Attachment(exitDetail.ExitFeedbackPDFPath));
+
+                    if (!string.IsNullOrEmpty(exitDetail.ITClearancePDFPath) && System.IO.File.Exists(exitDetail.ITClearancePDFPath))
+                        attachments.Add(new Attachment(exitDetail.ITClearancePDFPath));
+
+                    if (!string.IsNullOrEmpty(exitDetail.ExitAgreementPDFPath) && System.IO.File.Exists(exitDetail.ExitAgreementPDFPath))
+                        attachments.Add(new Attachment(exitDetail.ExitAgreementPDFPath));
+
+                    if (!attachments.Any())
+                        return Json(new { success = false, message = "No documents found to send." });
+
+                    string emailBody = $@"Dear HR,<br/><br/>" +
+                                       $"Employee <b>{exitDetail.EmployeeName}</b> (Employee Code: {exitDetail.EmployeeID}) has completed all exit formalities.<br/>" +
+                                       $"Please find the attached documents.<br/><br/>";
+
+                    var emailRequest = new EmailRequest
+                    {
+                        ToEmail = ConfigurationManager.AppSettings["HRExitToEmail"],
+                        CCEmail = ConfigurationManager.AppSettings["HRExitCCEmail"],
+                        Subject = $"Employee Exit Completion - {exitDetail.EmployeeName}",
+                        Body = emailBody,
+                        InMemoryAttachments = attachments.Any() ? attachments : null
+                    };
+
+                    EMailHelper.SendEmail(emailRequest);
+
+                    exitDetail.EmpExitFeedbackform = true;
+                    exitDetail.EmpExitITclearance = true;
+                    exitDetail.EmpExitAgreement = true;
+                    exitDetail.EmpExitDocumentSent = true;
+
+                    _dbContext.SaveChanges();
+
+                    return Json(new { success = true });
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
 
 
         [HttpPost]
@@ -478,7 +593,7 @@ namespace HRMS.Controllers
             System.IO.File.WriteAllBytes(pdfFullPath, pdfBytes);
                         
             {
-                exitDetail.ITClearancePDFPath = pdfFullPath; // <-- store path
+                exitDetail.ITClearancePDFPath = pdfFullPath; 
                 _dbContext.SaveChanges();
             }
            
@@ -592,8 +707,7 @@ Please find attached the IT Clearance form for Employee ID: <b>{empId}</b>.<br/>
                     AssignedDate = o.AssignedDate
                 }).ToList()
             };
-
-            // Assets Loop
+          
             model.EmployeeAssets = new List<EmployeeAssetModel>();
 
             foreach (var a in assets)
@@ -708,13 +822,13 @@ Please find attached the IT Clearance form for Employee ID: <b>{empId}</b>.<br/>
                 
                 var pdfResult = new Rotativa.ViewAsPdf("ExitFeedbackPDF", feedback)
                 {
-                    FileName = pdfFileName
+                    FileName = $"ExitFeedback_{feedback.EmployeeID}.pdf"
                 };
 
                 byte[] pdfBytes = pdfResult.BuildFile(ControllerContext);
                 System.IO.File.WriteAllBytes(pdfFullPath, pdfBytes);
              
-                feedback.ExitFeedbackPDFPath = Path.Combine("ExitDocuments", pdfFileName);
+                feedback.ExitFeedbackPDFPath = pdfFullPath;
                 _dbContext.SaveChanges();
 
                 return Json(new { success = true, pdfPath = feedback.ExitFeedbackPDFPath });
@@ -732,23 +846,19 @@ Please find attached the IT Clearance form for Employee ID: <b>{empId}</b>.<br/>
         {
             if (string.IsNullOrEmpty(empIds))
                 return new HttpStatusCodeResult(400, "No employees selected.");
-
-            // Convert comma-separated string to list
+         
             var selectedEmpIds = empIds.Split(',').ToList();
-
-            // Employee basic details
+         
             var basicDetails = _dbContext.EmployeeExitITAdminDetails
                 .Where(e => selectedEmpIds.Contains(e.EmployeeID))
                 .ToList();
-
-            // Asset details
+         
             var assetData = _dbContext.EmployeeAssetReturns
                 .Where(a => selectedEmpIds.Contains(a.EmployeeID))
                 .ToList();
 
             using (var package = new OfficeOpenXml.ExcelPackage())
-            {
-                // --- Employee Details Sheet ---
+            {               
                 var basicSheet = package.Workbook.Worksheets.Add("Employee Details");
                 basicSheet.Cells[1, 1].Value = "EmployeeID";
                 basicSheet.Cells[1, 2].Value = "EmployeeName";
@@ -775,7 +885,6 @@ Please find attached the IT Clearance form for Employee ID: <b>{empId}</b>.<br/>
                     row++;
                 }
 
-                // --- Asset Details Sheet ---
                 var assetSheet = package.Workbook.Worksheets.Add("Asset Details");
                 assetSheet.Cells[1, 1].Value = "EmployeeID";
                 assetSheet.Cells[1, 2].Value = "AssetID";
@@ -797,8 +906,7 @@ Please find attached the IT Clearance form for Employee ID: <b>{empId}</b>.<br/>
                     assetSheet.Cells[assetRow, 7].Value = asset.Remarks;
                     assetRow++;
                 }
-
-                // --- Exit Details Sheet ---
+                             
                 var exitSheet = package.Workbook.Worksheets.Add("Exit Details");
                 var headers = new string[]
                 {
