@@ -3,5 +3,194 @@
     ViewBag.Title = "ExitAgreementPDF";
 }
 
-<h2>ExitAgreementPDF</h2>
+@model HRMS.Models.EmpExitFormModel
+
+@using HRMS.Helpers
+
+@Html.Partial("_EmployeeNavbar")
+<style>
+
+    .emp-ef-itclearenceview-content-details .emp-ef-itclearenceview-access-permission {
+        display: inline-block;
+        max-width: 24%;
+        vertical-align: text-top;
+        margin-bottom: 10px;
+    }
+
+    .emp-exitform-list-horizon .emp-exitform-details-all {
+        padding: 25px 40px;
+    }
+
+
+</style>
+<div class="container-fluid emp-exitform-list-horizon">
+    <div class="main-content container-fluid">
+        <div class="content employee-exitform">
+            <div class="emp-exitform-container">
+                
+            </div>
+                <div class="emp-ef-details-block-2 emp-exitform-details-all">
+                    <input type="hidden" id="empId" value="" />
+
+                    <div class="tab-content" id="myTabContent">
+
+
+                            <div class="emp-ef-exitagreementview-info">
+                                <div class="mb-4 emp-ef-exitagreementview-info-block emp-ef-exitagreementview-info-b1">
+                                    <div class="emp-ef-exitagreementview-title">Exit Agreement</div>
+                                    <div class="emp-ef-exitagreementview-icon"><img src="~/Assets/AMBC-logo-iso.png"></div>
+                                </div>
+                                <div class="mb-4 emp-ef-exitagreementview-info-block emp-ef-exitagreementview-info-b2">
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        This agreement is made at <span class="text-bold">Madurai</span> on 12-12-2024
+                                        between
+                                    </div>
+                                    <div class="emp-ef-exitagreementview-block-content"><span class="text-bold">M/s. AMBC Technologies P Limited</span>, a Company incorporated under the Companies Act, 1956 and having its administrative office at No 19, Jawahar Street, Gandhi Nagar, Madurai - 625 019, India (hereinafter called “the Company”) as First Party.</div>
+                                    <div class="emp-ef-exitagreementview-block-content">ASAS (Employee code: 12121, has been employed as DESIGNATION at AMBC Technologies (P) Ltd from DOJ to DOR & residing at: XXXXX.</div>
+                                </div>
+                                <div class="mb-4 emp-ef-exitagreementview-info-block emp-ef-exitagreementview-info-b3">
+                                    <div class="emp-ef-exitagreementview-block-content-part">PART I: Confidential Information</div>
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        <span class="emp-exitagreementview-content-no">1.</span> <span>I acknowledge that AMBC Technologies Pvt Ltd., is the exclusive owner of its Confidential Information, which includes all information regardless of its form of recording, not in the public domain, relating to:</span>
+                                        <div class="emp-ef-exitagreementview-block-list">
+                                            <p>(i) Information on clients of Company: names, addresses, telephone numbers, contact persons, medical information, and banking information. </p>
+                                            <p>(ii) Proprietary and financial information of Company: prices, sales information, terms of contracts with discounts, costs, the names of the organization’s suppliers and customers.</p>
+                                            <p>(iii) Company’s business methods, practices, strategies, and related information including marketing and advertising, and indices, techniques, and data retention methodologies by which Company maintains information regarding its clients.</p>
+                                            <p>(iv) All information regarding Company’s employees and its related human resources information, including employee manuals, interviewing techniques, and training manuals.</p>
+                                            <p>(v) Information received by Company from third persons to whom it owes a duty of confidence.</p>
+                                            <p>(vi) All secrets, trade secrets, know-how, ideas, and processes Company.</p>
+                                        </div>
+                                    </div>
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        <div class="emp-ef-exitagreementview-content-subtitle">Proprietary right</div>
+                                        <div class="emp-ef-exitagreementview-block-desc"><span class="emp-exitagreementview-content-no">2.</span> I acknowledge that all Confidential Information constitutes a proprietary right which Company and its affiliated organizations are entitled to protect.</div>
+                                    </div>
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        <div class="emp-ef-exitagreementview-content-subtitle">Non-disclosure</div>
+                                        <div class="emp-ef-exitagreementview-block-desc"><span class="emp-exitagreementview-content-no">3.</span> I agree that during my employment with Company or at any time thereafter, I will not disclose any Confidential Information to any person, including any competitor of Company, or future employer of mine. I will not use the confidential information for any purpose other than those permitted by Company</div>
+                                    </div>
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        <div class="emp-ef-exitagreementview-block-desc"><span class="emp-exitagreementview-content-no">4.</span> I agree that during my employment with Company or at any time thereafter, I will comply with all security precautions and measures of Company that are intended to maintain the confidentiality of its Confidential Information and to limit its distribution to instances of a legitimate need-to-know basis that are intended to promote the best interests of the Company.</div>
+                                    </div>
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        <div class="emp-ef-exitagreementview-block-desc"><span class="emp-exitagreementview-content-no">5.</span> I agree that during my employment with Company or at any time thereafter, I will not make copies, summaries, or extracts of Confidential Information, nor will I remove any Confidential Information from the place of business unless authorised by Company.</div>
+                                    </div>
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        <div class="emp-ef-exitagreementview-block-desc"><span class="emp-exitagreementview-content-no">6.</span>  I agree that during my employment with Company or at any time thereafter, I will not disclose any Confidential Information concerning Company or its affiliated corporations which could adversely affect the organization’s image, reputation, or value.</div>
+                                    </div>
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        <div class="emp-ef-exitagreementview-content-subtitle">Return employer’s property</div>
+                                        <div class="emp-ef-exitagreementview-block-desc"><span class="emp-exitagreementview-content-no">7.</span>  I agree that on termination of my employment with Company or at any time Company may request, to promptly deliver all memoranda, notes, records, reports, manuals, and any other hard copy documents or electronic data belonging to Company, or containing Confidential Information, including all copies of materials I may possess or have under my control.</div>
+                                    </div>
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        <div class="emp-ef-exitagreementview-content-subtitle">Exit interview</div>
+                                        <div class="emp-ef-exitagreementview-block-desc"><span class="emp-exitagreementview-content-no">8.</span>  I agree that if my employment with Company is terminated for any reason, unless Company waives this requirement, I will, within one week of my leaving Company, review with the person designated for this purpose by Company, the nature and type of Confidential Information to which I have had access and I will sign an acknowledgement describing the nature and type of Confidential Information which I am duty bound not to use or disclose.</div>
+                                    </div>
+                                </div>
+                                <div class="mb-4 emp-ef-exitagreementview-info-block emp-ef-exitagreementview-info-b4">
+                                    <div class="emp-ef-exitagreementview-block-content-part">PART II: Non-solicitation</div>
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        <div class="emp-ef-exitagreementview-content-subtitle">Non-solicitation of clients</div>
+                                        <div class="emp-ef-exitagreementview-block-desc"><span class="emp-exitagreementview-content-no">1.</span> I agree for a period of twelve (12) months from the date of termination of my employment with Company not to directly or indirectly solicit competitive business from any client or customer of the organization (including any potential client of AMBC Technologies Pvt Ltd.,) that was contacted, solicited, or served by me or about which I received confidential information while I was employed by Company, nor for the same period of time, will I perform services or accept any business, competitive with that of Company, directly or indirectly from any of the customers and clients described above, which involves me performing similar functions or acting in a similar capacity as when employed with Company.</div>
+                                    </div>
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        <div class="emp-ef-exitagreementview-content-subtitle">Non-solicitation of other employees</div>
+                                        <div class="emp-ef-exitagreementview-block-desc"><span class="emp-exitagreementview-content-no">2.</span>  I agree so long as employed by Company and for a period of twelve (12) months after leaving for any reason whatsoever, not to directly or indirectly recruit, solicit, or otherwise induce or attempt to induce any employee of Company to terminate his or her employment with the Company or otherwise to act contrary to the interests of Company.</div>
+                                    </div>
+                                </div>
+                                <div class="mb-4 emp-ef-exitagreementview-info-block emp-ef-exitagreementview-info-b5">
+                                    <div class="emp-ef-exitagreementview-block-content-part">PART III: General Provisions</div>
+                                    <div class="emp-ef-exitagreementview-block-content">
+                                        <div class="emp-ef-exitagreementview-content-subtitle">Necessary protections</div>
+                                        <div class="emp-ef-exitagreementview-block-desc"><span class="emp-exitagreementview-content-no">1.</span> I acknowledge that the restrictions contained in this Agreement are necessary for the protection and goodwill of Company and I consider them to be reasonable for that purpose. I therefore agree that any breach of the terms of this Agreement is likely to cause Company substantial and irrevocable damage and irreparable harm. In the event of any such breach, I agree that Company, in addition to such other remedies which may be available, shall be entitled to specific performance and other injunctive or marketing relief including interim or interlocutory relief, if demanded.</div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+
+                        
+
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@Html.Partial("EmployeeFooter")
+
+<script>
+    $(document).ready(function () {
+        $("#emp-exitagreementview-attach-file-upload").change(function (e) {
+            $('.emp-exitagreementview-upload-right').empty();
+            for (var i = 0; i < e.originalEvent.srcElement.files.length; i++) {
+                var file = e.originalEvent.srcElement.files[i];
+                var img = document.createElement("img");
+                var reader = new FileReader();
+                reader.onloadend = function () {
+                    img.src = reader.result;
+                }
+                reader.readAsDataURL(file);
+                $(".emp-exitagreementview-upload-right").append(img);
+                $(".emp-exitagreementview-upload-right").append("<span class='emp-exitagreementview-uploaded-image-close'><i class='fa fa-times-circle' aria-hidden='true'></i></span>");
+            }
+        });
+
+        $(document).on("click", ".emp-exitagreementview-uploaded-image-close", function () {
+            $('.emp-exitagreementview-file-name').empty();
+            $('.emp-exitagreementview-upload-right').empty();
+        });
+
+    });
+
+
+    $(document).ready(function () {
+    $(".emp-ef-itclearenceview-btn").click(function () {
+        var empId = "121";
+        var isChecked = $("#emp-ef-itclearenceview-savenext").is(":checked");
+
+        if (!isChecked) {
+            alert("Please acknowledge before proceeding.");
+            return;
+        }
+
+        $(".show-progress").show();
+        $(".progress-message").text("Processing IT Clearance, please wait...");
+
+        $.ajax({
+            url: 'Exit',
+            type: 'POST',
+            data: { empId: empId, itAcknowledge: true },
+            success: function (response) {
+                if (response.success) {
+                    $(".progress-message").text("IT Clearance submitted and email sent successfully!");
+
+                    setTimeout(function () {
+                        $('#tab2-link').tab('show');
+                        $(".show-progress").hide();
+                    }, 1500);
+                } else {
+                    alert(response.message);
+                    $(".show-progress").hide();
+                }
+            },
+            error: function () {
+                alert("Error processing IT Clearance.");
+                $(".show-progress").hide();
+            }
+        });
+    });
+});
+
+
+</script>
+
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-exitScript.js?@scriptVersion"></script>
 

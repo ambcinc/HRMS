@@ -999,6 +999,37 @@
 
     /* exit review page end */
 
+    /* exit view page start */
+
+    .admin-emponboardview-view .admin-emponboardview-header-info {
+        display: inline-block;
+    }
+
+        .admin-emponboardview-view .admin-emponboardview-header-info .col-lg-4,
+        .admin-emponboardview-view .admin-emponboardview-header-info .col-lg-2 {
+            margin-bottom: 10px;
+        }
+
+    .admin-emponboardview-view .admin-emponboardview {
+        margin-top: 60px;
+    }
+
+    .admin-emponboardview-view .emp-ef-emponboardview-content-details .emp-ef-emponboardview-access-permission {
+        max-width: 100%;
+    }
+
+    .admin-emponboardview-view .admin-emponboardview-content-info-fields {
+        display: inline-block;
+    }
+
+        .admin-emponboardview-view .admin-emponboardview-content-info-fields .admin-emponboardview-content-fields-info {
+            margin-bottom: 10px;
+        }
+
+    /* exit view page end */
+
+
+
 }
 
 @media only screen and (min-width:360px) and (max-width:740px) and (orientation: landscape) {
@@ -1734,7 +1765,7 @@
     /* onboarding add page start */
 
     .admin-emponboardadd-view .admin-emponboardadd {
-        margin-top: 120px;
+        margin-top: 60px;
     }
 
     .admin-emponboardadd-header-info {
@@ -1790,6 +1821,24 @@
     }
 
     /* exit review page end */
+
+    /* exit view page start */
+
+    .admin-emponboardview-view .admin-emponboardview-header-info .col-lg-4,
+    .admin-emponboardview-view .admin-emponboardview-header-info .col-lg-2 {
+        margin-bottom: 10px;
+    }
+
+    .admin-emponboardview-view .admin-emponboardview {
+        margin-top: 60px;
+    }
+
+    .admin-emponboardview-view .emp-ef-emponboardview-content-details .emp-ef-emponboardview-access-permission {
+        max-width: 48%;
+    }
+
+
+    /* exit view page end */
 
 }
 
@@ -2731,6 +2780,20 @@
 
     /* exit review page end */
 
+    /* exit view page start */
+
+    .admin-emponboardview-view .admin-emponboardview-header-info .col-lg-4,
+    .admin-emponboardview-view .admin-emponboardview-header-info .col-lg-2 {
+        margin-bottom: 10px;
+    }
+
+    .admin-emponboardview-view .emp-ef-emponboardview-content-details .emp-ef-emponboardview-access-permission {
+        max-width: 48%;
+    }
+
+
+    /* exit view page end */
+
 }
 
 /* Media Query for Tablets Ipads landscape mode start */
@@ -3400,6 +3463,21 @@
 
     /* exit review page end */
 
+    /* exit view page start */
+
+    .admin-emponboardview-view .admin-emponboardview-header-info .col-lg-4,
+    .admin-emponboardview-view .admin-emponboardview-header-info .col-lg-2 {
+        margin-bottom: 10px;
+    }
+
+
+    .admin-emponboardview-view .emp-ef-emponboardview-content-details .emp-ef-emponboardview-access-permission {
+        max-width: 48%;
+    }
+
+
+    /* exit view page end */
+
 }
 
 /* iPad Air (Portrait) start */
@@ -3479,6 +3557,20 @@
     }
 
     /* exit review page end */
+
+    /* exit view page start */
+
+    .admin-emponboardview-view .admin-emponboardview-header-info .col-lg-4,
+    .admin-emponboardview-view .admin-emponboardview-header-info .col-lg-2 {
+        margin-bottom: 10px;
+    }
+
+    .admin-emponboardview-view .emp-ef-emponboardview-content-details .emp-ef-emponboardview-access-permission {
+        max-width: 32%;
+    }
+
+
+    /* exit view page end */
 
 }
 
