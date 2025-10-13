@@ -82,6 +82,7 @@ namespace HRMS.Models
 
         public ITOnboarding empOnboardingDetails = new ITOnboarding();
         public bool? AgreementSigned { get; set; }
+        public string AgreementSignatureImagePath { get; set; }
         public DateTime? AgreementSignedDate { get; set; }
         public string AgreementDocumentPath { get; set; }
     }

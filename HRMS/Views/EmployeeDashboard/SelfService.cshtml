@@ -293,6 +293,21 @@
     }
 
 </style>
+
+@{
+    var today = DateTime.Today;
+    DateTime? exitDate = Model.EmpInfo.DateofExit;
+    bool showExitTab = false;
+
+    if (exitDate.HasValue)
+    {
+        var daysDifference = (exitDate.Value - today).TotalDays;
+        if (daysDifference <= 2 && daysDifference >= 0)
+        {
+            showExitTab = true;
+        }
+    }
+}
 <script src="https://cdn.tiny.cloud/1/a8r9jj8t9yk0l2hgejaoyglumbdcfozlfeogwxxq03lyrsrr/tinymce/5/tinymce.min.js"></script>
 <div class="container-fluid emp-selfservice-list-horizon">
     <div class="main-content container-fluid">
@@ -382,9 +397,15 @@
                                 <li class="nav-item" role="presentation">
                                     <a class="nav-link" id="tab4-link" data-toggle="tab" href="#tab4" role="tab" aria-controls="tab4" aria-selected="false">Monthly Maintenance</a>
                                 </li>
-                                <li class="nav-item" role="presentation">
-                                    <a class="nav-link" id="tab5-link" data-toggle="tab" href="#tab5" role="tab" aria-controls="tab5" aria-selected="false">Exit</a>
-                                </li>
+
+                                @if (showExitTab)
+                                {
+                                    <li class="nav-item" role="presentation">
+                                        <a class="nav-link" id="tab5-link" data-toggle="tab" href="#tab5" role="tab" aria-controls="tab5" aria-selected="false">
+                                            Exit
+                                        </a>
+                                    </li>
+                                }
                                 <i class="fa fa-caret-up"></i>
                                 <i class="fa fa-caret-down"></i>
                             </ul>
@@ -437,12 +458,15 @@
                     <li class="nav-item" role="presentation">
                         <a class="nav-link" id="tab4-link" data-toggle="tab" href="#tab4" role="tab" aria-controls="tab4" aria-selected="false">Monthly Maintenance</a>
                     </li>
-                    <li class="nav-item" role="presentation">
-                        <a class="nav-link" id="tab5-link" data-toggle="tab" href="#tab5" role="tab" aria-controls="tab5" aria-selected="false">Exit</a>
-                    </li>
-                    <i class="fa fa-caret-up"></i>
-                    <i class="fa fa-caret-down"></i>
-                </ul>
+                    @if (showExitTab)
+                    {
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" id="tab5-link" data-toggle="tab" href="#tab5" role="tab" aria-controls="tab5" aria-selected="false">Exit</a>
+                        </li>
+                    }
+                        <i class="fa fa-caret-up"></i>
+                        <i class="fa fa-caret-down"></i>
+                    </ul>
             </div>
 
             <div class="emp-selfservice-details-all">
@@ -700,279 +724,279 @@
                                         </div>
                                     }
                                     else
-                                    {                                                                                       
+                                    {
                                         <div class="family">
                                             <div class="parent">
-                                                
-                                                    @if (Model.empAsset != null)
+
+                                                @if (Model.empAsset != null)
+                                                {
+                                                    if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType1) && Model.empAsset.AssetType1 != "null")
                                                     {
-                                                        if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType1) && Model.empAsset.AssetType1 != "null")
-                                                        {
-                                                            
-                                                                <div class="family" style="width: 172px">
-                                                                    <div class="person child male">
-                                                                        <div class="name allocate-details tree-child">
-                                                                            @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType1Image))
+
+                                                        <div class="family" style="width: 172px">
+                                                            <div class="person child male">
+                                                                <div class="name allocate-details tree-child">
+                                                                    @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType1Image))
+                                                                    {
+
+                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                        var assetIDParts = Model.empAsset.AssetID.Split('#');
+                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
+
+                                                                        // Construct the asset image URL
+                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType1Image}";
+
+
+                                                                        <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage">
+                                                                    }
+                                                                    else // Fallback image if asset image is not available
+                                                                    {
+                                                                        var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType1);
+                                                                        <img src="@defaultImagePath" alt="Default Asset Image" />
+                                                                    }
+
+                                                                    <div class="allocate-info">
+                                                                        <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType1</div>
+                                                                        <div class="assetid"><span>Asset ID</span> @Model.empAsset.AssetID</div>
+                                                                        <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
+                                                                        <div class="allocateddate">
+                                                                            <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
                                                                             {
-
-                                                                                // Split the AssetID by '#' and check if there are enough parts
-                                                                                var assetIDParts = Model.empAsset.AssetID.Split('#');
-                                                                                var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
-
-                                                                                // Construct the asset image URL
-                                                                                var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType1Image}";
-
-
-                                                                                <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage">
+                                                                                @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
                                                                             }
-                                                                            else // Fallback image if asset image is not available
-                                                                            {
-                                                                                var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType1);
-                                                                                <img src="@defaultImagePath" alt="Default Asset Image" />
-                                                                            }
-
-                                                                            <div class="allocate-info">
-                                                                                <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType1</div>
-                                                                                <div class="assetid"><span>Asset ID</span> @Model.empAsset.AssetID</div>
-                                                                                <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
-                                                                                <div class="allocateddate">
-                                                                                    <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
-                                                                                    {
-                                                                                        @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
-                                                                                    }
-                                                                                    else
-                                                                                    {
-                                                                                        <span>No Date</span>
-                                                                                    }
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            
-                                                        }
-                                                        if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType2) && Model.empAsset.AssetType2 != "null")
-                                                        {
-                                                            
-                                                                <div class="family" style="width: 172px">
-                                                                    <div class="person child male">
-                                                                        <div class="name allocate-details tree-child">
-                                                                            @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType2Image))
-                                                                            {
-
-
-                                                                                // Split the AssetID by '#' and check if there are enough parts
-                                                                                var assetIDParts = Model.empAsset.AssetID.Split('#');
-                                                                                var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
-
-                                                                                // Construct the asset image URL
-                                                                                var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType2Image}";
-
-                                                                                <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage"> }
                                                                             else
                                                                             {
-                                                                                var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType2);
-                                                                                <img src="@defaultImagePath" alt="Default Asset Image" />
+                                                                                <span>No Date</span>
                                                                             }
-
-                                                                            <div class="allocate-info">
-                                                                                <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType2</div>
-                                                                                <div class="assetid">
-                                                                                    <span>Asset Serial</span>
-                                                                                    @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo2))
-                                                                                    {
-                                                                                        <span>N/A</span> }
-                                                                                    else
-                                                                                    {
-                                                                                        <span>@Model.empAsset.AssetSerialNo2</span>}
-                                                                                </div>
-                                                                                <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
-                                                                                <div class="allocateddate">
-                                                                                    <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
-                                                                                    {
-                                                                                        @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
-                                                                                    }
-                                                                                    else
-                                                                                    {
-                                                                                        <span>No Date</span>
-                                                                                    }
-                                                                                </div>
-                                                                            </div>
                                                                         </div>
                                                                     </div>
-                                                                </div>
-                                                            
-                                                        }
-                                                        if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType3) && Model.empAsset.AssetType3 != "null")
-                                                        {
-                                                            
-                                                                <div class="family" style="width: 172px">
-                                                                    <div class="person child male">
-                                                                        <div class="name allocate-details tree-child">
-                                                                            @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType3Image))
-                                                                            {
-
-                                                                                // Split the AssetID by '#' and check if there are enough parts
-                                                                                var assetIDParts = Model.empAsset.AssetID.Split('#');
-                                                                                var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
-
-                                                                                // Construct the asset image URL
-                                                                                var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType3Image}";
-
-                                                                                <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage" width="80"> }
-                                                                            else
-                                                                            {
-                                                                                var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType3);
-                                                                                <img src="@defaultImagePath" alt="Default Asset Image" />
-                                                                            }
-                                                                            <div class="allocate-info">
-                                                                                <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType3</div>
-                                                                                <div class="assetid">
-                                                                                    <span>Asset Serial</span>
-                                                                                    @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo3))
-                                                                                    {
-                                                                                        <span>N/A</span> }
-                                                                                    else
-                                                                                    {
-                                                                                        <span>@Model.empAsset.AssetSerialNo3</span>}
-                                                                                </div>
-                                                                                <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
-                                                                                <div class="allocateddate">
-                                                                                    <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
-                                                                                    {
-                                                                                        @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
-                                                                                    }
-                                                                                    else
-                                                                                    {
-                                                                                        <span>No Date</span>
-                                                                                    }
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            
-                                                        }
-                                                        if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType4) && Model.empAsset.AssetType4 != "null")
-                                                        {
-                                                            
-                                                                <div class="family" style="width: 172px">
-                                                                    <div class="person child male">
-                                                                        <div class="name allocate-details tree-child">
-                                                                            @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType4Image))
-                                                                            {
-
-                                                                                // Split the AssetID by '#' and check if there are enough parts
-                                                                                var assetIDParts = Model.empAsset.AssetID.Split('#');
-                                                                                var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
-
-                                                                                // Construct the asset image URL
-                                                                                var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType4Image}";
-
-                                                                                <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage"> }
-                                                                            else
-                                                                            {
-                                                                                var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType4);
-                                                                                <img src="@defaultImagePath" alt="Default Asset Image" />
-                                                                            }
-                                                                            <div class="allocate-info">
-                                                                                <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType4</div>
-                                                                                <div class="assetid">
-                                                                                    <span>Asset Serial</span>
-                                                                                    @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo4))
-                                                                                    {
-                                                                                        <span>N/A</span> }
-                                                                                    else
-                                                                                    {
-                                                                                        <span>@Model.empAsset.AssetSerialNo4</span>}
-                                                                                </div>
-                                                                                <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
-                                                                                <div class="allocateddate">
-                                                                                    <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
-                                                                                    {
-                                                                                        @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
-                                                                                    }
-                                                                                    else
-                                                                                    {
-                                                                                        <span>No Date</span>
-                                                                                    }
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            
-                                                        }
-                                                        if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType5) && Model.empAsset.AssetType5 != "null")
-                                                        {
-                                                            
-                                                                <div class="family" style="width: 172px">
-                                                                    <div class="person child male">
-                                                                        <div class="name allocate-details tree-child">
-                                                                            @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType5Image))
-                                                                            {
-
-                                                                                // Split the AssetID by '#' and check if there are enough parts
-                                                                                var assetIDParts = Model.empAsset.AssetID.Split('#');
-                                                                                var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
-
-                                                                                // Construct the asset image URL
-                                                                                var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType5Image}";
-                                                                                <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage">
-                                                                            }
-
-                                                                            else
-                                                                            {
-                                                                                var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType5);
-                                                                                <img src="@defaultImagePath" alt="Default Asset Image" />
-                                                                            }
-                                                                            <div class="allocate-info">
-                                                                                <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType5</div>
-                                                                                <div class="assetid">
-                                                                                    <span>Asset Serial</span>
-                                                                                    @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo5))
-                                                                                    {
-                                                                                        <span>N/A</span> }
-                                                                                    else
-                                                                                    {
-                                                                                        <span>@Model.empAsset.AssetSerialNo5</span>}
-                                                                                </div>
-                                                                                <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
-                                                                                <div class="allocateddate">
-                                                                                    <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
-                                                                                    {
-                                                                                        @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
-                                                                                    }
-                                                                                    else
-                                                                                    {
-                                                                                        <span>No Date</span>
-                                                                                    }
-                                                                                </div>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            
-                                                        }
-                                                    }
-                                                    else
-                                                    {
-                                                        
-
-                                                            <div class="name allocate-details tree-child">
-                                                                <div class="allocate-info">
-                                                                    <span>No assets assigned to this employee.</span>
                                                                 </div>
                                                             </div>
+                                                        </div>
 
-                                                        
                                                     }
-                                                
+                                                    if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType2) && Model.empAsset.AssetType2 != "null")
+                                                    {
+
+                                                        <div class="family" style="width: 172px">
+                                                            <div class="person child male">
+                                                                <div class="name allocate-details tree-child">
+                                                                    @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType2Image))
+                                                                    {
+
+
+                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                        var assetIDParts = Model.empAsset.AssetID.Split('#');
+                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
+
+                                                                        // Construct the asset image URL
+                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType2Image}";
+
+                                                                        <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage"> }
+                                                                    else
+                                                                    {
+                                                                        var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType2);
+                                                                        <img src="@defaultImagePath" alt="Default Asset Image" />
+                                                                    }
+
+                                                                    <div class="allocate-info">
+                                                                        <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType2</div>
+                                                                        <div class="assetid">
+                                                                            <span>Asset Serial</span>
+                                                                            @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo2))
+                                                                            {
+                                                                                <span>N/A</span> }
+                                                                            else
+                                                                            {
+                                                                                <span>@Model.empAsset.AssetSerialNo2</span>}
+                                                                        </div>
+                                                                        <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
+                                                                        <div class="allocateddate">
+                                                                            <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                            {
+                                                                                @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                <span>No Date</span>
+                                                                            }
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    }
+                                                    if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType3) && Model.empAsset.AssetType3 != "null")
+                                                    {
+
+                                                        <div class="family" style="width: 172px">
+                                                            <div class="person child male">
+                                                                <div class="name allocate-details tree-child">
+                                                                    @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType3Image))
+                                                                    {
+
+                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                        var assetIDParts = Model.empAsset.AssetID.Split('#');
+                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
+
+                                                                        // Construct the asset image URL
+                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType3Image}";
+
+                                                                        <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage" width="80"> }
+                                                                    else
+                                                                    {
+                                                                        var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType3);
+                                                                        <img src="@defaultImagePath" alt="Default Asset Image" />
+                                                                    }
+                                                                    <div class="allocate-info">
+                                                                        <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType3</div>
+                                                                        <div class="assetid">
+                                                                            <span>Asset Serial</span>
+                                                                            @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo3))
+                                                                            {
+                                                                                <span>N/A</span> }
+                                                                            else
+                                                                            {
+                                                                                <span>@Model.empAsset.AssetSerialNo3</span>}
+                                                                        </div>
+                                                                        <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
+                                                                        <div class="allocateddate">
+                                                                            <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                            {
+                                                                                @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                <span>No Date</span>
+                                                                            }
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    }
+                                                    if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType4) && Model.empAsset.AssetType4 != "null")
+                                                    {
+
+                                                        <div class="family" style="width: 172px">
+                                                            <div class="person child male">
+                                                                <div class="name allocate-details tree-child">
+                                                                    @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType4Image))
+                                                                    {
+
+                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                        var assetIDParts = Model.empAsset.AssetID.Split('#');
+                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
+
+                                                                        // Construct the asset image URL
+                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType4Image}";
+
+                                                                        <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage"> }
+                                                                    else
+                                                                    {
+                                                                        var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType4);
+                                                                        <img src="@defaultImagePath" alt="Default Asset Image" />
+                                                                    }
+                                                                    <div class="allocate-info">
+                                                                        <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType4</div>
+                                                                        <div class="assetid">
+                                                                            <span>Asset Serial</span>
+                                                                            @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo4))
+                                                                            {
+                                                                                <span>N/A</span> }
+                                                                            else
+                                                                            {
+                                                                                <span>@Model.empAsset.AssetSerialNo4</span>}
+                                                                        </div>
+                                                                        <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
+                                                                        <div class="allocateddate">
+                                                                            <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                            {
+                                                                                @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                <span>No Date</span>
+                                                                            }
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    }
+                                                    if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType5) && Model.empAsset.AssetType5 != "null")
+                                                    {
+
+                                                        <div class="family" style="width: 172px">
+                                                            <div class="person child male">
+                                                                <div class="name allocate-details tree-child">
+                                                                    @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType5Image))
+                                                                    {
+
+                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                        var assetIDParts = Model.empAsset.AssetID.Split('#');
+                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
+
+                                                                        // Construct the asset image URL
+                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType5Image}";
+                                                                        <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage">
+                                                                    }
+
+                                                                    else
+                                                                    {
+                                                                        var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType5);
+                                                                        <img src="@defaultImagePath" alt="Default Asset Image" />
+                                                                    }
+                                                                    <div class="allocate-info">
+                                                                        <div class="model"><span>Asset Name</span> @Model.empAsset.AssetType5</div>
+                                                                        <div class="assetid">
+                                                                            <span>Asset Serial</span>
+                                                                            @if (string.IsNullOrEmpty(Model.empAsset.AssetSerialNo5))
+                                                                            {
+                                                                                <span>N/A</span> }
+                                                                            else
+                                                                            {
+                                                                                <span>@Model.empAsset.AssetSerialNo5</span>}
+                                                                        </div>
+                                                                        <div class="allocatedby"><span>Allocated By</span> @Model.empAsset.AssignedBy</div>
+                                                                        <div class="allocateddate">
+                                                                            <span>Allocated Date:</span>@if (Model.empAsset.AssignedDate.HasValue)
+                                                                            {
+                                                                                @Model.empAsset.AssignedDate.Value.ToString("dd-MM-yyyy")
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                <span>No Date</span>
+                                                                            }
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    }
+                                                }
+                                                else
+                                                {
+
+
+                                                    <div class="name allocate-details tree-child">
+                                                        <div class="allocate-info">
+                                                            <span>No assets assigned to this employee.</span>
+                                                        </div>
+                                                    </div>
+
+
+                                                }
+
                                             </div>
                                         </div>
-                                                    
-                                                
-                                            
+
+
+
                                     }
 
 
@@ -989,7 +1013,7 @@
                                             <span>Email Account Access</span>
                                         </div>
                                     }
-                                  
+
                                     @if (Model.empOnboardingDetails.IdentityDoorAccess == true)
                                     {
                                         <div class="col-lg-3 emp-ef-assetview-access-permission">
@@ -1123,7 +1147,7 @@
                                             <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.DevelopmentToolNames</div>
                                         </div>
                                     </div>
-                                    
+
 
                                 </div>
                             </div>
@@ -1185,7 +1209,7 @@
                             <div class="mm-year-dropdown">
                                 <form id="yearFilterForm" method="get" action="/EmployeeDashboard/SelfService">
                                     <select class="form-control pointer" id="emp-mm-year" name="year">
-                                        @for (int i = DateTime.Now.Year; i >= 2020; i--)  
+                                        @for (int i = DateTime.Now.Year; i >= 2020; i--)
                                         {
                                             <option value="@i" @(i == (Request["year"] != null ? int.Parse(Request["year"]) : DateTime.Now.Year) ? "selected" : "")>
                                                 @i
@@ -1228,7 +1252,7 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-3">
-                                    <button type="button" class="btn btn-primary btn-emp-ss-exit-process-submit mb-4"  data-empid="@Model.EmpInfo.EmployeeID">Process to Exit Form</button>
+                                    <button type="button" class="btn btn-primary btn-emp-ss-exit-process-submit mb-4" data-empid="@Model.EmpInfo.EmployeeID">Process to Exit Form</button>
                                 </div>
                             </div>
                         </div>
@@ -1484,7 +1508,7 @@
             $('#empitacknowledgement-success-popup').modal('show');
             return;
         }
-        const employeeCode = $(this).data('empcode'); 
+        const employeeCode = $(this).data('empcode');
 
         $('.show-progress').show();
 
@@ -1509,7 +1533,7 @@
 
                 setTimeout(() => {
                     $('#empitacknowledgement-success-popup').modal('hide');
-                    location.reload(); 
+                    location.reload();
                 }, 2000);
             },
             error: function () {

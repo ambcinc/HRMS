@@ -73,5 +73,6 @@ namespace HRMS
         public Nullable<System.TimeSpan> ShiftStartTime { get; set; }
         public Nullable<System.TimeSpan> ShiftEndTime { get; set; }
         public string Roles_Responsibilities { get; set; }
+        public Nullable<bool> ExitReminderSent { get; set; }
     }
 }

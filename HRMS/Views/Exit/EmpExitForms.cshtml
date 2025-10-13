@@ -389,7 +389,7 @@
                                         @if ((Model.EmployeeAssets != null && Model.EmployeeAssets.Any()) ||
                                              (Model.EmpOtherAssets != null && Model.EmpOtherAssets.Any()))
                                         {
-                                            
+
                                             if (Model.EmployeeAssets != null && Model.EmployeeAssets.Any())
                                             {
                                                 foreach (var asset in Model.EmployeeAssets)
@@ -402,12 +402,12 @@
                                                                     @if (!string.IsNullOrWhiteSpace(asset.AssetImage))
                                                                     {
                                                                         var assetIDParts = asset.AssetID.Split('#');
-                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty;                                                                        
-                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{asset.AssetImage}";                                                                        
+                                                                        var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty;
+                                                                        var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{asset.AssetImage}";
                                                                         <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage" />
                                                                     }
                                                                     else
-                                                                    {                                                                        
+                                                                    {
                                                                         var defaultImagePath = ImageHelper.GetDefaultAssetImage(asset.AssetType);
                                                                         <img src="@defaultImagePath" alt="Asset Image" />
                                                                     }
@@ -475,7 +475,7 @@
                                 <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b2">
                                     <div class="emp-ef-itclearenceview-title">Access & Permission</div>
                                     <div class="emp-ef-itclearenceview-content-details">
-                                        
+
                                         <div class="col-lg-12 emp-ef-itclearenceview-access-permission-blocks">
                                             @if (Model.empOnboardingDetails.EmailAccountAccess == true)
                                             {
@@ -512,7 +512,7 @@
                                                     <span>MFA/2FA</span>
                                                 </div>
                                             }
-                                            
+
                                             <div class="col-lg-3 emp-ef-itclearenceview-access-permission">
                                                 <div class="emp-ef-itclearenceview-ap-title">
                                                     <i class="fa-solid fa-circle-check"></i>
@@ -616,8 +616,8 @@
                                         </div>
                                     </div>
                                 </div>
-                             
-                                <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b4">                                   
+
+                                <div class="mb-4 emp-ef-itclearenceview-info-block emp-ef-itclearenceview-info-b4">
                                     <div class="emp-ef-itclearenceview-savenext-block">
                                         <div class="form-check">
                                             <input class="form-check-input" type="checkbox" value="" id="emp-ef-itclearenceview-savenext" @(Model.IT_Acknowledge ? "checked" : "")>
@@ -989,11 +989,11 @@
                                 </div>
                                 <div class="mb-4 emp-ef-exitagreementview-info-block emp-ef-exitagreementview-info-b2">
                                     <div class="emp-ef-exitagreementview-block-content">
-                                        This agreement is made at <span class="text-bold">Madurai</span> on @(Model.DOJ?.ToString("dd-MMM-yyyy") ?? "-")
+                                        This agreement is made at <span class="text-bold">Madurai</span> on @(Model.DOR?.ToString("dd-MMM-yyyy") ?? "-")
                                         between
                                     </div>
                                     <div class="emp-ef-exitagreementview-block-content"><span class="text-bold">M/s. AMBC Technologies P Limited</span>, a Company incorporated under the Companies Act, 1956 and having its administrative office at No 19, Jawahar Street, Gandhi Nagar, Madurai - 625 019, India (hereinafter called “the Company”) as First Party.</div>
-                                    <div class="emp-ef-exitagreementview-block-content">@Model.EmployeeName (Employee code: @Model.EmployeeID, has been employed as DESIGNATION at AMBC Technologies (P) Ltd from DOJ to DOR & residing at: XXXXX.</div>
+                                    <div class="emp-ef-exitagreementview-block-content">@Model.EmployeeName (Employee code: @Model.EmployeeID, has been employed as @Model.Designation at AMBC Technologies (P) Ltd from  @(Model.DOJ?.ToString("dd-MMM-yyyy") ?? "-") to  @(Model.DOR?.ToString("dd-MMM-yyyy") ?? "-"). </div>
                                 </div>
                                 <div class="mb-4 emp-ef-exitagreementview-info-block emp-ef-exitagreementview-info-b3">
                                     <div class="emp-ef-exitagreementview-block-content-part">PART I: Confidential Information</div>
@@ -1082,8 +1082,10 @@
 
                                             </div>
                                         </div>
+                                        <input type="hidden" id="AgreementSignatureImagePath" />
+                                        <input type="hidden" id="ExitAgreementPDFPath" />
                                         <div class="col-lg-12 emp-exitagreementview-submit">
-                                            <button type="button" class="btn btn-primary btn-emp-exitagreementview-submit mb-4" data-toggle="modal" data-target="#empexitform-success-popup">Save & Next</button>
+                                            <button type="button" class="btn btn-primary btn-emp-exitagreementview-submit mb-4" id="btnSaveAgreement" data-toggle="modal" data-target="#empexitform-success-popup">Save & Next</button>
                                         </div>
                                     </div>
                                 </div>
@@ -1096,59 +1098,57 @@
 
                 </div>
             </div>
-
         </div>
     </div>
-</div>
 
-<div class="modal fade" id="empexitform-success-popup" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog " role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="empexitformModalLabel">Exit Clearance Acknowledgement</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <i class="far fa-times-circle"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="mb-4 empexitform-field-all empexitfeedback-field">
-                    <div class="empexitform-field-title">Exit Feedback</div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedback">
-                        <label class="form-check-label" for="emp-exitfeedback">
-                            I acknowledge that I have submitted my exit feedback
-                        </label>
+    <div class="modal fade" id="empexitform-success-popup" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog " role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="empexitformModalLabel">Exit Clearance Acknowledgement</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <i class="far fa-times-circle"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-4 empexitform-field-all empexitfeedback-field">
+                        <div class="empexitform-field-title">Exit Feedback</div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="emp-exitfeedback">
+                            <label class="form-check-label" for="emp-exitfeedback">
+                                I acknowledge that I have submitted my exit feedback
+                            </label>
+                        </div>
+                    </div>
+                    <div class="mb-4 empexitform-field-all empitclearance-field">
+                        <div class="empexitform-field-title">IT Clearance</div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="emp-itclearance">
+                            <label class="form-check-label" for="emp-itclearance">
+                                I acknowledge that I have returned/surrendered all company IT assets allocated to me
+                            </label>
+                        </div>
+                    </div>
+                    <div class="mb-4 empexitform-field-all empexitfeedback-field">
+                        <div class="empexitform-field-title">Exit Agreement</div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="emp-exitagreement">
+                            <label class="form-check-label" for="emp-exitagreement">
+                                I acknowledge that I have read and digitally signed the Exit Agreement
+                            </label>
+                        </div>
                     </div>
                 </div>
-                <div class="mb-4 empexitform-field-all empitclearance-field">
-                    <div class="empexitform-field-title">IT Clearance</div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="" id="emp-itclearance">
-                        <label class="form-check-label" for="emp-itclearance">
-                            I acknowledge that I have returned/surrendered all company IT assets allocated to me
-                        </label>
-                    </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-ticketname="" id="btnFinalSubmit">Submit</button>
                 </div>
-                <div class="mb-4 empexitform-field-all empexitfeedback-field">
-                    <div class="empexitform-field-title">Exit Agreement</div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="" id="emp-exitagreement">
-                        <label class="form-check-label" for="emp-exitagreement">
-                            I acknowledge that I have read and digitally signed the Exit Agreement
-                        </label>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-ticketname="" id="empempexittSubmitButton">Submit</button>
             </div>
         </div>
     </div>
-</div>
 
-@Html.Partial("EmployeeFooter")
+    @Html.Partial("EmployeeFooter")   
 
-<script>
+    <script>
     $(document).ready(function () {
         $("#emp-exitagreementview-attach-file-upload").change(function (e) {
             @*$('.edit-AssetType1Image').hide();*@
@@ -1194,29 +1194,124 @@
             success: function (response) {
                 if (response.success) {
                     $(".progress-message").text("IT Clearance submitted and email sent successfully!");
-                                        
+
                     setTimeout(function () {
                         $('#tab2-link').tab('show');
-                        $(".show-progress").hide(); 
+                        $(".show-progress").hide();
                     }, 1500);
                 } else {
                     alert(response.message);
-                    $(".show-progress").hide(); 
+                    $(".show-progress").hide();
                 }
             },
             error: function () {
                 alert("Error processing IT Clearance.");
-                $(".show-progress").hide(); 
+                $(".show-progress").hide();
             }
         });
     });
 });
 
 
-</script>
+    $(document).ready(function () {
 
-@{
-    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
-}
+        $('#btnSaveAgreement').on('click', function () {
+            const empId = $('#empId').val();
+            const fileInput = $('#emp-exitagreementview-attach-file-upload')[0];
 
-<script src="~/Scripts/z-exitScript.js?@scriptVersion"></script>
+            if (!fileInput.files.length) {
+                $('#emp-exitagreementview-attach-error').text('Please upload your signature.');
+                return;
+            }
+
+            let formData = new FormData();
+            formData.append('EmpId', empId);
+            formData.append('SignatureFile', fileInput.files[0]);
+
+            $.ajax({
+                url: '/Exit/UploadSignatureAndGeneratePdf',
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    if (response.success) {
+                        $('#AgreementSignatureImagePath').val(response.imagePath);
+                        $('#ExitAgreementPDFPath').val(response.pdfPath);
+                        $('#empexitform-success-popup').modal('show');
+                    } else {
+                        $('#emp-exitagreementview-attach-error').text(response.message);
+                    }
+                },
+                error: function () {
+                    $('#emp-exitagreementview-attach-error').text('Something went wrong. Please try again.');
+                }
+            });
+        });
+
+
+
+        $(document).on('click', '#btnFinalSubmit', function () {
+            var isValid = true;
+
+            // List of checkboxes to validate visually
+            var checkboxes = ['#emp-exitfeedback', '#emp-itclearance', '#emp-exitagreement'];
+
+            // Validate each checkbox and show red border if not checked
+            checkboxes.forEach(function (selector) {
+                var $chk = $(selector);
+                if (!$chk.is(':checked')) {
+                    $chk.closest('.form-check').css('border', '1px solid red').css('padding', '5px');
+                    isValid = false;
+                } else {
+                    $chk.closest('.form-check').css('border', 'none').css('padding', '0');
+                }
+            });
+
+            if (!isValid) return; // Stop submission if any checkbox is invalid
+
+            // Show loader
+            $('.popup-spinner-container').show();
+
+            // Close the modal
+            $('#empexitform-success-popup').modal('hide');
+
+            // After modal is fully hidden, trigger email sending
+            $('#empexitform-success-popup').on('hidden.bs.modal', function () {
+                var empId = $('#empId').val();
+
+                $.ajax({
+                    url: '/Exit/SendExitCompletionEmail',
+                    type: 'POST',
+                    data: { empId: empId }, // Only sending empId
+                    success: function (response) {
+                        $('.popup-spinner-container').hide();
+                        $('.emp-ef-details-block-all').hide();
+                        $('.emp-exitform-thankyou').show();
+                    },
+                    error: function () {
+                        $('.popup-spinner-container').hide();
+                        alert('Error sending exit email. Please try again.');
+                    }
+                });
+
+                $(this).off('hidden.bs.modal');
+            });
+        });
+
+        // Remove red border when user checks the checkbox
+        $(document).on('change', '#emp-exitfeedback, #emp-itclearance, #emp-exitagreement', function () {
+            if ($(this).is(':checked')) {
+                $(this).closest('.form-check').css('border', 'none').css('padding', '0');
+            }
+        });
+
+    });
+
+    </script>
+
+    @{
+        var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+    }
+
+    <script src="~/Scripts/z-exitScript.js?@scriptVersion"></script>
