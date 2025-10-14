@@ -1,6 +1,6 @@
 ﻿@model HRMS.Models.EmpExitFormModel
 
-@using HRMS.Helpers 
+@using HRMS.Helpers
 
 @Html.Partial("_EmployeeNavbar")
 <style>
@@ -1098,6 +1098,17 @@
 
                 </div>
             </div>
+
+            <div class="emp-ef-submission-all">
+                <div class="emp-ef-submission-img">
+                    <img src="~/Assets/submission.png">
+                </div>
+                <div class="emp-ef-submission-info">
+                    <div class="emp-ef-submission-info-title">Thank you for completing the submission.</div>
+                    <div class="emp-ef-submission-info-subtitle">IT team will review the assets and get back to you if any further action or clarification is required.</div>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -1146,9 +1157,11 @@
         </div>
     </div>
 
-    @Html.Partial("EmployeeFooter")   
+</div>
 
-    <script>
+@Html.Partial("EmployeeFooter")
+
+<script>
     $(document).ready(function () {
         $("#emp-exitagreementview-attach-file-upload").change(function (e) {
             @*$('.edit-AssetType1Image').hide();*@
@@ -1308,10 +1321,10 @@
 
     });
 
-    </script>
+</script>
 
-    @{
-        var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
-    }
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
 
-    <script src="~/Scripts/z-exitScript.js?@scriptVersion"></script>
+<script src="~/Scripts/z-exitScript.js?@scriptVersion"></script>
