@@ -2791,6 +2791,46 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     vertical-align: middle;
 }
 
+
+
+.res-admin-it-ticket-listing .res-admin-it-ticket-header-blocks {
+    margin-bottom: 15px;
+}
+
+.res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info {
+    display: inline-flex;
+    width: 100%;
+}
+
+.res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info {
+    box-shadow: 0 0px 3px 1px #ccc;
+    padding: 15px 15px;
+    margin-right: 44px;
+}
+
+.res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info:last-child {
+    margin-right: 0px;
+}
+
+.res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info-img img {
+    width: 35px;
+}
+
+.res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info-title {
+    margin: 10px 0 0px 0px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info-subtitle {
+    color: #8B8B8B;
+    font-size: 13px;
+}
+
+#adminittickelisttable_filter {
+    display: none;
+}
+
 /* admin it ticket end */
 
 /* admin it ticket form start */
@@ -8877,10 +8917,28 @@ width: 100%;*/
     font-weight: bold;
 }
 
+.emp-exitform-list-horizon .emp-ef-submission-all {
+    background: #fff;
+    padding: 70px 30px;
+    text-align: center;
+    min-height: 72vh;
+}
+
+.emp-exitform-list-horizon .emp-ef-submission-all .emp-ef-submission-img img {
+    width: 130px;
+}
+
+.emp-exitform-list-horizon .emp-ef-submission-all .emp-ef-submission-info-title {
+    font-size: 35px;
+}
+
+.emp-exitform-list-horizon .emp-ef-submission-all .emp-ef-submission-info-subtitle {
+    font-size: 21px;
+}
+
 /* emp exit form end */
 
 /* it emp exit list start */
-
 .admin-empexitlist-action-block {
     display: inline-flex;
     width: 100%;

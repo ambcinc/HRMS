@@ -22,9 +22,43 @@
 
         <div class="content admin-it-ticketing-container" style="margin-left: -15px; margin-top: 20px;">
             <div class="container-fluid res-admin-it-ticket-listing">
+
+                <div class="res-admin-it-ticket-header-blocks">
+                    <div class="res-admin-it-ticket-header-title">
+                        <h4 class="ml-1">Tickets</h4>
+                    </div>
+                    <div class="res-admin-it-ticket-header-block-info">
+                        <div class="col-lg-2 res-admin-it-ticket-header-info">
+                            <div class="res-admin-it-ticket-header-info-img"><img src="~/Assets/hardware-icon.png"></div>
+                            <div class="res-admin-it-ticket-header-info-title">Hardware</div>
+                            <div class="res-admin-it-ticket-header-info-subtitle">12 total tickets</div>
+                        </div>
+                        <div class="col-lg-2 res-admin-it-ticket-header-info">
+                            <div class="res-admin-it-ticket-header-info-img"><img src="~/Assets/software-icon.png"></div>
+                            <div class="res-admin-it-ticket-header-info-title">Software</div>
+                            <div class="res-admin-it-ticket-header-info-subtitle">12 total tickets</div>
+                        </div>
+                        <div class="col-lg-2 res-admin-it-ticket-header-info">
+                            <div class="res-admin-it-ticket-header-info-img"><img src="~/Assets/access-icon.png"></div>
+                            <div class="res-admin-it-ticket-header-info-title">Access</div>
+                            <div class="res-admin-it-ticket-header-info-subtitle">12 total tickets</div>
+                        </div>
+                        <div class="col-lg-2 res-admin-it-ticket-header-info">
+                            <div class="res-admin-it-ticket-header-info-img"><img src="~/Assets/network-icon.png"></div>
+                            <div class="res-admin-it-ticket-header-info-title">Network</div>
+                            <div class="res-admin-it-ticket-header-info-subtitle">12 total tickets</div>
+                        </div>
+                        <div class="col-lg-2 res-admin-it-ticket-header-info">
+                            <div class="res-admin-it-ticket-header-info-img"><img src="~/Assets/info-icon.png"></div>
+                            <div class="res-admin-it-ticket-header-info-title">Others</div>
+                            <div class="res-admin-it-ticket-header-info-subtitle">12 total tickets</div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="row mb-2 align-items-center">
                     <div class="col-lg-3 col-md-6 admin-it-ticket-title-header">
-                        <h4 class="ml-1">IT Ticketing</h4>
+                        @*<h4 class="ml-1">IT Ticketing</h4>*@
                     </div>
 
                     <div class="col-lg-4 navbarl1 col-sm-12 col-md-12 res-admin-empman-search">
@@ -113,7 +147,59 @@
                 </div>
 
                 <div class="res-admin-it-ticket-listing-table table-responsive" id="ticketing-table-container">
-                    @Html.Partial("~/Views/AdminDashboard/_ItTicketingTable.cshtml", Model)
+                    @*@Html.Partial("~/Views/AdminDashboard/_ItTicketingTable.cshtml", Model)*@
+
+                    <table id="adminittickelisttable" class="display" style="width: 100%;">
+                        <thead style="background-color: #3E78CF; border-radius: 10px;">
+                            <tr>
+                                <th><input type="checkbox" id="emponboardlist-selectAll"></th>
+                                <th>Ticket ID</th>
+                                <th>Ticket Description</th>
+                                <th>Raised By</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Raised On</th>
+                                <th>Location</th>
+                                <th>Assigned To</th>
+                                <th>Status</th>
+                                <th style="text-align:center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>                            
+                            <tr>
+                                <td><input type="checkbox" class="emponboardlist-check" data-empcode="11111"></td>
+                                <td>156</td>
+                                <td class="emponboardlist-userinfo">Test data here</td>
+                                <td>
+                                   Test user
+                                </td>
+                                <td>Software</td>
+                                <td class="res-admin-it-ticketlisting-priority">High</td>
+                                <td>22 Oct 2025</td>
+                                <td class="res-admin-itticketlisting-location-info">
+                                    <div class="res-itticketlisting-location">Hyderabad</div>
+                                </td>
+                                <td class="">
+                                    -
+                                </td>
+                                <td class="res-admin-itticketlisting-status">
+                                    <div class="res-itticketlisting-status-level ticket-status-onhold" style="cursor: pointer;" onclick="adminitticketcommentpopup($(this))">Open</div>
+                                </td>
+                                <td style="text-align:center;">                                    
+                                    <span class="itticketlisting-list-edit">
+                                        <i class="fas fa-ellipsis-v itticketlisting-edit-dropdown" onclick="toggleITTicketinglistActionOptions(this)"></i>
+                                        <div class="itticketlisting-options" style="display:none">
+                                            <a class="dropdown-item itticketlisting-info-view" data-empcode="121">View</a>
+                                            <a class="dropdown-item itticketlisting-info-edit" data-empcode="121">Edit</a>
+                                        </div>
+                                    </span>                                    
+                                </td>
+                            </tr>
+                            
+                        </tbody>
+
+                    </table>
+
                 </div>
 
 
@@ -193,3 +279,30 @@
           window.location.href = "/AdminTicketing/AdminRaiseTicket";
       });
   </script>
+
+  <script>
+    $(document).ready(function () {
+        if (!$.fn.DataTable.isDataTable('#adminittickelisttable')) {
+            var table = $('#adminittickelisttable').DataTable({
+                "responsive": true,
+                "paging": true,
+                "searching": true,
+                "ordering": false,
+                "info": true,
+                "autoWidth": false,
+                "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
+            });
+
+            $('.ittickelist-advancesearch').on('keyup', function () {
+                table.search(this.value).draw();
+            });
+        }
+
+        $('.dataTables_length').append(`
+        <select id="ittickelistAction" style="display:inline-block; margin-left:10px; padding:4px;">
+            <option value="" disabled selected>Action</option>
+            <option value="export">Export</option>
+        </select>
+    `);
+    });
+</script >
