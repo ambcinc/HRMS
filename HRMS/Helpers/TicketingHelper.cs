@@ -25,6 +25,24 @@ namespace HRMS.Helpers
                     return ""; // Default or unknown priority
             }
         }
+
+
+        public static string GetItPriorityColor(string priority)
+        {
+            switch (priority.ToLower())
+            {
+                case "high":
+                    return "res-admin-itticketlisting-color-high";
+                case "mid":
+                    return "res-admin-itticketlisting-color-medium";
+                case "medium":
+                    return "res-admin-itticketlisting-color-medium";
+                case "low":
+                    return "res-admin-itticketlisting-color-low";
+                default:
+                    return "";
+            }
+        }
         public static string GetTicketStatusEmpClass(string status)
         {
             switch (status.ToLower())

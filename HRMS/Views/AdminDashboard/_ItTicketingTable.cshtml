@@ -1,7 +1,76 @@
 ﻿@model HRMS.Models.TicketingModel
 
+<table id="adminitticketlisttable"  class="display adminitticketlistingTable" style="width: 100%;">
+    <thead style="background-color: #3E78CF; border-radius: 10px;">
+        <tr>
+            <th><input type="checkbox" id="itticketing-selectAll"></th>
+            <th>Ticket ID</th>
+            <th>Ticket Description</th>
+            <th>Raised By</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Raised On</th>
+            <th>Location</th>
+            <th>Assigned To</th>
+            <th>Status</th>
+            <th style="text-align:center;">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ticket in Model.empTickets)
+        {
+            var responseTime = TimeSpan.Zero;
+            var totalHours = 0;
+            var totalMinutes = 0;
+            var isVisible = "visibility: hidden;";
 
-<table class="table table-admin-it-ticket-listing" id="adminitticketlistingTable" style="font-size:14px;">
+            if (ticket.ResponseTime != null && ticket.ResponseTime.HasValue && ticket.ResponseTime.Value > 0)
+            {
+                responseTime = TimeSpan.FromSeconds(ticket.ResponseTime.Value);
+                totalHours = (int)responseTime.TotalHours;
+                totalMinutes = responseTime.Minutes;
+                isVisible = "visibility: visible;";
+            }
+
+            var priorityColorClass = HRMS.Helpers.TicketingHelper.GetItPriorityColor(ticket.Priority);
+            var statusColorClass = HRMS.Helpers.TicketingHelper.GetTicketStatusCssClass(ticket.Status);
+            <tr>
+                <td><input type="checkbox" class="itticketlisting-check" data-empcode="11111"></td>
+                <td>@ticket.TicketNo</td>
+                <td class="emponboardlist-userinfo">@ticket.Description</td>
+                <td>
+                    @ticket.EmployeeName
+                </td>
+                <td>@ticket.Category</td>
+                <td class="res-admin-it-ticketlisting-priority "><div class="res-it-ticketlisting-color @priorityColorClass">@ticket.Priority</div></td>
+                <td>
+                    @(ticket.Created_date.HasValue ? ticket.Created_date.Value.ToString("dd MMM yyyy") : "N/A")
+                </td>
+                <td class="res-admin-itticketlisting-location-info">
+                    <div class="res-itticketlisting-location">@ticket.Location</div>
+                </td>
+                <td class="res-admin-itticketlisting-assignedto">
+                    -
+                </td>
+                <td class="res-admin-itticketlisting-status">
+                    <div class="res-itticketlisting-status-level ticket-status-onhold">@ticket.Status</div>
+                </td>
+                <td style="text-align:center;">
+                    <span class="itticketlisting-list-edit">
+                        <i class="fas fa-ellipsis-v itticketlisting-edit-dropdown" onclick="toggleITTicketinglistActionOptions(this)"></i>
+                        <div class="itticketlisting-options" style="display:none">
+                            <a class="dropdown-item itticketlisting-info-view" data-empcode="121">View</a>
+                        </div>
+                    </span>
+                </td>
+            </tr>
+        }
+        </tbody>
+
+</table>
+
+
+@*<table class="table table-admin-it-ticket-listing" id="adminitticketlistingTable" style="font-size:14px;">
     <thead style="background-color: #EEF4FF; border-radius: 10px;display:none;">
         <tr>
             <th><input type="checkbox" id="itticketing-selectAll"></th>
@@ -74,7 +143,7 @@
         }
 
     </tbody>
-</table>
+</table>*@
 
 
 <div class="modal fade" id="deleteConfirmationITTicketing" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmationModalITTicketing" aria-hidden="true">
@@ -104,8 +173,8 @@
 
 <script>
     $(document).ready(function () {
-        if (!$.fn.DataTable.isDataTable('#adminitticketlistingTable')) {
-            var table = $('#adminitticketlistingTable').DataTable({
+        if (!$.fn.DataTable.isDataTable('.adminitticketlistingTable')) {
+            var table = $('.adminitticketlistingTable').DataTable({
                 paging: true,
                 searching: true,
                 ordering: false,
@@ -123,7 +192,7 @@
                 table.search(this.value).draw();
             });
 
-            $('#adminitticketlistingTable_length').after(`
+            $('.adminitticketlistingTable_length').after(`
             <div class="custom-select-all" style="padding:6px;display:inline-block;">
                 <label>
                     <input type="checkbox" id="selectAll">
@@ -142,12 +211,12 @@
 
             $(document).on('change', '#selectAll', function () {
                 let checked = $(this).is(':checked');
-                $('#adminitticketlistingTable tbody .itticketing-check').prop('checked', checked);
+                $('.adminitticketlistingTable tbody .itticketing-check').prop('checked', checked);
             });
 
             $(document).on('change', '.itticketing-check', function () {
-                let total = $('#adminitticketlistingTable tbody .itticketing-check').length;
-                let checkedCount = $('#adminitticketlistingTable tbody .itticketing-check:checked').length;
+                let total = $('.adminitticketlistingTable tbody .itticketing-check').length;
+                let checkedCount = $('.adminitticketlistingTable tbody .itticketing-check:checked').length;
                 $('#selectAll').prop('checked', total === checkedCount);
             });
 
@@ -157,7 +226,7 @@
                 let action = $(this).val();
 
                 selectedTickets = [];
-                $('#adminitticketlistingTable tbody .itticketing-check:checked').each(function () {
+                $('.adminitticketlistingTable tbody .itticketing-check:checked').each(function () {
                     let ticketNo = $(this)
                         .closest('tr')
                         .find('.admin-it-ticketing-listing-title')

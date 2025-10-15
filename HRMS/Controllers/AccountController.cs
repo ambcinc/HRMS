@@ -68,12 +68,9 @@ namespace HRMS.Controllers
                 loginModel.EmployeeID = loginModel.EmployeeID.Trim();
                 loginModel.Password = loginModel.Password.Trim();
 
-                var empList = _dbContext.emplogins
-     .Where(emp => emp.EmployeeID == loginModel.EmployeeID)
-     .ToList(); // fetch into memory
-
-                var isEmpExists = empList
-                    .FirstOrDefault(emp => emp.Password == loginModel.Password);
+                var isEmpExists = _dbContext.emplogins
+                    .Where(emp => emp.EmployeeID == loginModel.EmployeeID && emp.Password == loginModel.Password)
+                    .FirstOrDefault();
 
                 if (isEmpExists != null && isEmpExists.EmployeeStatus == "Active")
                 {
@@ -107,18 +104,10 @@ namespace HRMS.Controllers
                 loginModel.EmailID = loginModel.EmailID.Trim();
                 loginModel.Password = loginModel.Password.Trim();
 
-                var empList = _dbContext.emplogins
-     .Where(emp => emp.EmployeeEmail == loginModel.EmailID &&
-                  (emp.EmployeeRole.Contains("HR Admin") ||
-                   emp.EmployeeRole.Contains("Super Admin") ||
-                   emp.EmployeeRole.Contains("IT Admin") ||
-                   emp.EmployeeRole.Contains("Account Admin") ||
-                   emp.EmployeeRole.Contains("Rec") ||
-                   emp.EmployeeRole.Contains("TimeAdmin")))
-     .ToList(); // force execution and move to memory
-
-                var isEmpExists = empList
-                    .FirstOrDefault(emp => emp.Password == loginModel.Password);
+                var isEmpExists = _dbContext.emplogins
+                    .Where(emp => emp.EmployeeEmail == loginModel.EmailID && emp.Password == loginModel.Password &&
+                                  (emp.EmployeeRole.Contains("HR Admin") || emp.EmployeeRole.Contains("Super Admin") || emp.EmployeeRole.Contains("IT Admin") || emp.EmployeeRole.Contains("Account Admin") || emp.EmployeeRole.Contains("Rec") || emp.EmployeeRole.Contains("TimeAdmin")))
+                    .FirstOrDefault();
 
                 if (isEmpExists != null && isEmpExists.EmployeeStatus == "Active") // Check if employee status is active
                 {
