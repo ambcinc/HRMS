@@ -630,6 +630,14 @@ namespace HRMS.Controllers
                               
                             EMailHelper.SendEmail(emailRequest);
                         }
+                        else
+                        {                          
+                            if (existingFeedback.DOE != existingEmployee.DateofExit)
+                            {
+                                existingFeedback.DOE = existingEmployee.DateofExit;                              
+                                _dbContext.SaveChanges();
+                            }
+                        }
                     }
 
                     var clientRows = formData.ClientRows;

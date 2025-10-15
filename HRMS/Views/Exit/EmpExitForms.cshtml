@@ -1099,7 +1099,7 @@
                 </div>
             </div>
 
-            <div class="emp-ef-submission-all">
+            <div class="emp-ef-submission-all" hidden>
                 <div class="emp-ef-submission-img">
                     <img src="~/Assets/submission.png">
                 </div>
@@ -1266,53 +1266,53 @@
 
         $(document).on('click', '#btnFinalSubmit', function () {
             var isValid = true;
-
-            // List of checkboxes to validate visually
             var checkboxes = ['#emp-exitfeedback', '#emp-itclearance', '#emp-exitagreement'];
 
-            // Validate each checkbox and show red border if not checked
+            // ✅ Checkbox validation
             checkboxes.forEach(function (selector) {
                 var $chk = $(selector);
                 if (!$chk.is(':checked')) {
-                    $chk.closest('.form-check').css('border', '1px solid red').css('padding', '5px');
+                    $chk.closest('.form-check')
+                        .css('border', '1px solid red')
+                        .css('padding', '5px');
                     isValid = false;
                 } else {
-                    $chk.closest('.form-check').css('border', 'none').css('padding', '0');
+                    $chk.closest('.form-check')
+                        .css('border', 'none')
+                        .css('padding', '0');
                 }
             });
 
-            if (!isValid) return; // Stop submission if any checkbox is invalid
-
-            // Show loader
+            if (!isValid) return;
+           
             $('.popup-spinner-container').show();
 
-            // Close the modal
             $('#empexitform-success-popup').modal('hide');
 
-            // After modal is fully hidden, trigger email sending
-            $('#empexitform-success-popup').on('hidden.bs.modal', function () {
+            $('#empexitform-success-popup').one('hidden.bs.modal', function () {
                 var empId = $('#empId').val();
 
                 $.ajax({
                     url: '/Exit/SendExitCompletionEmail',
                     type: 'POST',
-                    data: { empId: empId }, // Only sending empId
+                    data: { empId: empId },
                     success: function (response) {
+                    
                         $('.popup-spinner-container').hide();
+                  
                         $('.emp-ef-details-block-all').hide();
-                        $('.emp-exitform-thankyou').show();
+                      
+                        $('.emp-ef-submission-all').removeAttr('hidden').show();
                     },
                     error: function () {
                         $('.popup-spinner-container').hide();
                         alert('Error sending exit email. Please try again.');
                     }
                 });
-
-                $(this).off('hidden.bs.modal');
             });
         });
 
-        // Remove red border when user checks the checkbox
+              
         $(document).on('change', '#emp-exitfeedback, #emp-itclearance, #emp-exitagreement', function () {
             if ($(this).is(':checked')) {
                 $(this).closest('.form-check').css('border', 'none').css('padding', '0');

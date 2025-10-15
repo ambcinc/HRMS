@@ -311,6 +311,7 @@
     <Content Include="Assets\01_Keyboard.png" />
     <Content Include="Assets\01_Laptop.png" />
     <Content Include="Assets\01_Mouse.png" />
+    <Content Include="Assets\access-icon.png" />
     <Content Include="Assets\AMBC-logo-iso.png" />
     <Content Include="Assets\AMBC_Logo1.png" />
     <Content Include="Assets\Announcement.png" />
@@ -348,16 +349,17 @@
     <Content Include="Assets\EMBackground.png" />
     <Content Include="Assets\EmpImages\1020.jpeg" />
     <Content Include="Assets\EmpImages\1075.jpeg" />
-    <Content Include="Assets\EmpImages\1108.jpeg" />
     <Content Include="Assets\EmpImages\1155.jpeg" />
     <Content Include="Assets\EmpImages\1261.jpeg" />
-    <Content Include="Assets\EmpImages\1311.jpeg" />
+    <Content Include="Assets\EmpSignatures\Emp_1311.jpg" />
+    <Content Include="Assets\EmpSignatures\Emp_1311.png" />
     <Content Include="Assets\exit-banner.png" />
     <Content Include="Assets\Export.png" />
     <Content Include="Assets\Fonts\familyMaterial.css" />
     <Content Include="Assets\Fonts\familyRoboto.css" />
     <Content Include="Assets\Fonts\Poppinsfontfamily.css" />
     <Content Include="Assets\Handbook.png" />
+    <Content Include="Assets\hardware-icon.png" />
     <Content Include="Assets\Headset.png" />
     <Content Include="Assets\icon-announcement.png" />
     <Content Include="Assets\icon-handbook.png" />
@@ -372,6 +374,7 @@
     <Content Include="Assets\Icons\Ticketing.png" />
     <Content Include="Assets\Icons\Timesheet.png" />
     <Content Include="Assets\image8.png" />
+    <Content Include="Assets\info-icon.png" />
     <Content Include="Assets\Leave.png" />
     <Content Include="Assets\leave\bereavement.png" />
     <Content Include="Assets\leave\CompOff.png" />
@@ -384,6 +387,7 @@
     <Content Include="Assets\leave\sick.png" />
     <Content Include="Assets\Logol.png" />
     <Content Include="Assets\mail-icon.png" />
+    <Content Include="Assets\network-icon.png" />
     <Content Include="Assets\otherAssets\DataCard.png" />
     <Content Include="Assets\otherAssets\ExternalStorage.png" />
     <Content Include="Assets\otherAssets\Mobile.png" />
@@ -405,8 +409,10 @@
     <Content Include="Assets\Sidebarimages\04_Leave.png" />
     <Content Include="Assets\Sidebarimages\05_Ticketing.png" />
     <Content Include="Assets\sign-in-bg.png" />
+    <Content Include="Assets\software-icon.png" />
     <Content Include="Assets\status-icon.png" />
     <Content Include="Assets\status_icon.png" />
+    <Content Include="Assets\submission.png" />
     <Content Include="Assets\Ticket.png" />
     <Content Include="Assets\upload-icon.png" />
     <Content Include="Assets\UPS.png" />
@@ -766,7 +772,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Assets\EmpSignatures\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff2" />
