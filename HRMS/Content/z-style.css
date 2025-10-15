@@ -2792,6 +2792,16 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
 }
 
 
+#adminitticketlisttable_length {
+    display: none;
+}
+
+.admin-it-ticket-title-header {
+    margin-bottom: 0px !important;
+    font-size: 13px;
+    text-align: start;
+    width: 100%;
+}
 
 .res-admin-it-ticket-listing .res-admin-it-ticket-header-blocks {
     margin-bottom: 15px;
@@ -2812,9 +2822,31 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     margin-right: 0px;
 }
 
-.res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info-img img {
-    width: 35px;
-}
+    .res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info-img img {
+        width: 45px;
+        padding: 10px 10px;
+        border-radius: 3px;
+    }
+
+    .res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info:nth-child(1) .res-admin-it-ticket-header-info-img img {
+        background: #EFF6FF;
+    }
+
+    .res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info:nth-child(2) .res-admin-it-ticket-header-info-img img {
+        background: #F0FDF4;
+    }
+
+    .res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info:nth-child(3) .res-admin-it-ticket-header-info-img img {
+        background: #FAF5FF;
+    }
+
+    .res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info:nth-child(4) .res-admin-it-ticket-header-info-img img {
+        background: #FFF7ED;
+    }
+
+    .res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info:nth-child(5) .res-admin-it-ticket-header-info-img img {
+        background: #F9FAFB;
+    }
 
 .res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info-title {
     margin: 10px 0 0px 0px;
@@ -2827,8 +2859,51 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     font-size: 13px;
 }
 
-#adminittickelisttable_filter {
+#adminitticketlisttable_filter {
     display: none;
+}
+
+#adminitticketlisttable .res-itticketlisting-status-level {
+    width: 80px;
+    text-align: center;
+    padding: 5px 0px;
+    font-size: 13px;
+    border-radius: 1px;
+}
+
+#adminitticketlisttable .itticketlisting-list-edit i.itticketlisting-edit-dropdown {
+    padding: 3px 6px;
+    border-radius: 2px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#adminitticketlisttable .itticketlisting-list-edit .itticketlisting-options {
+    position: absolute;
+    background: white;
+    box-shadow: 0px 1px 3px 1px #ccc;
+    text-align: left;
+    right: 20px;
+    cursor: pointer;
+    padding: 3px 0;
+    z-index: 1;
+}
+
+.res-admin-itticketlisting-color-high {
+    color: red;
+}
+
+.res-admin-itticketlisting-color-medium {
+    color: orange;
+}
+
+.res-admin-itticketlisting-color-low {
+    color: #50BEEA;
+}
+
+#adminitticketcategorylisttable .res-itticketlisting-status-level {
+    text-align: center;
 }
 
 /* admin it ticket end */

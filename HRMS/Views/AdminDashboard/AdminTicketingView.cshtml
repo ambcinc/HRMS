@@ -12,6 +12,21 @@
         text-decoration:underline;
         color:blue;
     }
+
+    #adminItTicketCategoryListModal .modal-xl {
+        max-width: 1140px;
+    }
+
+    #adminItTicketCategoryListModal .modal-header {
+        padding: 0;
+        border-bottom: none;
+    }
+
+    #adminItTicketCategoryListModal #adminitticketcategorylisttable_wrapper {
+        padding: 15px 0px;
+    }
+
+    
 </style>
 
 @Html.Partial("_NavBar")
@@ -28,7 +43,7 @@
                         <h4 class="ml-1">Tickets</h4>
                     </div>
                     <div class="res-admin-it-ticket-header-block-info">
-                        <div class="col-lg-2 res-admin-it-ticket-header-info">
+                        <div class="col-lg-2 res-admin-it-ticket-header-info" data-toggle="modal" data-target="#adminItTicketCategoryListModal">
                             <div class="res-admin-it-ticket-header-info-img"><img src="~/Assets/hardware-icon.png"></div>
                             <div class="res-admin-it-ticket-header-info-title">Hardware</div>
                             <div class="res-admin-it-ticket-header-info-subtitle">12 total tickets</div>
@@ -128,7 +143,7 @@
                                 </div>
                                 <div class="dropdown res-adminadvfilter-itticketlisting">
                                     <select class="form-control form-select-sm" name="closedby" id="it-ticketlisting-closedby-dropdown" style="border-radius: 5px; height: 28px; width: 131px; border: 1px solid lightgray; padding: 0 10px; font-size: 12px;">
-                                        <option value="" disabled selected>Closed By</option>
+                                        <option value="" disabled selected>Assigned To</option>
                                         @foreach (var itemp in Model.itEmployees)
                                         {
                                             <option value="@itemp.EmployeeID">@itemp.EmployeeName</option>
@@ -149,7 +164,7 @@
                 <div class="res-admin-it-ticket-listing-table table-responsive" id="ticketing-table-container">
                     @*@Html.Partial("~/Views/AdminDashboard/_ItTicketingTable.cshtml", Model)*@
 
-                    <table id="adminittickelisttable" class="display" style="width: 100%;">
+                    <table id="adminitticketlisttable" class="display" style="width: 100%;">
                         <thead style="background-color: #3E78CF; border-radius: 10px;">
                             <tr>
                                 <th><input type="checkbox" id="emponboardlist-selectAll"></th>
@@ -167,30 +182,29 @@
                         </thead>
                         <tbody>                            
                             <tr>
-                                <td><input type="checkbox" class="emponboardlist-check" data-empcode="11111"></td>
+                                <td><input type="checkbox" class="itticketlisting-check" data-empcode="11111"></td>
                                 <td>156</td>
                                 <td class="emponboardlist-userinfo">Test data here</td>
                                 <td>
                                    Test user
                                 </td>
                                 <td>Software</td>
-                                <td class="res-admin-it-ticketlisting-priority">High</td>
+                                <td class="res-admin-it-ticketlisting-priority "><div class="res-it-ticketlisting-color res-admin-itticketlisting-color-high">High</div></td>
                                 <td>22 Oct 2025</td>
                                 <td class="res-admin-itticketlisting-location-info">
                                     <div class="res-itticketlisting-location">Hyderabad</div>
                                 </td>
-                                <td class="">
+                                <td class="res-admin-itticketlisting-assignedto">
                                     -
                                 </td>
                                 <td class="res-admin-itticketlisting-status">
-                                    <div class="res-itticketlisting-status-level ticket-status-onhold" style="cursor: pointer;" onclick="adminitticketcommentpopup($(this))">Open</div>
+                                    <div class="res-itticketlisting-status-level ticket-status-onhold">Open</div>
                                 </td>
                                 <td style="text-align:center;">                                    
                                     <span class="itticketlisting-list-edit">
                                         <i class="fas fa-ellipsis-v itticketlisting-edit-dropdown" onclick="toggleITTicketinglistActionOptions(this)"></i>
                                         <div class="itticketlisting-options" style="display:none">
                                             <a class="dropdown-item itticketlisting-info-view" data-empcode="121">View</a>
-                                            <a class="dropdown-item itticketlisting-info-edit" data-empcode="121">Edit</a>
                                         </div>
                                     </span>                                    
                                 </td>
@@ -209,7 +223,7 @@
     </div>
 
 </div>
-<div id="adminItTicketCommentsModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="adminItTicketCommentsModal" aria-hidden="true">
+@*<div id="adminItTicketCommentsModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="adminItTicketCommentsModal" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body">
@@ -270,7 +284,69 @@
             </div>
         </div>
     </div>
+</div>*@
+
+
+
+<div id="adminItTicketCategoryListModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="adminItTicketCategoryListModalLabel">Hardware</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="admin-it-ticketing-category-popup-list">
+                    <table id="adminitticketcategorylisttable" class="display" style="width: 100%;">
+                        <thead style="background-color: #3E78CF; border-radius: 10px;">
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Ticket Description</th>
+                                <th>Raised By</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Raised On</th>
+                                <th>Location</th>
+                                <th>Assigned To</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>156</td>
+                                <td class="emponboardlist-userinfo">Test data here</td>
+                                <td>
+                                    Test user
+                                </td>
+                                <td>Software</td>
+                                <td class="res-admin-it-ticketlisting-priority "><div class="res-it-ticketlisting-color res-admin-itticketlisting-color-high">High</div></td>
+                                <td>22 Oct 2025</td>
+                                <td class="res-admin-itticketlisting-location-info">
+                                    <div class="res-itticketlisting-location">Hyderabad</div>
+                                </td>
+                                <td class="res-admin-itticketlisting-assignedto">
+                                    -
+                                </td>
+                                <td class="res-admin-itticketlisting-status">
+                                    <div class="res-itticketlisting-status-level ticket-status-onhold">Open</div>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
 </div>
+
+
 
 
   <script>
@@ -282,8 +358,8 @@
 
   <script>
     $(document).ready(function () {
-        if (!$.fn.DataTable.isDataTable('#adminittickelisttable')) {
-            var table = $('#adminittickelisttable').DataTable({
+        if (!$.fn.DataTable.isDataTable('#adminitticketlisttable')) {
+            var table = $('#adminitticketlisttable').DataTable({
                 "responsive": true,
                 "paging": true,
                 "searching": true,
@@ -293,16 +369,44 @@
                 "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
             });
 
-            $('.ittickelist-advancesearch').on('keyup', function () {
+            $('.itticketlist-advancesearch').on('keyup', function () {
                 table.search(this.value).draw();
             });
         }
 
-        $('.dataTables_length').append(`
-        <select id="ittickelistAction" style="display:inline-block; margin-left:10px; padding:4px;">
+        if (!$.fn.DataTable.isDataTable('#adminitticketcategorylisttable')) {
+            var table = $('#adminitticketcategorylisttable').DataTable({
+                "responsive": true,
+                "paging": false,
+                "searching": false,
+                "ordering": false,
+                "info": false,
+                "autoWidth": false,
+                "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
+            });
+        }
+
+        $('.admin-it-ticket-title-header').append(`
+            <label>
+              Show
+              <select name="adminitticketlisttable_length" aria-controls="adminitticketlisttable" class="">
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+                <option value="-1">All</option>
+              </select>
+              entries
+            </label>
+        <select id="itticketlistAction" style="display:inline-block; margin-left:10px; padding:4px;">
             <option value="" disabled selected>Action</option>
             <option value="export">Export</option>
         </select>
     `);
     });
+
+    function toggleITTicketinglistActionOptions(iconElement) {
+        const optionsMenu = $(iconElement).next('.itticketlisting-options');
+        $('.itticketlisting-options').not(optionsMenu).hide();
+        optionsMenu.toggle();
+    }
 </script >
