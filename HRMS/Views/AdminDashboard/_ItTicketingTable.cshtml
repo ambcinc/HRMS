@@ -35,7 +35,7 @@
             var priorityColorClass = HRMS.Helpers.TicketingHelper.GetItPriorityColor(ticket.Priority);
             var statusColorClass = HRMS.Helpers.TicketingHelper.GetTicketStatusCssClass(ticket.Status);
             <tr>
-                <td><input type="checkbox" class="itticketlisting-check" data-empcode="11111"></td>
+                <td><input type="checkbox" class="itticketing-check" title="@ticket.Subject" data-ticketnum="@ticket.TicketNo"></td>
                 <td>@ticket.TicketNo</td>
                 <td class="emponboardlist-userinfo">@ticket.Description</td>
                 <td>
@@ -53,13 +53,13 @@
                     -
                 </td>
                 <td class="res-admin-itticketlisting-status">
-                    <div class="res-itticketlisting-status-level ticket-status-onhold">@ticket.Status</div>
+                    <div class="res-itticketlisting-status-level @statusColorClass ticket-status-@ticket.Status">@ticket.Status</div>
                 </td>
                 <td style="text-align:center;">
                     <span class="itticketlisting-list-edit">
                         <i class="fas fa-ellipsis-v itticketlisting-edit-dropdown" onclick="toggleITTicketinglistActionOptions(this)"></i>
                         <div class="itticketlisting-options" style="display:none">
-                            <a class="dropdown-item itticketlisting-info-view" data-empcode="121">View</a>
+                            <a class="dropdown-item itticketlisting-info-view" data-ticketnum="@ticket.TicketNo">View</a>
                         </div>
                     </span>
                 </td>
@@ -180,7 +180,7 @@
                 ordering: false,
                 info: true,
                 autoWidth: false,
-                lengthMenu: [[7, 14, 21, -1], [7, 14, 21, "All"]],
+                lengthMenu: [[10, 20, 50, -1], [10, 20, 50, "All"]],
                 columnDefs: [
                     { orderable: false, targets: 0 },
                     { orderable: false, targets: 1 },
@@ -192,117 +192,12 @@
                 table.search(this.value).draw();
             });
 
-            $('.adminitticketlistingTable_length').after(`
-            <div class="custom-select-all" style="padding:6px;display:inline-block;">
-                <label>
-                    <input type="checkbox" id="selectAll">
-                    <span style="margin-left:10px;font-size:14px;">Select All</span>
-                </label>
-            </div>
-        `);
-
-            $('.dataTables_length').append(`
-            <select id="customAction" style="display:inline-block; margin-left:10px; padding:4px;">
-                <option value="" disabled selected>Action</option>
-                <option value="export">Export</option>
-                <option value="delete">Delete</option>
-            </select>
-        `);
-
-            $(document).on('change', '#selectAll', function () {
-                let checked = $(this).is(':checked');
-                $('.adminitticketlistingTable tbody .itticketing-check').prop('checked', checked);
+            $(document).on('change', 'select[name="adminitticketlisttable_length"]', function () {
+                table.page.len($(this).val()).draw();
             });
 
-            $(document).on('change', '.itticketing-check', function () {
-                let total = $('.adminitticketlistingTable tbody .itticketing-check').length;
-                let checkedCount = $('.adminitticketlistingTable tbody .itticketing-check:checked').length;
-                $('#selectAll').prop('checked', total === checkedCount);
-            });
-
-            let selectedTickets = [];
-
-            $('#customAction').on('change', function () {
-                let action = $(this).val();
-
-                selectedTickets = [];
-                $('.adminitticketlistingTable tbody .itticketing-check:checked').each(function () {
-                    let ticketNo = $(this)
-                        .closest('tr')
-                        .find('.admin-it-ticketing-listing-title')
-                        .data('ticketnum');
-                    if (ticketNo) selectedTickets.push(ticketNo);
-                });
-
-                if (selectedTickets.length === 0) {
-                    alert("Please select at least one ticket.");
-                    $(this).prop('selectedIndex', 0);
-                    return;
-                }
-
-                if (action === 'export') {
-                    window.location.href = '/adminticketing/ExportSelectedTickets?ticketNos=' +
-                        encodeURIComponent(selectedTickets.join(','));
-                }
-                else if (action === 'delete') {
-                    $('.delete-message').show();
-                    $('.delete-result').hide();
-                    let modal = new bootstrap.Modal(document.getElementById('deleteConfirmationITTicketing'));
-                    modal.show();
-                }
-
-                $(this).prop('selectedIndex', 0);
-            });
-
-            $(document).on('click', '.delete-ITTicketing', function () {
-                if (selectedTickets.length === 0) {
-                    alert("No tickets selected.");
-                    return;
-                }
-                $.ajax({
-                    url: '/adminticketing/DeleteMultipleTickets',
-                    type: 'POST',
-                    contentType: 'application/json',
-                    data: JSON.stringify({ ticketNos: selectedTickets }),
-                    success: function (response) {
-                        $('.delete-message').hide();
-
-                        if (response.success) {
-                            $('.delete-result')
-                                .text(response.message || "Tickets deleted successfully.")
-                                .removeClass('text-danger')
-                                .addClass('text-success')
-                                .show();
-
-                            setTimeout(function () {
-                                let modalEl = document.getElementById('deleteConfirmationITTicketing');
-                                bootstrap.Modal.getInstance(modalEl).hide();
-                                window.location.href = "/adminticketing/itticketing";
-                            }, 1500);
-                        } else {
-                            $('.delete-result')
-                                .text(response.message || "Error deleting tickets.")
-                                .removeClass('text-success')
-                                .addClass('text-danger')
-                                .show();
-                        }
-                    },
-                    error: function () {
-                        $('.delete-message').hide();
-                        $('.delete-result')
-                            .text("Server error while deleting tickets.")
-                            .removeClass('text-success')
-                            .addClass('text-danger')
-                            .show();
-                    }
-                });
-            });
-
-            // jQuery modal close event → always refresh
-            $('#deleteConfirmationITTicketing').on('hidden.bs.modal', function () {
-                window.location.href = "/adminticketing/itticketing";
-            });
         }
     });
+
 
 </script>

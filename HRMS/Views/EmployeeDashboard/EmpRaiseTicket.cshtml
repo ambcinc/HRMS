@@ -71,13 +71,14 @@
                                         showHRCategory = "display : block";
                                     }
                                 }
-                                <select class="form-control" id="emp-raiseticket-itcategory" style="@showITCategory">
-                                    <option selected="" disabled="">Select Category</option>
-                                    <option value="Hardware" @(Model.ticketinfo != null && Model.ticketinfo.Category == "Hardware" ? "selected" : "")>Hardware</option>
-                                    <option value="Software" @(Model.ticketinfo != null && Model.ticketinfo.Category == "Software" ? "selected" : "")>Software</option>
-                                    <option value="Network" @(Model.ticketinfo != null && Model.ticketinfo.Category == "Network" ? "selected" : "")>Network</option>
-                                    <option value="Others" @(Model.ticketinfo != null && Model.ticketinfo.Category == "Others" ? "selected" : "")>Others</option>
-                                </select>
+                            <select class="form-control" id="emp-raiseticket-itcategory" style="@showITCategory">
+                                <option selected="" disabled="">Select Category</option>
+                                <option value="Hardware" @(Model.ticketinfo != null && Model.ticketinfo.Category == "Hardware" ? "selected" : "")>Hardware</option>
+                                <option value="Software" @(Model.ticketinfo != null && Model.ticketinfo.Category == "Software" ? "selected" : "")>Software</option>
+                                <option value="Access" @(Model.ticketinfo != null && Model.ticketinfo.Category == "Access" ? "selected" : "")>Access</option>
+                                <option value="Network" @(Model.ticketinfo != null && Model.ticketinfo.Category == "Network" ? "selected" : "")>Network</option>
+                                <option value="Others" @(Model.ticketinfo != null && Model.ticketinfo.Category == "Others" ? "selected" : "")>Others</option>
+                            </select>
                                 <select class="form-control" id="emp-raiseticket-hrcategory" style="@showHRCategory">
                                     <option selected="" disabled="">Select Category</option>
                                     <option value="Recruitment" @(Model.ticketinfo != null && Model.ticketinfo.Category == "Recruitment" ? "selected" : "")>Recruitment</option>

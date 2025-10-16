@@ -33,7 +33,6 @@
         <EntityTypeShape EntityType="HRMS_EntityModel.HandBook" Width="1.5" PointX="13.375" PointY="19.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.HRAnnouncement" Width="1.5" PointX="19.375" PointY="14.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.LeaveBalance" Width="1.5" PointX="5.375" PointY="11.75" />
-        <EntityTypeShape EntityType="HRMS_EntityModel.IT_Ticket" Width="1.5" PointX="15.375" PointY="19.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.OtherAsset" Width="1.5" PointX="17.375" PointY="19.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.otherAssetTransfer" Width="1.5" PointX="19.375" PointY="18.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.IT_Maintenance" Width="1.5" PointX="21.375" PointY="0.75" />
@@ -42,6 +41,7 @@
         <EntityTypeShape EntityType="HRMS_EntityModel.ITOnboarding" Width="1.5" PointX="5.375" PointY="21.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.emp_info" Width="1.5" PointX="11.375" PointY="22.75" />
         <EntityTypeShape EntityType="HRMS_EntityModel.EmployeeExitDetail" Width="1.5" PointX="21.375" PointY="7.75" />
+        <EntityTypeShape EntityType="HRMS_EntityModel.IT_Ticket" Width="1.5" PointX="13.375" PointY="22.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

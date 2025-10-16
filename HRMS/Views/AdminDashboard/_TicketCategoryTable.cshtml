@@ -1,0 +1,71 @@
+﻿@model List<HRMS.IT_Ticket>
+
+<table id="adminitticketcategorylisttable" class="display" style="width: 100%;">
+    <thead style="background-color: #3E78CF; border-radius: 10px;">
+        <tr>
+            <th>Ticket ID</th>
+            <th>Ticket Description</th>
+            <th>Raised By</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Raised On</th>
+            <th>Location</th>
+            <th>Assigned To</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Count > 0)
+        {
+            foreach (var t in Model)
+            {
+                var priorityColorClass = HRMS.Helpers.TicketingHelper.GetItPriorityColor(t.Priority);
+                var statusColorClass = HRMS.Helpers.TicketingHelper.GetTicketStatusCssClass(t.Status);
+
+                <tr>
+                    <td>@t.TicketNo</td>
+                    <td class="emponboardlist-userinfo">@t.Description</td>
+                    <td>@t.EmployeeName</td>
+                    <td>@t.Category</td>
+                    <td>
+                        <div class="res-it-ticketlisting-color @priorityColorClass">
+                            @t.Priority
+                        </div>
+                    </td>
+                    <td>@(t.Created_date?.ToString("dd MMM yyyy") ?? "-")</td>
+                    <td class="res-admin-itticketlisting-location-info">
+                        <div class="res-itticketlisting-location">@t.Location</div>
+                    </td>
+                    <td>@(string.IsNullOrEmpty(t.AssignedToName) ? "-" : t.AssignedToName)</td>
+                    <td>
+                        <div class="res-itticketlisting-status-level @statusColorClass ticket-status-@t.Status">
+                            @t.Status
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="9" class="text-center">No tickets found</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script>
+    $(document).ready(function () {
+        if (!$.fn.DataTable.isDataTable('#adminitticketcategorylisttable')) {
+            var table = $('#adminitticketcategorylisttable').DataTable({
+                "responsive": true,
+                "paging": false,
+                "searching": false,
+                "ordering": false,
+                "info": false,
+                "autoWidth": false,
+                "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
+            });
+        }
+    });
+</script>

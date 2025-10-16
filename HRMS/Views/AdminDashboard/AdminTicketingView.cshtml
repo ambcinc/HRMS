@@ -26,7 +26,7 @@
         padding: 15px 0px;
     }
 
-    
+
 </style>
 
 @Html.Partial("_NavBar")
@@ -43,30 +43,30 @@
                         <h4 class="ml-1">Tickets</h4>
                     </div>
                     <div class="res-admin-it-ticket-header-block-info">
-                        <div class="col-lg-2 res-admin-it-ticket-header-info" data-toggle="modal" data-target="#adminItTicketCategoryListModal">
+                        <div class="col-lg-2 res-admin-it-ticket-header-info" data-toggle="modal" data-target="#adminItTicketCategoryListModal" data-category="Hardware">
                             <div class="res-admin-it-ticket-header-info-img"><img src="~/Assets/hardware-icon.png"></div>
                             <div class="res-admin-it-ticket-header-info-title">Hardware</div>
-                            <div class="res-admin-it-ticket-header-info-subtitle">12 total tickets</div>
+                            <div class="res-admin-it-ticket-header-info-subtitle">@Model.HardwareCount total tickets</div>
                         </div>
-                        <div class="col-lg-2 res-admin-it-ticket-header-info">
+                        <div class="col-lg-2 res-admin-it-ticket-header-info" data-toggle="modal" data-target="#adminItTicketCategoryListModal" data-category="Software">
                             <div class="res-admin-it-ticket-header-info-img"><img src="~/Assets/software-icon.png"></div>
                             <div class="res-admin-it-ticket-header-info-title">Software</div>
-                            <div class="res-admin-it-ticket-header-info-subtitle">12 total tickets</div>
+                            <div class="res-admin-it-ticket-header-info-subtitle">@Model.SoftwareCount total tickets</div>
                         </div>
-                        <div class="col-lg-2 res-admin-it-ticket-header-info">
+                        <div class="col-lg-2 res-admin-it-ticket-header-info" data-toggle="modal" data-target="#adminItTicketCategoryListModal" data-category="Access">
                             <div class="res-admin-it-ticket-header-info-img"><img src="~/Assets/access-icon.png"></div>
                             <div class="res-admin-it-ticket-header-info-title">Access</div>
-                            <div class="res-admin-it-ticket-header-info-subtitle">12 total tickets</div>
+                            <div class="res-admin-it-ticket-header-info-subtitle">@Model.AccessCount total tickets</div>
                         </div>
-                        <div class="col-lg-2 res-admin-it-ticket-header-info">
+                        <div class="col-lg-2 res-admin-it-ticket-header-info" data-toggle="modal" data-target="#adminItTicketCategoryListModal" data-category="Network">
                             <div class="res-admin-it-ticket-header-info-img"><img src="~/Assets/network-icon.png"></div>
                             <div class="res-admin-it-ticket-header-info-title">Network</div>
-                            <div class="res-admin-it-ticket-header-info-subtitle">12 total tickets</div>
+                            <div class="res-admin-it-ticket-header-info-subtitle">@Model.NetworkCount total tickets</div>
                         </div>
-                        <div class="col-lg-2 res-admin-it-ticket-header-info">
+                        <div class="col-lg-2 res-admin-it-ticket-header-info" data-toggle="modal" data-target="#adminItTicketCategoryListModal" data-category="Others">
                             <div class="res-admin-it-ticket-header-info-img"><img src="~/Assets/info-icon.png"></div>
                             <div class="res-admin-it-ticket-header-info-title">Others</div>
-                            <div class="res-admin-it-ticket-header-info-subtitle">12 total tickets</div>
+                            <div class="res-admin-it-ticket-header-info-subtitle">@Model.OthersCount total tickets</div>
                         </div>
                     </div>
                 </div>
@@ -112,8 +112,8 @@
                         <div id="adminitticketlistingfilter" class="collapse adminiticketlistingfilter">
                             <div class="collapse-topic align-items-center justify-content-end res-admin-it-ticketlisting-filter-inside" style="margin-right: 0; display: flex;">
                                 @*<span class="mr-3 res-admin-filter">
-                            Filter By<span class="res-close-btn" style="display:none;">X</span>
-                        </span>*@
+                                        Filter By<span class="res-close-btn" style="display:none;">X</span>
+                                    </span>*@
                                 <div class="form-group res-adminadvfilter-itticketlisting d-flex">
                                     <label for="from" class="mr-2">From Date</label>
                                     <input type="date" class="form-control form-control-sm mr-2" id="itticketlisting-fromDate" style="width: 120px;">
@@ -126,6 +126,7 @@
                                     <select class="form-control form-select-sm" name="status" id="it-ticketlisting-status-dropdown" style="border-radius: 5px; height: 28px; width: 131px; border: 1px solid lightgray; padding: 0 10px; font-size: 12px;">
                                         <option value="" disabled selected>Status</option>
                                         <option value="Open">Open</option>
+                                        <option value="On Hold">On Hold</option>
                                         <option value="Resolved">Resolved</option>
                                         <option value="Closed">Closed</option>
                                         <option value="Cancelled">Cancelled</option>
@@ -162,10 +163,8 @@
                 </div>
 
                 <div class="res-admin-it-ticket-listing-table table-responsive" id="ticketing-table-container">
-                    @Html.Partial("~/Views/AdminDashboard/_ItTicketingTable.cshtml", Model)                    
+                    @Html.Partial("~/Views/AdminDashboard/_ItTicketingTable.cshtml", Model)
                 </div>
-
-
             </div>
         </div>
 
@@ -173,67 +172,67 @@
 
 </div>
 @*<div id="adminItTicketCommentsModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="adminItTicketCommentsModal" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
 
-                <div class="modal-header">
-                    <h5 class="modal-title" id="adminItTicketConfirmCancelModalLabel">Comments</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-
-                <div class="admin-it-ticketing-commentbox-popup-list">
-                    <div class="admin-it-ticketing-commentbox-list">
-                        <div class="col-lg-1 col-md-1 admin-it-ticketing-commentbox-left">
-                            <img class="userIcon" src="/Assets/EmpImages/1075.jpeg">
-                            <div class="vl"></div>
-                        </div>
-                        <span class="col-lg-7 col-md-7 admin-it-ticketing-commentbox-mid">
-                            <div class="admin-it-ticketing-commentbox-userinfo">1155 Sriram</div>
-                            <div class="admin-it-ticketing-commentbox-status">Ticket Reopen</div>
-                            <div class="admin-it-ticketing-commentbox-desc" title="This is dummy text This is dummy text This is dummy text This is dummy text">This is dummy text This is dummy text This is dummy text This is dummy text</div>
-                        </span>
-                        <span class="col-lg-2 col-md-2 admin-it-ticketing-commentbox-right">
-                            <div class="admin-it-ticketing-commentbox-date">03 July 2024</div>
-                        </span>
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="adminItTicketConfirmCancelModalLabel">Comments</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
                     </div>
 
-                    <div class="admin-it-ticketing-commentbox-list">
-                        <div class="col-lg-1 admin-it-ticketing-commentbox-left">
-                            <img class="userIcon" src="/Assets/EmpImages/1020.jpeg">
-                            <div class="vl"></div>
+                    <div class="admin-it-ticketing-commentbox-popup-list">
+                        <div class="admin-it-ticketing-commentbox-list">
+                            <div class="col-lg-1 col-md-1 admin-it-ticketing-commentbox-left">
+                                <img class="userIcon" src="/Assets/EmpImages/1075.jpeg">
+                                <div class="vl"></div>
+                            </div>
+                            <span class="col-lg-7 col-md-7 admin-it-ticketing-commentbox-mid">
+                                <div class="admin-it-ticketing-commentbox-userinfo">1155 Sriram</div>
+                                <div class="admin-it-ticketing-commentbox-status">Ticket Reopen</div>
+                                <div class="admin-it-ticketing-commentbox-desc" title="This is dummy text This is dummy text This is dummy text This is dummy text">This is dummy text This is dummy text This is dummy text This is dummy text</div>
+                            </span>
+                            <span class="col-lg-2 col-md-2 admin-it-ticketing-commentbox-right">
+                                <div class="admin-it-ticketing-commentbox-date">03 July 2024</div>
+                            </span>
                         </div>
-                        <span class="col-lg-7 admin-it-ticketing-commentbox-mid">
-                            <div class="admin-it-ticketing-commentbox-userinfo">1155 Sriram</div>
-                            <div class="admin-it-ticketing-commentbox-status">Ticket Closed</div>
-                        </span>
-                        <span class="col-lg-2 admin-it-ticketing-commentbox-right">
-                            <div class="admin-it-ticketing-commentbox-date">03 July 2024</div>
-                        </span>
-                    </div>
 
-                    <div class="admin-it-ticketing-commentbox-list">
-                        <div class="col-lg-1 admin-it-ticketing-commentbox-left">
-                            <img class="userIcon" src="/Assets/EmpImages/1075.jpeg">
+                        <div class="admin-it-ticketing-commentbox-list">
+                            <div class="col-lg-1 admin-it-ticketing-commentbox-left">
+                                <img class="userIcon" src="/Assets/EmpImages/1020.jpeg">
+                                <div class="vl"></div>
+                            </div>
+                            <span class="col-lg-7 admin-it-ticketing-commentbox-mid">
+                                <div class="admin-it-ticketing-commentbox-userinfo">1155 Sriram</div>
+                                <div class="admin-it-ticketing-commentbox-status">Ticket Closed</div>
+                            </span>
+                            <span class="col-lg-2 admin-it-ticketing-commentbox-right">
+                                <div class="admin-it-ticketing-commentbox-date">03 July 2024</div>
+                            </span>
                         </div>
-                        <span class="col-lg-7 admin-it-ticketing-commentbox-mid">
-                            <div class="admin-it-ticketing-commentbox-userinfo">1155 Sriram</div>
-                            <div class="admin-it-ticketing-commentbox-status">Ticket Acknowledge</div>
-                            <div class="admin-it-ticketing-commentbox-comments">comments</div>
-                            <div class="admin-it-ticketing-commentbox-desc" title="This is dummy text This is dummy text This is dummy text This is dummy text">This is dummy text This is dummy text This is dummy text This is dummy text</div>
-                        </span>
-                        <span class="col-lg-2 admin-it-ticketing-commentbox-right">
-                            <div class="admin-it-ticketing-commentbox-date">03 July 2024</div>
-                        </span>
-                    </div>
 
+                        <div class="admin-it-ticketing-commentbox-list">
+                            <div class="col-lg-1 admin-it-ticketing-commentbox-left">
+                                <img class="userIcon" src="/Assets/EmpImages/1075.jpeg">
+                            </div>
+                            <span class="col-lg-7 admin-it-ticketing-commentbox-mid">
+                                <div class="admin-it-ticketing-commentbox-userinfo">1155 Sriram</div>
+                                <div class="admin-it-ticketing-commentbox-status">Ticket Acknowledge</div>
+                                <div class="admin-it-ticketing-commentbox-comments">comments</div>
+                                <div class="admin-it-ticketing-commentbox-desc" title="This is dummy text This is dummy text This is dummy text This is dummy text">This is dummy text This is dummy text This is dummy text This is dummy text</div>
+                            </span>
+                            <span class="col-lg-2 admin-it-ticketing-commentbox-right">
+                                <div class="admin-it-ticketing-commentbox-date">03 July 2024</div>
+                            </span>
+                        </div>
+
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>*@
+    </div>*@
 
 
 
@@ -243,7 +242,7 @@
             <div class="modal-body">
 
                 <div class="modal-header">
-                    <h5 class="modal-title" id="adminItTicketCategoryListModalLabel">Hardware</h5>
+                    <h5 class="modal-title" id="adminItTicketCategoryListModalLabel">Tickets</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -251,46 +250,8 @@
 
                 <div class="admin-it-ticketing-category-popup-list">
                     <div class="res-admin-it-ticket-category-listing-table table-responsive" id="ticketing-category-table-container">
-                        <table id="adminitticketcategorylisttable" class="display" style="width: 100%;">
-                            <thead style="background-color: #3E78CF; border-radius: 10px;">
-                                <tr>
-                                    <th>Ticket ID</th>
-                                    <th>Ticket Description</th>
-                                    <th>Raised By</th>
-                                    <th>Category</th>
-                                    <th>Priority</th>
-                                    <th>Raised On</th>
-                                    <th>Location</th>
-                                    <th>Assigned To</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>156</td>
-                                    <td class="emponboardlist-userinfo">Test data here</td>
-                                    <td>
-                                        Test user
-                                    </td>
-                                    <td>Software</td>
-                                    <td class="res-admin-it-ticketlisting-priority "><div class="res-it-ticketlisting-color res-admin-itticketlisting-color-high">High</div></td>
-                                    <td>22 Oct 2025</td>
-                                    <td class="res-admin-itticketlisting-location-info">
-                                        <div class="res-itticketlisting-location">Hyderabad</div>
-                                    </td>
-                                    <td class="res-admin-itticketlisting-assignedto">
-                                        -
-                                    </td>
-                                    <td class="res-admin-itticketlisting-status">
-                                        <div class="res-itticketlisting-status-level ticket-status-onhold">Open</div>
-                                    </td>
-                                </tr>
-
-                            </tbody>
-
-                        </table>
+                        <!-- Partial View will be loaded here -->
                     </div>
-                    
                 </div>
 
             </div>
@@ -301,26 +262,35 @@
 
 
 
-  <script>
-      
-      $(document).on('click', '.btn-raise-ticket',  function () {
-          window.location.href = "/AdminTicketing/AdminRaiseTicket";
-      });
-  </script>
 
-  <script>
-    $(document).ready(function () {        
-        if (!$.fn.DataTable.isDataTable('#adminitticketcategorylisttable')) {
-            var table = $('#adminitticketcategorylisttable').DataTable({
-                "responsive": true,
-                "paging": false,
-                "searching": false,
-                "ordering": false,
-                "info": false,
-                "autoWidth": false,
-                "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
+<script>
+
+    $(document).on('click', '.btn-raise-ticket', function () {
+        window.location.href = "/AdminTicketing/AdminRaiseTicket";
+    });
+
+    $(document).ready(function () {
+
+        $('.res-admin-it-ticket-header-info').on('click', function () {
+            var category = $(this).data('category');
+
+            // 🪄 Set modal title dynamically
+            $('#adminItTicketCategoryListModalLabel').text(category + ' Tickets');
+
+            $.ajax({
+                url: '/AdminTicketing/GetTicketsByCategory',
+                type: 'GET',
+                data: { category: category },
+                success: function (html) {
+                    // Render the partial view inside modal container
+                    $('#ticketing-category-table-container').html(html);
+                },
+                error: function () {
+                    $('#ticketing-category-table-container').html('<div class="text-danger text-center">Error loading data</div>');
+                }
             });
-        }
+        });
+                 
 
         $('.admin-it-ticket-title-header').append(`
             <label>
@@ -336,8 +306,101 @@
         <select id="itticketlistAction" style="display:inline-block; margin-left:10px; padding:4px;">
             <option value="" disabled selected>Action</option>
             <option value="export">Export</option>
+            <option value="delete">Delete</option>
         </select>
     `);
+
+        $(document).on('change', '#itticketing-selectAll', function () {
+            let checked = $(this).is(':checked');
+            $('.adminitticketlistingTable tbody .itticketing-check').prop('checked', checked);
+        });
+      
+        $(document).on('change', '.itticketing-check', function () {
+            let total = $('.adminitticketlistingTable tbody .itticketing-check').length;
+            let checkedCount = $('.adminitticketlistingTable tbody .itticketing-check:checked').length;
+            $('#itticketing-selectAll').prop('checked', total === checkedCount);
+        });
+
+        let selectedTickets = [];
+
+        $('#itticketlistAction').on('change', function () {
+            let action = $(this).val();
+
+            selectedTickets = [];
+            $('.adminitticketlistingTable tbody .itticketing-check:checked').each(function () {
+                let ticketNo = $(this).data('ticketnum'); // ✅ Correct way to get ticket number
+                if (ticketNo) selectedTickets.push(ticketNo);
+            });
+
+            if (selectedTickets.length === 0) {
+                alert("Please select at least one ticket.");
+                $(this).prop('selectedIndex', 0);
+                return;
+            }
+
+            if (action === 'export') {
+                window.location.href = '/adminticketing/ExportSelectedTickets?ticketNos=' +
+                    encodeURIComponent(selectedTickets.join(','));
+            }
+            else if (action === 'delete') {
+                $('.delete-message').show();
+                $('.delete-result').hide();
+                let modal = new bootstrap.Modal(document.getElementById('deleteConfirmationITTicketing'));
+                modal.show();
+            }
+
+            $(this).prop('selectedIndex', 0);
+        });
+       
+        $(document).on('click', '.delete-ITTicketing', function () {
+            if (selectedTickets.length === 0) {
+                alert("No tickets selected.");
+                return;
+            }
+            $.ajax({
+                url: '/adminticketing/DeleteMultipleTickets',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ ticketNos: selectedTickets }),
+                success: function (response) {
+                    $('.delete-message').hide();
+
+                    if (response.success) {
+                        $('.delete-result')
+                            .text(response.message || "Tickets deleted successfully.")
+                            .removeClass('text-danger')
+                            .addClass('text-success')
+                            .show();
+
+                        setTimeout(function () {
+                            let modalEl = document.getElementById('deleteConfirmationITTicketing');
+                            bootstrap.Modal.getInstance(modalEl).hide();
+                            window.location.href = "/adminticketing/itticketing";
+                        }, 1500);
+                    } else {
+                        $('.delete-result')
+                            .text(response.message || "Error deleting tickets.")
+                            .removeClass('text-success')
+                            .addClass('text-danger')
+                            .show();
+                    }
+                },
+                error: function () {
+                    $('.delete-message').hide();
+                    $('.delete-result')
+                        .text("Server error while deleting tickets.")
+                        .removeClass('text-success')
+                        .addClass('text-danger')
+                        .show();
+                }
+            });
+        });
+
+       
+        $('#deleteConfirmationITTicketing').on('hidden.bs.modal', function () {
+            window.location.href = "/adminticketing/itticketing";
+        });
+
     });
 
     function toggleITTicketinglistActionOptions(iconElement) {
@@ -345,4 +408,4 @@
         $('.itticketlisting-options').not(optionsMenu).hide();
         optionsMenu.toggle();
     }
-</script >
+</script>

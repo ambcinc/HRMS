@@ -349,12 +349,11 @@ namespace HRMS.Controllers
                 var emailBody = RenderPartialToString(
         this,
         "_NewEmployeeAddedOnboardingNotification",
-        emponboarding,   // pass the saved onboarding
+        emponboarding,  
         ViewData,
         TempData
     );
 
-                // Prepare the email request
                 var emailRequest = new EmailRequest
                 {
                     Body = emailBody,
