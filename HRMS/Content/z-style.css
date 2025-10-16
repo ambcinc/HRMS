@@ -2906,6 +2906,95 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     text-align: center;
 }
 
+#adminitticketlisttable {
+    table-layout: fixed;
+}
+
+    #adminitticketlisttable thead th:nth-child(1) {
+        width: 10px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(2) {
+        width: 60px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(3) {
+        width: 130px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(4) {
+        width: 100px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(5) {
+        width: 50px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(6) {
+        width: 70px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(7) {
+        width: 100px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(8) {
+        width: 90px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(9) {
+        width: 100px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(10) {
+        width: 80px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(11) {
+        width: 50px !important;
+    }
+
+
+#adminitticketcategorylisttable {
+    table-layout: fixed;
+}
+
+    #adminitticketcategorylisttable thead th:nth-child(1) {
+        width: 60px !important;
+    }
+
+    #adminitticketcategorylisttable thead th:nth-child(2) {
+        width: 130px !important;
+    }
+
+    #adminitticketcategorylisttable thead th:nth-child(3) {
+        width: 100px !important;
+    }
+
+    #adminitticketcategorylisttable thead th:nth-child(4) {
+        width: 100px !important;
+    }
+
+    #adminitticketcategorylisttable thead th:nth-child(5) {
+        width: 50px !important;
+    }
+
+    #adminitticketcategorylisttable thead th:nth-child(6) {
+        width: 85px !important;
+    }
+
+    #adminitticketcategorylisttable thead th:nth-child(7) {
+        width: 100px !important;
+    }
+
+    #adminitticketcategorylisttable thead th:nth-child(8) {
+        width: 90px !important;
+    }
+
+    #adminitticketcategorylisttable thead th:nth-child(9) {
+        width: 50px !important;
+    }
+
 /* admin it ticket end */
 
 /* admin it ticket form start */

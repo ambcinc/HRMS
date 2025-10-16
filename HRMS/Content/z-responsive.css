@@ -1753,6 +1753,71 @@
         justify-content: space-between;
     }
 
+
+
+    .res-admin-it-ticket-listing .res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info {
+        display: inline-block;
+    }
+
+    .res-admin-it-ticket-listing .res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info {
+        margin-right: 20px;
+        margin-bottom: 14px;
+        max-width: 42%;
+        display: inline-block;
+    }
+
+    .res-admin-it-ticket-listing .admin-it-ticket-title-header {
+        margin-bottom: 10px !important;
+    }
+
+    #adminitticketlisttable {
+        table-layout: fixed;
+    }
+
+    #adminitticketlisttable thead th:nth-child(1) {
+        width: 10px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(2) {
+        width: 60px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(3) {
+        width: 130px !important;
+    }
+
+        #adminitticketlisttable thead th:nth-child(4) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(5) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(6) {
+            width: 70px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(8) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(9) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(10) {
+            width: 80px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(11) {
+            width: 50px !important;
+        }
+
     /* admin it ticket end */
 
     /* admin it ticket form start */
@@ -3239,6 +3304,62 @@
     .tablet-view #adminitticketlistingTable tbody td:nth-child(5) {
         width: 100px !important;
     }
+
+    .res-admin-it-ticket-listing .res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info {
+        margin-right: 21px;
+    }
+
+    .res-admin-it-ticket-listing .admin-it-ticket-title-header {
+        margin-bottom: 10px !important;
+    }
+
+    #adminitticketlisttable {
+        table-layout: fixed;
+    }
+
+    #adminitticketlisttable thead th:nth-child(1) {
+        width: 10px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(2) {
+        width: 60px !important;
+    }
+
+    #adminitticketlisttable thead th:nth-child(3) {
+        width: 130px !important;
+    }
+
+        #adminitticketlisttable thead th:nth-child(4) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(5) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(6) {
+            width: 70px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(8) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(9) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(10) {
+            width: 80px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(11) {
+            width: 50px !important;
+        }
 
     /* admin it ticket end */
 
@@ -6859,6 +6980,69 @@
         margin: 0;
     }
 
+    .res-admin-it-ticket-listing .res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info {
+        display: inline-block;
+    }
+
+        .res-admin-it-ticket-listing .res-admin-it-ticket-header-blocks .res-admin-it-ticket-header-block-info .res-admin-it-ticket-header-info {
+            margin-right: 20px;
+            margin-bottom: 14px;
+            max-width: 27%;
+            display: inline-block;
+        }
+
+    .res-admin-it-ticket-listing .admin-it-ticket-title-header {
+        margin-bottom: 10px !important;
+    }
+
+    #adminitticketlisttable {
+        table-layout: fixed;
+    }
+
+        #adminitticketlisttable thead th:nth-child(1) {
+            width: 10px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(2) {
+            width: 60px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(3) {
+            width: 130px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(4) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(5) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(6) {
+            width: 70px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(8) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(9) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(10) {
+            width: 80px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(11) {
+            width: 50px !important;
+        }
+
     /* admin it ticket end */
 
     /* admin it ticket form start */
@@ -9514,6 +9698,54 @@
     .tablet-view #adminitticketlistingTable_wrapper {
         padding: 20px 0;
     }
+
+    #adminitticketlisttable {
+        table-layout: fixed;
+    }
+
+        #adminitticketlisttable thead th:nth-child(1) {
+            width: 10px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(2) {
+            width: 60px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(3) {
+            width: 130px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(4) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(5) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(6) {
+            width: 70px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(7) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(8) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(9) {
+            width: 100px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(10) {
+            width: 80px !important;
+        }
+
+        #adminitticketlisttable thead th:nth-child(11) {
+            width: 50px !important;
+        }
 
     /* admin it ticket end */
 
