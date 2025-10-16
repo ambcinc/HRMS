@@ -146,16 +146,24 @@ namespace HRMS.Controllers
         public ActionResult ItTicketing()
         {
             var model = new TicketingModel();
-          
+
             var statusOrder = new List<string> { "Open", "Re-Open", "In Process", "On Hold", "Resolved", "Closed", "Cancelled" };
-           
+
+            // ✅ Get only IT tickets
             var employeeTickets = _dbContext.IT_Ticket
                 .Where(x => x.TicketType == "IT")
-                .ToList() 
-                .OrderBy(x => statusOrder.IndexOf(x.Status)) 
-                .ThenByDescending(x => x.Created_date);      
+                .ToList()
+                .OrderBy(x => statusOrder.IndexOf(x.Status))
+                .ThenByDescending(x => x.Created_date);
 
             model.empTickets = employeeTickets.ToList();
+
+            // ✅ Count tickets by category, only IT tickets
+            model.HardwareCount = model.empTickets.Count(t => t.Category == "Hardware" && t.TicketType == "IT");
+            model.SoftwareCount = model.empTickets.Count(t => t.Category == "Software" && t.TicketType == "IT");
+            model.AccessCount = model.empTickets.Count(t => t.Category == "Access" && t.TicketType == "IT");
+            model.NetworkCount = model.empTickets.Count(t => t.Category == "Network" && t.TicketType == "IT");
+            model.OthersCount = model.empTickets.Count(t => t.Category == "Others" && t.TicketType == "IT");
 
             model.itEmployees = _dbContext.emp_info
                 .Where(x => x.Department.Contains("IT Support"))
@@ -184,7 +192,7 @@ namespace HRMS.Controllers
                 query = query.Where(x => x.Location == location);
 
             if (!string.IsNullOrEmpty(closedBy) && closedBy != "All")
-                query = query.Where(x => x.Closedby == closedBy);
+                query = query.Where(x => x.AssignedToID == closedBy);
 
             var model = new TicketingModel
             {
@@ -582,53 +590,80 @@ namespace HRMS.Controllers
         }
 
 
-
-
         public ActionResult ITExportToExcel(string fromDate, string toDate, string status, string location, string closedBy)
         {
             List<IT_Ticket> ticketsList = GetTicketsFilter(fromDate, toDate, status, location, closedBy, "IT");
 
-
-            ExcelPackage excelPackage = new ExcelPackage();
-            var worksheet = excelPackage.Workbook.Worksheets.Add("Tickets");
-
-
-            worksheet.Cells["A1"].Value = "Employee ID";
-            worksheet.Cells["B1"].Value = "Subject";
-            worksheet.Cells["C1"].Value = "Priority";
-            worksheet.Cells["D1"].Value = "Location";
-            worksheet.Cells["E1"].Value = "Status";
-            worksheet.Cells["F1"].Value = "Created Date";
-
-            int row = 2;
-            foreach (var ticket in ticketsList)
+            using (ExcelPackage excelPackage = new ExcelPackage())
             {
-                worksheet.Cells[string.Format("A{0}", row)].Value = ticket.EmployeeID;
-                worksheet.Cells[string.Format("B{0}", row)].Value = ticket.Subject;
-                worksheet.Cells[string.Format("C{0}", row)].Value = ticket.Priority;
-                worksheet.Cells[string.Format("D{0}", row)].Value = ticket.Location;
-                worksheet.Cells[string.Format("E{0}", row)].Value = ticket.Status;
-                worksheet.Cells[string.Format("F{0}", row)].Value = ticket.Created_date.HasValue ? ticket.Created_date.Value.ToString("yyyy-MM-dd HH:mm:ss") : "N/A";
+                var worksheet = excelPackage.Workbook.Worksheets.Add("Tickets");
+                     
+                worksheet.Cells["A1"].Value = "Ticket No";
+                worksheet.Cells["B1"].Value = "Category";
+                worksheet.Cells["C1"].Value = "Employee ID";
+                worksheet.Cells["D1"].Value = "Employee Name";
+                worksheet.Cells["E1"].Value = "Priority";
+                worksheet.Cells["F1"].Value = "Subject";
+                worksheet.Cells["G1"].Value = "Description";
+                worksheet.Cells["H1"].Value = "Status";
+                worksheet.Cells["I1"].Value = "Resolved By Name";
+                worksheet.Cells["J1"].Value = "Resolved Date";
+                worksheet.Cells["K1"].Value = "Resolved Comments";
+                          
+                using (var headerRange = worksheet.Cells[1, 1, 1, 11])
+                {
+                    headerRange.Style.Font.Bold = true;
+                    headerRange.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
+                    headerRange.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightBlue);
+                }
 
-                row++;
+                int row = 2;
+                foreach (var ticket in ticketsList)
+                {
+                    worksheet.Cells[row, 1].Value = ticket.TicketNo;
+                    worksheet.Cells[row, 2].Value = ticket.Category;
+                    worksheet.Cells[row, 3].Value = ticket.EmployeeID;
+                    worksheet.Cells[row, 4].Value = ticket.EmployeeName;
+                    worksheet.Cells[row, 5].Value = ticket.Priority;
+                    worksheet.Cells[row, 6].Value = ticket.Subject;
+                    worksheet.Cells[row, 7].Value = ticket.Description;
+                    worksheet.Cells[row, 8].Value = ticket.Status;
+                    worksheet.Cells[row, 9].Value = ticket.ResolvedByName;
+                    worksheet.Cells[row, 10].Value = ticket.ResolvedDate.HasValue
+                                                    ? ticket.ResolvedDate.Value.ToString("dd-MMM-yyyy HH:mm")
+                                                    : "N/A";
+                    worksheet.Cells[row, 11].Value = ticket.Comment;
+                    row++;
+                }
+                               
+                worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
+           
+                string fileName = $"IT-TicketHistory-{DateTime.Now:dd-MM-yyyy}.xlsx";
+
+                var excelBytes = excelPackage.GetAsByteArray();
+
+                Response.Headers.Add("Content-Disposition", $"attachment; filename=\"{fileName}\"");
+
+                return File(excelBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
             }
-
-            worksheet.Cells.AutoFitColumns();
-
-            var memoryStream = new MemoryStream();
-            excelPackage.SaveAs(memoryStream);
-            memoryStream.Position = 0;
-
-            string excelName = $"IT-TickcketHistory-{DateTime.Now:yyyyMMddHHmmssfff}.xlsx";
-
-            return File(memoryStream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", excelName);
         }
+
 
         public ActionResult GetTicketDetailsByNumber(int ticketNo)
         {
             var ticket = _dbContext.IT_Ticket.FirstOrDefault(t => t.TicketNo == ticketNo);
             var json = JsonConvert.SerializeObject(ticket);
             return Json(json, JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult GetTicketsByCategory(string category)
+        {
+            var tickets = _dbContext.IT_Ticket
+                .Where(t => t.Category == category)
+                .OrderByDescending(t => t.TicketNo)
+                .ToList();
+
+            return PartialView("~/Views/AdminDashboard/_TicketCategoryTable.cshtml", tickets);
         }
 
         [HttpGet]
@@ -644,50 +679,56 @@ namespace HRMS.Controllers
                 .ToList();
 
             if (!tickets.Any())
-                return new HttpStatusCodeResult(404, "No matching tickets found.");            
+                return new HttpStatusCodeResult(404, "No matching tickets found.");
 
             using (var package = new ExcelPackage())
             {
                 var worksheet = package.Workbook.Worksheets.Add("Tickets");
-
-                // Header
-                worksheet.Cells[1, 1].Value = "Ticket No";
-                worksheet.Cells[1, 2].Value = "Subject";
-                worksheet.Cells[1, 3].Value = "Category";
-                worksheet.Cells[1, 4].Value = "Employee ID";
-                worksheet.Cells[1, 5].Value = "Employee Name";
-                worksheet.Cells[1, 6].Value = "Priority";
-                worksheet.Cells[1, 7].Value = "Location";
-                worksheet.Cells[1, 8].Value = "Status";
-                worksheet.Cells[1, 9].Value = "Created Date";
-
-                using (var headerRange = worksheet.Cells[1, 1, 1, 9])
+                             
+                worksheet.Cells["A1"].Value = "Ticket No";
+                worksheet.Cells["B1"].Value = "Category";
+                worksheet.Cells["C1"].Value = "Employee ID";
+                worksheet.Cells["D1"].Value = "Employee Name";
+                worksheet.Cells["E1"].Value = "Priority";
+                worksheet.Cells["F1"].Value = "Subject";
+                worksheet.Cells["G1"].Value = "Description";
+                worksheet.Cells["H1"].Value = "Status";
+                worksheet.Cells["I1"].Value = "Resolved By Name";
+                worksheet.Cells["J1"].Value = "Resolved Date";
+                worksheet.Cells["K1"].Value = "Resolved Comments";
+           
+                using (var headerRange = worksheet.Cells[1, 1, 1, 11])
                 {
                     headerRange.Style.Font.Bold = true;
                     headerRange.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
                     headerRange.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightBlue);
                 }
-
-                // Data
+                               
                 int row = 2;
                 foreach (var ticket in tickets)
                 {
                     worksheet.Cells[row, 1].Value = ticket.TicketNo;
-                    worksheet.Cells[row, 2].Value = ticket.Subject;
-                    worksheet.Cells[row, 3].Value = ticket.Category;
-                    worksheet.Cells[row, 4].Value = ticket.EmployeeID;
-                    worksheet.Cells[row, 5].Value = ticket.EmployeeName;
-                    worksheet.Cells[row, 6].Value = ticket.Priority;
-                    worksheet.Cells[row, 7].Value = ticket.Location;
+                    worksheet.Cells[row, 2].Value = ticket.Category;
+                    worksheet.Cells[row, 3].Value = ticket.EmployeeID;
+                    worksheet.Cells[row, 4].Value = ticket.EmployeeName;
+                    worksheet.Cells[row, 5].Value = ticket.Priority;
+                    worksheet.Cells[row, 6].Value = ticket.Subject;
+                    worksheet.Cells[row, 7].Value = ticket.Description;
                     worksheet.Cells[row, 8].Value = ticket.Status;
-                    worksheet.Cells[row, 9].Value = ticket.Created_date?.ToString("dd-MMM-yyyy hh:mm tt");
+                    worksheet.Cells[row, 9].Value = ticket.ResolvedByName;
+                    worksheet.Cells[row, 10].Value = ticket.ResolvedDate?.ToString("dd-MMM-yyyy hh:mm tt");
+                    worksheet.Cells[row, 11].Value = ticket.Comment;
                     row++;
                 }
 
                 worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
+             
+                string fileName = $"IT-Tickets-{DateTime.Now:dd-MM-yyyy}.xlsx";
 
                 var excelBytes = package.GetAsByteArray();
-                return File(excelBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Selected_Tickets.xlsx");
+
+                Response.Headers.Add("Content-Disposition", $"attachment; filename=\"{fileName}\"");
+                return File(excelBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
             }
         }
 

@@ -54,5 +54,9 @@ namespace HRMS
         public string TicketcloseImage1 { get; set; }
         public string TicketcloseImage2 { get; set; }
         public string TicketcloseImage3 { get; set; }
+        public string AssignedToID { get; set; }
+        public string AssignedToName { get; set; }
+        public string AssignedByID { get; set; }
+        public string AssignedByName { get; set; }
     }
 }

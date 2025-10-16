@@ -3,7 +3,7 @@
     window.location.href = "/adminticketing/gethrticketdetails?ticketNo=" + ticketNum;
 });
 
-$(document).on('click', '.admin-it-ticketing-listing-title', function () {
+$(document).on('click', '.itticketlisting-info-view', function () {
     var ticketNum = $(this).attr("data-ticketnum");
     window.location.href = "/adminticketing/getitticketdetails?ticketNo=" + ticketNum;
 });

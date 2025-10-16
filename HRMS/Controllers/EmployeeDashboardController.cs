@@ -361,5 +361,10 @@ namespace HRMS.Controllers
             return Json(employees, JsonRequestBehavior.AllowGet);
         }
 
+        public ActionResult ItTicketResolve()
+        {
+            return View("~/Views/EmployeeDashboard/ITTicketResolveView.cshtml");
+        }
+
     }
 }

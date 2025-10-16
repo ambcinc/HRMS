@@ -14,6 +14,12 @@ namespace HRMS.Models
 
         // New property for resolved images
         public List<string> TicketImages { get; set; } = new List<string>();
+
+        public int HardwareCount { get; set; }
+        public int SoftwareCount { get; set; }
+        public int AccessCount { get; set; }
+        public int NetworkCount { get; set; }
+        public int OthersCount { get; set; }
     }
 
 

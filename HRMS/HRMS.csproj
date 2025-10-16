@@ -769,6 +769,8 @@
     <Content Include="Views\Exit\ExitAgreementPDF.cshtml" />
     <Content Include="Views\Shared\_EmployeeOnboardingNotification.cshtml" />
     <Content Include="Views\Shared\_EmployeeOnboardAcknowledgeEmail.cshtml" />
+    <Content Include="Views\EmployeeDashboard\ITTicketResolveView.cshtml" />
+    <Content Include="Views\AdminDashboard\_TicketCategoryTable.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
