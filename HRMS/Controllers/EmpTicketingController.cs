@@ -106,20 +106,20 @@ namespace HRMS.Controllers
                 HttpPostedFileBase file = Request.Files["File"];
 
                 string fileName = "";
+                string filePath = "";
 
                 // Validate file
                 if (file != null)
                 {
                     if ((file.ContentType == "image/jpeg" || file.ContentType == "image/png") && file.ContentLength <= 2097152)
-                    {
-                        // Save the file in a virtual folder
+                    {                       
                         fileName = Path.GetFileName(file.FileName);
                         var TicketingFolderPath = ConfigurationManager.AppSettings["TicketingFolderPath"];
 
                         TicketingFolderPath = TicketingFolderPath + "/" + ticketType;
 
-                        string filePath = Path.Combine(TicketingFolderPath, fileName);
-                        file.SaveAs(filePath);
+                        filePath = Path.Combine(TicketingFolderPath, fileName);
+                        file.SaveAs(filePath);                      
                     }
                     else
                     {
@@ -147,7 +147,7 @@ namespace HRMS.Controllers
                         Status = status,
                         Location = location,
                         Created_date = DateTime.Now,
-                        AttatchimageFile = fileName // Save file path to model
+                        AttatchimageFile = filePath // Save file path to model
                     };
 
                     // Save the model to the database
@@ -174,7 +174,7 @@ namespace HRMS.Controllers
                         raisedTicket.Created_date = DateTime.Now;
                         if (file != null)
                         {
-                            raisedTicket.AttatchimageFile = fileName;
+                            raisedTicket.AttatchimageFile = filePath;
                         }
 
                         Message = "Ticket has been updated successfully.";
