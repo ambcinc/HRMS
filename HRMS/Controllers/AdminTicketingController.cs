@@ -92,6 +92,7 @@ namespace HRMS.Controllers
         [HttpPost]
         public JsonResult SaveTicket(RaiseTicketingModel model, HttpPostedFileBase AttatchimageFile)
         {
+            var cuserContext = SiteContext.GetCurrentUserContext();
             try
             {
                 var ticket = new IT_Ticket
@@ -128,14 +129,68 @@ namespace HRMS.Controllers
                     var filePath = Path.Combine(ticketingFolderPath, fileName);
                                         
                     AttatchimageFile.SaveAs(filePath);
-                   
-                    ticket.AttatchimageFile = "/Uploads/Tickets/" + ticket.TicketType + "/" + fileName;
+
+                    ticket.AttatchimageFile = filePath;
                 }
 
                 _dbContext.IT_Ticket.Add(ticket);
                 _dbContext.SaveChanges();
+              
+                TicketingHelper.SendTicketConfirmationEmail(ticket);
 
                 return Json(new { success = true, ticketNo = ticket.TicketNo });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+              
+        public ActionResult DownloadTicketFile(int ticketNo)
+        {
+            var ticket = _dbContext.IT_Ticket.FirstOrDefault(t => t.TicketNo == ticketNo);
+            if (ticket == null || string.IsNullOrEmpty(ticket.AttatchimageFile))
+                return HttpNotFound();
+
+            string filePath = ticket.AttatchimageFile;
+         
+            if (!Path.IsPathRooted(filePath))
+            {             
+                var baseFolder = ConfigurationManager.AppSettings["TicketingFolderPath"];
+                var ticketTypeFolder = ticket.TicketType; // e.g., "IT"
+                filePath = Path.Combine(baseFolder, ticketTypeFolder, ticket.AttatchimageFile);
+            }
+
+            if (!System.IO.File.Exists(filePath))
+                return HttpNotFound();
+
+            var fileName = Path.GetFileName(filePath);
+            var contentType = MimeMapping.GetMimeMapping(fileName);
+
+            return File(filePath, contentType, fileName);
+        }
+
+        [HttpPost]
+        public JsonResult AssignTicket(int ticketNo, string status, string assignedToId, string assignedToName)
+        {
+            try
+            {
+                var ticket = _dbContext.IT_Ticket.FirstOrDefault(t => t.TicketNo == ticketNo);
+                if (ticket == null)
+                    return Json(new { success = false, message = "Ticket not found." });
+              
+                ticket.Status = status;
+               
+                ticket.AssignedToID = assignedToId;
+                ticket.AssignedToName = assignedToName;
+               
+                var currentUser = SiteContext.GetCurrentUserContext();
+                ticket.AssignedByID = currentUser.EmpInfo.EmployeeID;
+                ticket.AssignedByName = currentUser.EmpInfo.EmployeeName;
+
+                _dbContext.SaveChanges();
+
+                return Json(new { success = true });
             }
             catch (Exception ex)
             {
