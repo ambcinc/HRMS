@@ -20,193 +20,400 @@
     @Html.Partial("_adminsidemenu")
     <div class="main-content container-fluid AdminItTicketing-View" style="width: 84%; margin-top: 15px;">
         <div class="AdminAssignAgent-View">
-            <div class="col-lg-5 col-md-11 admin-ticket-it-popup-form">
-                <form id="admin-ticket-it-Form">
+            <div class="col-lg-12 col-md-11 admin-ticket-it-popup-form">
+                <div id="admin-ticket-it-Form">
                     <div class="form-group">
-                        <h4 class="mb-4 admin-it-ticketing-pagetitle">IT Ticketing</h4>
-                        <div class="form-group div-admin-itticket-category col-12 p-0">
-                            <label for="admin-itticket-category" class="admin-itticket-label">Category</label>
-                            <input type="text" class="form-control" id="admin-itticket-category" value="@Model.TicketViewModel.Category" readonly>
+                        <div class="col-lg-3 col-md-5 topic d-flex admin-it-ticketing-title">
+                            <span class="admin-emponboardview-leftarrow"
+                                  onclick="window.location.href=''">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </span>
+                            <h4 class="mb-2 admin-it-ticketing-pagetitle">#0001</h4>
                         </div>
-                        <div class="form-group div-admin-itticketing-subject">
-                            <label for="admin-itticket-subject" data-ticketnum="">Subject</label>
-                            <div class="admin-itticket-pic">
-                                <input type="text" class="form-control col-12" id="admin-itticket-subject" value="@Model.TicketViewModel.Subject" readonly>
-                                @if (!string.IsNullOrWhiteSpace(@Model.TicketViewModel.AttatchimageFile))
-                                {
-                                    <a target="_blank" href="/ticketing/it/@Model.TicketViewModel.AttatchimageFile"><i class="fa-regular fa-image"></i></a>
-                                }
+                        
+                        <div class="admin-ticket-it-view-block admin-ticket-it-view-block-1">
+                            <div class="col-lg-6 admin-ticket-it-view-block-left">
+                                <div class="form-group">
+                                    <label for="admin-itticket-subject" data-ticketnum="">Subject</label>
+                                    <div class="admin-itticket-subject">Request</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="admin-itticket-description" data-ticketnum="">Description</label>
+                                    <div class="admin-itticket-description">Request</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="admin-itticket-category" data-ticketnum="">Category</label>
+                                    <div class="admin-itticket-category">Request</div>
+                                </div>
+                                <div class="admin-itticket-info">
+                                    <div class="admin-itticket-info-img">
+                                        <i class="fa-regular fa-user"></i>
+                                    </div>
+                                    <div class="admin-itticket-info-block">
+                                        <div class="admin-itticket-info-title">Raised By</div>
+                                        <div class="admin-itticket-info-desc">Test User</div>
+                                    </div>
+                                </div>
+                                <div class="admin-itticket-info">
+                                    <div class="admin-itticket-info-img">
+                                        <i class="fa-regular fa-user"></i>
+                                    </div>
+                                    <div class="admin-itticket-info-block">
+                                        <div class="admin-itticket-info-title">Raised On</div>
+                                        <div class="admin-itticket-info-desc">10 Oct 2025, 2:10PM</div>
+                                    </div>
+                                </div>
+                                <div class="admin-itticket-info">
+                                    <div class="admin-itticket-info-img">
+                                        <i class="fa-regular fa-user"></i>
+                                    </div>
+                                    <div class="admin-itticket-info-block">
+                                        <div class="admin-itticket-info-title">Location</div>
+                                        <div class="admin-itticket-info-desc">Madurai</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 admin-ticket-it-view-block-right">
+                                <div class="form-group div-admin-itticket-status">
+                                    <label for="admin-itticket-closedby" class="admin-itticket-priority-label">Select Status*</label>
+                                    <select class="form-control" id="admin-itticket-status" @isReadOnlyUser>
+                                        <option selected disabled>Select Status</option>
+                                        @{
+                                            var selectedTicketStatus = Model.TicketViewModel.Status;
+                                        }
+
+                                        @{
+                                            var ticketStatuses = new List<string>();
+                                            ticketStatuses.Add("In Process");
+                                            ticketStatuses.Add("On Hold");
+                                            ticketStatuses.Add("Resolved");
+                                            ticketStatuses.Add("Closed");
+                                            ticketStatuses.Add("Re-Open");
+                                            ticketStatuses.Add("Cancelled");
+                                        }
+                                        @foreach (var item in ticketStatuses)
+                                        {
+                                            var selectedStatus = item == selectedTicketStatus ? "selected" : "";
+                                            <option value="@item" @selectedStatus>@item</option>
+                                        }
+                                    </select>
+                                    <span class="error-message" style="color: red" id="admin-itticket-status-error"></span>
+                                </div>
+                                <div class="form-group div-admin-itticket-closedby col-12 p-0">
+                                    <label for="admin-itticket-closedby" class="admin-itticket-priority-label">Resolved By*</label>
+                                    <select class="form-control" id="admin-itticket-closedby" @isReadOnlyUser>
+                                        <option disabled selected>Select Name</option>
+                                        @{
+                                            string selectedemp = "";
+                                            switch (Model.TicketViewModel.Status)
+                                            {
+                                                case "Resolved":
+                                                    selectedemp = Model.TicketViewModel.Resolved_by;
+                                                    break;
+                                                case "Closed":
+                                                    selectedemp = Model.TicketViewModel.Closedby;
+                                                    break;
+                                                case "In Process":
+                                                    selectedemp = Model.TicketViewModel.InProcessBy;
+                                                    break;
+                                                case "On Hold":
+                                                    selectedemp = Model.TicketViewModel.OnHoldBy;
+                                                    break;
+                                                case "Cancelled":
+                                                    selectedemp = Model.TicketViewModel.CancelledBy;
+                                                    break;
+                                                default:
+                                                    selectedemp = ""; // For Open, Re-Open etc.
+                                                    break;
+                                            }
+                                        }
+                                        @foreach (var itemp in Model.ITEmployees)
+                                        {
+                                            var selected = itemp.EmployeeID == selectedemp ? "selected" : "";
+                                            <option @selected value="@itemp.EmployeeID">@itemp.EmployeeName</option>
+                                        }
+                                    </select>
+                                    <span class="error-message" style="color: red" id="admin-itticket-closedby-error"></span>
+                                </div>
+                                <div class="admin-itticket-submit">
+                                    <button type="button" class="btn btn-primary mb-4 admin-it-ticket-assign">Assign</button>
+                                </div>
+
                             </div>
                         </div>
-                        <div class="form-group col-12 p-0">
-                            <label for="admin-itticket-description">Description*</label>
-                            <textarea readonly class="form-control" id="admin-itticket-description">@Model.TicketViewModel.Description</textarea>
-                        </div>
-                        <div class="form-group col-12 p-0">
-                            <label for="admin-itticket-raisedby">Raised By</label>
-                            <input type="text" class="form-control" id="admin-itticket-raisedby" value="@Model.TicketViewModel.EmployeeID @Model.TicketViewModel.EmployeeName" readonly>
 
-                        </div>
-                        <div class="form-group div-admin-itticket-raisedon col-6 p-0">
-                            <label for="admin-itticket-raisedon">Raised On</label>
-
-                            @if (Model.TicketViewModel.Created_date.HasValue)
-                            {
-                                <input type="text" class="form-control" id="admin-itticket-raisedon"
-                                       value="@Model.TicketViewModel.Created_date.Value.ToString("dd MMM yyyy, ddd hh:mm tt")" readonly>
-                            }
-                        </div>
-                        <div class="form-group div-admin-itticket-priority col-6 p-0">
-                            <label for="admin-itticket-priority" class="admin-itticket-priority-label">Priority</label>
-                            <input type="text" class="form-control" id="admin-itticket-raisedon" value="@Model.TicketViewModel.Priority" readonly>
-
-                        </div>
-
-                        <div class="form-group admin-raiseticketing-upload-field">
-                            <div class="col-lg-12 admin-it-upload-left pointer">
-                                <span class="admin-it-upload-icon"><img src="~/Assets/upload-icon.png"></span>
-                                <span class="admin-it-upload-btn">
-                                    <span class="admin-it-attach-upload-btn-wrapper">
-                                        <button type="button" class="btn admin-it-attach-label">Upload file </button><span style="font-size: 12px; color: #6B6B6B;"> - Max 4 Image</span>
-                                        <input type="file" id="admin-it-attach-file-upload" name="admin-it-attach-file-upload" accept="image/jpeg, image/png" multiple>
-                                        <span class="admin-it-file-name"></span>
-                                    </span>
-                                    <div class="admin-it-attach-file-upload-size">Only JPEG, PNG with max size of 2MB</div>
-                                </span>
-                                <span class="error-message" id="admin-it-attach-error"></span>
+                        <div class="admin-ticket-it-view-block admin-ticket-it-view-block-2">
+                            <div class="admin-ticket-it-view-block-title">Activity Timeline</div>
+                            <div class="admin-ticket-it-view-block-desc">
+                                <div class="admin-itticket-info">
+                                    <div class="admin-itticket-info-img">
+                                        <i class="fa-regular fa-clock"></i>
+                                    </div>
+                                    <div class="admin-itticket-info-block">
+                                        <div class="admin-itticket-info-title">Ticket Raised By</div>
+                                        <div class="admin-itticket-info-desc">Sriram Vivekanandan <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                                    </div>
+                                </div>
+                                <div class="vertical-line"></div>
+                                <div class="admin-itticket-info">
+                                    <div class="admin-itticket-info-img">
+                                        <i class="fa-regular fa-clock"></i>
+                                    </div>
+                                    <div class="admin-itticket-info-block">
+                                        <div class="admin-itticket-info-title">Ticket Assigned To</div>
+                                        <div class="admin-itticket-info-desc">Sriram Vivekanandan <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                                    </div>
+                                </div>
+                                <div class="vertical-line"></div>
+                                <div class="admin-itticket-info">
+                                    <div class="admin-itticket-info-img">
+                                        <i class="fa-regular fa-clock"></i>
+                                    </div>
+                                    <div class="admin-itticket-info-block">
+                                        <div class="admin-itticket-info-title">Ticket Closed By</div>
+                                        <div class="admin-itticket-info-desc">Sriram Vivekanandan <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                                    </div>
+                                </div>
+                                <div class="vertical-line"></div>
+                                <div class="admin-itticket-info">
+                                    <div class="admin-itticket-info-img">
+                                        <i class="fa-regular fa-clock"></i>
+                                    </div>
+                                    <div class="admin-itticket-info-block">
+                                        <div class="admin-itticket-info-title">Ticket Acknowledged By</div>
+                                        <div class="admin-itticket-info-desc">Sriram Vivekanandan <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                                    </div>
+                                </div>
                             </div>
+                        </div>
 
-                            <div class="col-lg-12 col-md-2 admin-it-upload-right">
-                                @if (!string.IsNullOrEmpty(Model.TicketViewModel?.TicketcloseImage))
-                                {
-                                    var imagePath = Url.Content("~/ticketing/it/" + Model.TicketViewModel.TicketcloseImage);
-
-                                    <a href="@imagePath" target="_blank">
-                                        <img src="@imagePath" class="uploaded-ticket-img" />
-                                    </a>
-                                    <span class="admin-it-uploaded-image-close">
-                                        <i class="fa fa-times-circle" aria-hidden="true"></i>
-                                    </span>
-                                }
+                        <div class="admin-ticket-it-view-block admin-ticket-it-view-block-3">
+                            <div class="admin-ticket-it-view-block-title">Uploaded Files</div>
+                            <div class="admin-ticket-it-view-block-desc">
+                                <div class="admin-itticket-info">
+                                    <div class="admin-itticket-info-img">
+                                        <i class="fa-regular fa-file"></i>
+                                    </div>
+                                    <div class="admin-itticket-info-block">
+                                        <div class="admin-itticket-info-title">file_name.png</div>
+                                        <div class="admin-itticket-info-desc">244 KB <i class="fa-solid fa-dot"></i> Uploaded by Test User <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                                    </div>
+                                </div>
+                                <div class="admin-itticket-info-download" data-toggle="modal" data-target="#adminItTicketUploadedImgModal">
+                                    <i class="fa-solid fa-download"></i>
+                                </div>
                             </div>
-
                         </div>
 
 
-                        <div class="form-group div-admin-itticket-closedby col-12 p-0">
-                            <label for="admin-itticket-closedby" class="admin-itticket-priority-label">Resolved By*</label>
-                            <select class="form-control" id="admin-itticket-closedby" @isReadOnlyUser>
-                                <option disabled selected>Select Name</option>
-                                @{
-                                    string selectedemp = "";
-                                    switch (Model.TicketViewModel.Status)
-                                    {
-                                        case "Resolved":
-                                            selectedemp = Model.TicketViewModel.Resolved_by;
-                                            break;
-                                        case "Closed":
-                                            selectedemp = Model.TicketViewModel.Closedby;
-                                            break;
-                                        case "In Process":
-                                            selectedemp = Model.TicketViewModel.InProcessBy;
-                                            break;
-                                        case "On Hold":
-                                            selectedemp = Model.TicketViewModel.OnHoldBy;
-                                            break;
-                                        case "Cancelled":
-                                            selectedemp = Model.TicketViewModel.CancelledBy;
-                                            break;
-                                        default:
-                                            selectedemp = ""; // For Open, Re-Open etc.
-                                            break;
-                                    }
-                                }
-                                @foreach (var itemp in Model.ITEmployees)
-                                {
-                                    var selected = itemp.EmployeeID == selectedemp ? "selected" : "";
-                                    <option @selected value="@itemp.EmployeeID">@itemp.EmployeeName</option>
-                                }
-                            </select>
-                            <span class="error-message" style="color: red" id="admin-itticket-closedby-error"></span>
-                        </div>
 
-                        <div class="form-group div-admin-itticket-comment col-12 p-0">
-                            <label for="admin-itticket-comment" class="admin-itticket-priority-label">Comment*</label>
-                            <textarea class="form-control" id="admin-itticket-comment">@Model.TicketViewModel.Comment</textarea>
-                            <span id="admin-itticket-comments-error" class="text-danger"></span>
-                        </div>
+                        @*<div class="form-group div-admin-itticket-category col-12 p-0">
+            <label for="admin-itticket-category" class="admin-itticket-label">Category</label>
+            <input type="text" class="form-control" id="admin-itticket-category" value="@Model.TicketViewModel.Category" readonly>
+        </div>
+        <div class="form-group div-admin-itticketing-subject">
+            <label for="admin-itticket-subject" data-ticketnum="">Subject</label>
+            <div class="admin-itticket-pic">
+                <input type="text" class="form-control col-12" id="admin-itticket-subject" value="@Model.TicketViewModel.Subject" readonly>
+                @if (!string.IsNullOrWhiteSpace(@Model.TicketViewModel.AttatchimageFile))
+                {
+                    <a target="_blank" href="/ticketing/it/@Model.TicketViewModel.AttatchimageFile"><i class="fa-regular fa-image"></i></a>
+                }
+            </div>
+        </div>
+        <div class="form-group col-12 p-0">
+            <label for="admin-itticket-description">Description*</label>
+            <textarea readonly class="form-control" id="admin-itticket-description">@Model.TicketViewModel.Description</textarea>
+        </div>
+        <div class="form-group col-12 p-0">
+            <label for="admin-itticket-raisedby">Raised By</label>
+            <input type="text" class="form-control" id="admin-itticket-raisedby" value="@Model.TicketViewModel.EmployeeID @Model.TicketViewModel.EmployeeName" readonly>
+
+        </div>
+        <div class="form-group div-admin-itticket-raisedon col-6 p-0">
+            <label for="admin-itticket-raisedon">Raised On</label>
+
+            @if (Model.TicketViewModel.Created_date.HasValue)
+            {
+                <input type="text" class="form-control" id="admin-itticket-raisedon"
+                       value="@Model.TicketViewModel.Created_date.Value.ToString("dd MMM yyyy, ddd hh:mm tt")" readonly>
+            }
+        </div>
+        <div class="form-group div-admin-itticket-priority col-6 p-0">
+            <label for="admin-itticket-priority" class="admin-itticket-priority-label">Priority</label>
+            <input type="text" class="form-control" id="admin-itticket-raisedon" value="@Model.TicketViewModel.Priority" readonly>
+
+        </div>
+
+        <div class="form-group admin-raiseticketing-upload-field">
+            <div class="col-lg-12 admin-it-upload-left pointer">
+                <span class="admin-it-upload-icon"><img src="~/Assets/upload-icon.png"></span>
+                <span class="admin-it-upload-btn">
+                    <span class="admin-it-attach-upload-btn-wrapper">
+                        <button type="button" class="btn admin-it-attach-label">Upload file </button><span style="font-size: 12px; color: #6B6B6B;"> - Max 4 Image</span>
+                        <input type="file" id="admin-it-attach-file-upload" name="admin-it-attach-file-upload" accept="image/jpeg, image/png" multiple>
+                        <span class="admin-it-file-name"></span>
+                    </span>
+                    <div class="admin-it-attach-file-upload-size">Only JPEG, PNG with max size of 2MB</div>
+                </span>
+                <span class="error-message" id="admin-it-attach-error"></span>
+            </div>
+
+            <div class="col-lg-12 col-md-2 admin-it-upload-right">
+                @if (!string.IsNullOrEmpty(Model.TicketViewModel?.TicketcloseImage))
+                {
+                    var imagePath = Url.Content("~/ticketing/it/" + Model.TicketViewModel.TicketcloseImage);
+
+                    <a href="@imagePath" target="_blank">
+                        <img src="@imagePath" class="uploaded-ticket-img" />
+                    </a>
+                    <span class="admin-it-uploaded-image-close">
+                        <i class="fa fa-times-circle" aria-hidden="true"></i>
+                    </span>
+                }
+            </div>
+
+        </div>*@
+
+
+                        @*<div class="form-group div-admin-itticket-closedby col-12 p-0">
+            <label for="admin-itticket-closedby" class="admin-itticket-priority-label">Resolved By*</label>
+            <select class="form-control" id="admin-itticket-closedby" @isReadOnlyUser>
+                <option disabled selected>Select Name</option>
+                @{
+                    string selectedemp = "";
+                    switch (Model.TicketViewModel.Status)
+                    {
+                        case "Resolved":
+                            selectedemp = Model.TicketViewModel.Resolved_by;
+                            break;
+                        case "Closed":
+                            selectedemp = Model.TicketViewModel.Closedby;
+                            break;
+                        case "In Process":
+                            selectedemp = Model.TicketViewModel.InProcessBy;
+                            break;
+                        case "On Hold":
+                            selectedemp = Model.TicketViewModel.OnHoldBy;
+                            break;
+                        case "Cancelled":
+                            selectedemp = Model.TicketViewModel.CancelledBy;
+                            break;
+                        default:
+                            selectedemp = ""; // For Open, Re-Open etc.
+                            break;
+                    }
+                }
+                @foreach (var itemp in Model.ITEmployees)
+                {
+                    var selected = itemp.EmployeeID == selectedemp ? "selected" : "";
+                    <option @selected value="@itemp.EmployeeID">@itemp.EmployeeName</option>
+                }
+            </select>
+            <span class="error-message" style="color: red" id="admin-itticket-closedby-error"></span>
+        </div>*@
+
+                        @*<div class="form-group div-admin-itticket-comment col-12 p-0">
+            <label for="admin-itticket-comment" class="admin-itticket-priority-label">Comment*</label>
+            <textarea class="form-control" id="admin-itticket-comment">@Model.TicketViewModel.Comment</textarea>
+            <span id="admin-itticket-comments-error" class="text-danger"></span>
+        </div>*@
                         <div class="admin-itticketing-block col-12 p-0">
-                            <div class="form-group div-admin-itticket-status col-6">
-                                <label for="admin-itticket-closedby" class="admin-itticket-priority-label">Select Status*</label>
-                                <select class="form-control" id="admin-itticket-status" @isReadOnlyUser>
-                                    <option selected disabled>Select Status</option>
-                                    @{
-                                        var selectedTicketStatus = Model.TicketViewModel.Status;
-                                    }
+                            @*<div class="form-group div-admin-itticket-status col-6">
+                <label for="admin-itticket-closedby" class="admin-itticket-priority-label">Select Status*</label>
+                <select class="form-control" id="admin-itticket-status" @isReadOnlyUser>
+                    <option selected disabled>Select Status</option>
+                    @{
+                        var selectedTicketStatus = Model.TicketViewModel.Status;
+                    }
 
-                                    @{
-                                        var ticketStatuses = new List<string>();
-                                        ticketStatuses.Add("In Process");
-                                        ticketStatuses.Add("On Hold");
-                                        ticketStatuses.Add("Resolved");
-                                        ticketStatuses.Add("Closed");
-                                        ticketStatuses.Add("Re-Open");
-                                        ticketStatuses.Add("Cancelled");
-                                    }
-                                    @foreach (var item in ticketStatuses)
-                                    {
-                                        var selectedStatus = item == selectedTicketStatus ? "selected" : "";
-                                        <option value="@item" @selectedStatus>@item</option>
-                                    }
-                                </select>
-                                <span class="error-message" style="color: red" id="admin-itticket-status-error"></span>
-                            </div>
-                            <div class="form-group div-admin-itticket-closeddate col-6">
-                                <label for="admin-itticket-closeddate" class="admin-itticket-closeddate-label" @isReadOnlyUser>Date*</label>
-                                @{
-                                    string displayDate = "";
+                    @{
+                        var ticketStatuses = new List<string>();
+                        ticketStatuses.Add("In Process");
+                        ticketStatuses.Add("On Hold");
+                        ticketStatuses.Add("Resolved");
+                        ticketStatuses.Add("Closed");
+                        ticketStatuses.Add("Re-Open");
+                        ticketStatuses.Add("Cancelled");
+                    }
+                    @foreach (var item in ticketStatuses)
+                    {
+                        var selectedStatus = item == selectedTicketStatus ? "selected" : "";
+                        <option value="@item" @selectedStatus>@item</option>
+                    }
+                </select>
+                <span class="error-message" style="color: red" id="admin-itticket-status-error"></span>
+            </div>*@
+                            @*<div class="form-group div-admin-itticket-closeddate col-6">
+                <label for="admin-itticket-closeddate" class="admin-itticket-closeddate-label" @isReadOnlyUser>Date*</label>
+                @{
+                    string displayDate = "";
 
-                                    if (Model.TicketViewModel.Status == "Resolved")
-                                    {
-                                        displayDate = Model.TicketViewModel.ResolvedDate?.ToString("yyyy-MM-dd");
-                                    }
-                                    else if (Model.TicketViewModel.Status == "Closed")
-                                    {
-                                        displayDate = Model.TicketViewModel.Closed_date?.ToString("yyyy-MM-dd");
-                                    }
-                                    else if (Model.TicketViewModel.Status == "Re-Open")
-                                    {
-                                        displayDate = Model.TicketViewModel.ReopenedDate?.ToString("yyyy-MM-dd");
-                                    }
-                                    else if (Model.TicketViewModel.Status == "On Hold")
-                                    {
-                                        displayDate = Model.TicketViewModel.OnHoldDate?.ToString("yyyy-MM-dd");
-                                    }
-                                    else if (Model.TicketViewModel.Status == "In Process")
-                                    {
-                                        displayDate = Model.TicketViewModel.InProcessDate?.ToString("yyyy-MM-dd");
-                                    }
-                                    else
-                                    {
-                                        displayDate = DateTime.Now.ToString("yyyy-MM-dd");
-                                    }
-                                }
-                                <input @isReadOnlyUser type="date" class="form-control form-control-sm mr-2" id="admin-itticketing-closeddate" value="@displayDate">
-                            </div>
+                    if (Model.TicketViewModel.Status == "Resolved")
+                    {
+                        displayDate = Model.TicketViewModel.ResolvedDate?.ToString("yyyy-MM-dd");
+                    }
+                    else if (Model.TicketViewModel.Status == "Closed")
+                    {
+                        displayDate = Model.TicketViewModel.Closed_date?.ToString("yyyy-MM-dd");
+                    }
+                    else if (Model.TicketViewModel.Status == "Re-Open")
+                    {
+                        displayDate = Model.TicketViewModel.ReopenedDate?.ToString("yyyy-MM-dd");
+                    }
+                    else if (Model.TicketViewModel.Status == "On Hold")
+                    {
+                        displayDate = Model.TicketViewModel.OnHoldDate?.ToString("yyyy-MM-dd");
+                    }
+                    else if (Model.TicketViewModel.Status == "In Process")
+                    {
+                        displayDate = Model.TicketViewModel.InProcessDate?.ToString("yyyy-MM-dd");
+                    }
+                    else
+                    {
+                        displayDate = DateTime.Now.ToString("yyyy-MM-dd");
+                    }
+                }
+                <input @isReadOnlyUser type="date" class="form-control form-control-sm mr-2" id="admin-itticketing-closeddate" value="@displayDate">
+            </div>*@
                         </div>
-                        <div class="admin-itticket-submit">
-                            <button type="button" class="btn btn-secondary mb-4 admin-it-ticket-back">Back</button>
-                            @if (Model.TicketViewModel.Status != "Cancelled" && Model.TicketViewModel.Status != "Closed")
-                            {
-                                <button @IsReadonlyButtonDisabled type="button" class="btn btn-primary btn-apply-admin-itticket-submit mb-4" data-ticketnum="@Model.TicketViewModel.TicketNo">Submit</button>
-                            }
-                        </div>
+                        @*<div class="admin-itticket-submit">
+            <button type="button" class="btn btn-secondary mb-4 admin-it-ticket-back">Back</button>
+            @if (Model.TicketViewModel.Status != "Cancelled" && Model.TicketViewModel.Status != "Closed")
+            {
+                <button @IsReadonlyButtonDisabled type="button" class="btn btn-primary btn-apply-admin-itticket-submit mb-4" data-ticketnum="@Model.TicketViewModel.TicketNo">Submit</button>
+            }
+        </div>*@
                     </div>
-                </form>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
+<div id="adminItTicketUploadedImgModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="adminItTicketUploadedImgModalLabel"></h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="admin-it-ticketing-uploaded-img">
+                    <div class="res-admin-it-ticket-uploaded-img" id="ticketing-uploaded-img-container">
+                        <img src="~/Assets/Sidebarimages/02_Employee.png">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
 @Html.Partial("CommonModalPopups")
 
 <script>
