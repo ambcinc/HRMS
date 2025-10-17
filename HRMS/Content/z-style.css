@@ -3159,6 +3159,134 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     margin-right: 15px;
 }
 
+
+
+
+
+#admin-ticket-it-Form {
+    font-size: 14px;
+}
+
+#admin-ticket-it-Form .admin-it-ticketing-title {
+    padding: 0;
+}
+
+#admin-ticket-it-Form .admin-it-ticketing-title .admin-emponboardview-leftarrow {
+    margin-right: 10px;
+    margin-top: 3px;
+    cursor: pointer;
+}
+
+#admin-ticket-it-Form .admin-ticket-it-view-block {
+    display: inline-flex;
+    width: 100%;
+}
+
+    #admin-ticket-it-Form .admin-ticket-it-view-block .admin-ticket-it-view-block-left {
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 20px 25px;
+    }
+
+    #admin-ticket-it-Form .admin-ticket-it-view-block .admin-ticket-it-view-block-right {
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 20px 25px;
+        margin-left: 25px;
+    }
+
+#admin-ticket-it-Form .form-group label {
+    color: #8B8B8B;
+    font-weight: bold;
+}
+
+#admin-ticket-it-Form .div-admin-itticket-status {
+    padding: 0;
+}
+
+#admin-ticket-it-Form .admin-itticket-info {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+#admin-ticket-it-Form .admin-itticket-info-img {
+    margin-right: 10px;
+}
+
+#admin-ticket-it-Form .admin-itticket-info-img i {
+    background: #ccc;
+    padding: 10px 10px;
+    border-radius: 25px;
+}
+
+#admin-ticket-it-Form .admin-itticket-info .admin-itticket-info-title {
+    color: #8B8B8B;
+    font-weight: bold;
+}
+
+    #admin-ticket-it-Form .admin-ticket-it-view-block-2,
+    #admin-ticket-it-Form .admin-ticket-it-view-block-3 {
+        display: inline-block;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        margin-top: 20px;
+        padding: 15px 30px;
+        width: 102%;
+    }
+
+#admin-ticket-it-Form .admin-ticket-it-view-block-2 .admin-itticket-info {
+    margin-bottom: 0;
+}
+
+#admin-ticket-it-Form .admin-ticket-it-view-block-2 .vertical-line {
+    margin-left: 15px;
+    border-left: 1px solid #8B8B8B;
+}
+
+#admin-ticket-it-Form .admin-ticket-it-view-block-title {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+#admin-ticket-it-Form .admin-ticket-it-view-block-3 .admin-ticket-it-view-block-desc {
+    display: inline-flex;
+    width: 100%;
+}
+
+#admin-ticket-it-Form .admin-ticket-it-view-block-3 .admin-itticket-info-title {
+    color: #212529;
+}
+
+#admin-ticket-it-Form .admin-ticket-it-view-block-3 .admin-itticket-info-desc {
+    color: #8B8B8B;
+}
+
+    #admin-ticket-it-Form .admin-ticket-it-view-block-3 .admin-itticket-info-download i {
+        cursor: pointer;
+    }
+
+
+#adminItTicketUploadedImgModal {
+    padding-right: 2px;
+}
+
+#adminItTicketUploadedImgModal .modal-content {
+    background: none;
+    text-align: center;
+    border: none;
+}
+
+#adminItTicketUploadedImgModal .modal-content .modal-header {
+    border-bottom: none;
+}
+
+#adminItTicketUploadedImgModal .modal-content .modal-title {
+    visibility: hidden;
+}
+
 /* admin it ticket form end */
 
 /* admin it ticket comment popup start */
