@@ -314,6 +314,30 @@ namespace HRMS.Controllers
                 return Json(new { success = false, message = ex.Message });
             }
         }
+        public ActionResult ItTicketResolve()
+        {
+            var cuserContext = SiteContext.GetCurrentUserContext();
+            var employeeId = cuserContext.EmpInfo.EmployeeID;
+
+            var statusOrder = new List<string>
+            {
+                "Open", "Re-Open", "In Process", "On Hold", "Resolved", "Closed", "Cancelled"
+            };
+
+            var tickets = _dbContext.IT_Ticket
+                .Where(x => x.AssignedToID == employeeId && x.TicketType == "IT")
+                .AsEnumerable()
+                .OrderBy(x => statusOrder.IndexOf(x.Status))
+                .ThenByDescending(x => x.Created_date)
+                .ToList();
+
+            return View("~/Views/EmployeeDashboard/ITTicketResolveView.cshtml", tickets);
+        }
+
+        public ActionResult ItTicketView(string ticketNo)
+        {
+            return View("~/Views/EmployeeDashboard/ItTicketView.cshtml");
+        }
 
     }
 }

@@ -1119,40 +1119,49 @@
                                                 }
                                             </div>
                                         </div>
-                                        <div class="col-lg-3 emp-ef-assetview-access-permission">
-                                            <div class="emp-ef-assetview-ap-title">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Email Groups</span>
+                                        if (!string.IsNullOrEmpty(Model.empOnboardingDetails.EmailGroupNames))
+                                        {
+                                            <div class="col-lg-3 emp-ef-assetview-access-permission">
+                                                <div class="emp-ef-assetview-ap-title">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>Email Groups</span>
+                                                </div>
+                                                <div class="emp-ef-assetview-ap-content">
+                                                    <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.EmailGroupNames</div>
+                                                </div>
                                             </div>
-                                            <div class="emp-ef-assetview-ap-content">
-                                                <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.EmailGroupNames</div>
+                                        }
+                                        if (!string.IsNullOrEmpty(Model.empOnboardingDetails.DesignToolNames))
+                                        {
+                                            <div class="col-lg-3 emp-ef-assetview-access-permission">
+                                                <div class="emp-ef-assetview-ap-title">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>Design Tools</span>
+                                                </div>
+                                                <div class="emp-ef-assetview-ap-content">
+                                                    <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.DesignToolNames</div>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="col-lg-3 emp-ef-assetview-access-permission">
-                                            <div class="emp-ef-assetview-ap-title">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Design Tools</span>
+                                        }
+                                        if (!string.IsNullOrEmpty(Model.empOnboardingDetails.DevelopmentToolNames))
+                                        {
+                                            <div class="col-lg-3 emp-ef-assetview-access-permission">
+                                                <div class="emp-ef-assetview-ap-title">
+                                                    <i class="fa-solid fa-circle-check"></i>
+                                                    <span>Development Tools</span>
+                                                </div>
+                                                <div class="emp-ef-assetview-ap-content">
+                                                    <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.DevelopmentToolNames</div>
+                                                </div>
                                             </div>
-                                            <div class="emp-ef-assetview-ap-content">
-                                                <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.DesignToolNames</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 emp-ef-assetview-access-permission">
-                                            <div class="emp-ef-assetview-ap-title">
-                                                <i class="fa-solid fa-circle-check"></i>
-                                                <span>Development Tools</span>
-                                            </div>
-                                            <div class="emp-ef-assetview-ap-content">
-                                                <div class="emp-ef-assetview-ap-content-list">@Model.empOnboardingDetails.DevelopmentToolNames</div>
-                                            </div>
-                                        </div>
-                                    }
-                                    else
-                                    {
-                                        <div style="color: #888; font-size: 14px;">No asset/access details available</div>
-                                    }
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <div style="color: #888; font-size: 14px;">No asset/access details available</div>
+                                        }
 
-                                </div>
+                                    </div>
 
                             </div>
 

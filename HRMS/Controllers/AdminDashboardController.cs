@@ -518,8 +518,7 @@ namespace HRMS.Controllers
 
                 var earlierEmploymentType = existingEmployee.EmployeeType;
                 if (existingEmployee != null)
-                {
-                    //In here in case of status chnage updating in emp login table as well
+                {                   
                     if (existingEmployee.EmployeeStatus != model.EmpInfo.EmployeeStatus)
                     {
                         var loginRelatedtoEmp = _dbContext.emplogins.Where(x => x.EmployeeID == existingEmployee.EmployeeID).FirstOrDefault();
@@ -529,8 +528,7 @@ namespace HRMS.Controllers
                             _dbContext.SaveChanges();
                         }
                     }
-
-                    // Update all properties of the existing entity
+                   
                     existingEmployee.EmployeeStatus = model.EmpInfo.EmployeeStatus;
                     existingEmployee.EmployeeName = model.EmpInfo.EmployeeName;
                     existingEmployee.FatherName = model.EmpInfo.FatherName;
@@ -792,7 +790,7 @@ namespace HRMS.Controllers
 
             try
             {
-                // Check if a file is uploaded
+               
                 if (file != null && file.ContentLength > 0)
                 {
                     List<emp_info> empList = new List<emp_info>();
@@ -1048,17 +1046,14 @@ namespace HRMS.Controllers
             {
                 try
                 {
-                    // Create a new Designation object
                     var designation = new Designation { Designation1 = newDesignation };
 
-                    // Add the new designation to the context and save changes
                     _dbContext.Designations.Add(designation);
                     _dbContext.SaveChanges();
 
                     model.Message = "Designation added successfully!";
                     model.StatusCode = 200;
-
-                    // Return a success message
+                                  
                     return Json(model, JsonRequestBehavior.AllowGet);
                 }
                 catch (Exception ex)
@@ -1084,8 +1079,7 @@ namespace HRMS.Controllers
 
                     model.Message = "Department added successfully!";
                     model.StatusCode = 200;
-
-                    // Return a success message
+                 
                     return Json(model, JsonRequestBehavior.AllowGet);
                 }
                 catch (Exception ex)
@@ -1105,11 +1099,9 @@ namespace HRMS.Controllers
             if (!string.IsNullOrEmpty(newClient))
             {
                 try
-                {
-                    // Create a new Designation object
+                {                   
                     var client = new Client { ClientName = newClient };
-
-                    // Add the new designation to the context and save changes
+                   
                     _dbContext.Clients.Add(client);
                     _dbContext.SaveChanges();
 
@@ -1123,7 +1115,7 @@ namespace HRMS.Controllers
                 {
                     model = ErrorHelper.CaptureError(ex);
 
-                    // Return a success message
+                   
                     return Json(model, JsonRequestBehavior.AllowGet);
                 }
             }

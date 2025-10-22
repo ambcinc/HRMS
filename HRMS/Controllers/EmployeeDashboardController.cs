@@ -44,9 +44,11 @@ namespace HRMS.Controllers
                 model.empOnboardingDetails = _dbContext.ITOnboardings.FirstOrDefault(x => x.EmployeeCode == employeeid);
 
                 int currentYear = DateTime.Now.Year;
+
                 model.empMaintanance = _dbContext.IT_Maintenance
-                                                 .Where(x => x.EmployeeID == employeeid && x.MaintenanceDate.Value.Year == currentYear)
-                                                 .ToList();
+      .Where(x => x.EmployeeID == employeeid && x.MaintenanceDate.HasValue && x.MaintenanceDate.Value.Year == currentYear)
+      .OrderByDescending(x => x.MaintenanceDate)  
+      .ToList();
 
                 model.EmpInfo = siteContext.EmpInfo; 
                 model.LoginInfo = siteContext.LoginInfo;
@@ -361,10 +363,6 @@ namespace HRMS.Controllers
             return Json(employees, JsonRequestBehavior.AllowGet);
         }
 
-        public ActionResult ItTicketResolve()
-        {
-            return View("~/Views/EmployeeDashboard/ITTicketResolveView.cshtml");
-        }
-
+       
     }
 }
