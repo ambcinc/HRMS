@@ -32,11 +32,11 @@
                         <div class="mb-4 emp-ef-exitagreementview-info-block emp-ef-exitagreementview-info-b2">
                             <div class="emp-ef-exitagreementview-block-content">
                                 This agreement is made at <span class="text-bold">Madurai</span> on 
-                                @((Model.DOR.HasValue) ? Model.DOR.Value.ToString("dd-MMM-yyyy") : "__________")
+                                @(Model.DOR?.ToString("dd-MMM-yyyy") ?? "-")
                                 between
                             </div>
                             <div class="emp-ef-exitagreementview-block-content"><span class="text-bold">M/s. AMBC Technologies P Limited</span>, a Company incorporated under the Companies Act, 1956 and having its administrative office at No 19, Jawahar Street, Gandhi Nagar, Madurai - 625 019, India (hereinafter called “the Company”) as First Party.</div>
-                            <div class="emp-ef-exitagreementview-block-content">@Model.EmployeeName (Employee code: @Model.EmployeeID, has been employed as @Model.Designation at AMBC Technologies (P) Ltd from DOJ to DOR.</div>
+                            <div class="emp-ef-exitagreementview-block-content">@Model.EmployeeName (Employee code: @Model.EmployeeID, has been employed as @Model.Designation at AMBC Technologies (P) Ltd from  @(Model.DOJ?.ToString("dd-MMM-yyyy") ?? "-") to  @(Model.DOR?.ToString("dd-MMM-yyyy") ?? "-").</div>
                         </div>
                         <div class="mb-4 emp-ef-exitagreementview-info-block emp-ef-exitagreementview-info-b3">
                             <div class="emp-ef-exitagreementview-block-content-part">PART I: Confidential Information</div>

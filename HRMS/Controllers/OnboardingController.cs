@@ -282,10 +282,9 @@ namespace HRMS.Controllers
                     if (model == null)
                         return Json(new { success = false, message = "Invalid onboarding data received." });
 
-                   
                     var existingOnboarding = _dbContext.ITOnboardings
                         .FirstOrDefault(o => o.EmployeeCode == model.EmployeeCode);
-                                      
+
                     if (existingOnboarding == null)
                     {
                         return Json(new
@@ -294,10 +293,10 @@ namespace HRMS.Controllers
                             message = "Onboarding record not found for this employee. Please verify employee details."
                         });
                     }
-                 
+
+                    // 🌟 Onboarding fields
                     existingOnboarding.CapitalAsset = model.CapitalAsset;
                     existingOnboarding.OtherAsset = model.OtherAsset;
-
                     existingOnboarding.EmailAccountAccess = model.EmailAccountAccess;
                     existingOnboarding.TeamsAccess = model.TeamsAccess;
                     existingOnboarding.OutlookAccess = model.OutlookAccess;
@@ -334,22 +333,60 @@ namespace HRMS.Controllers
                         .Where(e => e.EmployeeID == model.SubmittedByID)
                         .Select(e => e.EmployeeName)
                         .FirstOrDefault();
-                    existingOnboarding.SubmittedDate = model.SubmittedDate;
 
-                    var previousStatus = existingOnboarding.OnboardingStatus;                    
+                    existingOnboarding.SubmittedDate = model.SubmittedDate;
+                    var previousStatus = existingOnboarding.OnboardingStatus;
                     existingOnboarding.OnboardingStatus = model.OnboardingStatus;
                     existingOnboarding.UpdatedDate = DateTime.Now;
                     existingOnboarding.UpdatedBy = model.SubmittedByID;
 
                     _dbContext.Entry(existingOnboarding).State = EntityState.Modified;
+
+                    // 🌟 Update Asset table if Asset IDs are provided
+                    if (model.CapitalAsset != null)
+                    {
+                        var capitalAsset = _dbContext.Assets
+                            .FirstOrDefault(a => a.AssetID == model.CapitalAsset);
+
+                        if (capitalAsset != null)
+                        {
+                            capitalAsset.AllocatedEmployeeID = existingOnboarding.EmployeeCode;
+                            capitalAsset.AllocatedEmployeeName = existingOnboarding.EmployeeName;
+                            capitalAsset.Location = existingOnboarding.Location; 
+                            capitalAsset.AllocatedStatus = "Assigned";
+                            capitalAsset.AssignedBy = existingOnboarding.SubmittedByName;
+                            capitalAsset.AssignedByEmpID = model.SubmittedByID;
+                            capitalAsset.AssignedDate = DateTime.Now;
+
+                            _dbContext.Entry(capitalAsset).State = EntityState.Modified;
+                        }
+                    }
+
+                    if (model.OtherAsset != null)
+                    {
+                        var otherAsset = _dbContext.Assets
+                            .FirstOrDefault(a => a.AssetID == model.OtherAsset);
+
+                        if (otherAsset != null)
+                        {
+                            otherAsset.AllocatedEmployeeID = existingOnboarding.EmployeeCode;
+                            otherAsset.AllocatedEmployeeName = existingOnboarding.EmployeeName;
+                            otherAsset.Location = existingOnboarding.Location;
+                            otherAsset.AllocatedStatus = "Assigned";
+                            otherAsset.AssignedBy = existingOnboarding.SubmittedByName;
+                            otherAsset.AssignedByEmpID = model.SubmittedByID;
+                            otherAsset.AssignedDate = DateTime.Now;
+
+                            _dbContext.Entry(otherAsset).State = EntityState.Modified;
+                        }
+                    }
+
                     _dbContext.SaveChanges();
 
-
                     if (model.OnboardingStatus.Equals("Completed", StringComparison.OrdinalIgnoreCase) &&
-                              !string.Equals(previousStatus, "Completed", StringComparison.OrdinalIgnoreCase) &&
-                              !string.IsNullOrEmpty(existingOnboarding.EmployeeEmailID))
+                        !string.Equals(previousStatus, "Completed", StringComparison.OrdinalIgnoreCase) &&
+                        !string.IsNullOrEmpty(existingOnboarding.EmployeeEmailID))
                     {
-                        
                         var emailBody = RenderPartialToString(
                             this,
                             "_EmployeeOnboardingNotification",
@@ -361,7 +398,7 @@ namespace HRMS.Controllers
                         var emailRequest = new EmailRequest
                         {
                             Body = emailBody,
-                            ToEmail = existingOnboarding.EmployeeEmailID, 
+                            ToEmail = existingOnboarding.EmployeeEmailID,
                             CCEmail = ConfigurationManager.AppSettings["ITOnboardingCCEmail"],
                             Subject = $"Acknowledge Your Onboarding Details - {existingOnboarding.EmployeeName}"
                         };
@@ -369,7 +406,7 @@ namespace HRMS.Controllers
                         EMailHelper.SendEmail(emailRequest);
                     }
 
-                    return Json(new { success = true, message = "Onboarding details updated successfully." });
+                    return Json(new { success = true, message = "Onboarding and asset details updated successfully." });
                 }
             }
             catch (Exception ex)
@@ -377,7 +414,6 @@ namespace HRMS.Controllers
                 return Json(new { success = false, message = "Error updating onboarding: " + ex.Message });
             }
         }
-
 
         [HttpGet]
         public ActionResult ViewEmployee(string employeeCode)

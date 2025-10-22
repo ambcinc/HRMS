@@ -1,4 +1,5 @@
-﻿
+﻿@model IEnumerable<IT_Ticket>
+
 @{
     ViewBag.Title = "ITTicketResolveView";
 }
@@ -19,16 +20,16 @@
         padding-bottom: 25px;
     }
 
-    .emp-assigned-ticket-list-horizon .main-content {
-        margin-left: 0;
-        padding: 45px 25px 5px 25px;
-        width: 100% !important;
-    }
+        .emp-assigned-ticket-list-horizon .main-content {
+            margin-left: 0;
+            padding: 45px 25px 5px 25px;
+            width: 100% !important;
+        }
 
-    .emp-assigned-ticket-list-horizon #empAssignedTicketingFields {
-        background: #fff;
-        padding: 10px;
-    }
+        .emp-assigned-ticket-list-horizon #empAssignedTicketingFields {
+            background: #fff;
+            padding: 10px;
+        }
 
     .emp-assigned-ticketing-header {
         display: inline-flex;
@@ -180,29 +181,18 @@
 
                     <div class="col-lg-3 res-emp-assigned-ticketlisting-header-right">
                         <!-- Filters -->
-                        <div class="col-lg-6 res-emp-assigned-ticketlisting-status">                            
+                        <div class="col-lg-6 res-emp-assigned-ticketlisting-status">
                             <select class="form-control pointer" id="emp-assignedticket-status" name="emp-assignedticket-status">
-                                <option value="Status" selected="">
-                                    Status
-                                </option>
-                                <option value="1">
-                                    1
-                                </option>
-                                <option value="2">
-                                    2
-                                </option>
-                                <option value="3">
-                                    3
-                                </option>
-                                <option value="4">
-                                    4
-                                </option>
-                                <option value="5">
-                                    5
-                                </option>
-                            </select>                                                  
+                                <option value="" selected>Status</option>
+                                <option value="Open">Open</option>
+                                <option value="Re-Open">Re-Open</option>
+                                <option value="In Process">In Process</option>
+                                <option value="On Hold">On Hold</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Closed">Closed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
                         </div>
-
                     </div>
                 </div>
 
@@ -223,45 +213,59 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @foreach (var ticket in Model)
+                            {
                             <tr>
-                                <td>#1212</td>
-                                <td class="empassignedticketslisttable-userinfo">estsd</td>
+                                <td>#@ticket.TicketNo</td>
+                                <td class="empassignedticketslisttable-userinfo">@ticket.Description</td>
                                 <td>
-                                    Test user
+                                    @ticket.EmployeeName
                                 </td>
-                                <td>Software</td>
-                                <td class="res-emp-assigned-ticketlisting-priority "><div class="res-assigned-ticketlisting-color-high">High</div></td>
-                                <td>
-                                    22 Oct 2024
-                                </td>
+                                <td>@ticket.Category</td>
+                                <td class="res-emp-assigned-ticketlisting-priority">
+                                    <div class="@(ticket.Priority == "High" ? "res-assigned-ticketlisting-color-high"
+                           : ticket.Priority == "Medium" ? "res-assigned-ticketlisting-color-medium"
+                           : "res-assigned-ticketlisting-color-low")">
+                                        @ticket.Priority
+                                    </div>
+                                </td>                             
+                                <td>@(ticket.Created_date?.ToString("dd MMM yyyy") ?? "N/A")</td>
+                               
                                 <td class="res-emp-assignedticketlisting-location-info">
-                                    <div class="res-assignedticketlisting-location">Madurai</div>
+                                    <div class="res-assignedticketlisting-location">@ticket.Location</div>
                                 </td>
                                 <td class="res-emp-assignedticketlisting-assignedto">
-                                    -
+                                    @ticket.AssignedToName
                                 </td>
                                 <td class="res-emp-assignedticketlisting-status">
-                                    <div class="res-assignedticketlisting-status-level ticket-status-open">Open</div>
+                                    <div class="res-assignedticketlisting-status-level
+                        @(ticket.Status == "Open" ? "ticket-status-open" :
+                          ticket.Status == "Re-Open" ? "ticket-status-reopen" :
+                          ticket.Status == "In Process" ? "ticket-status-inprocess" :
+                          ticket.Status == "On Hold" ? "ticket-status-onhold" :
+                          ticket.Status == "Resolved" ? "ticket-status-pending" :
+                          ticket.Status == "Closed" ? "ticket-status-closed" :
+                          "ticket-status-cancelled")">
+                                        @ticket.Status.Trim()
+                                    </div>
                                 </td>
+
                                 <td style="text-align:center;">
                                     <span class="assignedticketlisting-list-edit">
-                                        <i class="fas fa-ellipsis-v assignedticketlisting-edit-dropdown" onclick="toggleAssignedTicketinglistActionOptions(this)"></i>
+                                        <i class="fas fa-ellipsis-v assignedticketlisting-edit-dropdown"
+                                           onclick="toggleAssignedTicketinglistActionOptions(this)"></i>
                                         <div class="assignedticketlisting-options" style="display:none">
-                                            <a class="dropdown-item assignedticketlisting-info-view" data-ticketnum="1212">View</a>
+                                            <a class="dropdown-item assignedticketlisting-info-view"
+                                               data-ticketnum="@ticket.TicketNo">View</a>
                                         </div>
                                     </span>
                                 </td>
                             </tr>
-
-                        </tbody>
+                            }
+                            </tbody>
 
                     </table>
                 </div>
-
-
-
-
-
             </div>
 
         </div>
@@ -279,9 +283,7 @@
                 autoWidth: false,
                 lengthMenu: [[10, 20, 50, -1], [10, 20, 50, "All"]],
                 columnDefs: [
-                    { orderable: false, targets: 0 },
-                    { orderable: false, targets: 1 },
-                    { orderable: false, targets: 3 }
+                    { orderable: false, targets: [0, 1, 3] }
                 ]
             });
 
@@ -289,25 +291,41 @@
                 table.search(this.value).draw();
             });
 
+        
             $(document).on('change', 'select[name="adminitticketlisttable_length"]', function () {
                 table.page.len($(this).val()).draw();
             });
 
-        }
+            $(document).on('change', '#emp-assignedticket-status', function () {
+                var selectedStatus = $(this).val().trim(); // remove any extra spaces
 
+                if (selectedStatus === "" || selectedStatus === "Status") {
+                    table.column(8).search('').draw();
+                } else {
+                    // escape regex special characters for safety
+                    var escapedStatus = selectedStatus.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+                    // 🔸 Don't use ^ $ — allow DataTables to match the cell text without issues
+                    table.column(8).search(escapedStatus, true, false).draw();
+                }
+            });
+
+        }
+        
         $('.admin-it-ticket-title-header').append(`
-            <label>
-              Show
-              <select name="empassignedticketlisttable_length" aria-controls="empassignedticketlisttable" class="">
+        <label>
+            Show
+            <select name="empassignedticketlisttable_length" aria-controls="empassignedticketlisttable" class="">
                 <option value="10">10</option>
                 <option value="20">20</option>
                 <option value="50">50</option>
                 <option value="-1">All</option>
-              </select>
-              entries
-            </label>
-        `);
+            </select>
+            entries
+        </label>
+    `);
     });
+
 
     function toggleAssignedTicketinglistActionOptions(iconElement) {
         const optionsMenu = $(iconElement).next('.assignedticketlisting-options');
@@ -315,4 +333,8 @@
         optionsMenu.toggle();
     }
 
+    $(document).on('click', '.assignedticketlisting-info-view', function () {
+        var ticketNo = $(this).data('ticketnum');
+        window.location.href = "/EmpTicketing/ItTicketView?ticketNo=" + ticketNo;
+    });
 </script>

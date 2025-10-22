@@ -56,7 +56,6 @@ namespace HRMS.Controllers
             return View("~/Views/Itsupport/VendorAdd.cshtml", model);
         }
 
-
         [HttpPost]
         public ActionResult AddVendor(VendorList vendor)
         {
@@ -66,13 +65,30 @@ namespace HRMS.Controllers
                 var existingVendor = _dbContext.VendorLists.Find(vendor.VedorID);
                 if (existingVendor == null)
                 {
+                    // 🆕 New Vendor — Add and send email
                     vendor.Status = "Pending";
                     _dbContext.VendorLists.Add(vendor);
-                    model.Message = "Vendor details Added successfully!.";
+                    _dbContext.SaveChanges();
+
+                    // ✅ Only for new vendor
+                    var emailBody = RenderPartialToString(this, "_VendorAddEmailNotification", vendor, ViewData, TempData);
+
+                    var emailRequest = new EmailRequest()
+                    {
+                        Body = emailBody,
+                        ToEmail = ConfigurationManager.AppSettings["VendorEmailsTo"],
+                        CCEmail = ConfigurationManager.AppSettings["VendorEmailsCC"],
+                        Subject = "New Vendor Approval Request",
+                    };
+
+                    EMailHelper.SendEmail(emailRequest);
+
+                    model.Message = "Vendor details added successfully!";
                     model.StatusCode = 200;
                 }
                 else
                 {
+                    // ✏️ Existing Vendor — Just update, no email
                     existingVendor.VendorName = vendor.VendorName;
                     existingVendor.VendorEmail = vendor.VendorEmail;
                     existingVendor.VendorContact = vendor.VendorContact;
@@ -81,24 +97,12 @@ namespace HRMS.Controllers
                     existingVendor.VendorGST = vendor.VendorGST;
                     existingVendor.CreatedBy = vendor.CreatedBy;
                     existingVendor.CreatedDate = vendor.CreatedDate;
-                    model.Message = "Vendor details updated successfully!.";
+
+                    _dbContext.SaveChanges();
+
+                    model.Message = "Vendor details updated successfully!";
                     model.StatusCode = 200;
                 }
-                _dbContext.SaveChanges();
-
-                // Generate email body using the partial view
-                var emailBody = RenderPartialToString(this, "_VendorAddEmailNotification", vendor, ViewData, TempData);
-
-                var emailRequest = new EmailRequest()
-                {
-                    Body = emailBody,
-                    ToEmail = ConfigurationManager.AppSettings["VendorEmailsTo"],
-                    CCEmail = ConfigurationManager.AppSettings["VendorEmailsCC"],
-                    Subject = "New Vendor Approval Request",
-                };
-
-                EMailHelper.SendEmail(emailRequest);
-
 
                 return Json(model, JsonRequestBehavior.AllowGet);
             }
@@ -108,6 +112,7 @@ namespace HRMS.Controllers
                 return Json(model, JsonRequestBehavior.AllowGet);
             }
         }
+
 
 
         //Vendor Approve
