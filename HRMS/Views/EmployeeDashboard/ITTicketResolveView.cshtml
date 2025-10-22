@@ -3,5 +3,316 @@
     ViewBag.Title = "ITTicketResolveView";
 }
 
-<h2>ITTicketResolveView</h2>
 
+<style>
+    .error-message {
+        color: red;
+    }
+
+    .form-control.error {
+        border-color: red;
+    }
+
+    .emp-assigned-ticket-list-horizon {
+        background: #efefef;
+        min-height: 95vh;
+        padding-bottom: 25px;
+    }
+
+    .emp-assigned-ticket-list-horizon .main-content {
+        margin-left: 0;
+        padding: 45px 25px 5px 25px;
+        width: 100% !important;
+    }
+
+    .emp-assigned-ticket-list-horizon #empAssignedTicketingFields {
+        background: #fff;
+        padding: 10px;
+    }
+
+    .emp-assigned-ticketing-header {
+        display: inline-flex;
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0px;
+    }
+
+    .res-emp-assigned-ticketlisting-header-right {
+        display: inline-flex;
+        justify-content: right;
+    }
+
+    #empassignedticketslisttable_length,
+    #empassignedticketslisttable_filter {
+        display: none;
+    }
+
+    .emp-assigned-ticket-list-horizon #empassignedticketslisttable thead th:first-child {
+        border-top-left-radius: 5px;
+    }
+
+    #empassignedticketslisttable .assignedticketlisting-list-edit i.assignedticketlisting-edit-dropdown {
+        padding: 3px 6px;
+        border-radius: 2px;
+        text-align: center;
+        cursor: pointer;
+        font-size: 12px;
+    }
+
+    #empassignedticketslisttable .assignedticketlisting-list-edit .assignedticketlisting-options {
+        position: absolute;
+        background: white;
+        box-shadow: 0px 1px 3px 1px #ccc;
+        text-align: left;
+        right: 20px;
+        cursor: pointer;
+        padding: 3px 0;
+        z-index: 1;
+    }
+
+    .res-assigned-ticketlisting-color-high {
+        color: red;
+    }
+
+    .res-assigned-ticketlisting-color-medium {
+        color: orange;
+    }
+
+    .res-assigned-ticketlisting-color-low {
+        color: #50BEEA;
+    }
+
+    #empassignedticketslisttable .res-assignedticketlisting-status-level {
+        width: 80px;
+        text-align: center;
+        padding: 5px 0px;
+        font-size: 13px;
+        border-radius: 1px;
+    }
+
+    #emp-assignedticket-status {
+        border: none;
+    }
+
+    .ticket-status-open {
+        background: #191970;
+        color: #FFFFFF;
+        border: 1px solid #191970;
+    }
+
+
+    .ticket-status-onhold {
+        background: #FF8C00;
+        color: #FFFFFF;
+        border: 1px solid #FF8C00;
+    }
+
+
+    .ticket-status-inprocess {
+        background: #9932CC;
+        color: #FFFFFF;
+        border: 1px solid #9932CC;
+    }
+
+
+    .ticket-status-closed {
+        background: #696969;
+        color: #FFFFFF;
+        border: 1px solid #696969;
+    }
+
+    .ticket-status-pending {
+        background: #2E8B57;
+        color: #FFFFFF;
+        border: 1px solid #2E8B57;
+    }
+
+
+    .ticket-status-re-open {
+        background: #DAA520;
+        color: #FFFFFF;
+        border: 1px solid #DAA520;
+    }
+
+    .ticket-status-cancelled {
+        background: #B22222;
+        color: #FFFFFF;
+        border: 1px solid #B22222;
+    }
+
+    .ticket-status-acknowledge {
+        background: #4EA72E;
+        color: #fff;
+        border: 0px solid #4EA72E;
+    }
+</style>
+@Html.Partial("_EmployeeNavbar")
+
+
+<div class="container-fluid emp-assigned-ticket-list-horizon">
+    <div class="main-content container-fluid">
+        <div class="content employee-raiseticketing">
+            <div class="emp-assignedticketing-container">
+                <div class="row res-emp-assignedticketing-header">
+                    <div class="col-lg-3 res-emp-assignedticketing-title">
+                        <h4 class="assignedticketing-pagetitle">Assigned Tickets</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="EmpTicket-assigned-container" id="empAssignedTicketingFields">
+
+                <div class="row mb-2 align-items-center emp-assigned-ticketing-header">
+                    <div class="col-lg-3 col-md-6 admin-it-ticket-title-header">
+                        @*<h4 class="ml-1">IT Ticketing</h4>*@
+                    </div>
+
+                    <div class="col-lg-4 navbarl1 col-sm-12 col-md-12 res-emp-empman-search">
+                        <div class="search-container">
+                            <div class="input-group" style="border-radius: 20px;">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="background-color: transparent; border-right: none; border-radius: 5px 0 0 5px; height: 35px;"><i class="fas fa-search" style="color: #369479"></i></span>
+                                </div>
+                                <input type="text" placeholder="Search By Keyword" class="advancesearch it-search form-control" aria-label="Search By Keyword" style="border-radius: 0 5px 5px 0; height: 35px; font-size: 14px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 res-emp-assigned-ticketlisting-header-right">
+                        <!-- Filters -->
+                        <div class="col-lg-6 res-emp-assigned-ticketlisting-status">                            
+                            <select class="form-control pointer" id="emp-assignedticket-status" name="emp-assignedticket-status">
+                                <option value="Status" selected="">
+                                    Status
+                                </option>
+                                <option value="1">
+                                    1
+                                </option>
+                                <option value="2">
+                                    2
+                                </option>
+                                <option value="3">
+                                    3
+                                </option>
+                                <option value="4">
+                                    4
+                                </option>
+                                <option value="5">
+                                    5
+                                </option>
+                            </select>                                                  
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="res-emp-assigned-ticket-listing-table table-responsive" id="assigned-ticketing-table-container">
+                    <table id="empassignedticketslisttable" class="display empassignedticketslisttable" style="width: 100%;">
+                        <thead style="background-color: #3E78CF; border-radius: 10px;">
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Ticket Description</th>
+                                <th>Raised By</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Raised On</th>
+                                <th>Location</th>
+                                <th>Assigned To</th>
+                                <th>Status</th>
+                                <th style="text-align:center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1212</td>
+                                <td class="empassignedticketslisttable-userinfo">estsd</td>
+                                <td>
+                                    Test user
+                                </td>
+                                <td>Software</td>
+                                <td class="res-emp-assigned-ticketlisting-priority "><div class="res-assigned-ticketlisting-color-high">High</div></td>
+                                <td>
+                                    22 Oct 2024
+                                </td>
+                                <td class="res-emp-assignedticketlisting-location-info">
+                                    <div class="res-assignedticketlisting-location">Madurai</div>
+                                </td>
+                                <td class="res-emp-assignedticketlisting-assignedto">
+                                    -
+                                </td>
+                                <td class="res-emp-assignedticketlisting-status">
+                                    <div class="res-assignedticketlisting-status-level ticket-status-open">Open</div>
+                                </td>
+                                <td style="text-align:center;">
+                                    <span class="assignedticketlisting-list-edit">
+                                        <i class="fas fa-ellipsis-v assignedticketlisting-edit-dropdown" onclick="toggleAssignedTicketinglistActionOptions(this)"></i>
+                                        <div class="assignedticketlisting-options" style="display:none">
+                                            <a class="dropdown-item assignedticketlisting-info-view" data-ticketnum="1212">View</a>
+                                        </div>
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+
+
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        if (!$.fn.DataTable.isDataTable('.empassignedticketslisttable')) {
+            var table = $('.empassignedticketslisttable').DataTable({
+                paging: true,
+                searching: true,
+                ordering: false,
+                info: true,
+                autoWidth: false,
+                lengthMenu: [[10, 20, 50, -1], [10, 20, 50, "All"]],
+                columnDefs: [
+                    { orderable: false, targets: 0 },
+                    { orderable: false, targets: 1 },
+                    { orderable: false, targets: 3 }
+                ]
+            });
+
+            $(document).on('keyup', '.it-search', function () {
+                table.search(this.value).draw();
+            });
+
+            $(document).on('change', 'select[name="adminitticketlisttable_length"]', function () {
+                table.page.len($(this).val()).draw();
+            });
+
+        }
+
+        $('.admin-it-ticket-title-header').append(`
+            <label>
+              Show
+              <select name="empassignedticketlisttable_length" aria-controls="empassignedticketlisttable" class="">
+                <option value="10">10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+                <option value="-1">All</option>
+              </select>
+              entries
+            </label>
+        `);
+    });
+
+    function toggleAssignedTicketinglistActionOptions(iconElement) {
+        const optionsMenu = $(iconElement).next('.assignedticketlisting-options');
+        $('.assignedticketlisting-options').not(optionsMenu).hide();
+        optionsMenu.toggle();
+    }
+
+</script>
