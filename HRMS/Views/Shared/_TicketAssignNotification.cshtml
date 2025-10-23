@@ -1,0 +1,103 @@
+﻿@model HRMS.IT_Ticket
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Ticket Assignment Notification</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f6f8fa;
+            color: #333;
+            padding: 20px;
+        }
+
+        .email-container {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #0078d4;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #e2e2e2;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <h2>🎫 Ticket Assigned to You</h2>
+
+        <p>Dear @Model.AssignedToName,</p>
+
+        <p>
+            A new IT support ticket has been assigned to you. Please review the details below and resolve it as soon as possible.
+        </p>
+
+        <table>
+            <tr>
+                <td><strong>Ticket No:</strong></td>
+                <td>@Model.TicketNo</td>
+            </tr>
+            <tr>
+                <td><strong>Title / Issue:</strong></td>
+                <td>@Model.Subject</td>
+            </tr>
+            <tr>
+                <td><strong>Description:</strong></td>
+                <td>@Model.Description</td>
+            </tr>
+            <tr>
+                <td><strong>Status:</strong></td>
+                <td>@Model.Status</td>
+            </tr>
+            <tr>
+                <td><strong>Priority:</strong></td>
+                <td>@Model.Priority</td>
+            </tr>
+            <tr>
+                <td><strong>Raised By:</strong></td>
+                <td>@Model.EmployeeName (@Model.EmployeeID)</td>
+            </tr>
+            <tr>
+                <td><strong>Assigned By:</strong></td>
+                <td>@Model.AssignedByName (@Model.AssignedByID)</td>
+            </tr>
+            <tr>
+                <td><strong>Assigned Date:</strong></td>
+                <td>@DateTime.Now.ToString("dd-MMM-yyyy hh:mm tt")</td>
+            </tr>
+        </table>
+
+        <p>
+            Please ensure timely resolution and update the ticket status accordingly.
+        </p>
+
+        <div class="footer">
+            Regards,<br />
+            <strong>IT Support Team</strong><br />
+            This is an automated message. Please do not reply.
+        </div>
+    </div>
+</body>
+</html>

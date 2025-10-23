@@ -95,64 +95,69 @@
                         <tbody>
                             @foreach (var emp in Model.OnboardingEmployees)
                             {
-                                <tr>
-                                    <td><input type="checkbox" class="emponboardlist-check" data-empcode="@emp.EmployeeCode"></td>
-                                    <td>@emp.EmployeeCode</td>
-                                    <td class="emponboardlist-userinfo">
-                                        <div class="emponboardlist-userinfo-name">
-                                            <span class="emponboardlist-image-btn">
-                                                @if (!string.IsNullOrEmpty(emp.EmpImagePath))
-                                                {
-                                                    <img src="~/Assets/EmpImages/@emp.EmpImagePath"
-                                                         alt="Emp"
-                                                         style="width: 25px; height: 25px; border-radius: 50%; object-fit: cover;" />
-                                                }
-                                                else
-                                                {
-                                                    <div class="profile-fallback">
-                                                        @(!string.IsNullOrEmpty(emp.EmployeeName) ? emp.EmployeeName.Substring(0, 1).ToUpper() : "?")
-                                                    </div>
-                                                }
-                                            </span>
-
-                                            <span class="emponboardlist-id-select" data-empcode="@emp.EmployeeCode" style="margin-left: 5px; color: #3E78CF; cursor:pointer;">
-                                                @emp.EmployeeName
-                                            </span>
-                                        </div>
-
-                                    </td>
-                                    <td>
-                                        @(emp.DOJ.HasValue ? emp.DOJ.Value.ToString("dd-MM-yyyy") : "N/A")
-                                    </td>
-                                    <td>@emp.EmploymentType</td>
-                                    <td>@emp.Department</td>
-                                    <td>@emp.Location</td>
-                                    <td>@emp.CapitalAsset</td>
-                                    <td class="@(emp.OnboardingStatus == "Completed" ? "status-completed" : "status-pending")">
-                                        @emp.OnboardingStatus
-                                    </td>
-                                    <td>@emp.SubmittedByName</td>
-                                    <td style="text-align:center;">
-                                        @if (emp.OnboardingStatus == "Completed")
-                                        {
-                                            <span class="emponboardlist-list-edit">
-                                                <i class="fas fa-ellipsis-v emponboardlist-edit-dropdown" onclick="toggleEmpOnboardlistActionOptions(this)"></i>
-                                                <div class="emponboardlist-options" style="display:none">
-                                                    <a class="dropdown-item emponboardlist-info-view" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("ViewEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">View</a>
-                                                    <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode" onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">Edit</a>
-                                                    <a class="dropdown-item emponboardlist-info-delete" data-empcode="@emp.EmployeeCode" data-toggle="modal" data-target="#adminOnboardDeleteModal">Delete</a>
+                            <tr>
+                                <td><input type="checkbox" class="emponboardlist-check" data-empcode="@emp.EmployeeCode"></td>
+                                <td>@emp.EmployeeCode</td>
+                                <td class="emponboardlist-userinfo">
+                                    <div class="emponboardlist-userinfo-name">
+                                        <span class="emponboardlist-image-btn">
+                                            @if (!string.IsNullOrEmpty(emp.EmpImagePath))
+                                            {
+                                                <img src="~/Assets/EmpImages/@emp.EmpImagePath"
+                                                     alt="Emp"
+                                                     style="width: 25px; height: 25px; border-radius: 50%; object-fit: cover;" />
+                                            }
+                                            else
+                                            {
+                                                <div class="profile-fallback">
+                                                    @(!string.IsNullOrEmpty(emp.EmployeeName) ? emp.EmployeeName.Substring(0, 1).ToUpper() : "?")
                                                 </div>
-                                            </span>
-                                        }
-                                        else if (emp.OnboardingStatus == "Pending")
-                                        {
-                                            <button class="btn btn-sm emponboardlist-add"
-                                                    onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">
-                                                Add
-                                            </button>
-                                        }
-                                    </td>
-                                </tr>
+                                            }
+                                        </span>
+
+                                        <span class="emponboardlist-id-select" data-empcode="@emp.EmployeeCode" style="margin-left: 5px; color: #3E78CF; cursor:pointer;">
+                                            @emp.EmployeeName
+                                        </span>
+                                    </div>
+
+                                </td>
+                                <td>
+                                    @(emp.DOJ.HasValue ? emp.DOJ.Value.ToString("dd-MM-yyyy") : "N/A")
+                                </td>
+                                <td>@emp.EmploymentType</td>
+                                <td>@emp.Department</td>
+                                <td>@emp.Location</td>
+                                <td>@emp.CapitalAsset</td>
+                                <td class="@(emp.OnboardingStatus == "Completed" ? "status-completed" : "status-pending")">
+                                    @emp.OnboardingStatus
+                                </td>
+                                <td>@emp.SubmittedByName</td>
+                                <td style="text-align:center;">
+                                    @if (emp.OnboardingStatus == "Completed")
+                                    {
+                                        <span class="emponboardlist-list-edit">
+                                            <i class="fas fa-ellipsis-v emponboardlist-edit-dropdown" onclick="toggleEmpOnboardlistActionOptions(this)"></i>
+                                            <div class="emponboardlist-options" style="display:none">
+                                                <a class="dropdown-item emponboardlist-info-view" data-empcode="@emp.EmployeeCode"
+                                                   onclick="window.location.href='@Url.Action("ViewEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode })'">View</a>
+
+                                                <a class="dropdown-item emponboardlist-info-edit" data-empcode="@emp.EmployeeCode"
+                                                   onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode, isEditMode = true })'">Edit</a>
+
+                                                <a class="dropdown-item emponboardlist-info-delete" data-empcode="@emp.EmployeeCode"
+                                                   data-toggle="modal" data-target="#adminOnboardDeleteModal">Delete</a>
+                                            </div>
+                                        </span>
+                                    }
+                                    else if (emp.OnboardingStatus == "Pending")
+                                    {
+                                        <button class="btn btn-sm emponboardlist-add"
+                                                onclick="window.location.href='@Url.Action("AddEmployee", "Onboarding", new { employeeCode = emp.EmployeeCode, isEditMode = false })'">
+                                            Add
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
                             }
                         </tbody>
 

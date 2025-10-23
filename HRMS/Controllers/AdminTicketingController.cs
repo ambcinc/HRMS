@@ -1,5 +1,6 @@
 ﻿using HRMS.Helpers;
 using HRMS.Models;
+using HRMS.Models.Employee;
 using Newtonsoft.Json;
 using OfficeOpenXml;
 using System;
@@ -14,6 +15,7 @@ using System.Web.Mvc;
 
 namespace HRMS.Controllers
 {
+    using static HRMS.Helpers.PartialViewHelper;
     public class AdminTicketingController : BaseController
     {
         private readonly HRMS_EntityFramework _dbContext;
@@ -178,17 +180,36 @@ namespace HRMS.Controllers
                 var ticket = _dbContext.IT_Ticket.FirstOrDefault(t => t.TicketNo == ticketNo);
                 if (ticket == null)
                     return Json(new { success = false, message = "Ticket not found." });
-              
+
                 ticket.Status = status;
-               
                 ticket.AssignedToID = assignedToId;
                 ticket.AssignedToName = assignedToName;
-               
+
+                var emp = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == assignedToId);
                 var currentUser = SiteContext.GetCurrentUserContext();
+
                 ticket.AssignedByID = currentUser.EmpInfo.EmployeeID;
                 ticket.AssignedByName = currentUser.EmpInfo.EmployeeName;
 
                 _dbContext.SaveChanges();
+             
+                var emailBody = RenderPartialToString(
+                    this,
+                    "_TicketAssignNotification",
+                    ticket,
+                    ViewData,
+                    TempData
+                );
+              
+                var emailRequest = new EmailRequest
+                {
+                    Body = emailBody,
+                    ToEmail = emp?.OfficalEmailid,
+                    CCEmail = ConfigurationManager.AppSettings["ITSupportGroupEmail"],
+                    Subject = $"Ticket #{ticket.TicketNo} has been assigned to you"
+                };
+
+                EMailHelper.SendEmail(emailRequest);
 
                 return Json(new { success = true });
             }

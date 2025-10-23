@@ -14,7 +14,7 @@ namespace HRMS.Models
     {
         public string EmployeeID { get; set; }
         public string EmployeName { get; set; }
-        public DateTime? DoJ { get; set; }
+        public DateTime? DoE { get; set; }       
         public string EmployeeType { get; set; }
         public string Department { get; set; }
         public string Designation { get; set; }

@@ -18,6 +18,11 @@
         border: 1px solid red !important;
     }
 
+    .img-area.is-invalid {
+        border: 2px solid red;
+        padding: 2px; /* optional, for better visual */
+    }
+
     .is-invalid {
         border: 1px solid red !important;
     }
@@ -453,8 +458,8 @@
                         </div>
 
                         <div class="col-lg-2">
-                            <div class="admin-empexitreview-types">Reporting Manager</div>
-                            <div class="admin-empexitreview-types-info">reporting Manager</div>
+                            <div class="admin-empexitreview-types">Status</div>
+                            <div class="admin-empexitreview-types-info">@Model.EmpStatus</div>
                         </div>
 
                         <div class="col-lg-2">
@@ -630,7 +635,7 @@
                             @if ((Model.MainAssets == null || !Model.MainAssets.Any()) &&
                                  (Model.OtherAssets == null || !Model.OtherAssets.Any()))
                             {
-                                <div class="text-muted">No assets allocated for this employee.</div>
+                                <div class="text-muted ml-3">No assets allocated for this employee.</div>
                             }
 
                         </div>

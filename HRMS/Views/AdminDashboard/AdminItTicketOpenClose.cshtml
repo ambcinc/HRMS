@@ -137,7 +137,11 @@
                                     </div>
                                     <div class="admin-itticket-info-block">
                                         <div class="admin-itticket-info-title">Ticket Raised By</div>
-                                        <div class="admin-itticket-info-desc">@Model.TicketViewModel.EmployeeName <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                                        <div class="admin-itticket-info-desc">
+                                            @Model.TicketViewModel.EmployeeName <i class="fa-solid fa-dot"></i>   @(Model.TicketViewModel.Created_date.HasValue
+        ? Model.TicketViewModel.Created_date.Value.ToString("dd MMM yyyy, h:mmtt")
+        : "—")
+                                                                            </div>
                                     </div>
                                 </div>
                                 <div class="vertical-line"></div>
@@ -203,7 +207,7 @@
                                         <div class="admin-itticket-info-block">
                                             <div class="admin-itticket-info-title">@fileNameOnly</div>
                                             <div class="admin-itticket-info-desc">
-                                                244 KB <i class="fa-solid fa-dot"></i>
+                                               <i class="fa-solid fa-dot"></i>
                                                 Uploaded by @Model.TicketViewModel.EmployeeName
                                                 <i class="fa-solid fa-dot"></i>
                                                 @(Model.TicketViewModel.Created_date.HasValue

@@ -773,6 +773,7 @@
     <Content Include="Views\EmployeeDashboard\ITTicketResolveView.cshtml" />
     <Content Include="Views\AdminDashboard\_TicketCategoryTable.cshtml" />
     <Content Include="Views\EmployeeDashboard\ItTicketView.cshtml" />
+    <Content Include="Views\Shared\_TicketAssignNotification.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -23,12 +23,10 @@
                     ? ImageHelper.GetDefaultOtherAssetImage(selectedAsset.AssetType)
                     : ImageHelper.GetDefaultAssetImage(selectedAsset.AssetType);
             }
-
-            // Populate popup
+                    
             var $popup = $('#empexitreview-damaged-popup');
             $popup.find('.empexitreview-original-info img').attr('src', selectedAsset.OriginalImageSrc);
-
-            // Populate existing damage info if any
+          
             var existingCost = $asset.find('.empexitreview-fields-damaged-cost').val();
             var existingRemarks = $asset.find('.empexitreview-damaged-textarea').val();
             var existingImg = $asset.find('.img-area img').attr('src');
@@ -59,31 +57,51 @@
         reader.readAsDataURL(this.files[0]);
     });
 
-    // --- Send single damage image to HR ---
     $(document).on('click', '.admin-empexitreview-damaged-send-btn', function () {
         var $popup = $('#empexitreview-damaged-popup');
-        var cost = $popup.find('.empexitreview-fields-damaged-cost').val();
-        var remarks = $popup.find('.empexitreview-damaged-textarea').val();
+        var cost = $popup.find('.empexitreview-fields-damaged-cost');
+        var remarks = $popup.find('.empexitreview-damaged-textarea');
         var fileInput = $popup.find('.empexitreview-damage-file')[0];
-        var imgSrc = $popup.find('.img-area img').attr('src');
+        var $imgArea = $popup.find('.img-area');
+        var $imgErrorMsg = $popup.find('.img-error-msg');
+        var $loader = $popup.find('.popup-spinner-container');
 
-        if (!cost || !remarks) {
-            alert("Please enter cost and comments before sending.");
-            return;
+        var isValid = true;
+       
+        cost.removeClass('is-invalid');
+        remarks.removeClass('is-invalid');
+        $imgArea.removeClass('is-invalid');
+        $imgErrorMsg.hide();
+
+        if (!cost.val()) {
+            cost.addClass('is-invalid');
+            isValid = false;
+        }
+
+        if (!remarks.val()) {
+            remarks.addClass('is-invalid');
+            isValid = false;
         }
 
         if (!fileInput || fileInput.files.length === 0) {
-            alert("Please select a damage image before sending.");
-            return;
+            $imgArea.addClass('is-invalid');
+            $imgErrorMsg.show();
+            isValid = false;
         }
 
-        // --- AJAX to send single image ---
+        if (!isValid) {
+            $popup.find('.is-invalid:first').focus();
+            return;
+        }
+              
+        $loader.show();
+
         var formData = new FormData();
         formData.append("EmployeeID", $('#hdnEmployeeCode').val());
         formData.append("AssetID", selectedAsset.AssetID);
         formData.append("AssetType", selectedAsset.AssetType);
-        formData.append("Remarks", remarks);
-        formData.append("Cost", cost);
+        formData.append("Remarks", remarks.val());
+        formData.append("Cost", cost.val());
         formData.append("DamageImageFile", fileInput.files[0]);
 
         $.ajax({
@@ -104,10 +122,8 @@
                         var $assetDiv = $('.admin-empexitreview-content-info-fields-asset[data-sno="' + selectedSno + '"]');
 
                         $assetDiv.find(".empexitreview-condition").val("Damaged").trigger("change");
-
-                        $assetDiv.find(".empexitreview-fields-damaged-cost").val(cost);
-                        $assetDiv.find(".empexitreview-damaged-textarea").val(remarks);
-
+                        $assetDiv.find(".empexitreview-fields-damaged-cost").val(cost.val());
+                        $assetDiv.find(".empexitreview-damaged-textarea").val(remarks.val());
                         $assetDiv.find(".img-area img").attr("src", imgSrc);
                         $assetDiv.find(".damaged-icon").show();
 
@@ -142,16 +158,30 @@
                 $messageBox
                     .text("Error sending damage notification.")
                     .css({ color: "red", display: "block" });
+            },
+            complete: function () {               
+                $loader.hide();
             }
         });
     });
 
+
     // --- Copy popup values to asset div if modal closed without sending ---
     $(document).on('hidden.bs.modal', '#empexitreview-damaged-popup', function () {
+        var $popup = $(this);
+               
+        $popup.find('.empexitreview-fields-damaged-cost').val('');
+        $popup.find('.empexitreview-damaged-textarea').val('');
+        $popup.find('.empexitreview-damage-file').val('');
+        $popup.find('.img-area img').attr('src', '~/Assets/dummy-image.png');
+
+        $popup.find('.is-invalid').removeClass('is-invalid');
+        $popup.find('.img-error-msg').hide();
+      
+        $popup.find('.success-message .successtext').text('').hide();
+   
         if (selectedSno) {
             var $assetDiv = $('.admin-empexitreview-content-info-fields-asset[data-sno="' + selectedSno + '"]');
-            var $popup = $('#empexitreview-damaged-popup');
-
             var cost = $popup.find('.empexitreview-fields-damaged-cost').val();
             var remarks = $popup.find('.empexitreview-damaged-textarea').val();
             var imgSrc = $popup.find('.img-area img').attr('src');
@@ -178,6 +208,7 @@
         }
     });
 
+
     $(document).on('click', '.admin-empexitreview-damaged-cancel-btn', function () {
         $('#empexitreview-damaged-popup').modal('hide');
     });
@@ -197,8 +228,8 @@
             var isValid = true;
 
             $(".admin-empexitreview-content-info-fields-asset").each(function () {
-                var $asset = $(this);               
-              
+                var $asset = $(this);
+
                 var returnedStatus = $asset.find(".empexitreview-refund-status").val();
                 if (!returnedStatus) {
                     $asset.find(".empexitreview-refund-status").addClass("is-invalid");
@@ -207,7 +238,6 @@
                     $asset.find(".empexitreview-refund-status").removeClass("is-invalid").addClass("is-valid");
                 }
 
-         
                 var condition = $asset.find(".empexitreview-condition").val();
                 if (!condition) {
                     $asset.find(".empexitreview-condition").addClass("is-invalid");
@@ -217,35 +247,37 @@
                 }
 
                 var remarks = $asset.find(".empexitreview-remarks").val();
-                if (!remarks) {
-                    $asset.find(".empexitreview-remarks").addClass("is-invalid");
-                    isValid = false;
-                } else {
-                    $asset.find(".empexitreview-remarks").removeClass("is-invalid").addClass("is-valid");
-                }
                
+                if (condition === "Damaged") {
+                    if (!remarks) {
+                        $asset.find(".empexitreview-remarks").addClass("is-invalid");
+                        isValid = false;
+                    } else {
+                        $asset.find(".empexitreview-remarks").removeClass("is-invalid").addClass("is-valid");
+                    }
+                } else {                   
+                    $asset.find(".empexitreview-remarks").removeClass("is-invalid is-valid");
+                }
+
             });
              
             var exitFields = [
-                ".email-account-disabled", ".empexitreview-fields-textarea-EmialAccount",
-                ".door-access-removal", ".empexitreview-fields-textarea-IdentityDoor",
-                ".system-access-terminated", ".empexitreview-fields-textarea-SystemAccess",
-                ".vpn-access-revoked", ".empexitreview-fields-textarea-VPN",
-                ".mfa-revoked", ".empexitreview-fields-textarea-MFA",
-                ".returned-all-communication", ".empexitreview-fields-textarea-Communication",
-                ".project-tool", ".empexitreview-fields-textarea-ProjectTool",
-                ".cloud-access", ".empexitreview-fields-textarea-Cloud",
-                ".email-groups", ".empexitreview-fields-textarea-EmailGroups",
-                ".design-tools", ".empexitreview-fields-textarea-DesignTools",
-                ".empexitreview-others-access",
-                ".backup-files-data", ".empexitreview-fields-textarea-BackupFiles",
-                ".client-data-secured", ".empexitreview-fields-textarea-ClientData",
-                ".personal-data-demoved", "#empexitreview-fields-textarea-PersonalData",
-                ".data-wiping-devices", ".empexitreview-fields-textarea-DataWiping",
-                ".removal-access-management-system", "#empexitreview-fields-textarea-RemovalAccess",
-                ".transfer-credentials", ".empexitreview-fields-textarea-TransferCredentials",
-                ".empexitreview-others-awareness",
-                ".empexitreview-others",
+                ".email-account-disabled", 
+                ".door-access-removal", 
+                ".system-access-terminated", 
+                ".vpn-access-revoked", 
+                ".mfa-revoked", 
+                ".returned-all-communication",
+                ".project-tool",
+                ".cloud-access",
+                ".email-groups",
+                ".design-tools",               
+                ".backup-files-data", 
+                ".client-data-secured",
+                ".personal-data-demoved", 
+                ".data-wiping-devices",
+                ".removal-access-management-system",
+                ".transfer-credentials",                               
                 ".empexitreview-submittedby", ".empexitreview-status"
             ];
 
@@ -296,8 +328,7 @@
             }
 
             if (!isValid) {
-                $(".show-progress").hide();
-                showExitReviewPopup("warning", "Please fill all mandatory fields.");
+                $(".show-progress").hide();              
                 return;
             }
 

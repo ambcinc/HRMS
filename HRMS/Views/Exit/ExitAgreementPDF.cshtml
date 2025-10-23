@@ -2,11 +2,34 @@
 
 <style>
 
-    .emp-ef-itclearenceview-content-details .emp-ef-itclearenceview-access-permission {
+    .emp-ef-itclearenceview-content-details {
         display: inline-block;
         max-width: 24%;
         vertical-align: text-top;
         margin-bottom: 10px;
+    }
+
+    .emp-ef-exitagreementview-info-block {
+        page-break-inside: avoid; /* prevent splitting inside block */
+        page-break-after: auto;
+    }
+
+
+    .emp-ef-itclearenceview-access-permission {
+        display: block;
+        width: 24%; /* fixed width */
+        float: left; /* if side-by-side needed */
+        box-sizing: border-box;
+        margin-bottom: 10px;
+    }
+
+    .emp-ef-exitagreementview-block-content,
+    .emp-ef-exitagreementview-block-desc,
+    .emp-ef-exitagreementview-block-content-part,
+    .emp-ef-exitagreementview-content-subtitle {
+        display: block; /* ensure full-width block */
+        margin: 5px 0; /* reduce gaps */
+        padding: 0; /* remove extra spacing */
     }
 
     .emp-exitform-list-horizon .emp-exitform-details-all {
@@ -96,27 +119,34 @@
                             </div>
                         </div>
 
-                        <div class="mb-4 emp-ef-exitagreementview-info-block emp-ef-exitagreementview-info-b6">
-                            <div class="col-lg-8">
-                                IN WITNESS WHEREOF the parties hereto have signed this agreement on the date, month and year first written above.
-                            </div>
-                            <div class="col-lg-4">
-                                <div class="form-group">
-                                    <label for="emp-ef-exitagreementview-empname">Name of Employee</label>
-                                    <input type="text" class="form-control" id="emp-ef-exitagreementview-empname" value="@Model.EmployeeName">
-                                </div>
+                        <table style="width: 100%; margin-bottom: 20px; border-collapse: collapse;">
+                            <tr>
+                                <!-- Left side text -->
+                                <td style="width: 60%; vertical-align: top; padding-right: 10px;">
+                                    IN WITNESS WHEREOF the parties hereto have signed this agreement on the date, month and year first written above.
+                                </td>
 
-                                <p>Signature:</p>
+                                <!-- Right side: name and signature -->
+                                <td style="width: 40%; vertical-align: top; text-align: left;">
+                                    <div class="form-group" style="margin-bottom: 10px;">
+                                        <label style="font-weight: bold;">Name of Employee</label>
+                                        <div style="border-bottom: 1px solid #000; width: 100%; padding: 2px 0;">
+                                            @Model.EmployeeName
+                                        </div>
+                                    </div>
 
-                                @if (!string.IsNullOrEmpty(Model.AgreementSignatureImagePath))
-                                {
-                                    <img src="@Url.Content(Model.AgreementSignatureImagePath)"
-                                         style="max-width:150px; height:auto;"
-                                         alt="Employee Signature" />
-                                }
-                            </div>
+                                    <p style="margin: 5px 0 2px 0;">Signature:</p>
 
-                        </div>
+                                    @if (!string.IsNullOrEmpty(Model.AgreementSignatureImagePath))
+                                    {
+                                        <img src="@Url.Content(Model.AgreementSignatureImagePath)"
+                                             style="max-width:150px; height:auto; display:block; margin-top:5px;"
+                                             alt="Employee Signature" />
+                                    }
+                                </td>
+                            </tr>
+                        </table>
+
                     </div>
                 </div>
 

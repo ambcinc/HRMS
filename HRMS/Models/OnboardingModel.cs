@@ -58,8 +58,9 @@ namespace HRMS.Models
         public string SubmittedByName { get; set; }
         public DateTime? SubmittedDate { get; set; }
 
-       
-        
+        public bool IsEditMode { get; set; }
+
+
         public List<Asset> AllAssets { get; set; } = new List<Asset>();
         public List<OtherAsset> AllOtherAssets { get; set; } = new List<OtherAsset>();
 

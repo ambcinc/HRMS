@@ -91,6 +91,13 @@ namespace HRMS.Controllers
 
                     SiteContext.LoginInfo = isEmpExists;
                     SiteContext.EmpInfo = currentEmployee;
+
+                    if (!string.IsNullOrEmpty(isEmpExists.EmployeeRole) &&
+                    isEmpExists.EmployeeRole.ToLowerInvariant().Contains("it admin"))
+                    {                        
+                        SiteContext.IsITAdmin = true;
+                    }
+
                     Session["SiteContext"] = SiteContext;
 
                     FormsAuthentication.SetAuthCookie(isEmpExists.EmployeeID.ToString(), loginModel.StaySignedIn);

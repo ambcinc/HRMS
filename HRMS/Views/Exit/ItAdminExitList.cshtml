@@ -64,7 +64,7 @@
                                 <th><input type="checkbox" id="empexitlist-selectAll"></th>
                                 <th>Emp ID</th>
                                 <th>Emp Name</th>
-                                <th>Date of Joining</th>
+                                <th>Date of Exit</th>
                                 <th>Type</th>
                                 <th>Department</th>
                                 <th>Location</th>
@@ -127,7 +127,7 @@
                                         </span>
                                     </div>
                                 </td>
-                                <td>@(emp.DoJ.HasValue ? emp.DoJ.Value.ToString("dd-MM-yyyy") : "-")</td>
+                                <td>@(emp.DoE.HasValue ? emp.DoE.Value.ToString("dd-MM-yyyy") : "-")</td>
                                 <td>@emp.EmployeeType</td>
                                 <td>@emp.Department</td>
                                 <td>@emp.Location</td>
@@ -205,7 +205,7 @@
                $.ajax({
    url: '/Exit/ExportSelectedEmployees',
     type: 'POST',
-    data: { empIds: selectedEmpIds.join(',') }, // send as comma-separated string
+    data: { empIds: selectedEmpIds.join(',') },
     xhrFields: { responseType: 'blob' },
     success: function (response) {
         var blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
