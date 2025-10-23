@@ -81,6 +81,18 @@
     color: #4B5675;
 }
 
+.horizon-design #navbarNav .nav-center-block li button {
+    color: #4B5675;
+}
+
+.horizon-design #navbarNav .nav-center-block li .dropdown {
+    margin-right: 0;
+}
+
+.horizon-design #navbarNav .nav-center-block li .dropdown-menu.show {
+    padding: 0 10px;
+}
+
 .horizon-design #navbarNav .nav-center-block li.active a {
     color: #267EC4;
 }
@@ -3808,3 +3820,222 @@ width: 100%;*/
 }
 
 /* emp enter timesheet end */
+
+#emp-ticket-it-Form {
+    font-size: 14px;
+}
+
+    #emp-ticket-it-Form .emp-it-ticketing-title {
+        padding: 0;
+    }
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block {
+        display: inline-flex;
+        width: 98%;
+    }
+
+        #emp-ticket-it-Form .emp-ticket-it-view-block .emp-ticket-it-view-block-left {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 20px 25px;
+        }
+
+        #emp-ticket-it-Form .emp-ticket-it-view-block .emp-ticket-it-view-block-right {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-left: 25px;
+        }
+
+    #emp-ticket-it-Form .form-group label {
+        color: #8B8B8B;
+        font-weight: bold;
+    }
+
+    #emp-ticket-it-Form .div-emp-itticket-status {
+        padding: 0;
+    }
+
+    #emp-ticket-it-Form .emp-itticket-info {
+        display: inline-flex;
+        align-items: center;
+        font-size: 12px;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    #emp-ticket-it-Form .emp-itticket-info-img {
+        margin-right: 10px;
+    }
+
+        #emp-ticket-it-Form .emp-itticket-info-img i {
+            background: #ccc;
+            padding: 10px 10px;
+            border-radius: 25px;
+        }
+
+    #emp-ticket-it-Form .emp-itticket-info .emp-itticket-info-title {
+        color: #8B8B8B;
+        font-weight: bold;
+    }
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block-2,
+    #emp-ticket-it-Form .emp-ticket-it-view-block-3 {
+        display: inline-block;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        margin-top: 20px;
+        padding: 15px 30px;
+        width: 100%;
+    }
+
+        #emp-ticket-it-Form .emp-ticket-it-view-block-2 .emp-itticket-info {
+            margin-bottom: 0;
+        }
+
+        #emp-ticket-it-Form .emp-ticket-it-view-block-2 .vertical-line {
+            margin-left: 15px;
+            border-left: 1px solid #8B8B8B;
+        }
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block-title {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block-3 .emp-ticket-it-view-block-desc {
+        display: inline-flex;
+        width: 100%;
+    }
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block-3 .emp-itticket-info-title {
+        color: #212529;
+    }
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block-3 .emp-itticket-info-desc {
+        color: #8B8B8B;
+    }
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block-3 .emp-itticket-info-download i {
+        cursor: pointer;
+    }
+
+
+#empItTicketUploadedImgModal {
+    padding-right: 2px;
+}
+
+#empItTicketUploadedImgModal .modal-content {
+    background: none;
+    text-align: center;
+    border: none;
+}
+
+#empItTicketUploadedImgModal .modal-content .modal-header {
+    border-bottom: none;
+}
+
+#empItTicketUploadedImgModal .modal-content .modal-title {
+    visibility: hidden;
+}
+
+.emp-it-ticket-view-horizon {
+    background: #efefef;
+    min-height: 95vh;
+    padding-bottom: 25px;
+}
+
+    .emp-it-ticket-view-horizon #empAssignedTicketingFields {
+        background: #fff;
+        padding: 10px;
+    }
+
+    .emp-it-ticket-view-horizon .main-content {
+        margin-left: 0;
+        padding: 45px 25px 5px 25px;
+        width: 100% !important;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form {
+        background: #fff;
+        padding: 20px;
+    }
+
+
+
+        .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-field {
+            display: inline-block;
+            width: 100%;
+            padding: 0;
+        }
+
+        .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-left {
+            float: left;
+            border: 1px solid #ced4da;
+            padding: 10px 10px;
+            border-radius: 3px;
+            max-width: 100%;
+        }
+
+        .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-icon {
+            display: inline-block;
+            width: 15%;
+            vertical-align: top;
+        }
+
+            .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-icon img {
+                width: 55px;
+            }
+
+        .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-btn {
+            display: inline-block;
+            width: 80%;
+            vertical-align: text-top;
+            margin-left: 10px;
+        }
+
+        .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-attach-upload-btn-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-attach-label {
+            border: 0px solid #b3b3b3;
+            color: #0066B1;
+            background-color: transparent;
+            font-size: 12px;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-attach-upload-btn-wrapper input[type=file] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 31%;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-file-name {
+            margin-left: 10px;
+            font-size: 12px;
+        }
+
+        .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-attach-file-upload-size {
+            font-size: 12px;
+            margin-top: -6px;
+            color: #6B6B6B;
+        }
+
+        .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-itticket-submit {
+            display: inline-flex;
+            justify-content: right;
+            width: 100%;
+        }
+
+/* emp it ticket view form end */
