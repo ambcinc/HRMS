@@ -1,7 +1,244 @@
-﻿
-@{
+﻿@{
     ViewBag.Title = "ItTicketView";
 }
 
-<h2>ItTicketView</h2>
+@Html.Partial("_EmployeeNavbar")
 
+<style>
+    
+
+</style>
+
+
+<div class="container-fluid emp-it-ticket-view-horizon">
+    <div class="main-content container-fluid">
+        <div class="content employee-it-ticket-view">
+
+            <div class="row res-emp-it-ticket-view-header">
+                <div class="col-lg-3 res-emp-it-ticket-view-title">
+                    <h4 class="it-ticket-view-pagetitle">#0001</h4>
+                </div>
+            </div>
+
+            <div id="emp-ticket-it-Form" class="emp-it-ticket-view-container">
+
+
+                <div class="emp-ticket-it-view-block emp-ticket-it-view-block-1">
+                    <div class="col-lg-6 emp-ticket-it-view-block-left">
+                        <div class="form-group">
+                            <label for="emp-itticket-subject" data-ticketnum="">Subject</label>
+                            <div class="emp-itticket-subject">Request</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="emp-itticket-description" data-ticketnum="">Description</label>
+                            <div class="emp-itticket-description">Request</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="emp-itticket-category" data-ticketnum="">Category</label>
+                            <div class="emp-itticket-category">Request</div>
+                        </div>
+                        <div class="emp-itticket-info">
+                            <div class="emp-itticket-info-img">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <div class="emp-itticket-info-block">
+                                <div class="emp-itticket-info-title">Raised By</div>
+                                <div class="emp-itticket-info-desc">Test User</div>
+                            </div>
+                        </div>
+                        <div class="emp-itticket-info">
+                            <div class="emp-itticket-info-img">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <div class="emp-itticket-info-block">
+                                <div class="emp-itticket-info-title">Raised On</div>
+                                <div class="emp-itticket-info-desc">10 Oct 2025, 2:10PM</div>
+                            </div>
+                        </div>
+                        <div class="emp-itticket-info">
+                            <div class="emp-itticket-info-img">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <div class="emp-itticket-info-block">
+                                <div class="emp-itticket-info-title">Location</div>
+                                <div class="emp-itticket-info-desc">Madurai</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 emp-ticket-it-view-block-right">
+                        <div class="form-group div-emp-itticket-status">
+                            <label for="emp-itticket-closedby" class="emp-itticket-priority-label">Select Status*</label>
+                            <select class="form-control" id="emp-itticket-status">
+                                <option selected disabled>Select Status</option>
+                                <option value="1">1</option>
+                            </select>
+                            <span class="error-message" style="color: red" id="emp-itticket-status-error"></span>
+                        </div>
+
+                        <div class="col-lg-12 form-group emp-it-ticketing-view-upload-field">
+                            <div class="col-lg-9 emp-it-ticketing-view-upload-left pointer">
+                                <span class="emp-it-ticketing-view-upload-icon"><img src="~/Assets/upload-icon.png"></span>
+                                <span class="emp-it-ticketing-view-upload-btn">
+                                    <span class="emp-it-ticketing-view-attach-upload-btn-wrapper">
+                                        <button type="button" class="btn emp-it-ticketing-view-attach-label">Upload file</button>
+                                        <input type="file" id="emp-it-ticketing-view-attach-file-upload" name="emp-it-ticketing-view-attach-file-upload" accept="image/jpeg, image/png">
+                                        <span class="emp-it-ticketing-view-file-name">
+                                        </span>
+                                    </span>
+                                    <div class="emp-it-ticketing-view-attach-file-upload-size">Only JPEG, PNG with max size of 2MB</div>
+                                </span>
+                                <span class="error-message" id="emp-it-ticketing-view-attach-error"></span>
+                            </div>
+                            <div class="col-lg-3 col-md-2 emp-it-ticketing-view-upload-right"></div>
+
+                        </div>
+                        <div class="form-group div-emp-itticket-comments col-12 p-0">
+                            <textarea class="form-control" id="emp-itticket-comments">Test</textarea>
+                            <span class="error-message" id="emp-itticket-comments-error"></span>
+                        </div>
+
+                        <div class="emp-itticket-submit">
+                            <button type="button" class="btn btn-primary mb-4 emp-it-ticket-submit">Submit</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="emp-ticket-it-view-block emp-ticket-it-view-block-2">
+                    <div class="emp-ticket-it-view-block-title">Activity Timeline</div>
+                    <div class="emp-ticket-it-view-block-desc">
+                        <div class="emp-itticket-info">
+                            <div class="emp-itticket-info-img">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div class="emp-itticket-info-block">
+                                <div class="emp-itticket-info-title">Ticket Raised By</div>
+                                <div class="emp-itticket-info-desc">Sriram Vivekanandan <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                            </div>
+                        </div>
+                        <div class="vertical-line"></div>
+                        <div class="emp-itticket-info">
+                            <div class="emp-itticket-info-img">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div class="emp-itticket-info-block">
+                                <div class="emp-itticket-info-title">Ticket Assigned To</div>
+                                <div class="emp-itticket-info-desc">Sriram Vivekanandan <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                            </div>
+                        </div>
+                        <div class="vertical-line"></div>
+                        <div class="emp-itticket-info">
+                            <div class="emp-itticket-info-img">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div class="emp-itticket-info-block">
+                                <div class="emp-itticket-info-title">Ticket Closed By</div>
+                                <div class="emp-itticket-info-desc">Sriram Vivekanandan <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                            </div>
+                        </div>
+                        <div class="vertical-line"></div>
+                        <div class="emp-itticket-info">
+                            <div class="emp-itticket-info-img">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div class="emp-itticket-info-block">
+                                <div class="emp-itticket-info-title">Ticket Acknowledged By</div>
+                                <div class="emp-itticket-info-desc">Sriram Vivekanandan <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="emp-ticket-it-view-block emp-ticket-it-view-block-3">
+                    <div class="emp-ticket-it-view-block-title">Uploaded Files</div>
+                    <div class="emp-ticket-it-view-block-desc">
+                        <div class="emp-itticket-info">
+                            <div class="emp-itticket-info-img">
+                                <i class="fa-regular fa-file"></i>
+                            </div>
+                            <div class="emp-itticket-info-block">
+                                <div class="emp-itticket-info-title">file_name.png</div>
+                                <div class="emp-itticket-info-desc">244 KB <i class="fa-solid fa-dot"></i> Uploaded by Test User <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                            </div>
+                        </div>
+                        <div class="emp-itticket-info-download" data-toggle="modal" data-target="#empItTicketUploadedImgModal">
+                            <i class="fa-solid fa-download"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="emp-itticketing-block col-12 p-0">
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="empItTicketUploadedImgModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="empItTicketUploadedImgModalLabel"></h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="emp-it-ticketing-uploaded-img">
+                    <div class="res-emp-it-ticket-uploaded-img" id="ticketing-uploaded-img-container">
+                        <img src="~/Assets/Sidebarimages/02_Employee.png">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    let selectedFiles = []; // keep uploaded files in memory
+
+    $(document).ready(function () {
+        $("#emp-it-attach-file-upload").change(function (e) {
+            let files = Array.from(e.target.files);
+            let container = $("#emp-ticket-it-Form .emp-it-upload-right");
+
+            if (selectedFiles.length + files.length > 4) {
+                $("#emp-it-attach-error").text("You can upload maximum 4 images.");
+                return;
+            } else {
+                $("#emp-it-attach-error").empty();
+            }
+
+            files.forEach((file, index) => {
+                if (file.type.match("image.*")) {
+                    selectedFiles.push(file); // store in memory
+
+                    let reader = new FileReader();
+                    reader.onload = function (event) {
+                        let imgBlock = `
+                        <div class="emp-it-upload-preview" data-index="${selectedFiles.length - 1}">
+                            <img src="${event.target.result}" class="uploaded-ticket-img" />
+                            <span class="emp-it-uploaded-image-close">
+                                <i class="fa fa-times-circle" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    `;
+                        container.append(imgBlock);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // reset input so same file can be chosen again if needed
+            $(this).val('');
+        });
+
+    });
+
+</script>

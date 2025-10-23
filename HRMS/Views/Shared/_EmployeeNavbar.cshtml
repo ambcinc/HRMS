@@ -163,7 +163,16 @@
                 <a class="nav-link" href="/empleave/index">Leave</a>
             </li>
             <li class="nav-item @(pageUrlPath.Contains("/empticketing") ? "active" : "")">
-                <a class="nav-link" href="/EmpTicketing/Index">Ticketing</a>
+                @*<a class="nav-link" href="/EmpTicketing/Index">Ticketing</a>*@
+                <div class="dropdown">
+                    <button class="btn dropdown-toggle" type="button" id="ticketingdropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Ticketing
+                    </button>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <a class="nav-link" href="/EmpTicketing/Index">Raise Ticket</a>
+                        <a class="nav-link" href="#">Assigned Tickets</a>
+                    </div>
+                </div>
             </li>
             <li class="nav-item @(pageUrlPath.Contains("/timesheet") ? "active" : "")">
                 <a class="nav-link" href="/timesheet/timesheetview"> Timesheet <span class="sr-only">(current)</span></a>
