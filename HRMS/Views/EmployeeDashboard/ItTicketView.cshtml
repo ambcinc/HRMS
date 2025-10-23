@@ -1,12 +1,8 @@
-﻿@{
-    ViewBag.Title = "ItTicketView";
-}
+﻿@model HRMS.Models.TicketDetailsViewModel
 
 @Html.Partial("_EmployeeNavbar")
 
 <style>
-    
-
 </style>
 
 
@@ -16,7 +12,7 @@
 
             <div class="row res-emp-it-ticket-view-header">
                 <div class="col-lg-3 res-emp-it-ticket-view-title">
-                    <h4 class="it-ticket-view-pagetitle">#0001</h4>
+                    <h4 class="it-ticket-view-pagetitle">#@Model.TicketViewModel.TicketNo</h4>
                 </div>
             </div>
 
@@ -27,15 +23,15 @@
                     <div class="col-lg-6 emp-ticket-it-view-block-left">
                         <div class="form-group">
                             <label for="emp-itticket-subject" data-ticketnum="">Subject</label>
-                            <div class="emp-itticket-subject">Request</div>
+                            <div class="emp-itticket-subject">@Model.TicketViewModel.Subject</div>
                         </div>
                         <div class="form-group">
                             <label for="emp-itticket-description" data-ticketnum="">Description</label>
-                            <div class="emp-itticket-description">Request</div>
+                            <div class="emp-itticket-description">@Model.TicketViewModel.Description</div>
                         </div>
                         <div class="form-group">
                             <label for="emp-itticket-category" data-ticketnum="">Category</label>
-                            <div class="emp-itticket-category">Request</div>
+                            <div class="emp-itticket-category">@Model.TicketViewModel.Category</div>
                         </div>
                         <div class="emp-itticket-info">
                             <div class="emp-itticket-info-img">
@@ -43,7 +39,7 @@
                             </div>
                             <div class="emp-itticket-info-block">
                                 <div class="emp-itticket-info-title">Raised By</div>
-                                <div class="emp-itticket-info-desc">Test User</div>
+                                <div class="emp-itticket-info-desc">@Model.TicketViewModel.EmployeeName</div>
                             </div>
                         </div>
                         <div class="emp-itticket-info">
@@ -52,7 +48,11 @@
                             </div>
                             <div class="emp-itticket-info-block">
                                 <div class="emp-itticket-info-title">Raised On</div>
-                                <div class="emp-itticket-info-desc">10 Oct 2025, 2:10PM</div>
+                                <div class="emp-itticket-info-desc">
+                                    @(Model.TicketViewModel.Created_date.HasValue
+        ? Model.TicketViewModel.Created_date.Value.ToString("dd MMM yyyy, h:mmtt")
+        : "—")
+                                </div>
                             </div>
                         </div>
                         <div class="emp-itticket-info">
@@ -61,16 +61,34 @@
                             </div>
                             <div class="emp-itticket-info-block">
                                 <div class="emp-itticket-info-title">Location</div>
-                                <div class="emp-itticket-info-desc">Madurai</div>
+                                <div class="emp-itticket-info-desc">@Model.TicketViewModel.Location</div>
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-6 emp-ticket-it-view-block-right">
                         <div class="form-group div-emp-itticket-status">
+                            <input id="ticketNoInput" type="hidden" data-ticketnum="@Model.TicketViewModel.TicketNo" />
                             <label for="emp-itticket-closedby" class="emp-itticket-priority-label">Select Status*</label>
                             <select class="form-control" id="emp-itticket-status">
                                 <option selected disabled>Select Status</option>
-                                <option value="1">1</option>
+                                @{
+                                    var selectedTicketStatus = Model.TicketViewModel.Status;
+                                }
+
+                                @{
+                                    var ticketStatuses = new List<string>();
+                                    ticketStatuses.Add("In Process");
+                                    ticketStatuses.Add("On Hold");
+                                    ticketStatuses.Add("Resolved");
+                                    ticketStatuses.Add("Closed");
+                                    ticketStatuses.Add("Re-Open");
+                                    ticketStatuses.Add("Cancelled");
+                                }
+                                @foreach (var item in ticketStatuses)
+                                {
+                                    var selectedStatus = item == selectedTicketStatus ? "selected" : "";
+                                    <option value="@item" @selectedStatus>@item</option>
+                                }
                             </select>
                             <span class="error-message" style="color: red" id="emp-itticket-status-error"></span>
                         </div>
@@ -113,7 +131,11 @@
                             </div>
                             <div class="emp-itticket-info-block">
                                 <div class="emp-itticket-info-title">Ticket Raised By</div>
-                                <div class="emp-itticket-info-desc">Sriram Vivekanandan <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                                <div class="emp-itticket-info-desc">
+                                    @Model.TicketViewModel.EmployeeName <i class="fa-solid fa-dot"></i>   @(Model.TicketViewModel.Created_date.HasValue
+        ? Model.TicketViewModel.Created_date.Value.ToString("dd MMM yyyy, h:mmtt")
+        : "—")
+                                                            </div>
                             </div>
                         </div>
                         <div class="vertical-line"></div>
@@ -123,7 +145,11 @@
                             </div>
                             <div class="emp-itticket-info-block">
                                 <div class="emp-itticket-info-title">Ticket Assigned To</div>
-                                <div class="emp-itticket-info-desc">Sriram Vivekanandan <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                                <div class="emp-itticket-info-desc">
+                                    @Model.TicketViewModel.EmployeeName <i class="fa-solid fa-dot"></i> @(Model.TicketViewModel.Created_date.HasValue
+        ? Model.TicketViewModel.Created_date.Value.ToString("dd MMM yyyy, h:mmtt")
+        : "—")
+                                </div>
                             </div>
                         </div>
                         <div class="vertical-line"></div>
@@ -132,8 +158,12 @@
                                 <i class="fa-regular fa-clock"></i>
                             </div>
                             <div class="emp-itticket-info-block">
-                                <div class="emp-itticket-info-title">Ticket Closed By</div>
-                                <div class="emp-itticket-info-desc">Sriram Vivekanandan <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                                <div class="emp-itticket-info-title">Ticket Resolved By</div>
+                                <div class="emp-itticket-info-desc">
+                                    @Model.TicketViewModel.ResolvedByName <i class="fa-solid fa-dot"></i> @(Model.TicketViewModel.ResolvedDate.HasValue
+        ? Model.TicketViewModel.ResolvedDate.Value.ToString("dd MMM yyyy, h:mmtt")
+        : "—")
+                                                            </div>
                             </div>
                         </div>
                         <div class="vertical-line"></div>
@@ -143,7 +173,12 @@
                             </div>
                             <div class="emp-itticket-info-block">
                                 <div class="emp-itticket-info-title">Ticket Acknowledged By</div>
-                                <div class="emp-itticket-info-desc">Sriram Vivekanandan <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                                <div class="emp-itticket-info-desc">
+                                    @Model.TicketViewModel.EmployeeName <i class="fa-solid fa-dot"></i>  @(Model.TicketViewModel.Closed_date.HasValue
+        ? Model.TicketViewModel.Closed_date.Value.ToString("dd MMM yyyy, h:mmtt")
+        : "—")
+                                                            </div>
+                                <div>@Model.TicketViewModel.AcknowledgeComments</div>
                             </div>
                         </div>
                     </div>
@@ -151,20 +186,40 @@
 
                 <div class="emp-ticket-it-view-block emp-ticket-it-view-block-3">
                     <div class="emp-ticket-it-view-block-title">Uploaded Files</div>
-                    <div class="emp-ticket-it-view-block-desc">
-                        <div class="emp-itticket-info">
-                            <div class="emp-itticket-info-img">
-                                <i class="fa-regular fa-file"></i>
+                    @if (!string.IsNullOrEmpty(Model.TicketViewModel.AttatchimageFile))
+                    {
+                        var fullFilePath = Model.TicketViewModel.AttatchimageFile;
+                        var fileNameOnly = Path.GetFileName(fullFilePath);
+
+                        // Convert absolute physical path to relative virtual path
+                        var relativePath = fullFilePath.Replace(Server.MapPath("~"), "~").Replace("\\", "/");
+                        <div class="emp-ticket-it-view-block-desc">
+                            <div class="emp-itticket-info">
+                                <div class="emp-itticket-info-img">
+                                    <i class="fa-regular fa-file"></i>
+                                </div>
+                                <div class="emp-itticket-info-block">
+                                    <div class="emp-itticket-info-title">@fileNameOnly</div>
+                                    <div class="emp-itticket-info-desc">
+                                        244 KB <i class="fa-solid fa-dot"></i> Uploaded by  @Model.TicketViewModel.EmployeeName <i class="fa-solid fa-dot"></i> @(Model.TicketViewModel.Created_date.HasValue
+? Model.TicketViewModel.Created_date.Value.ToString("dd MMM yyyy, h:mmtt")
+: "—")
+                                    </div>
+                                </div>
                             </div>
-                            <div class="emp-itticket-info-block">
-                                <div class="emp-itticket-info-title">file_name.png</div>
-                                <div class="emp-itticket-info-desc">244 KB <i class="fa-solid fa-dot"></i> Uploaded by Test User <i class="fa-solid fa-dot"></i> 22 Oct 2025, 07:15 PM</div>
+                            <div class="emp-itticket-info-download" data-toggle="modal" data-target="#empItTicketUploadedImgModal">
+                                <a href="@Url.Action("DownloadTicketFile", "AdminTicketing", new { ticketNo = Model.TicketViewModel.TicketNo })">
+                                    <i class="fa-solid fa-download"></i>
+                                </a>
                             </div>
                         </div>
-                        <div class="emp-itticket-info-download" data-toggle="modal" data-target="#empItTicketUploadedImgModal">
-                            <i class="fa-solid fa-download"></i>
+                    }
+                    else
+                    {
+                        <div class="admin-ticket-no-file" style="color:#888; font-size:14px;">
+                            No files uploaded
                         </div>
-                    </div>
+                    }
                 </div>
 
                 <div class="emp-itticketing-block col-12 p-0">

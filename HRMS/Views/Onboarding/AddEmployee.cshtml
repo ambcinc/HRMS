@@ -1,5 +1,10 @@
 ﻿@model HRMS.Models.OnboardingModel
 
+@{
+    var title = Model.IsEditMode ? "Edit" : "Add";
+    var buttonLabel = Model.IsEditMode ? "Update" : "Submit";
+}
+
 <style>
     .profile-fallback {
         width: 50px;
@@ -29,16 +34,14 @@
         padding: 0;
     }
 
-    .admin-emponboardadd-content-fields-info .form-switch label{
-        width: 100%;
-    }
+        .admin-emponboardadd-content-fields-info .form-switch label {
+            width: 100%;
+        }
 
-    .admin-emponboardadd-content-fields-info .form-switch .admin-emponboardadd-ap-subtitle {
-        color: #7E7E7E;
-        font-size: 14px;
-    }
-
-
+        .admin-emponboardadd-content-fields-info .form-switch .admin-emponboardadd-ap-subtitle {
+            color: #7E7E7E;
+            font-size: 14px;
+        }
 </style>
 
 @Html.Partial("_NavBar")
@@ -58,7 +61,7 @@
                                 <i class="fa-solid fa-arrow-left"></i>
                             </span>
 
-                            <h4 class="header mb-0 text-right" data-toggle="modal" data-target="#emponboardadd-success-popup">Add</h4>
+                            <h4 class="header mb-0 text-right">@title</h4>
                         </div>
                     </div>
                     <div class="col-lg-12 admin-emponboardadd-header-info">
@@ -204,7 +207,7 @@
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b2-f1">
                                     <div class="mb-4 form-check">
                                         <label class="form-check-label" for="identity-door-access">Identity & Door Access</label>
-                                        <input class="form-check-input" type="checkbox" id="identity-door-access" @(Model.IdentityDoorAccess == true ? "checked" : "")/>
+                                        <input class="form-check-input" type="checkbox" id="identity-door-access" @(Model.IdentityDoorAccess == true ? "checked" : "") />
                                     </div>
                                 </div>
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b2-f2">
@@ -244,24 +247,24 @@
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b3-f1">
                                     <div class="mb-4 form-check">
                                         <label class="form-check-label" for="system-network-access">System & Network Access</label>
-                                        <input class="form-check-input" type="checkbox" id="system-network-access" @(Model.SysNetworkAccess == true ? "checked" : "")/>
+                                        <input class="form-check-input" type="checkbox" id="system-network-access" @(Model.SysNetworkAccess == true ? "checked" : "") />
                                     </div>
                                 </div>
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b3-f2">
 
                                     <div class="admin-emponboardadd-block-title">Cloud Access*</div>
                                     <div class="mb-3 form-check">
-                                        <input class="form-check-input" type="checkbox" id="aws-access" @(Model.AWS == true ? "checked" : "")/>
+                                        <input class="form-check-input" type="checkbox" id="aws-access" @(Model.AWS == true ? "checked" : "") />
                                         <label class="form-check-label" for="aws-access">AWS</label>
                                     </div>
 
                                     <div class="mb-3 form-check">
-                                        <input class="form-check-input" type="checkbox" id="azure-access" @(Model.Azure == true ? "checked" : "")/>
+                                        <input class="form-check-input" type="checkbox" id="azure-access" @(Model.Azure == true ? "checked" : "") />
                                         <label class="form-check-label" for="azure-access">Azure</label>
                                     </div>
 
                                     <div class="mb-3 form-check">
-                                        <input class="form-check-input" type="checkbox" id="cloud-flare-access" @(Model.CloudFlare == true ? "checked" : "")/>
+                                        <input class="form-check-input" type="checkbox" id="cloud-flare-access" @(Model.CloudFlare == true ? "checked" : "") />
                                         <label class="form-check-label" for="cloud-flare-access">Cloud Flare</label>
                                     </div>
 
@@ -284,11 +287,11 @@
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b4-f1">
                                     <div class="mb-4 col-lg-4 form-check">
                                         <label class="form-check-label" for="vpn-access">VPN</label>
-                                        <input class="form-check-input" type="checkbox" id="vpn-access" @(Model.VPNAccess == true ? "checked" : "")/>
+                                        <input class="form-check-input" type="checkbox" id="vpn-access" @(Model.VPNAccess == true ? "checked" : "") />
                                     </div>
                                     <div class="mb-4 col-lg-6 form-check">
                                         <label class="form-check-label" for="mfa-access">MFA/2FA</label>
-                                        <input class="form-check-input" type="checkbox" id="mfa-access" @(Model.MFA2FAAccess == true ? "checked" : "")/>
+                                        <input class="form-check-input" type="checkbox" id="mfa-access" @(Model.MFA2FAAccess == true ? "checked" : "") />
                                     </div>
                                 </div>
                                 <div class="admin-emponboardadd-blocks-ap admin-emponboardadd-block-b4-f2">
@@ -319,7 +322,7 @@
                                         </div>
                                     </div>
 
-                                </div>                              
+                                </div>
 
                             </div>
                         </div>
@@ -332,7 +335,7 @@
                             <div class="col-lg-3 admin-emponboardadd-content-fields-info">
                                 <div class="form-check form-switch">
                                     <label class="form-check-label" for="tupPolicyCheckChecked">TUP Policy Documentation</label>
-                                    <input class="form-check-input" type="checkbox" role="switch" id="tupPolicyCheckChecked" @(Model.TupPolicyDocument == true ? "checked" : "") >
+                                    <input class="form-check-input" type="checkbox" role="switch" id="tupPolicyCheckChecked" @(Model.TupPolicyDocument == true ? "checked" : "")>
                                 </div>
                             </div>
 
@@ -342,9 +345,9 @@
                                         <label class="form-check-label" for="ITSecurityCheckChecked">Information Technology Security Awareness Program</label>
                                         <div class="admin-emponboardadd-ap-subtitle">Mark as completed when the employee has finished the security awareness training</div>
                                     </div>
-                                    <div class="admin-emponboardadd-ap-block"><input class="form-check-input" type="checkbox" role="switch" id="ITSecurityCheckChecked" @(Model.InformationSecurityAwareness == true ? "checked" : "") ></div>                                    
+                                    <div class="admin-emponboardadd-ap-block"><input class="form-check-input" type="checkbox" role="switch" id="ITSecurityCheckChecked" @(Model.InformationSecurityAwareness == true ? "checked" : "")></div>
                                 </div>
-                            </div>                      
+                            </div>
 
                         </div>
                     </div>
@@ -382,7 +385,7 @@
                                 <div class="form-group emponboardadd-status-tabs">
                                     <label for="emponboardadd-status">Status*</label>
                                     <div class="col-lg-11 emponboardadd-block-fields-list">
-                                        <select class="form-select emponboardadd-status form-control form-select mb-3"  aria-label="Large select example">
+                                        <select class="form-select emponboardadd-status form-control form-select mb-3" aria-label="Large select example">
                                             <option value="" @(string.IsNullOrEmpty(Model.OnboardingStatus) ? "selected" : "")>Select Status</option>
                                             <option value="Pending" @(Model.OnboardingStatus == "Pending" ? "selected" : "")>Pending</option>
                                             <option value="Completed" @(Model.OnboardingStatus == "Completed" ? "selected" : "")>Completed</option>
@@ -397,7 +400,7 @@
                     <div class="row mb-4">
                         <div class="col-lg-12 col-md-12 text-right">
                             <button type="button" class="btn emponboardadd-Cancel">Cancel</button>
-                            <button type="button" class="btn btn-primary emponboardadd-submit">Submit</button>
+                            <button type="button" class="btn btn-primary emponboardadd-submit">@buttonLabel</button>
                         </div>
                     </div>
 

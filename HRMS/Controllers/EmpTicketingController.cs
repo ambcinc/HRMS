@@ -334,9 +334,22 @@ namespace HRMS.Controllers
             return View("~/Views/EmployeeDashboard/ITTicketResolveView.cshtml", tickets);
         }
 
-        public ActionResult ItTicketView(string ticketNo)
+        public ActionResult ItTicketView(int ticketNo)
         {
-            return View("~/Views/EmployeeDashboard/ItTicketView.cshtml");
+            var model = new TicketDetailsViewModel();
+
+            var ticket = _dbContext.IT_Ticket.FirstOrDefault(t => t.TicketNo == ticketNo);
+
+            if (ticket != null)
+            {
+                model.TicketViewModel = ticket;
+
+            }
+
+            var itEMployees = _dbContext.emp_info.Where(x => x.Department.Contains("IT Support")).ToList();
+            model.ITEmployees = itEMployees;
+
+            return View("~/Views/EmployeeDashboard/ItTicketView.cshtml", model);
         }
 
     }

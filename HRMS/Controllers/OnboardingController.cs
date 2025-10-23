@@ -188,7 +188,7 @@ namespace HRMS.Controllers
 
 
         [HttpGet]
-        public ActionResult AddEmployee(string employeeCode)
+        public ActionResult AddEmployee(string employeeCode, bool isEditMode = false)
         {
             if (string.IsNullOrEmpty(employeeCode))
             {
@@ -199,77 +199,72 @@ namespace HRMS.Controllers
                 .Where(e => e.EmployeeCode == employeeCode)
                 .Select(e => new OnboardingModel
                 {
-            
-            EmployeeCode = e.EmployeeCode,
-                    EmployeeName = e.EmployeeName,
-                    DOJ = e.DOJ,
-                    EmploymentType = e.EmploymentType,
-                    Location = e.Location,
-                    Department = e.Department,
-                    Designation = e.Designation,
-                    EmpImagePath = e.EmpImagePath,
-                    ReportingManager = e.ReportingManager,
-                    EmployeeEmialId= e.EmployeeEmailID,
-                    CapitalAsset = e.CapitalAsset,
-                    OtherAsset = e.OtherAsset,
-         
-            EmailAccountAccess = e.EmailAccountAccess,
-                    IdentityDoorAccess = e.IdentityDoorAccess,
-                    SysNetworkAccess = e.SysNetworkAccess,
-                    VPNAccess = e.VPNAccess,
-                    MFA2FAAccess = e.MFA2FAAccess,
-           
-            TeamsAccess = e.TeamsAccess,
-                    OutlookAccess = e.OutlookAccess,
-                    OneDriveAccess = e.OneDriveAccess,
-                    SharePointAccess = e.SharePointAccess,
-                    CommunicationRemarks = e.CommunicationRemarks,
-                               
-            Jira = e.Jira,
-                    Asana = e.Asana,
-                    Trello = e.Trello,
-                    ProjectManageNA = e.ProjectManageNA,
-                    ProjectManageRemarks = e.ProjectManageRemarks,
-                              
-            AWS = e.AWS,
-                    Azure = e.Azure,
-                    CloudFlare = e.CloudFlare,
-                    CloudNotApplicable = e.CloudNotApplicable,
-                    CloudAccessRemarks = e.CloudAccessRemarks,
-                               
-            EmailGroupNames = e.EmailGroupNames,
-                    DesignToolNames = e.DesignToolNames,
-                    DevelopmentToolNames = e.DevelopmentToolNames,
-                                
-            TupPolicyDocument = e.TupPolicyDocument,
-                    InformationSecurityAwareness = e.InformationSecurityAwareness,
-                            
-            OnboardingStatus = e.OnboardingStatus,
-                    SubmittedByName = e.SubmittedByName,
-                    SubmittedByID=e.SubmittedByID,
-                    SubmittedDate = e.SubmittedDate
-                })
-                .FirstOrDefault();
+                        EmployeeCode = e.EmployeeCode,
+                        EmployeeName = e.EmployeeName,
+                        DOJ = e.DOJ,
+                        EmploymentType = e.EmploymentType,
+                        Location = e.Location,
+                        Department = e.Department,
+                        Designation = e.Designation,
+                        EmpImagePath = e.EmpImagePath,
+                        ReportingManager = e.ReportingManager,
+                        EmployeeEmialId = e.EmployeeEmailID,
+                        CapitalAsset = e.CapitalAsset,
+                        OtherAsset = e.OtherAsset,
+                        EmailAccountAccess = e.EmailAccountAccess,
+                        IdentityDoorAccess = e.IdentityDoorAccess,
+                        SysNetworkAccess = e.SysNetworkAccess,
+                        VPNAccess = e.VPNAccess,
+                        MFA2FAAccess = e.MFA2FAAccess,
+                        TeamsAccess = e.TeamsAccess,
+                        OutlookAccess = e.OutlookAccess,
+                        OneDriveAccess = e.OneDriveAccess,
+                        SharePointAccess = e.SharePointAccess,
+                        CommunicationRemarks = e.CommunicationRemarks,
+                        Jira = e.Jira,
+                        Asana = e.Asana,
+                        Trello = e.Trello,
+                        ProjectManageNA = e.ProjectManageNA,
+                        ProjectManageRemarks = e.ProjectManageRemarks,
+                        AWS = e.AWS,
+                        Azure = e.Azure,
+                        CloudFlare = e.CloudFlare,
+                        CloudNotApplicable = e.CloudNotApplicable,
+                        CloudAccessRemarks = e.CloudAccessRemarks,
+                        EmailGroupNames = e.EmailGroupNames,
+                        DesignToolNames = e.DesignToolNames,
+                        DevelopmentToolNames = e.DevelopmentToolNames,
+                        TupPolicyDocument = e.TupPolicyDocument,
+                        InformationSecurityAwareness = e.InformationSecurityAwareness,
+                        OnboardingStatus = e.OnboardingStatus,
+                        SubmittedByName = e.SubmittedByName,
+                        SubmittedByID = e.SubmittedByID,
+                        SubmittedDate = e.SubmittedDate
+                    })
+                    .FirstOrDefault();
 
             if (emp == null)
             {
                 return HttpNotFound("Employee not found");
             }
-          
+
             emp.ITEmployees = _dbContext.emp_info
                 .Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support"))
                 .ToList();
-                       
+
             emp.AllAssets = _dbContext.Assets
-                .Where(a => a.AllocatedStatus == "Unassigned")
+                .Where(a => a.AllocatedStatus == "Unassigned" || a.AssetID == emp.CapitalAsset)
                 .ToList();
-                       
+
             emp.AllOtherAssets = _dbContext.OtherAssets
-                .Where(a => a.AllocatedStatus == "Unassigned")
+                .Where(a => a.AllocatedStatus == "Unassigned" || a.AssetID == emp.OtherAsset)
                 .ToList();
+
+            emp.IsEditMode = isEditMode; 
 
             return View("~/Views/Onboarding/AddEmployee.cshtml", emp);
         }
+
 
 
         [HttpPost]

@@ -29,7 +29,7 @@ namespace HRMS.Controllers
                 {
                     EmployeeID = e.EmployeeID,
                     EmployeName = e.EmployeeName,
-                    DoJ = e.DOJ,
+                    DoE = e.DOE,
                     EmployeeType = e.EmpStatus,
                     Department = e.Department,
                     Location = e.Location,
@@ -528,14 +528,38 @@ namespace HRMS.Controllers
             if (string.IsNullOrEmpty(empId))
                 return Json(new { success = false, message = "Employee ID missing" });
 
-           
+            // 🔹 Get employee info first
+            var empInfo = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == empId);
+            if (empInfo == null)
+                return Json(new { success = false, message = "Employee not found" });
+
+            // 🔹 Check if exit record exists; create one if not
             var exitDetail = _dbContext.EmployeeExitDetails.FirstOrDefault(e => e.EmployeeID == empId);
-            if (exitDetail != null)
+            if (exitDetail == null)
+            {
+                exitDetail = new EmployeeExitDetail
+                {
+                    EmployeeID = empInfo.EmployeeID,
+                    EmployeeName = empInfo.EmployeeName,
+                    Designation = empInfo.Designation,
+                    DOJ = empInfo.DOJ,
+                    DOR = empInfo.DateofExit,
+                    Location = empInfo.Location,
+                    Address = empInfo.PresentAddress,
+                    IT_Acknowledge = itAcknowledge,
+                    CreatedDate = DateTime.Now                    
+            };
+
+                _dbContext.EmployeeExitDetails.Add(exitDetail);
+            }
+            else
             {
                 exitDetail.IT_Acknowledge = itAcknowledge;
-                _dbContext.SaveChanges();
             }
 
+            _dbContext.SaveChanges();
+
+            // 🔹 Fetch related data
             var empOnboardDetails = _dbContext.ITOnboardings.FirstOrDefault(e => e.EmployeeCode == empId);
             var employeeAssets = _dbContext.Assets.FirstOrDefault(a => a.AllocatedEmployeeID == empId);
             var mainAssets = new List<EmployeeAssetModel>();
@@ -566,23 +590,29 @@ namespace HRMS.Controllers
             var otherAssets = _dbContext.OtherAssets
                 .Where(a => a.AllocatedEmployeeID == empId)
                 .ToList();
-          
+                        
             var model = new EmpExitFormModel
             {
                 EmployeeID = empId,
-                EmployeeName = exitDetail?.EmployeeName,
+                EmployeeName = empInfo.EmployeeName,
+                Designation = empInfo.Designation,
+                DOJ = empInfo.DOJ,
+                DOR = exitDetail.DOR,
+                Location = empInfo.Location,
+                Address = empInfo.PresentAddress,
                 EmployeeAssets = mainAssets,
                 EmpOtherAssets = otherAssets,
                 empOnboardingDetails = empOnboardDetails,
                 IT_Acknowledge = itAcknowledge
             };
-                      
+
+            // 🔹 Generate and save PDF
             var pdfResult = new Rotativa.ViewAsPdf("~/Views/Exit/ITClearancePDF.cshtml", model)
             {
                 FileName = $"IT_Clearance_{empId}.pdf"
             };
             byte[] pdfBytes = pdfResult.BuildFile(ControllerContext);
-            
+
             var ticketingFolderPath = ConfigurationManager.AppSettings["TicketingFolderPath"];
             var pdfFolder = Path.Combine(ticketingFolderPath, "ExitDocuments");
             if (!Directory.Exists(pdfFolder))
@@ -591,21 +621,22 @@ namespace HRMS.Controllers
             var pdfFileName = $"IT_Clearance_{empId}.pdf";
             var pdfFullPath = Path.Combine(pdfFolder, pdfFileName);
             System.IO.File.WriteAllBytes(pdfFullPath, pdfBytes);
-                        
-            {
-                exitDetail.ITClearancePDFPath = pdfFullPath; 
-                _dbContext.SaveChanges();
-            }
-           
+
+            // 🔹 Update PDF path
+            exitDetail.ITClearancePDFPath = pdfFullPath;
+            _dbContext.SaveChanges();
+
+            // 🔹 Send email
             using (var ms = new MemoryStream(pdfBytes))
             {
                 var pdfAttachment = new Attachment(ms, $"IT_Clearance_{empId}.pdf", "application/pdf");
 
-                var toEmail = ConfigurationManager.AppSettings["ITOnboardingToEmail"];                
+                var toEmail = ConfigurationManager.AppSettings["ITOnboardingToEmail"];
                 var subject = $"IT Clearance Completed - {empId}";
                 var acknowledgeText = itAcknowledge
                     ? $"Employee <b>{empOnboardDetails?.EmployeeName}</b> has acknowledged IT Clearance."
                     : $"Employee <b>{empOnboardDetails?.EmployeeName}</b> has NOT yet acknowledged IT Clearance.";
+
                 var body = $@"
 Dear Team,<br/><br/>
 Please find attached the IT Clearance form for Employee ID: <b>{empId}</b>.<br/>
@@ -634,8 +665,9 @@ Please find attached the IT Clearance form for Employee ID: <b>{empId}</b>.<br/>
             var empInfo = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == empId);
             if (empInfo == null)
                 return HttpNotFound();
-
-            var exitFeedback = _dbContext.EmployeeExitDetails.FirstOrDefault(e => e.EmployeeID == empId);
+           
+            var exitFeedback = _dbContext.EmployeeExitDetails
+                .FirstOrDefault(e => e.EmployeeID == empId);
 
             var assets = _dbContext.Assets
                 .Where(a => a.AllocatedEmployeeID == empId && a.AllocatedStatus == "Assigned")
@@ -654,8 +686,7 @@ Please find attached the IT Clearance form for Employee ID: <b>{empId}</b>.<br/>
                 DOR = exitFeedback?.DOR ?? DateTime.Now,
                 Location = empInfo.Location,
                 Address = empInfo.PresentAddress,
-
-                // Exit Feedback
+           
                 Reason_HigherStudies = exitFeedback?.Reason_HigherStudies ?? false,
                 Reason_HealthFactors = exitFeedback?.Reason_HealthFactors ?? false,
                 Reason_BetterOpportunity = exitFeedback?.Reason_BetterOpportunity ?? false,
@@ -694,9 +725,9 @@ Please find attached the IT Clearance form for Employee ID: <b>{empId}</b>.<br/>
                 RecommendCompany = exitFeedback?.RecommendCompany,
                 RecommendCompany_Comments = exitFeedback?.RecommendCompany_Comments,
 
-                IT_Acknowledge = exitFeedback != null && exitFeedback.IT_Acknowledge.GetValueOrDefault(),
-
-            EmpOtherAssets = otherAssetsData.Select(o => new OtherAsset
+                IT_Acknowledge = exitFeedback?.IT_Acknowledge ?? false,
+               
+                EmpOtherAssets = otherAssetsData.Select(o => new OtherAsset
                 {
                     AssetID = o.AssetID,
                     AssetType1 = o.AssetType1,
@@ -707,9 +738,8 @@ Please find attached the IT Clearance form for Employee ID: <b>{empId}</b>.<br/>
                     AssignedDate = o.AssignedDate
                 }).ToList()
             };
-          
+                      
             model.EmployeeAssets = new List<EmployeeAssetModel>();
-
             foreach (var a in assets)
             {
                 for (int i = 1; i <= 7; i++)
@@ -725,15 +755,16 @@ Please find attached the IT Clearance form for Employee ID: <b>{empId}</b>.<br/>
                             AssetType = assetType,
                             AssetID = a.AssetID,
                             AssetSerialNo = assetSerial,
-                            AssetImage = assetImage,                            
+                            AssetImage = assetImage,
                             AllocatedBy = a.AssignedBy,
                             AssignedDate = a.AssignedDate
                         });
                     }
                 }
             }
-            model.empOnboardingDetails = _dbContext.ITOnboardings.FirstOrDefault(x => x.EmployeeCode == empId);            
 
+            model.empOnboardingDetails = _dbContext.ITOnboardings.FirstOrDefault(x => x.EmployeeCode == empId);
+           
             return View("~/Views/Exit/EmpExitForms.cshtml", model);
         }
 
