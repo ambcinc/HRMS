@@ -364,7 +364,7 @@ div.main-content {
 }
 
 .sidebar .admin-leave-main-menu .side-menubar-updown {
-    width: 45%;
+    width: 43%;
 }
 
 .sidebar .sidebar-dropdown {
@@ -2995,6 +2995,10 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
         width: 50px !important;
     }
 
+#ticketing-table-container #adminitticketlisttable_wrapper {
+    padding: 20px 0;
+}
+
 /* admin it ticket end */
 
 /* admin it ticket form start */
@@ -5263,6 +5267,10 @@ input[type=checkbox], input[type=radio] {
 
 .admin-purchasesuperapproval-view .color-blue {
     color: #3E78CF;
+}
+
+.admin-purchasesuperapproval-view .requestedname-name {
+    min-height: 23px;
 }
 
 .admin-purchasesuperapproval-view .psa-content-block {
@@ -8031,7 +8039,14 @@ input[type=checkbox], input[type=radio] {
 .admin-itsupport-main-menu .side-menubar-updown {
     display: inline-block;
     text-align: right;
-    width: 28%;
+    width: 26%;
+    font-size: 12px;
+}
+
+.admin-employee-main-menu .side-menubar-updown {
+    display: inline-block;
+    text-align: right;
+    width: 27%;
     font-size: 12px;
 }
 

@@ -107,8 +107,8 @@
 
 
     .admin-emponboardview-content-info-fields-asset {
-        flex: 0 0 20%;
-        max-width: 20%;
+        @*flex: 0 0 20%;
+        max-width: 20%;*@
     }
 
     .emponboardview-field-others {
@@ -332,6 +332,9 @@
 
 </style>
 
+<link href="https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.css" rel="stylesheet">
+<link href="/Content/owl-carousel.css" rel="stylesheet">
+
 @Html.Partial("_NavBar")
 
 <div class="container-fluid">
@@ -399,65 +402,68 @@
                         <div class="admin-emponboardview-content-info-title">Asset Issuance</div>
 
                         <div class="admin-emponboardview-content-info-fields">
-
-                            @if ((Model.AllEmpAssets != null && Model.AllEmpAssets.Any()) || (Model.AllOtherAssets != null && Model.AllOtherAssets.Any()))
-                            {
-                               
-                                if (Model.AllEmpAssets != null && Model.AllEmpAssets.Any())
+                            <div id="news-slider" class="owl-carousel">
+                                @if ((Model.AllEmpAssets != null && Model.AllEmpAssets.Any()) || (Model.AllOtherAssets != null && Model.AllOtherAssets.Any()))
                                 {
-                                    foreach (var asset in Model.AllEmpAssets)
+
+                                    if (Model.AllEmpAssets != null && Model.AllEmpAssets.Any())
                                     {
-                                        <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
-                                            <div class="family">
-                                                <div class="person child male">
-                                                    <div class="name allocate-details tree-child">
-                                                        <img src="@asset.AssetImage" alt="Asset Image">
-                                                        <div class="allocate-info">
-                                                            <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
-                                                            <div class="assettype"><span>Asset Type</span> @asset.AssetType</div>                                                            
-                                                            <div class="allocatedby"><span>Allocated By</span> @asset.AssignedBy</div>
-                                                            <div class="allocateddate">
-                                                                <span>Allocated Date</span> @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "-")
+
+                                        foreach (var asset in Model.AllEmpAssets)
+                                        {
+                                            <div class="post-slide admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                                                <div class="family">
+                                                    <div class="person child male">
+                                                        <div class="name allocate-details tree-child">
+                                                            <img src="@asset.AssetImage" alt="Asset Image">
+                                                            <div class="allocate-info">
+                                                                <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
+                                                                <div class="assettype"><span>Asset Type</span> @asset.AssetType</div>
+                                                                <div class="allocatedby"><span>Allocated By</span> @asset.AssignedBy</div>
+                                                                <div class="allocateddate">
+                                                                    <span>Allocated Date</span> @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "-")
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    }
-                                }
+                                        }
 
-                               
-                                if (Model.AllOtherAssets != null && Model.AllOtherAssets.Any())
-                                {
-                                    foreach (var asset in Model.AllOtherAssets)
+                                    }
+
+
+                                    if (Model.AllOtherAssets != null && Model.AllOtherAssets.Any())
                                     {
-                                        <div class="col-lg-3 admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
-                                            <div class="family">
-                                                <div class="person child male">
-                                                    <div class="name allocate-details tree-child">
-                                                        <img src="@asset.AssetType1Image ?? " /Assets/01_Laptop.png"" alt="Asset Image">
-                                                        <div class="allocate-info">
-                                                            <div class="model"><span>Model</span> @asset.AssetType1</div>
-                                                            <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
-                                                            <div class="allocatedby"><span>Allocated By</span> @asset.AssignedBy</div>
-                                                            <div class="allocateddate">
-                                                                <span>Allocated Date</span> @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "-")
+                                        foreach (var asset in Model.AllOtherAssets)
+                                        {
+                                            <div class="post-slide admin-emponboardview-content-info-fields-asset admin-emponboardview-asset-1">
+                                                <div class="family">
+                                                    <div class="person child male">
+                                                        <div class="name allocate-details tree-child">
+                                                            <img src="@asset.AssetType1Image ?? " /Assets/01_Laptop.png"" alt="Asset Image">
+                                                            <div class="allocate-info">
+                                                                <div class="model"><span>Model</span> @asset.AssetType1</div>
+                                                                <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
+                                                                <div class="allocatedby"><span>Allocated By</span> @asset.AssignedBy</div>
+                                                                <div class="allocateddate">
+                                                                    <span>Allocated Date</span> @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "-")
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        }
                                     }
                                 }
-                            }
-                            else
-                            {
-                                <div class="col-12 text-center text-muted">
-                                    No assets assigned.
-                                </div>
-                            }
+                                else
+                                {
+                                    <div class="col-12 text-center text-muted">
+                                        No assets assigned.
+                                    </div>
+                                }
+                            </div>
 
                         </div>
                     </div>
@@ -676,5 +682,19 @@
         </div>
     </div>
 </div>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#news-slider").owlCarousel({
+            items: 5,
+            itemsDesktop: [1199, 3],
+            itemsDesktopSmall: [980, 2],
+            itemsMobile: [600, 1],
+            navigation: true,
+            navigationText: ["", ""],
+            pagination: true,
+            autoPlay: false
+        });
+    });
+</script>
 
