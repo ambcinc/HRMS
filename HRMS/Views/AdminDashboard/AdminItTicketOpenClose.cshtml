@@ -122,9 +122,12 @@
                                     <span class="error-message" style="color: red" id="admin-itticket-closedby-error"></span>
                                 </div>
                                 <div class="admin-itticket-submit">
-                                    <button type="button" class="btn btn-primary mb-4 admin-it-ticket-assign">Assign</button>
+                                    <button type="button"
+                                            class="btn btn-primary mb-4 admin-it-ticket-assign"
+                                            @(Model.TicketViewModel != null && Model.TicketViewModel.Status == "Resolved" ? "disabled" : "")>
+                                        Assign
+                                    </button>
                                 </div>
-
                             </div>
                         </div>
 

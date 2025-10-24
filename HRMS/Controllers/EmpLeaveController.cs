@@ -13,16 +13,16 @@ namespace HRMS.Controllers
     using static HRMS.Helpers.PartialViewHelper;
     public class EmpLeaveController : BaseController
     {
-        // Database context
+      
         private readonly HRMS_EntityFramework _dbContext;
 
-        // Constructor to initialize database context
+  
         public EmpLeaveController()
         {
-            _dbContext = new HRMS_EntityFramework(); // Replace YourDbContext with your actual DbContext class
+            _dbContext = new HRMS_EntityFramework();
         }
 
-        // GET: EmpLeave
+    
         public ActionResult Index()
         {
             return View("~/Views/EmployeeDashboard/EmpLeaveTracker.cshtml");
@@ -72,10 +72,8 @@ namespace HRMS.Controllers
 
         public double CalculateTimeDifferenceInHours(TimeSpan StartTime, TimeSpan EndTime)
         {
-            // Calculate the difference between EndTime and StartTime
             TimeSpan timeDifference = EndTime - StartTime;
 
-            // Convert the difference to hours as a double
             double hoursDifference = timeDifference.TotalMinutes / 60;
 
             return hoursDifference;
@@ -211,7 +209,7 @@ namespace HRMS.Controllers
 
                     if (leaveRequest.LeaveType == "Hourly Permission")
                     {
-                        // Email for Hourly Permission
+                       
                         var hourlyPermissionEmailBody = RenderPartialToString(this, "_HourlyPermissionEmail", leaves, ViewData, TempData);
                         var hourlyPermissionEmailRequest = new EmailRequest()
                         {
@@ -235,8 +233,7 @@ namespace HRMS.Controllers
                                 Subject = emailSubject
                             };
                             EMailHelper.SendEmail(leaveEmailRequest);
-
-                            // Email to Team Emails
+                          
                             if (!string.IsNullOrWhiteSpace(teamEmails))
                             {
                                 var teamEmailRequest = new EmailRequest()
@@ -267,7 +264,6 @@ namespace HRMS.Controllers
                 }
 
 
-                // In case admin submits the leave on employee's behalf
                 else
                 {
                     var emailSubject = "Leave Application from " + leaveRequest.EmpName + " - " + leaveRequest.EmpID;
@@ -298,7 +294,7 @@ namespace HRMS.Controllers
                         if (leaveRequest.SendReasontoteamChecked)
                         {
 
-                            // Email to Admin
+                       
                             var adminEmailRequest = new EmailRequest()
                             {
                                 Body = emailBody,
@@ -308,8 +304,7 @@ namespace HRMS.Controllers
                             };
 
                             var sendAdminNotification = EMailHelper.SendEmail(adminEmailRequest);
-
-                            // Email to Team (if team emails exist)
+                                                   
                             if (!string.IsNullOrWhiteSpace(teamEmails))
                             {                                
                                 var teamEmailRequest = new EmailRequest()
@@ -324,8 +319,7 @@ namespace HRMS.Controllers
                         }
                         else
                         {
-                            var teamEmailBody = RenderPartialToString(this, "_AdminLeaveWithoutReasonEmail", leaves, ViewData, TempData);
-                            // Send one combined email to both LeaveEmails and team emails
+                            var teamEmailBody = RenderPartialToString(this, "_AdminLeaveWithoutReasonEmail", leaves, ViewData, TempData);                           
                             var combinedEmailRequest = new EmailRequest()
                             {
                                 Body = teamEmailBody,
@@ -417,21 +411,21 @@ namespace HRMS.Controllers
 
             try
             {
-                // Fetch the records to be cancelled
+               
                 var canLeaveItems = _dbContext.con_leaveupdate
                     .Where(x => x.LeaveRequestName == leavenumber)
                     .ToList();
 
                 if (canLeaveItems != null && canLeaveItems.Any())
                 {
-                    // Store the existing data temporarily
+                  
                     var recreatedItems = new List<con_leaveupdate>();
 
                     var leaveRequestName = Guid.NewGuid().ToString();
 
                     foreach (var item in canLeaveItems)
                     {
-                        // Copy the existing data into a new object, changing the leaveuniqkey
+                       
                         var newItem = new con_leaveupdate
                         {
                             leaveno = item.leaveno,
@@ -443,12 +437,12 @@ namespace HRMS.Controllers
                             HalfDayCategory = item.HalfDayCategory,
                             submittedby = item.submittedby,
                             leavesource = item.leavesource,
-                            leaveuniqkey = Guid.NewGuid().ToString(), // Generate a new unique key
+                            leaveuniqkey = Guid.NewGuid().ToString(), 
                             leavecategory = item.leavecategory,
                             employee_name = item.employee_name,
                             BackupResource_Name = item.BackupResource_Name,
                             EmergencyContact_no = item.EmergencyContact_no,
-                            LeaveStatus = "Cancelled", // Update the leave status
+                            LeaveStatus = "Cancelled", 
                             OfficalEmailid = item.OfficalEmailid,
                             Fromdate = item.Fromdate,
                             Todate = item.Todate,
@@ -469,14 +463,11 @@ namespace HRMS.Controllers
 
                         recreatedItems.Add(newItem);
                     }
-
-                    // Remove the existing records
+                                     
                     _dbContext.con_leaveupdate.RemoveRange(canLeaveItems);
 
-                    // Add the new records with the updated leaveuniqkey
                     _dbContext.con_leaveupdate.AddRange(recreatedItems);
-
-                    // Save changes to the database
+               
                     _dbContext.SaveChanges();
 
                     jsonResponse.Message = "Leave cancelled and records updated successfully.";
@@ -582,18 +573,16 @@ namespace HRMS.Controllers
         {
             var cuserContext = SiteContext.GetCurrentUserContext();
 
-            // Fetch the leave records associated with the given LeaveRequestName
             var leaves = _dbContext.con_leaveupdate
                 .Where(l => l.LeaveRequestName == leaveRequestName)
                 .ToList();
 
             if (leaves != null && leaves.Any())
             {
-                // Delete the existing records
+              
                 _dbContext.con_leaveupdate.RemoveRange(leaves);
                 _dbContext.SaveChanges();
-
-                // Recreate records with updated values
+              
                 var recreatedItems = new List<con_leaveupdate>();
 
                 foreach (var item in leaves)
@@ -609,12 +598,12 @@ namespace HRMS.Controllers
                         HalfDayCategory = item.HalfDayCategory,
                         submittedby = item.submittedby,
                         leavesource = item.leavesource,
-                        leaveuniqkey = Guid.NewGuid().ToString(), // Generate a new unique key
+                        leaveuniqkey = Guid.NewGuid().ToString(),
                         leavecategory = item.leavecategory,
                         employee_name = item.employee_name,
                         BackupResource_Name = item.BackupResource_Name,
                         EmergencyContact_no = item.EmergencyContact_no,
-                        LeaveStatus = "Rejected", // Update leave status
+                        LeaveStatus = "Rejected",
                         OfficalEmailid = item.OfficalEmailid,
                         Fromdate = item.Fromdate,
                         Todate = item.Todate,
@@ -622,7 +611,7 @@ namespace HRMS.Controllers
                         Location = item.Location,
                         createdby = item.createdby,
                         createddate = item.createddate,
-                        updatedby = cuserContext.EmpInfo.EmployeeName, // Update by current user
+                        updatedby = cuserContext.EmpInfo.EmployeeName, 
                         updateddate = DateTime.Now,
                         Designation = item.Designation,
                         Department = item.Department,
@@ -635,12 +624,10 @@ namespace HRMS.Controllers
 
                     recreatedItems.Add(newItem);
                 }
-
-                // Add the recreated records back to the database
+               
                 _dbContext.con_leaveupdate.AddRange(recreatedItems);
                 _dbContext.SaveChanges();
-
-                // Prepare email notification
+            
                 var emailSubject = "Leave Rejected";
                 var emailBody = RenderPartialToString(this, "_LeaveRejectedEmail", leaves, ViewData, TempData);
 
@@ -650,11 +637,9 @@ namespace HRMS.Controllers
                     ToEmail = leaves.First().OfficalEmailid,
                     Subject = emailSubject
                 };
-
-                // Send email notification
+                            
                 EMailHelper.SendEmail(emailRequest);
 
-                // Add a notification for the leave rejection
                 var newNotification = new Notification
                 {
                     NotificationDate = DateTime.Now,
@@ -674,7 +659,6 @@ namespace HRMS.Controllers
                 return Json(new { success = true });
             }
 
-            // Handle case when no records are found
             return Json(new { success = false, message = "No leave records found for the specified LeaveRequestName." });
         }
 
@@ -686,8 +670,7 @@ namespace HRMS.Controllers
             var leaves = new List<con_leaveupdate>();
 
             if (string.IsNullOrWhiteSpace(leaverequestname))
-            {
-                // Query leave data and group by LeaveRequestName
+            {              
                 leaves = _dbContext.con_leaveupdate
                    .Where(x => x.leavedate >= dateStart && x.leavedate <= dateEnd && x.employee_id == empID && (x.LeaveStatus != "Cancelled" || x.LeaveStatus != "Rejected"))
                    .OrderByDescending(x => x.Fromdate)
@@ -695,7 +678,7 @@ namespace HRMS.Controllers
             }
             else
             {
-                // Query leave data and group by LeaveRequestName
+               
                 if (!string.IsNullOrWhiteSpace(empID))
                 {
                     leaves = _dbContext.con_leaveupdate
