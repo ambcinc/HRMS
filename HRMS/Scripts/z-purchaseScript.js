@@ -216,12 +216,10 @@ $('#vendor-selectAll').click(function () {
     $('.vendor-check').prop('checked', this.checked);
 });
 
-//super admin export
 
 function exportPurchaseSuperAdmin() {
     var selectedPurchaseRequestIds = [];
-
-    // Gather selected purchase request IDs
+   
     $('#adminpurchasesuperadmintable').find('.purchasesuperadmin-check:checked').each(function () {
         var purchaseId = $(this).closest('tr').find('.itprequestno').data('purchaseid');
         selectedPurchaseRequestIds.push(purchaseId);
@@ -238,15 +236,14 @@ function exportPurchaseSuperAdmin() {
         data: JSON.stringify({ selectedPurchaseRequestIds: selectedPurchaseRequestIds }),
         contentType: 'application/json; charset=utf-8',
         xhrFields: {
-            responseType: 'blob' // Handle the response as a blob
+            responseType: 'blob' 
         },
-        success: function (data) {
-            // Create a new Blob object with the response data
+        success: function (data) {           
             var blob = new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
             var link = document.createElement('a');
             link.href = window.URL.createObjectURL(blob);
-            link.download = 'SelectedPurchaseRequests.xlsx'; // File name for download
-            link.click(); // Trigger the download
+            link.download = 'SelectedPurchaseRequests.xlsx'; 
+            link.click(); 
         },
         error: function (xhr, status, error) {
             console.error('Error Details:', {
@@ -384,8 +381,7 @@ $(document).ready(function () {
         if (AttchmentValidated == false) {
             isValid = false;
         }
-
-        // If the form is valid, submit the form via AJAX
+     
         if (isValid) {
             formData.append('PRNumber', $('#PurchaseID').val().trim());
             formData.append('AssetType', $('#AssetType').val().trim());
@@ -424,23 +420,20 @@ $(document).ready(function () {
                     } else {
                         // Show error message
                         $('#errorMessage').text('An error occurred while creating a purchase request.');
-                        $('#errorModal').modal('show'); // Show error modal
+                        $('#errorModal').modal('show'); 
                     }
                 },
-                error: function (xhr, status, error) {
-                    // Show error message
+                error: function (xhr, status, error) {                    
                     $('#errorMessage').text('An error occurred while creating a purchase request.');
-                    $('#errorModal').modal('show'); // Show error modal
+                    $('#errorModal').modal('show'); 
                 }
             });
 
         }
     });
-
-    // Reset form on cancel
-    $('.vendoradd-Cancel').on('click', function () {
-        $('#purchase-form')[0].reset();
-        $('.form-control').removeClass('is-invalid');
+   
+    $('.purchase-add-Cancel').on('click', function () {
+        window.location.href = "/purchase/index";
     });
 });
 

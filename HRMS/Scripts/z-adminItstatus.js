@@ -7,7 +7,7 @@ $(document).on('click', '.admin-it-ticket-back', function () {
     window.location.href = "/adminticketing/itticketing";
 });
 
-let selectedFiles = []; // keep uploaded files in memory
+let selectedFiles = [];
 
 $(document).ready(function () {
     $("#admin-it-attach-file-upload").change(function (e) {
@@ -23,7 +23,7 @@ $(document).ready(function () {
 
         files.forEach((file, index) => {
             if (file.type.match("image.*")) {
-                selectedFiles.push(file); // store in memory
+                selectedFiles.push(file);
 
                 let reader = new FileReader();
                 reader.onload = function (event) {
@@ -40,17 +40,14 @@ $(document).ready(function () {
                 reader.readAsDataURL(file);
             }
         });
-
-        // reset input so same file can be chosen again if needed
+       
         $(this).val('');
     });
-
-    // Remove uploaded image
+ 
     $(document).on("click", ".admin-it-uploaded-image-close", function () {
         let preview = $(this).closest(".admin-it-upload-preview");
         let index = preview.data("index");
-
-        // remove from memory
+      
         selectedFiles.splice(index, 1);
 
         preview.remove();
@@ -64,10 +61,8 @@ $(".admin-it-ticket-assign").click(function () {
     var assignedToId = assignedToSelect.val();
     var assignedToName = assignedToSelect.find("option:selected").text();
 
-    // Clear previous messages
     $("#assign-msg").remove();
 
-    // Validation
     if (!status) {
         $(".admin-itticket-submit").append('<div id="assign-msg" style="color: red; margin-top:5px;">Please select status</div>');
         setTimeout(function () { $("#assign-msg").fadeOut(); }, 3000);
@@ -78,6 +73,8 @@ $(".admin-it-ticket-assign").click(function () {
         setTimeout(function () { $("#assign-msg").fadeOut(); }, 3000);
         return;
     }
+   
+    $('.show-progress').show();
 
     $.ajax({
         url: "/adminticketing/AssignTicket",
@@ -95,14 +92,17 @@ $(".admin-it-ticket-assign").click(function () {
                 : response.message;
 
             $(".admin-itticket-submit").append('<div id="assign-msg" style="color:' + msgColor + '; margin-top:5px;">' + msgText + '</div>');
-           
             setTimeout(function () { $("#assign-msg").fadeOut(); }, 3000);
         },
         error: function () {
             $(".admin-itticket-submit").append('<div id="assign-msg" style="color: red; margin-top:5px;">Error assigning ticket</div>');
             setTimeout(function () { $("#assign-msg").fadeOut(); }, 3000);
+        },
+        complete: function () {           
+            $('.show-progress').hide();
         }
     });
 });
+
 
 

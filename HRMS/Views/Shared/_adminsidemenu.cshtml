@@ -38,9 +38,8 @@
     {
         itSupportSidebarShow = "display: block";
         highliateITSupport = "sidebaractive";
-
-
     }
+
     var highliateSubscription = "";
     if (pageUrlPath.Contains("/subscription/subscriptioninfo") || pageUrlPath.Contains("/subscription/addsubscription"))
     {
@@ -48,14 +47,15 @@
         itSupportSidebarShow = "display: block";
     }
 
-    // Highlight for Assets
+
     var highliateCapitalAsset = "";
     var highliateOtherAsset = "";
     var assetSidebarShow = "display: none";
 
+
     if (pageUrlPath.Contains("/asset/assetinfo")
-     || pageUrlPath.Contains("/asset/addasset")
-     || pageUrlPath.Contains("/asset/assetbulkimport"))
+|| pageUrlPath.Contains("/asset/addasset")
+|| pageUrlPath.Contains("/asset/assetbulkimport"))
     {
         assetSidebarShow = "display: block";
         itSupportSidebarShow = "display: block";
@@ -71,6 +71,12 @@
         itSupportSidebarShow = "display: block";
     }
 
+    var highlightOnboarding = pageUrlPath.Contains("/onboarding") ? "sidebaractive" : "";
+    var highlightExit = pageUrlPath.Contains("/exit") ? "sidebaractive" : "";
+   
+    var empSidebarShow = (pageUrlPath.Contains("/onboarding") || pageUrlPath.Contains("/exit"))
+        ? "display:block;"
+        : "display:none;";
 }
 
 <div id="left-side-menu-normal" class="row">
@@ -220,19 +226,29 @@
                 }
                 @if (currentContext.IsSuperAdmin || currentContext.IsITAdmin)
                 {
-                    <li class="admin-employee-main-menu sidebar-dropdown mb-2">
-                        <a href="#" class="">
-                            <img class="menu-icon" src="~/Assets/Icons/Ticketing.png" /><span>Employee</span>
+                    <li class="admin-employee-main-menu sidebar-dropdown mb-2 @( (!string.IsNullOrWhiteSpace(highlightOnboarding) || !string.IsNullOrWhiteSpace(highlightExit)) ? "active sidebaractive" : "" )">
+                        <a href="#">
+                            <img class="menu-icon" src="~/Assets/Icons/Ticketing.png" />
+                            <span>Employee</span>
                             <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
                         </a>
-                        <div class="sidebar-submenu" style="">
+                        <div class="sidebar-submenu" style="@empSidebarShow">
                             <ul>
-                                <li class="@(pageUrlPath == "/Onboarding/Index" ? "active" : "")"><a href="/Onboarding/index"><span class="menu-bar-design-red"></span>Onboarding</a></li>
-                                <li class="@(pageUrlPath == "/Exit/Index" ? "active" : "")"><a href="/Exit/index" class=""><span class="menu-bar-design-blue"></span>Exit</a></li>
+                                <li class="@highlightOnboarding">
+                                    <a href="/Onboarding/index" class="@(highlightOnboarding == "sidebaractive" ? "active" : "")">
+                                        <span class="menu-bar-design-red"></span>Onboarding
+                                    </a>
+                                </li>
+                                <li class="@highlightExit">
+                                    <a href="/Exit/index" class="@(highlightExit == "sidebaractive" ? "active" : "")">
+                                        <span class="menu-bar-design-blue"></span>Exit
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </li>
                 }
+
             </ul>
         </div>
     </div>

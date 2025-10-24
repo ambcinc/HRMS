@@ -40,9 +40,8 @@
                                     <div class="form-group div-raiseticket-tickettype">
                                         <label for="raisetickettickettype" class="tickettype_label">Ticket Type*</label>
                                         <select class="form-control" id="raisetickettickettype">
-                                            <option selected disabled>Select IT or HR</option>
-                                            <option value="IT">IT</option>
-                                            <option value="HR">HR</option>
+                                            <option selected disabled>Select IT</option>
+                                            <option value="IT">IT</option>                                         
                                         </select>
                                         <span class="error-message" id="raisetickettickettype-error"></span>
                                     </div>
@@ -217,7 +216,6 @@
             formData.append("ticket.Description", $("#raiseticketdescription").val());
             formData.append("ticket.Priority", $("#raiseticketpriority").val());
 
-           
             var selectedType = $("#raisetickettickettype").val();
             if (selectedType === "IT") {
                 formData.append("ticket.Category", $("#it-raiseticketcategory").val());
@@ -225,11 +223,12 @@
                 formData.append("ticket.Category", $("#hr-raiseticketcategory").val());
             }
 
-            
             var fileInput = $("#itsupport-raiseticket-attach-file-upload")[0];
             if (fileInput.files.length > 0) {
                 formData.append("AttatchimageFile", fileInput.files[0]);
             }
+          
+            $(".show-progress").show();
 
             $.ajax({
                 url: '/AdminTicketing/SaveTicket',
@@ -237,24 +236,21 @@
                 data: formData,
                 processData: false,
                 contentType: false,
-                beforeSend: function () {
-                    $("#show-progress").show(); 
-                },
                 success: function (res) {
-                    $("#show-progress").hide(); 
-
-                    if (res.success) {
-                        showPopup("Ticket raised successfully. Ticket No: " + res.ticketNo, true);
-                    } else {
-                        showPopup("Error: " + res.message, false);
-                    }
+                    var message = res.success
+                        ? "Ticket raised successfully. Ticket No: " + res.ticketNo
+                        : "Error: " + res.message;
+                    showPopup(message, res.success);
                 },
                 error: function () {
-                    $("#show-progress").hide(); 
                     showPopup("Something went wrong!", false);
+                },
+                complete: function () {                  
+                    $(".show-progress").hide();
                 }
             });
         });
+
                 
         function showPopup(message, isSuccess) {
             var $modal = $("#TicketingmessageModal");
