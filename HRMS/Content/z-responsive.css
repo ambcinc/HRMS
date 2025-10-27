@@ -1849,6 +1849,19 @@
 
     /* admin it ticket form end */
 
+    /* admin it ticket view start */
+
+    .res-admin-Ticketing #admin-ticket-it-Form .admin-ticket-it-view-block-1 {
+        display: inline-block;
+    }
+
+    .res-admin-Ticketing #admin-ticket-it-Form .admin-ticket-it-view-block .admin-ticket-it-view-block-right {
+        margin-top: 20px;
+        margin-left: 0;
+    }
+
+    /* admin it ticket view end */
+
     /* admin hr ticket start */
 
     .mobile-view .admin-hr-ticketing-container {

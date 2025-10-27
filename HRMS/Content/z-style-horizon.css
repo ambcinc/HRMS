@@ -3964,7 +3964,7 @@ width: 100%;*/
 
 
         .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-field {
-            display: inline-block;
+            display: inline-flex;
             width: 100%;
             padding: 0;
         }
@@ -3974,7 +3974,7 @@ width: 100%;*/
             border: 1px solid #ced4da;
             padding: 10px 10px;
             border-radius: 3px;
-            max-width: 100%;
+            max-width: 45%;
         }
 
         .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-icon {
@@ -3989,9 +3989,9 @@ width: 100%;*/
 
         .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-btn {
             display: inline-block;
-            width: 80%;
+            width: 72%;
             vertical-align: text-top;
-            margin-left: 10px;
+            margin-left: 25px;
         }
 
         .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-attach-upload-btn-wrapper {
@@ -4037,5 +4037,24 @@ width: 100%;*/
             justify-content: right;
             width: 100%;
         }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-right .emp-it-ticketing-view-upload-preview {
+        display: inline-flex;
+        margin-right: 15px;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-right img {
+        height: 50px;
+        width: auto;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-right .emp-it-ticketing-view-uploaded-image-close {
+        font-size: 10px;
+        cursor: pointer;
+        color: #F8284A;
+        margin-left: -5px;
+        margin-top: -5px;
+        top: 0;
+    }
 
 /* emp it ticket view form end */
