@@ -99,6 +99,17 @@ namespace HRMS.Helpers
                         {
                             switch (notification.Status)
                             {
+
+                                case "InProcess":
+                                case "In Process": 
+                                    title = $" Ticket #{notification.ReferenceNumber} has been assigned to you.";
+                                    break;
+
+                                case "OnHold":
+                                case "On Hold":
+                                    title = $"{notification.NotificationFromName} Ticket #{notification.ReferenceNumber} has been put On Hold.";
+                                    break;
+
                                 case "Resolved":
                                     title = $"{notification.NotificationFromName} Ticket #{notification.ReferenceNumber} has been Resolved.";
                                     break;

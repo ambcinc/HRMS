@@ -211,6 +211,23 @@ namespace HRMS.Controllers
 
                 EMailHelper.SendEmail(emailRequest);
 
+                var newNotification = new Notification
+                {
+                    NotificationDate = DateTime.Now,
+                    NotificationFromName = currentUser.EmpInfo.EmployeeName,
+                    NotificationFromID = currentUser.EmpInfo.EmployeeID,
+                    NotificationToName = assignedToName,
+                    NotificationToID = assignedToId,
+                    NotificationType = "Ticket",
+                    Status = ticket.isacknowledge == "true" ? "Acknowledged" : ticket.Status,
+                    ReferenceNumber = ticket.TicketNo.ToString(),
+                    Comments = $"Ticket #{ticket.TicketNo} has been assigned to you. Please check.",
+                    CreatedDate = DateTime.Now
+                };
+
+                _dbContext.Notifications.Add(newNotification);
+                _dbContext.SaveChanges();
+
                 return Json(new { success = true });
             }
             catch (Exception ex)
@@ -494,176 +511,7 @@ namespace HRMS.Controllers
             }
         }
 
-        [HttpPost]
-        public JsonResult UpdateITTicketStatus(IT_Ticket ticketModel,
-    HttpPostedFileBase TicketcloseImage,
-    HttpPostedFileBase TicketcloseImage1,
-    HttpPostedFileBase TicketcloseImage2,
-    HttpPostedFileBase TicketcloseImage3)
-        {
-            var cuserContext = SiteContext.GetCurrentUserContext();
-            var notificationFromID = "";
-            var notificationFromName = "";
-
-            try
-            {
-                var ticket = _dbContext.IT_Ticket.FirstOrDefault(x => x.TicketNo == ticketModel.TicketNo);
-                if (ticket != null)
-                {
-                    ticket.Status = ticketModel.Status;
-
-                    string ticketingFolderPath = ConfigurationManager.AppSettings["TicketingFolderPath"];
-                    ticketingFolderPath = Path.Combine(ticketingFolderPath, ticket.TicketType);
-                    if (!Directory.Exists(ticketingFolderPath))
-                        Directory.CreateDirectory(ticketingFolderPath);
-
-                    // ✅ Save up to 4 images
-                    if (TicketcloseImage != null && TicketcloseImage.ContentLength > 0)
-                    {
-                        string fileName = Path.GetFileName(TicketcloseImage.FileName);
-                        string filePath = Path.Combine(ticketingFolderPath, fileName);
-                        TicketcloseImage.SaveAs(filePath);
-                        ticket.TicketcloseImage = fileName;
-                    }
-
-                    if (TicketcloseImage1 != null && TicketcloseImage1.ContentLength > 0)
-                    {
-                        string fileName = Path.GetFileName(TicketcloseImage1.FileName);
-                        string filePath = Path.Combine(ticketingFolderPath, fileName);
-                        TicketcloseImage1.SaveAs(filePath);
-                        ticket.TicketcloseImage1 = fileName;
-                    }
-
-                    if (TicketcloseImage2 != null && TicketcloseImage2.ContentLength > 0)
-                    {
-                        string fileName = Path.GetFileName(TicketcloseImage2.FileName);
-                        string filePath = Path.Combine(ticketingFolderPath, fileName);
-                        TicketcloseImage2.SaveAs(filePath);
-                        ticket.TicketcloseImage2 = fileName;
-                    }
-
-                    if (TicketcloseImage3 != null && TicketcloseImage3.ContentLength > 0)
-                    {
-                        string fileName = Path.GetFileName(TicketcloseImage3.FileName);
-                        string filePath = Path.Combine(ticketingFolderPath, fileName);
-                        TicketcloseImage3.SaveAs(filePath);
-                        ticket.TicketcloseImage3 = fileName;
-                    }
-
-                    // ===== RESOLVED =====
-                    if (ticket.Status == "Resolved")
-                    {
-                        ticket.Resolved_by = ticketModel.Resolved_by;
-                        ticket.ResolvedByName = ticketModel.ResolvedByName;
-                        ticket.ResolvedDate = DateTime.Now;
-                        ticket.Comment = ticketModel.Comment;
-
-                        if (ticket.Created_date.HasValue)
-                        {
-                            TimeSpan timeDifference = ticket.ResolvedDate.Value - ticket.Created_date.Value;
-                            ticket.ResponseTime = (long)timeDifference.TotalSeconds;
-                        }
-
-                        notificationFromID = ticketModel.Resolved_by;
-                        notificationFromName = ticketModel.ResolvedByName;
-                    }                   
-                    // ===== RE-OPEN =====
-                    else if (ticket.Status == "Re-Open")
-                    {
-                        ticket.ReopenedDate = DateTime.Now;
-                        ticket.ReopenedComments = ticketModel.ReopenedComments;
-                        ticket.Comment = ticketModel.Comment;
-                    }
-
-                    else if (ticket.Status == "Closed")
-                    {
-                        ticket.Closedby = ticketModel.Closedby;
-                        ticket.AcknowledgeComments = ticketModel.AcknowledgeComments;
-                        ticket.Closed_date = DateTime.Now;
-                        ticket.ClosedByName = ticketModel.ClosedByName;
-                        ticket.Comment = ticketModel.Comment;
-
-                        notificationFromID = ticketModel.Closedby;
-                        notificationFromName = ticketModel.ClosedByName; // fixed wrong assignment
-                    }
-
-                    else if (ticket.Status == "In Process")
-                    {
-                        ticket.InProcessDate = DateTime.Now;
-                        ticket.InProcessBy = ticketModel.InProcessBy;
-                        ticket.InProcessByName = ticketModel.InProcessByName;
-                        ticket.Comment = ticketModel.Comment;
-
-                        notificationFromID = ticket.InProcessBy;
-                        notificationFromName = ticket.InProcessByName;
-                    }
-
-                    else if (ticket.Status == "On Hold")
-                    {
-                        ticket.OnHoldDate = DateTime.Now;
-                        ticket.OnHoldBy = ticketModel.OnHoldBy;
-                        ticket.OnHoldByName = ticketModel.OnHoldByName;
-                        ticket.OnHoldReason = ticketModel.Comment;
-                        ticket.Comment = ticketModel.Comment;
-
-                        notificationFromID = ticket.OnHoldBy;
-                        notificationFromName = ticket.OnHoldByName;
-                    }
-
-                    else if (ticket.Status == "Cancelled")
-                    {
-                        ticket.CancelledDate = DateTime.Now;
-                        ticket.CancelledBy = ticketModel.CancelledBy;
-                        ticket.CancelledByName = ticketModel.CancelledByName;
-                        ticket.CancelledReason = ticketModel.Comment;
-                        ticket.Comment = ticketModel.Comment;
-
-                        notificationFromID = ticket.CancelledBy;
-                        notificationFromName = ticket.CancelledByName;
-                    }
-
-                    // ===== Acknowledgement =====
-                    else if (ticket.isacknowledge == "true")
-                    {
-                        ticket.Closedby = ticketModel.Closedby;
-                        ticket.AcknowledgeComments = ticketModel.AcknowledgeComments;
-
-                        notificationFromID = cuserContext.EmpInfo.EmployeeID;
-                        notificationFromName = cuserContext.EmpInfo.EmployeeName;
-                    }
-
-                    _dbContext.SaveChanges();
-
-                    if (ticket.Status != "Re-Open")
-                    {
-                        var newNotification = new Notification
-                        {
-                            NotificationDate = DateTime.Now,
-                            NotificationFromName = notificationFromName,
-                            NotificationFromID = notificationFromID,
-                            NotificationToName = ticket.EmployeeName,
-                            NotificationToID = ticket.EmployeeID,
-                            NotificationType = "Ticket",
-                            Status = ticket.isacknowledge == "true" ? "Acknowledged" : ticket.Status,
-                            ReferenceNumber = ticket.TicketNo.ToString(),
-                            Comments = ticket.Comment ?? "",
-                            CreatedDate = DateTime.Now
-                        };
-
-                        _dbContext.Notifications.Add(newNotification);
-                        _dbContext.SaveChanges();
-                    }
-
-                    TicketingHelper.SendTicketConfirmationEmail(ticket);
-                }
-
-                return Json(new { success = true });
-            }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = ex.Message });
-            }
-        }
+        
 
 
         public ActionResult ITExportToExcel(string fromDate, string toDate, string status, string location, string closedBy)

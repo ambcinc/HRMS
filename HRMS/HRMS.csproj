@@ -570,6 +570,7 @@
     <Content Include="Scripts\z-SubscriptionScript.js" />
     <Content Include="Scripts\z-Teamemail.js" />
     <Content Include="Scripts\z-EnterTimesheet.js" />
+    <Content Include="Scripts\z-ticketResolvescript.js" />
     <Content Include="Scripts\z-VendorScript.js" />
     <Content Include="Scripts\zEditAdminattendance.js" />
     <Content Include="Scripts\z-Adminemp.js" />

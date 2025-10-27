@@ -2,9 +2,6 @@
 
 @Html.Partial("_EmployeeNavbar")
 
-<style>
-</style>
-
 
 <div class="container-fluid emp-it-ticket-view-horizon">
     <div class="main-content container-fluid">
@@ -17,8 +14,6 @@
             </div>
 
             <div id="emp-ticket-it-Form" class="emp-it-ticket-view-container">
-
-
                 <div class="emp-ticket-it-view-block emp-ticket-it-view-block-1">
                     <div class="col-lg-6 col-sm-12 emp-ticket-it-view-block-left">
                         <div class="form-group">
@@ -107,16 +102,30 @@
                                 </span>
                                 <span class="error-message" id="emp-it-ticketing-view-attach-error"></span>
                             </div>
-                            <div class="col-lg-8 col-md-8 emp-it-ticketing-view-upload-right"></div>
+                            <div class="col-lg-8 col-md-8 emp-it-ticketing-view-upload-right">
+                                @if (Model.UploadedImages != null && Model.UploadedImages.Any())
+                                {
+                                    foreach (var imgPath in Model.UploadedImages)
+                                    {
+                                        <div class="emp-it-ticketing-view-upload-preview existing-image">
+                                            <img src="@Url.Content(imgPath)" class="uploaded-ticket-img" alt="Ticket Image" />
+                                        </div>
+                                    }
+                                }
+
+                            </div>
 
                         </div>
+
+
                         <div class="form-group div-emp-itticket-comments col-12 p-0">
-                            <textarea class="form-control" id="emp-itticket-comments">Test</textarea>
+                            <textarea class="form-control" id="emp-itticket-comments"></textarea>
                             <span class="error-message" id="emp-itticket-comments-error"></span>
                         </div>
 
                         <div class="emp-itticket-submit">
-                            <button type="button" class="btn btn-primary mb-4 emp-it-ticket-submit">Submit</button>
+                            <button type="button" class="btn btn-primary mb-2 emp-it-ticket-submit">Submit</button>
+                            <div id="emp-it-ticket-success-container" class="mt-2"></div>
                         </div>
 
                     </div>
@@ -135,7 +144,7 @@
                                     @Model.TicketViewModel.EmployeeName <i class="fa-solid fa-dot"></i>   @(Model.TicketViewModel.Created_date.HasValue
         ? Model.TicketViewModel.Created_date.Value.ToString("dd MMM yyyy, h:mmtt")
         : "—")
-                                                            </div>
+                                </div>
                             </div>
                         </div>
                         <div class="vertical-line"></div>
@@ -163,7 +172,7 @@
                                     @Model.TicketViewModel.ResolvedByName <i class="fa-solid fa-dot"></i> @(Model.TicketViewModel.ResolvedDate.HasValue
         ? Model.TicketViewModel.ResolvedDate.Value.ToString("dd MMM yyyy, h:mmtt")
         : "—")
-                                                            </div>
+                                </div>
                             </div>
                         </div>
                         <div class="vertical-line"></div>
@@ -177,7 +186,7 @@
                                     @Model.TicketViewModel.EmployeeName <i class="fa-solid fa-dot"></i>  @(Model.TicketViewModel.Closed_date.HasValue
         ? Model.TicketViewModel.Closed_date.Value.ToString("dd MMM yyyy, h:mmtt")
         : "—")
-                                                            </div>
+                                </div>
                                 <div>@Model.TicketViewModel.AcknowledgeComments</div>
                             </div>
                         </div>
@@ -189,10 +198,11 @@
                     @if (!string.IsNullOrEmpty(Model.TicketViewModel.AttatchimageFile))
                     {
                         var fullFilePath = Model.TicketViewModel.AttatchimageFile;
+                        var fileInfo = new FileInfo(fullFilePath);
+                        var fileSizeInKB = fileInfo.Exists ? (fileInfo.Length / 1024.0).ToString("0.#") + " KB" : "Unknown size";
                         var fileNameOnly = Path.GetFileName(fullFilePath);
-
-                        // Convert absolute physical path to relative virtual path
                         var relativePath = fullFilePath.Replace(Server.MapPath("~"), "~").Replace("\\", "/");
+
                         <div class="emp-ticket-it-view-block-desc">
                             <div class="emp-itticket-info">
                                 <div class="emp-itticket-info-img">
@@ -201,9 +211,12 @@
                                 <div class="emp-itticket-info-block">
                                     <div class="emp-itticket-info-title">@fileNameOnly</div>
                                     <div class="emp-itticket-info-desc">
-                                        244 KB <i class="fa-solid fa-dot"></i> Uploaded by  @Model.TicketViewModel.EmployeeName <i class="fa-solid fa-dot"></i> @(Model.TicketViewModel.Created_date.HasValue
-? Model.TicketViewModel.Created_date.Value.ToString("dd MMM yyyy, h:mmtt")
-: "—")
+                                        @fileSizeInKB
+                                        <i class="fa-solid fa-dot"></i> Uploaded by @Model.TicketViewModel.EmployeeName
+                                        <i class="fa-solid fa-dot"></i>
+                                        @(Model.TicketViewModel.Created_date.HasValue
+                        ? Model.TicketViewModel.Created_date.Value.ToString("dd MMM yyyy, h:mmtt")
+                        : "—")
                                     </div>
                                 </div>
                             </div>
@@ -254,100 +267,102 @@
     </div>
 </div>
 
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
+
+<script src="~/Scripts/z-ticketResolvescript.js?v=@scriptVersion"></script>
+
 @*<script>
 
-    let selectedFiles = []; // keep uploaded files in memory
+        let selectedFiles = []; // keep uploaded files in memory
 
-    $(document).ready(function () {
-        $("#emp-it-attach-file-upload").change(function (e) {
-            let files = Array.from(e.target.files);
-            let container = $("#emp-ticket-it-Form .emp-it-upload-right");
+        $(document).ready(function () {
+            $("#emp-it-attach-file-upload").change(function (e) {
+                let files = Array.from(e.target.files);
+                let container = $("#emp-ticket-it-Form .emp-it-upload-right");
 
-            if (selectedFiles.length + files.length > 4) {
-                $("#emp-it-attach-error").text("You can upload maximum 4 images.");
-                return;
-            } else {
-                $("#emp-it-attach-error").empty();
-            }
-
-            files.forEach((file, index) => {
-                if (file.type.match("image.*")) {
-                    selectedFiles.push(file); // store in memory
-
-                    let reader = new FileReader();
-                    reader.onload = function (event) {
-                        let imgBlock = `
-                        <div class="emp-it-upload-preview" data-index="${selectedFiles.length - 1}">
-                            <img src="${event.target.result}" class="uploaded-ticket-img" />
-                            <span class="emp-it-uploaded-image-close">
-                                <i class="fa fa-times-circle" aria-hidden="true"></i>
-                            </span>
-                        </div>
-                    `;
-                        container.append(imgBlock);
-                    };
-                    reader.readAsDataURL(file);
+                if (selectedFiles.length + files.length > 4) {
+                    $("#emp-it-attach-error").text("You can upload maximum 4 images.");
+                    return;
+                } else {
+                    $("#emp-it-attach-error").empty();
                 }
+
+                files.forEach((file, index) => {
+                    if (file.type.match("image.*")) {
+                        selectedFiles.push(file); // store in memory
+
+                        let reader = new FileReader();
+                        reader.onload = function (event) {
+                            let imgBlock = `
+                            <div class="emp-it-upload-preview" data-index="${selectedFiles.length - 1}">
+                                <img src="${event.target.result}" class="uploaded-ticket-img" />
+                                <span class="emp-it-uploaded-image-close">
+                                    <i class="fa fa-times-circle" aria-hidden="true"></i>
+                                </span>
+                            </div>
+                        `;
+                            container.append(imgBlock);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+
+                // reset input so same file can be chosen again if needed
+                $(this).val('');
             });
 
-            // reset input so same file can be chosen again if needed
-            $(this).val('');
         });
 
-    });
-
-</script>*@
+    </script>*@
 
 <script>
-    let selectedFiles = []; // keep uploaded files in memory
+    // preload backend data safely
+    const ticketData = {
+        currentStatus: '@Model.TicketViewModel.Status',
+        comment: '@(Model.TicketViewModel.Comment ?? "")',
+        onHoldReason: '@(Model.TicketViewModel.OnHoldReason ?? "")',
+        cancelledReason: '@(Model.TicketViewModel.CancelledReason ?? "")',
+        reopenedComments: '@(Model.TicketViewModel.ReopenedComments ?? "")'
+    };
+
+    function showCommentBox(status) {
+        const textarea = document.getElementById("emp-itticket-comments");
+        const commentDiv = document.querySelector(".div-emp-itticket-comments");
+
+        // always show comment box
+        commentDiv.style.display = "block";
+
+        // update content based on selected status
+        switch (status) {
+            case "On Hold":
+                textarea.value = ticketData.onHoldReason;
+                break;
+            case "Resolved":
+            case "Closed":
+                textarea.value = ticketData.comment;
+                break;
+            case "Cancelled":
+                textarea.value = ticketData.cancelledReason;
+                break;
+            case "Re-Open":
+                textarea.value = ticketData.reopenedComments;
+                break;
+            default:
+                textarea.value = ""; // show blank for other statuses
+                break;
+        }
+    }
 
     $(document).ready(function () {
-        $("#emp-it-ticketing-view-attach-file-upload").change(function (e) {
-            let files = Array.from(e.target.files);
-            let container = $(".emp-it-ticketing-view-upload-right");
+        // on initial page load
+        showCommentBox(ticketData.currentStatus);
 
-            if (selectedFiles.length + files.length > 4) {
-                $("#emp-it-ticketing-view-attach-error").text("You can upload maximum 4 images.");
-                return; // stop adding extra files
-            } else {
-                $("#emp-it-ticketing-view-attach-error").empty();
-            }
-
-            files.forEach((file, index) => {
-                if (file.type.match("image.*")) {
-                    selectedFiles.push(file); // store in memory
-
-                    let reader = new FileReader();
-                    reader.onload = function (event) {
-                        let imgBlock = `
-                <div class="emp-it-ticketing-view-upload-preview" data-index="${selectedFiles.length - 1}">
-                    <img src="${event.target.result}" class="uploaded-ticket-img" />
-                    <span class="emp-it-ticketing-view-uploaded-image-close">
-                        <i class="fa fa-times-circle" aria-hidden="true"></i>
-                    </span>
-                </div>
-            `;
-                        container.append(imgBlock);
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
-
-            $(this).val(''); // reset input
-        });
-
-
-        // Remove uploaded image
-        $(document).on("click", ".emp-it-ticketing-view-uploaded-image-close", function () {
-            let preview = $(this).closest(".emp-it-ticketing-view-upload-preview");
-            let index = preview.data("index");
-
-            // remove from memory
-            selectedFiles.splice(index, 1);
-
-            preview.remove();
-            $("#emp-it-ticketing-view-attach-error").empty();
+        // when user changes the status dropdown
+        $(document).on("change", "#emp-itticket-status", function () {
+            const selectedStatus = $(this).val();
+            showCommentBox(selectedStatus);
         });
     });
-
 </script>

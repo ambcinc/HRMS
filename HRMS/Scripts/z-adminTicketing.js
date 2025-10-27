@@ -296,101 +296,6 @@ $(document).on('click', '.clearhrticketing-filter', function (event) {
 //});
 
 
-$(document).on('click', '.btn-apply-admin-itticket-submit', function (event) {
-    event.preventDefault();
-
-    $('.error-message').text('');
-    $('.form-control').removeClass('is-invalid');
-
-    var resolvedBy = $('#admin-itticket-closedby').val();
-    var resolvedByName = $('#admin-itticket-closedby option:selected').text();
-    var status = $('#admin-itticket-status').val();
-    var date = $('#admin-itticketing-closeddate').val();
-    var comments = $('#admin-itticket-comment').val();
-
-    var files = selectedFiles; // ✅ now works correctly
-
-    var isValid = true;
-
-    if (!resolvedBy) {
-        $('#admin-itticket-closedby').addClass('is-invalid');
-        $('#admin-itticket-closedby-error').text('Resolved By is required.');
-        isValid = false;
-    }
-
-    if (!status) {
-        $('#admin-itticket-status').addClass('is-invalid');
-        $('#admin-itticket-status-error').text('Status is required.');
-        isValid = false;
-    }
-
-    if (!date) {
-        $('#admin-itticketing-closeddate').addClass('is-invalid');
-        $('#admin-itticket-closeddate-error').text('Date is required.');
-        isValid = false;
-    }
-
-    if (isValid) {
-        var formData = new FormData();
-        formData.append("TicketNo", $(this).data('ticketnum'));
-        formData.append("Status", status);
-        formData.append("Comment", comments);
-
-        // ✅ append up to 4 images
-        for (var i = 0; i < files.length && i < 4; i++) {
-            let key = i === 0 ? "TicketcloseImage" : "TicketcloseImage" + i;
-            formData.append(key, files[i], files[i].name);
-        }
-
-        // add dynamic fields (same as before)...
-        if (status === "Resolved") {
-            formData.append("Resolved_by", resolvedBy);
-            formData.append("ResolvedByName", resolvedByName);
-        } else if (status === "Closed") {
-            formData.append("Closedby", resolvedBy);
-            formData.append("ClosedByName", resolvedByName);
-        } else if (status === "Re-Open") {
-            formData.append("ReopenedComments", comments);
-        } else if (status === "In Process") {
-            formData.append("InProcessBy", resolvedBy);
-            formData.append("InProcessByName", resolvedByName);
-        } else if (status === "On Hold") {
-            formData.append("OnHoldBy", resolvedBy);
-            formData.append("OnHoldByName", resolvedByName);
-            formData.append("OnHoldReason", comments);
-        } else if (status === "Cancelled") {
-            formData.append("CancelledBy", resolvedBy);
-            formData.append("CancelledByName", resolvedByName);
-            formData.append("CancelledReason", comments);
-        }
-
-        $.ajax({
-            url: '/adminticketing/UpdateITTicketStatus',
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            beforeSend: function () {
-                $('.show-progress').show();
-            },
-            success: function (response) {
-                if (response.success) {
-                    $('#modalMessage').html('<span style="color: green;">Ticket ' + status + ' successfully.</span>');
-                    $('#messageModal').modal('show');
-                } else {
-                    $('#modalMessage').text("Error: " + response.message);
-                    $('#messageModal').modal('show');
-                }
-                $('.show-progress').hide();
-            },
-            error: function (xhr, status, error) {
-                $('#modalMessage').text("An error occurred: " + error);
-                $('#messageModal').modal('show');
-                $('.show-progress').hide();
-            }
-        });
-    }
-});
 
 
 
@@ -751,7 +656,7 @@ function populateModal(ticketdata, modalBody) {
             </span>
         </div>
     `;
-    }s
+    }
 
 
     modalBody.append(html);

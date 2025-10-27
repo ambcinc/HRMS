@@ -334,7 +334,6 @@ namespace HRMS.Controllers
                     CreatedDate = DateTime.Now,
                     UpdatedBy = cuserContext.EmpInfo.EmployeeName,
                     UpdatedDate = DateTime.Now
-
                 };
 
                 _dbContext.HandBooks.Add(handBookInfo);
