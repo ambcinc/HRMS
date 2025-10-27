@@ -1028,6 +1028,33 @@
 
     /* exit view page end */
 
+    
+    /* emp it ticket view form start */
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block {
+        display: inline-block;
+    }
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block .emp-ticket-it-view-block-right {
+        margin-top: 20px;
+        margin-left: 0;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-field {
+        display: inline-block;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-left {
+        max-width: 100%;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-right {
+        margin-top: 15px;
+        display: inline-block;
+    }
+
+    /* emp it ticket view form end */
+
 
 
 }
@@ -1839,6 +1866,32 @@
 
 
     /* exit view page end */
+
+    /* emp it ticket view form start */
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block {
+        display: inline-block;
+    }
+
+        #emp-ticket-it-Form .emp-ticket-it-view-block .emp-ticket-it-view-block-right {
+            margin-top: 20px;
+            margin-left: 0;
+        }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-field {
+        display: inline-block;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-left {
+        max-width: 100%;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-right {
+        margin-top: 15px;
+        display: inline-block;
+    }
+
+    /* emp it ticket view form end */
 
 }
 
@@ -2794,6 +2847,36 @@
 
     /* exit view page end */
 
+    /* emp it ticket view form start */
+
+    .emp-it-ticket-view-horizon .main-content {
+        margin-left: 0 !important;
+    }
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block {
+        display: inline-block;
+    }
+
+        #emp-ticket-it-Form .emp-ticket-it-view-block .emp-ticket-it-view-block-right {
+            margin-top: 20px;
+            margin-left: 0;
+        }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-field {
+        display: inline-block;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-left {
+        max-width: 100%;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-right {
+        margin-top: 15px;
+        display: inline-block;
+    }
+
+    /* emp it ticket view form end */
+
 }
 
 /* Media Query for Tablets Ipads landscape mode start */
@@ -3478,6 +3561,27 @@
 
     /* exit view page end */
 
+    /* emp it ticket view form start */
+
+    .emp-it-ticket-view-horizon .main-content {
+        margin-left: 0 !important;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-field {
+        display: inline-block;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-left {
+        max-width: 100%;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-right {
+        margin-top: 15px;
+        display: inline-block;
+    }
+
+    /* emp it ticket view form end */
+
 }
 
 /* iPad Air (Portrait) start */
@@ -3571,6 +3675,27 @@
 
 
     /* exit view page end */
+
+    /* emp it ticket view form start */
+
+    .emp-it-ticket-view-horizon .main-content {
+        margin-left: 0 !important;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-field {
+        display: inline-block;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-left {
+        max-width: 100%;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-right {
+        margin-top: 15px;
+        display: inline-block;
+    }
+
+    /* emp it ticket view form end */
 
 }
 
@@ -3719,6 +3844,36 @@
     }
 
     /* onboarding add page end */
+
+    /* emp it ticket view form start */
+
+    .emp-it-ticket-view-horizon .main-content {
+        margin-left: 0 !important;
+    }
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block.emp-ticket-it-view-block-1 {
+        display: inline-flex;
+    }
+
+    #emp-ticket-it-Form .emp-ticket-it-view-block .emp-ticket-it-view-block-right {
+        margin-top: 0;
+        margin-left: 25px;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-field {
+        display: inline-block;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-left {
+        max-width: 100%;
+    }
+
+    .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-it-ticketing-view-upload-right {
+        margin-top: 15px;
+        display: inline-block;
+    }
+
+    /* emp it ticket view form end */
 
 }
 

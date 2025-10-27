@@ -20,7 +20,7 @@
 
 
                 <div class="emp-ticket-it-view-block emp-ticket-it-view-block-1">
-                    <div class="col-lg-6 emp-ticket-it-view-block-left">
+                    <div class="col-lg-6 col-sm-12 emp-ticket-it-view-block-left">
                         <div class="form-group">
                             <label for="emp-itticket-subject" data-ticketnum="">Subject</label>
                             <div class="emp-itticket-subject">@Model.TicketViewModel.Subject</div>
@@ -65,7 +65,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-6 emp-ticket-it-view-block-right">
+                    <div class="col-lg-6 col-sm-12 emp-ticket-it-view-block-right">
                         <div class="form-group div-emp-itticket-status">
                             <input id="ticketNoInput" type="hidden" data-ticketnum="@Model.TicketViewModel.TicketNo" />
                             <label for="emp-itticket-closedby" class="emp-itticket-priority-label">Select Status*</label>
@@ -98,8 +98,8 @@
                                 <span class="emp-it-ticketing-view-upload-icon"><img src="~/Assets/upload-icon.png"></span>
                                 <span class="emp-it-ticketing-view-upload-btn">
                                     <span class="emp-it-ticketing-view-attach-upload-btn-wrapper">
-                                        <button type="button" class="btn emp-it-ticketing-view-attach-label">Upload file</button>
-                                        <input type="file" id="emp-it-ticketing-view-attach-file-upload" name="emp-it-ticketing-view-attach-file-upload" accept="image/jpeg, image/png">
+                                        <button type="button" class="btn emp-it-ticketing-view-attach-label">Upload file</button><span style="font-size: 12px; color: #6B6B6B;"> - Max 4 Image</span>
+                                        <input type="file" id="emp-it-ticketing-view-attach-file-upload" name="emp-it-ticketing-view-attach-file-upload" accept="image/jpeg, image/png" multiple>
                                         <span class="emp-it-ticketing-view-file-name">
                                         </span>
                                     </span>
@@ -107,7 +107,7 @@
                                 </span>
                                 <span class="error-message" id="emp-it-ticketing-view-attach-error"></span>
                             </div>
-                            <div class="col-lg-3 col-md-2 emp-it-ticketing-view-upload-right"></div>
+                            <div class="col-lg-8 col-md-8 emp-it-ticketing-view-upload-right"></div>
 
                         </div>
                         <div class="form-group div-emp-itticket-comments col-12 p-0">
@@ -254,7 +254,7 @@
     </div>
 </div>
 
-<script>
+@*<script>
 
     let selectedFiles = []; // keep uploaded files in memory
 
@@ -294,6 +294,60 @@
             $(this).val('');
         });
 
+    });
+
+</script>*@
+
+<script>
+    let selectedFiles = []; // keep uploaded files in memory
+
+    $(document).ready(function () {
+        $("#emp-it-ticketing-view-attach-file-upload").change(function (e) {
+            let files = Array.from(e.target.files);
+            let container = $(".emp-it-ticketing-view-upload-right");
+
+            if (selectedFiles.length + files.length > 4) {
+                $("#emp-it-ticketing-view-attach-error").text("You can upload maximum 4 images.");
+                return; // stop adding extra files
+            } else {
+                $("#emp-it-ticketing-view-attach-error").empty();
+            }
+
+            files.forEach((file, index) => {
+                if (file.type.match("image.*")) {
+                    selectedFiles.push(file); // store in memory
+
+                    let reader = new FileReader();
+                    reader.onload = function (event) {
+                        let imgBlock = `
+                <div class="emp-it-ticketing-view-upload-preview" data-index="${selectedFiles.length - 1}">
+                    <img src="${event.target.result}" class="uploaded-ticket-img" />
+                    <span class="emp-it-ticketing-view-uploaded-image-close">
+                        <i class="fa fa-times-circle" aria-hidden="true"></i>
+                    </span>
+                </div>
+            `;
+                        container.append(imgBlock);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            $(this).val(''); // reset input
+        });
+
+
+        // Remove uploaded image
+        $(document).on("click", ".emp-it-ticketing-view-uploaded-image-close", function () {
+            let preview = $(this).closest(".emp-it-ticketing-view-upload-preview");
+            let index = preview.data("index");
+
+            // remove from memory
+            selectedFiles.splice(index, 1);
+
+            preview.remove();
+            $("#emp-it-ticketing-view-attach-error").empty();
+        });
     });
 
 </script>
