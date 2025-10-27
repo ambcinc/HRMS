@@ -4033,7 +4033,7 @@ width: 100%;*/
         }
 
         .emp-it-ticket-view-horizon #emp-ticket-it-Form .emp-itticket-submit {
-            display: inline-flex;
+            display: inline-grid;
             justify-content: right;
             width: 100%;
         }

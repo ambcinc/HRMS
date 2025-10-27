@@ -68,7 +68,6 @@ $(document).off('click', '.btn-apply-emp-raiseticket-submit').on('click', '.btn-
 
     if (isValid) {
         var formData = new FormData();
-
         formData.append('TicketType', ticketType);
         formData.append('Category', category);
         formData.append('Subject', $('#emp-raiseticket-subject').val());
@@ -113,9 +112,7 @@ $(document).off('click', '.btn-apply-emp-raiseticket-submit').on('click', '.btn-
 
 $(document).on('click', '.btn-apply-emp-raiseticket-cancel', function (event) {
     event.preventDefault();
-
     var isEdit = $(this).data('isedit');
-
     if (isEdit == "True") {
         window.location.href = '/empTicketing/index';
         return;
@@ -136,15 +133,12 @@ $(document).on('change', '#emp-raiseticket-attach-file-upload', function (event)
 
 function toggleLeaveTicketHistoryActionOptions(iconElement) {
     const optionsMenu = $(iconElement).next('.emp-tickethistoryoptions');
-    $('.emp-tickethistoryoptions').not(optionsMenu).hide(); // Hide other open menus
-    optionsMenu.toggle(); // Toggle the clicked menu
-
-    // Add an event listener to the document to close the menu when clicking outside
-    $(document).on('click.hideMenu', function (event) {
-        // Check if the click was outside the options menu or the icon that triggered it
+    $('.emp-tickethistoryoptions').not(optionsMenu).hide(); 
+    optionsMenu.toggle(); 
+    $(document).on('click.hideMenu', function (event) {     
         if (!$(event.target).closest(iconElement).length && !$(event.target).closest('.emp-tickethistoryoptions').length) {
-            optionsMenu.hide(); // Hide the menu
-            $(document).off('click.hideMenu'); // Remove the event listener to prevent multiple bindings
+            optionsMenu.hide();
+            $(document).off('click.hideMenu');
         }
     });
 }
@@ -162,14 +156,13 @@ function emptickethistorycancel(currentthis) {
 
 $(document).on('click', '#empTicketConfirmCancelButton', function (event) {
     var ticketName = $(this).attr('data-ticketname');
-    var $currentButton = $(this); // Store reference to the clicked button
-
+    var $currentButton = $(this); 
     if (ticketName) {
         var $row = currentSelectedrow;
 
         if ($row) {
             $.ajax({
-                url: '/empticketing/cancelticket', // Ensure this URL is correct
+                url: '/empticketing/cancelticket',
                 method: 'POST',
                 data: {
                     ticketName: ticketName,
@@ -183,7 +176,6 @@ $(document).on('click', '#empTicketConfirmCancelButton', function (event) {
                         $('#empTicketConfirmCancelModal .modal-body').html('<p>Ticket has been cancelled.</p>');
                         $currentButton.attr('disabled', true);
 
-                        // Update the status of the current row to 'Cancelled'
                         $row.find('.res-empticketlisting-status-level').text('Cancelled').addClass('ticket-status-cancelled');
                         $row.find('.emp-ticket-edit-history').hide();
                         toggleLeaveTicketHistoryActionOptions($row.find('.emp-ticket-edit-history'));
@@ -206,7 +198,6 @@ $(document).on('click', '#empTicketConfirmCancelButton', function (event) {
     }
 });
 
-// Function to open the modal and set the ticketName attribute
 function openCancelModal(ticketNo) {
     $('#empTicketConfirmCancelButton').attr('data-ticketname', ticketNo);
     $('#empTicketConfirmCancelModal').modal('show');
@@ -291,8 +282,7 @@ $(document).on('click', '.emp-tickethistory-acknowledge', function (event) {
 
 $(document).on('click', '.btn-apply-emp-tickethistory-comment-reopen, .btn-apply-emp-tickethistory-comment-submitbtn', function (event) {
     event.preventDefault();
-
-    // Retrieve ticket number from the modal's data attribute
+  
     var ticketNo = $('#empTicketCommentsModal').data('ticketNo');
     var ticketStatus = $(this).hasClass('btn-apply-emp-tickethistory-comment-reopen') ? 'Re-Open' : 'Closed';
     var comments = $('#emp-tickethistory-comments').val();
@@ -313,37 +303,33 @@ $(document).on('click', '.btn-apply-emp-tickethistory-comment-reopen, .btn-apply
                 updatebyID: updatebyID
             },
             beforeSend: function () {
-                $('.show-progress').show();
+                $('.popup-spinner-container').show();
             },
             success: function (response) {
                 if (response.success) {
                     $('#empTicketCommentsModal').modal('show');
 
-                    // Hide the comment box popup after successful operation
                     $modal.find('.emp-ticketing-commentbox-popup').hide();
                     $modal.find('.emp-ticketing-statuschange-div').html('<p style="color: green;">Ticket status has been updated successfully.</p>');
-
-                    // Update the status in the current row
+                                     
                     if (ticketStatus === 'Re-Open') {
                         currentSelectedrow.find('.res-empticketlisting-status-level').text('Re-Open');
                     } else if (ticketStatus === 'Closed') {
                         currentSelectedrow.find('.res-empticketlisting-status-level').text('Closed');
                     }
-
-                    // Optionally, disable the current button
+                 
                     $currentButton.attr('disabled', true);
                 } else {
                     $messageContainer.html('<p>An error occurred: ' + response.message + '</p>');
                 }
-                $('.show-progress').hide();
+                $('.popup-spinner-container').hide();
             },
             error: function (xhr, status, error) {
-                $('.show-progress').show();
+                $('.popup-spinner-container').show();
                 $messageContainer.html('<p>An error occurred. Please try again later.</p>');
             }
         });
-    } else {
-        // Handle case where ticketName or ticketStatus is missing
+    } else {      
         $('#empTicketCommentsModal .modal-body').html('<p>Ticket information is missing. Please try again.</p>');
     }
 });
@@ -357,7 +343,6 @@ $(document).on('click', '.emp-tickethistory-edit', function (event) {
 });
 
 $(document).on('click', '.btn-closeticketing-refreshpage', function (event) {
-
     window.location.href = "/empticketing/index";
     return;
 
