@@ -427,6 +427,20 @@
 
 /* notification reply end */
 
+/* responsive menu start */
+
+.left-side-menu-horizon #empdash-menu li.emp-ticket-main-menu span.emp-menu-main {
+    width: 180px;
+}
+
+.left-side-menu-horizon #empdash-menu .side-menubar-updown {
+    display: inline-block;
+    text-align: right;
+    font-size: 12px;
+}
+
+/* responsive menu end */
+
 /* emp dashboard start */
 
 .emp-dashboard-horizon {
