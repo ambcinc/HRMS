@@ -102,10 +102,22 @@
                         <img class="menu-icon" src="~/Assets/Icons/Leave.png" /><span>Leave</span>
                     </a>
                 </li>
-                <li class="mb-2 @(pageUrlPath.Contains("/empticketing/index") ? "active sidebaractive" : "")">
+                @*<li class="mb-2 @(pageUrlPath.Contains("/empticketing/index") ? "active sidebaractive" : "")">
                     <a href="/empticketing/index" class="@(pageUrlPath == "/empticketing/index" ? "active" : "")">
                         <img class="menu-icon" src="~/Assets/Icons/Ticketing.png" /><span>Ticketing</span>
                     </a>
+                </li>*@
+                <li class="emp-ticket-main-menu sidebar-dropdown mb-2 @(pageUrlPath.Contains("/EmpTicketing/index") ? "active sidebaractive" : "")">
+                    <a href="#" class="@(pageUrlPath == "/EmpTicketing/index" ? "active" : "")">
+                        <span class="emp-menu-main">Ticketing</span>
+                        <i class="fa fa-chevron-down pull-right side-menubar-updown"></i>
+                    </a>
+                    <div class="sidebar-submenu"">
+                        <ul>
+                            <li class=""><a href="/EmpTicketing/Index"><span class="menu-bar-design-red"></span>Raise Ticket</a></li>
+                            <li class=""><a href="/EmpTicketing/ItTicketResolve"><span class="menu-bar-design-blue"></span>Assigned Tickets</a></li>                            
+                        </ul>
+                    </div>
                 </li>
                 <li class="mb-2 @(pageUrlPath.Contains("/timesheet/timesheetview") ? "active sidebaractive" : "")">
                     <a href="/timesheet/timesheetview" class="@(pageUrlPath == "/timesheet/timesheetview" ? "active" : "")">
