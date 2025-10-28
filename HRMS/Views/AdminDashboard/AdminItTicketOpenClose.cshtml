@@ -91,10 +91,7 @@
                                         @{
                                             var ticketStatuses = new List<string>();
                                             ticketStatuses.Add("In Process");
-                                            ticketStatuses.Add("On Hold");
-                                            ticketStatuses.Add("Resolved");
-                                            ticketStatuses.Add("Closed");
-                                            ticketStatuses.Add("Re-Open");
+                                            ticketStatuses.Add("On Hold");                                           
                                             ticketStatuses.Add("Cancelled");
                                         }
                                         @foreach (var item in ticketStatuses)
@@ -182,12 +179,21 @@
                                     </div>
                                     <div class="admin-itticket-info-block">
                                         <div class="admin-itticket-info-title">Ticket Acknowledged By</div>
-                                        <div class="admin-itticket-info-desc">
-                                            Sriram Vivekanandan <i class="fa-solid fa-dot"></i> @(Model.TicketViewModel.ResolvedDate.HasValue
-        ? Model.TicketViewModel.ResolvedDate.Value.ToString("dd MMM yyyy, h:mmtt")
-        : "—")
-                                        </div>
+
+                                        @if (!string.IsNullOrEmpty(Model.TicketViewModel.isacknowledge) && Model.TicketViewModel.isacknowledge.ToLower() == "true")
+                                        {
+                                            <div class="admin-itticket-info-desc">
+                                                @Model.TicketViewModel.EmployeeName
+                                                <i class="fa-solid fa-dot"></i>
+                                                @(Model.TicketViewModel.Closed_date.HasValue
+                ? Model.TicketViewModel.Closed_date.Value.ToString("dd MMM yyyy, h:mmtt")
+                : "—")
+                                            </div>
+
+                                            <div>@Model.TicketViewModel.AcknowledgeComments</div>
+                                        }
                                     </div>
+
                                 </div>
                             </div>
                         </div>

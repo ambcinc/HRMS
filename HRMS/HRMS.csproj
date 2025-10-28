@@ -438,6 +438,7 @@
     <Content Include="Scripts\4.5.2bootstrap.min.js" />
     <Content Include="Scripts\z-AdminExitScript.js" />
     <Content Include="Scripts\z-adminItstatus.js" />
+    <Content Include="Scripts\z-adminRaiseticket.js" />
     <Content Include="Scripts\z-exitScript.js" />
     <Content Include="Scripts\z-OnboardBulkScript.js" />
     <Content Include="Scripts\z-Onboardingscript.js" />

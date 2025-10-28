@@ -285,27 +285,30 @@
     </div>
 </div>
 
+@{
+    var ticketFolder = System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"];
+}
+
 <div class="modal fade" id="global-modal" role="dialog">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-body">
-
                 @if (Model.TicketImages != null && Model.TicketImages.Count > 0)
                 {
                     if (Model.TicketImages.Count == 1)
                     {
-                        <!-- Single image (no carousel) -->
-                        <img src="@Model.TicketImages[0]" class="img-fluid w-100" alt="Ticket Image" />
+                        var imagePath = $"{ticketFolder}/{Model.ticketinfo.TicketType}/{Model.TicketImages[0]}";
+                        <img src="@imagePath" class="img-fluid w-100" alt="Ticket Image" />
                     }
                     else
                     {
-                        <!-- Carousel for multiple images -->
                         <div id="ticket-carousel" class="carousel slide" data-ride="carousel">
                             <div class="carousel-inner">
                                 @for (int i = 0; i < Model.TicketImages.Count; i++)
                                 {
+                                    var imagePath = $"{ticketFolder}/{Model.ticketinfo.TicketType}/{Model.TicketImages[i]}";
                                     <div class="carousel-item @(i == 0 ? "active" : "")">
-                                        <img src="@Model.TicketImages[i]" class="d-block w-100" alt="Ticket Image @(i+1)" />
+                                        <img src="@imagePath" class="d-block w-100" alt="Ticket Image @(i + 1)" />
                                     </div>
                                 }
                             </div>
@@ -323,11 +326,11 @@
                 {
                     <p>No images available</p>
                 }
-
             </div>
         </div>
     </div>
 </div>
+
 
 <script>
     $(document).ready(function () {

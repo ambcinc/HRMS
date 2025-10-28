@@ -4,6 +4,20 @@
 }
 
 @Html.Partial("_NavBar")
+
+<style>
+
+    .select2-container--default .select2-selection--single.is-invalid {
+        border: 1px solid #dc3545 !important;
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, .25);
+    }
+
+
+    .select2-container--default .select2-selection--single.is-valid {
+        border: 1px solid #28a745 !important;
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, .25);
+    }
+</style>
 <div class="container-fluid res-itsupport-raiseticket">
     @Html.Partial("_adminsidemenu")
     <div class="main-content container-fluid itsupport-raiseticket-View" style="width: 84%">
@@ -30,7 +44,7 @@
                                             <option selected disabled>Select Employee Name</option>
                                             @foreach (var emp in Model.Employees)
                                             {
-                                            <option data-empemailid="@emp.OfficalEmailid" data-empname="@emp.EmployeeName" value="@emp.EmployeeID">@emp.EmployeeName @emp.EmployeeID</option>
+                                                <option data-empemailid="@emp.OfficalEmailid" data-empname="@emp.EmployeeName" value="@emp.EmployeeID">@emp.EmployeeName @emp.EmployeeID</option>
                                             }
                                         </select>
                                         <span class="error-message" id="raiseticketempname-error"></span>
@@ -41,7 +55,7 @@
                                         <label for="raisetickettickettype" class="tickettype_label">Ticket Type*</label>
                                         <select class="form-control" id="raisetickettickettype">
                                             <option selected disabled>Select IT</option>
-                                            <option value="IT">IT</option>                                         
+                                            <option value="IT">IT</option>
                                         </select>
                                         <span class="error-message" id="raisetickettickettype-error"></span>
                                     </div>
@@ -151,134 +165,8 @@
     </div>
 </div>
 
-<script>
-    $(document).ready(function () {
-        $('#raiseticketempname, #raisetickettickettype, #raiseticketpriority').select2();
+@{
+    var scriptVersion = System.Configuration.ConfigurationManager.AppSettings["ScriptVersion"];
+}
 
-        $("#itsupport-raiseticket-attach-file-upload").change(function (e) {
-            $('#raiseTicketForm .itsupport-raiseticketing-upload-right').empty();
-            for (var i = 0; i < e.originalEvent.srcElement.files.length; i++) {
-                var file = e.originalEvent.srcElement.files[i];
-                var img = document.createElement("img");
-                var reader = new FileReader();
-                reader.onloadend = function () {
-                    img.src = reader.result;
-                }
-                reader.readAsDataURL(file);
-                $("#raiseTicketForm .itsupport-raiseticketing-upload-right").append(img);
-                $("#raiseTicketForm .itsupport-raiseticketing-upload-right").append("<span class='itsupport-raiseticket-uploaded-image-close'><i class='fa fa-times-circle' aria-hidden='true'></i></span>");
-            }
-        });
-
-        $(document).on("click", ".itsupport-raiseticket-uploaded-image-close", function () {
-            $('#raiseTicketForm .itsupport-raiseticket-file-name').empty();
-            $('#raiseTicketForm .itsupport-raiseticketing-upload-right').empty();
-        });
-
-    });
-
-    // Hide both category wrappers initially
-    $("#it-category-wrapper, #hr-category-wrapper").hide();
-
-    $("#raisetickettickettype").on("change", function () {
-        var selectedType = $(this).val();
-
-        if (selectedType === "IT") {
-            $("#it-category-wrapper").show();
-            $("#hr-category-wrapper").hide();
-            $("#hr-raiseticketcategory").val("");
-        }
-        else if (selectedType === "HR") {
-            $("#hr-category-wrapper").show();
-            $("#it-category-wrapper").hide();
-            $("#it-raiseticketcategory").val("");
-        }
-        else {
-            $("#it-category-wrapper, #hr-category-wrapper").hide();
-            $("#it-raiseticketcategory, #hr-raiseticketcategory").val("");
-        }
-    });
-
-
-    $(document).ready(function () {
-
-        $(document).on("click", ".admin-raiseticket", function (e) {
-            e.preventDefault();
-
-            var formData = new FormData();
-
-            // Collect ticket fields
-            formData.append("ticket.EmployeeID", $("#raiseticketempname").val());
-            formData.append("ticket.EmployeeName", $("#raiseticketempname option:selected").data("empname"));
-            formData.append("ticket.OfficialEmailID", $("#raiseticketempname option:selected").data("empemailid"));
-            formData.append("ticket.TicketType", $("#raisetickettickettype").val());
-            formData.append("ticket.Subject", $("#raiseticketsubject").val());
-            formData.append("ticket.Description", $("#raiseticketdescription").val());
-            formData.append("ticket.Priority", $("#raiseticketpriority").val());
-
-            var selectedType = $("#raisetickettickettype").val();
-            if (selectedType === "IT") {
-                formData.append("ticket.Category", $("#it-raiseticketcategory").val());
-            } else if (selectedType === "HR") {
-                formData.append("ticket.Category", $("#hr-raiseticketcategory").val());
-            }
-
-            var fileInput = $("#itsupport-raiseticket-attach-file-upload")[0];
-            if (fileInput.files.length > 0) {
-                formData.append("AttatchimageFile", fileInput.files[0]);
-            }
-          
-            $(".show-progress").show();
-
-            $.ajax({
-                url: '/AdminTicketing/SaveTicket',
-                type: 'POST',
-                data: formData,
-                processData: false,
-                contentType: false,
-                success: function (res) {
-                    var message = res.success
-                        ? "Ticket raised successfully. Ticket No: " + res.ticketNo
-                        : "Error: " + res.message;
-                    showPopup(message, res.success);
-                },
-                error: function () {
-                    showPopup("Something went wrong!", false);
-                },
-                complete: function () {                  
-                    $(".show-progress").hide();
-                }
-            });
-        });
-
-                
-        function showPopup(message, isSuccess) {
-            var $modal = $("#TicketingmessageModal");
-            var $message = $("#modalMessage");
-           
-            $message.html(message).css({
-                "color": isSuccess ? "#28A745" : "#DC3545"               
-            });
-
-            $modal.modal("show");
-           
-            setTimeout(function () {
-                $modal.modal("hide");
-                if (isSuccess) {
-                    window.location.href = "/AdminTicketing/ITTicketing";
-                }
-            }, 3000);
-        }
-       
-        $(document).on("click", ".btn-adminraiseclose", function () {
-            $("#TicketingmessageModal").modal("hide");
-        });
-
-
-    });
-
-    $(document).on("click", ".btn-itsupport-raiseticket-cancel", function () {       
-        window.location.href = "/AdminTicketing/ITTicketing";
-    });
-
-</script>
+<script src="~/Scripts/z-adminRaiseticket.js?v=@scriptVersion"></script>

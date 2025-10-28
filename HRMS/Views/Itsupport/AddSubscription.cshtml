@@ -74,7 +74,7 @@
 
                                         @if (!string.IsNullOrEmpty(Model.Editsubscription.SubscriptionLogo))
                                         {
-                                            var imageParentFoler = System.Configuration.ConfigurationManager.AppSettings["TicketingFolderPath"];
+                                            var imageParentFoler = System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"];
                                             <a class="itp_filepath sublogo-2" href="@System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]/subscription/@Model.Editsubscription.SubscriptionLogo" target="_blank">
                                                 @Model.Editsubscription.SubscriptionLogo
                                             </a>
@@ -85,24 +85,21 @@
                                         }
                                     </div>
                                 </div>
-
-
-
                                 <div class="col-lg-3 col-md-6">
                                     <div class="form-group subscriptionadd-tabs">
                                         <label for="SubscriptionPurchaseType">Purchase Type*</label>
-                                        @*<input type="text" class="form-control" name="SubscriptionCategory" id="SubscriptionCategory" placeholder="Enter Category Name" value="@Model.Editsubscription.Category" required>*@
-                                    <select name="SubscriptionPurchaseType" class="form-control form-select" id="SubscriptionPurchaseType" required>
-                                        <option value="" disabled selected hidden>Select Purchase Type</option>
-                                        <option value="Monthly">Monthly</option>
-                                        <option value="Yearly">Yearly</option>
-                                        <option value="Onetime">Onetime</option>
-                                        <option value="Free">Free</option>
-                                        <option value="Others">Others</option>
-                                    </select>
+                                        <select name="SubscriptionPurchaseType" class="form-control form-select" id="SubscriptionPurchaseType" required>
+                                            <option value="" disabled @(string.IsNullOrEmpty(Model?.Editsubscription?.Category) ? "selected" : "") hidden>Select Purchase Type</option>
+                                            <option value="Monthly" @(Model?.Editsubscription?.Category == "Monthly" ? "selected" : "")>Monthly</option>
+                                            <option value="Yearly" @(Model?.Editsubscription?.Category == "Yearly" ? "selected" : "")>Yearly</option>
+                                            <option value="Onetime" @(Model?.Editsubscription?.Category == "Onetime" ? "selected" : "")>Onetime</option>
+                                            <option value="Free" @(Model?.Editsubscription?.Category == "Free" ? "selected" : "")>Free</option>
+                                            <option value="Others" @(Model?.Editsubscription?.Category == "Others" ? "selected" : "")>Others</option>
+                                        </select>
                                         <div class="invalid-feedback">Purchase Type is required.</div>
                                     </div>
                                 </div>
+
                             </div>
                             <div class="row">
                                 <div class="col-lg-3 col-md-6">
@@ -119,7 +116,6 @@
                                         <div class="invalid-feedback">Purchase Date is required.</div>
                                     </div>
                                 </div>
-
                                 <div class="col-lg-3 col-md-6">
                                     <div class="form-group subscriptionadd-tabs">
                                         <label for="SubscriptionAmount">Amount</label>
@@ -200,7 +196,7 @@
 
                             <div class="row">
                                 <div class="col-lg-12 col-md-12 text-right">
-                                    <button type="button" id="cancelButton" class="btn subscriptionadd-Cancel" onclick="clearForm()">Cancel</button>
+                                    <button type="button" id="cancelButton" class="btn subscriptionadd-Cancel">Cancel</button>
                                     <button type="button" class="btn btn-primary subscriptionadd-Update" onclick="validateAndSubmitForm()">
                                         @if (Model.Headline == "Edit Subscription")
                                         {

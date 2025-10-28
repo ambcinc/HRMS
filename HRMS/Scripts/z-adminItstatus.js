@@ -91,15 +91,34 @@ $(".admin-it-ticket-assign").click(function () {
                 ? "Successfully Assigned Ticket " + ticketNo
                 : response.message;
 
-            $(".admin-itticket-submit").append('<div id="assign-msg" style="color:' + msgColor + '; margin-top:5px;">' + msgText + '</div>');
-            setTimeout(function () { $("#assign-msg").fadeOut(); }, 3000);
+            $(".admin-itticket-submit").append(
+                '<div id="assign-msg" style="color:' + msgColor + '; margin-top:5px;">' + msgText + '</div>'
+            );
+
+            // Hide message and redirect after 3 seconds
+            setTimeout(function () {
+                $("#assign-msg").fadeOut("slow", function () {
+                    $(this).remove();
+                    if (response.success) {
+                        window.location.href = "/adminticketing/itticketing";
+                    }
+                });
+            }, 3000);
         },
         error: function () {
-            $(".admin-itticket-submit").append('<div id="assign-msg" style="color: red; margin-top:5px;">Error assigning ticket</div>');
-            setTimeout(function () { $("#assign-msg").fadeOut(); }, 3000);
+            $(".admin-itticket-submit").append(
+                '<div id="assign-msg" style="color: red; margin-top:5px;">Error assigning ticket</div>'
+            );
+
+            setTimeout(function () {
+                $("#assign-msg").fadeOut("slow", function () {
+                    $(this).remove();
+                    window.location.href = "/adminticketing/itticketing";
+                });
+            }, 3000);
         },
-        complete: function () {           
-            $('.show-progress').hide();
+        complete: function () {
+            $(".show-progress").hide();
         }
     });
 });

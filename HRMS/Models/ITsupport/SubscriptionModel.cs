@@ -14,14 +14,14 @@ namespace HRMS.Models.ITsupport
     {
         public int SubscriptionID { get; set; }
         public string SubscriptionName { get; set; }
-        public HttpPostedFileBase SubscriptionLogo { get; set; }  // File upload
+        public HttpPostedFileBase SubscriptionLogo { get; set; }  
         public string SubscriptionCategory { get; set; }
         public string License { get; set; }
         public DateTime? SubscriptionPurchasedate { get; set; }
-        public string SubscriptionAmount { get; set; }  // Optional
+        public string SubscriptionAmount { get; set; } 
         public DateTime? SubscriptionRenewaldate { get; set; }
-        public string SubscriptionPaymentMethod { get; set; }  // Optional
-        public string SubscriptionRemarks { get; set; }  // Optional
+        public string SubscriptionPaymentMethod { get; set; } 
+        public string SubscriptionRemarks { get; set; }
         public string CreatedBy { get; set; }
         public DateTime? CreatedDate { get; set; }
         public string UpdatedBy { get; set; }

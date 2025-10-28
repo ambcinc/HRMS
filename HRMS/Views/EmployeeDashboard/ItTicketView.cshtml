@@ -90,43 +90,57 @@
 
                         <div class="col-lg-12 form-group emp-it-ticketing-view-upload-field">
                             <div class="col-lg-9 emp-it-ticketing-view-upload-left pointer">
-                                <span class="emp-it-ticketing-view-upload-icon"><img src="~/Assets/upload-icon.png"></span>
+                                <span class="emp-it-ticketing-view-upload-icon">
+                                    <img src="~/Assets/upload-icon.png">
+                                </span>
                                 <span class="emp-it-ticketing-view-upload-btn">
                                     <span class="emp-it-ticketing-view-attach-upload-btn-wrapper">
-                                        <button type="button" class="btn emp-it-ticketing-view-attach-label">Upload file</button><span style="font-size: 12px; color: #6B6B6B;"> - Max 4 Image</span>
-                                        <input type="file" id="emp-it-ticketing-view-attach-file-upload" name="emp-it-ticketing-view-attach-file-upload" accept="image/jpeg, image/png" multiple>
-                                        <span class="emp-it-ticketing-view-file-name">
-                                        </span>
+                                        <button type="button" class="btn emp-it-ticketing-view-attach-label">Upload file</button>
+                                        <span style="font-size: 12px; color: #6B6B6B;"> - Max 4 Image</span>
+                                        <input type="file" id="emp-it-ticketing-view-attach-file-upload" name="emp-it-ticketing-view-attach-file-upload"
+                                               accept="image/jpeg, image/png" multiple>
+                                        <span class="emp-it-ticketing-view-file-name"></span>
                                     </span>
-                                    <div class="emp-it-ticketing-view-attach-file-upload-size">Only JPEG, PNG with max size of 2MB</div>
+                                    <div class="emp-it-ticketing-view-attach-file-upload-size">
+                                        Only JPEG, PNG with max size of 2MB
+                                    </div>
                                 </span>
                                 <span class="error-message" id="emp-it-ticketing-view-attach-error"></span>
                             </div>
-                            <div class="col-lg-8 col-md-8 emp-it-ticketing-view-upload-right">
+
+                            <div class="col-lg-8 col-md-8 emp-it-ticketing-view-upload-right" id="imagePreviewContainer">
                                 @if (Model.UploadedImages != null && Model.UploadedImages.Any())
                                 {
+                                    int index = 0;
                                     foreach (var imgPath in Model.UploadedImages)
                                     {
-                                        <div class="emp-it-ticketing-view-upload-preview existing-image">
+                                        <div class="emp-it-ticketing-view-upload-preview existing-image" data-index="@index">
                                             <img src="@Url.Content(imgPath)" class="uploaded-ticket-img" alt="Ticket Image" />
+                                            <span class="emp-it-ticketing-view-uploaded-image-close">
+                                                <i class="fa fa-times-circle" aria-hidden="true"></i>
+                                            </span>
                                         </div>
+                                        index++;
                                     }
                                 }
-
                             </div>
-
                         </div>
+
 
 
                         <div class="form-group div-emp-itticket-comments col-12 p-0">
                             <textarea class="form-control" id="emp-itticket-comments"></textarea>
                             <span class="error-message" id="emp-itticket-comments-error"></span>
                         </div>
-
                         <div class="emp-itticket-submit">
-                            <button type="button" class="btn btn-primary mb-2 emp-it-ticket-submit">Submit</button>
+                            <button type="button"
+                                    class="btn btn-primary mb-2 emp-it-ticket-submit"
+                                    @(Model.TicketViewModel.Status?.ToLower() == "closed" ? "disabled" : "")>
+                                Submit
+                            </button>
                             <div id="emp-it-ticket-success-container" class="mt-2"></div>
                         </div>
+
 
                     </div>
                 </div>
@@ -182,13 +196,21 @@
                             </div>
                             <div class="emp-itticket-info-block">
                                 <div class="emp-itticket-info-title">Ticket Acknowledged By</div>
-                                <div class="emp-itticket-info-desc">
-                                    @Model.TicketViewModel.EmployeeName <i class="fa-solid fa-dot"></i>  @(Model.TicketViewModel.Closed_date.HasValue
-        ? Model.TicketViewModel.Closed_date.Value.ToString("dd MMM yyyy, h:mmtt")
-        : "—")
-                                </div>
-                                <div>@Model.TicketViewModel.AcknowledgeComments</div>
+
+                                @if (!string.IsNullOrEmpty(Model.TicketViewModel.isacknowledge) && Model.TicketViewModel.isacknowledge.ToLower() == "true")
+                                {
+                                    <div class="emp-itticket-info-desc">
+                                        @Model.TicketViewModel.EmployeeName
+                                        <i class="fa-solid fa-dot"></i>
+                                        @(Model.TicketViewModel.Closed_date.HasValue
+                ? Model.TicketViewModel.Closed_date.Value.ToString("dd MMM yyyy, h:mmtt")
+                : "—")
+                                    </div>
+
+                                    <div>@Model.TicketViewModel.AcknowledgeComments</div>
+                                }
                             </div>
+
                         </div>
                     </div>
                 </div>
@@ -220,7 +242,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="emp-itticket-info-download" data-toggle="modal" data-target="#empItTicketUploadedImgModal">
+                            <div class="emp-itticket-info-download">
                                 <a href="@Url.Action("DownloadTicketFile", "AdminTicketing", new { ticketNo = Model.TicketViewModel.TicketNo })">
                                     <i class="fa-solid fa-download"></i>
                                 </a>
@@ -330,11 +352,9 @@
     function showCommentBox(status) {
         const textarea = document.getElementById("emp-itticket-comments");
         const commentDiv = document.querySelector(".div-emp-itticket-comments");
-
-        // always show comment box
+            
         commentDiv.style.display = "block";
-
-        // update content based on selected status
+      
         switch (status) {
             case "On Hold":
                 textarea.value = ticketData.onHoldReason;
@@ -350,19 +370,17 @@
                 textarea.value = ticketData.reopenedComments;
                 break;
             default:
-                textarea.value = ""; // show blank for other statuses
+                textarea.value = "";
                 break;
         }
     }
 
     $(document).ready(function () {
-        // on initial page load
-        showCommentBox(ticketData.currentStatus);
-
-        // when user changes the status dropdown
+        showCommentBox(ticketData.currentStatus);      
         $(document).on("change", "#emp-itticket-status", function () {
             const selectedStatus = $(this).val();
             showCommentBox(selectedStatus);
         });
     });
+
 </script>
