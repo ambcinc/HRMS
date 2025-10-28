@@ -130,12 +130,17 @@
                                             <input type="text" class="form-control" id="MaintenanceApproved-Notes" value="@Model.EditableRecord.IssueFacing" readonly>
                                         </div>
                                     </div>
-
                                     <div class="row">
                                         <div class="col-lg-12 col-md-12 text-right">
-                                            <button type="button" class="btn btn-primary maintenance-updatestatus" data-maintenancesno="@Model.EditableRecord.Sno">Update</button>
+                                            <button type="button"
+                                                    class="btn btn-primary maintenance-updatestatus"
+                                                    data-maintenancesno="@Model.EditableRecord.Sno"
+                                                    @(Model.EditableRecord.Status == "Completed" ? "disabled" : "")>
+                                                Update
+                                            </button>
                                         </div>
                                     </div>
+
                                 </div>
                             </div>
                         </div>

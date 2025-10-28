@@ -15,6 +15,10 @@ $(document).on('click', '.addsubscription-cancel', function () {
     window.location.href = window.location.href;
 })
 
+$(document).on('click', '.subscriptionadd-Cancel', function () {
+    window.location.href = "/subscription/subscriptioninfo";
+})
+
 
 var deleteSubscriptionID;
 
@@ -29,8 +33,7 @@ $('.delete-Subscription').on('click', function () {
             type: 'POST',
             data: { id: deleteSubscriptionID },
             success: function (response) {
-                if (response.success) {
-                    // Optionally, remove the deleted record from the UI
+                if (response.success) {                    
                     $('input[name="subscription-list-checkbox"][value="' + deleteSubscriptionID + '"]').closest('.col-6').remove();
                 } else {
                     alert('Failed to delete the subscription.');
@@ -52,34 +55,30 @@ function redirectToAddSubscription() {
 function validateAndSubmitForm() {
     var form = document.getElementById('subscriptionadd-form');
     var isValid = true;
-
-    // Validate required fields and check for other conditions
+     
     $(form).find('input[required], select[required], textarea[required]').each(function () {
         if (!this.checkValidity()) {
-            $(this).addClass('is-invalid');  // Add red border to invalid fields
+            $(this).addClass('is-invalid');
             isValid = false;
         } else {
-            $(this).removeClass('is-invalid');  // Remove red border from valid fields
+            $(this).removeClass('is-invalid');  
         }
     });
 
-    // Validate that Renewal Date is greater than Purchase Date
     var purchaseDate = $('#SubscriptionPurchasedate').val();
     var renewalDate = $('#SubscriptionRenewaldate').val();
 
     if (purchaseDate && renewalDate) {
-        if (new Date(renewalDate) <= new Date(purchaseDate)) {
-            // If Renewal Date is not greater than Purchase Date
+        if (new Date(renewalDate) <= new Date(purchaseDate)) {           
             $('#SubscriptionRenewaldate').addClass('is-invalid').removeClass('is-valid');
             isValid = false;
-        } else {
-            // If Renewal Date is greater than Purchase Date
+        } else {           
             $('#SubscriptionRenewaldate').addClass('is-valid').removeClass('is-invalid');
         }
     }
 
     if (isValid) {
-        var formData = new FormData(); // Gather form data, including files
+        var formData = new FormData(); 
         formData.append("SubscriptionNumber", $('#SubscriptionID').val());
         formData.append("SubscriptionName", $('#SubscriptionName').val());
         formData.append("SubscriptionLogo", $('#SubscriptionLogo')[0].files[0]); // For file input
@@ -95,7 +94,7 @@ function validateAndSubmitForm() {
         formData.append("EditRecordID", $('#SubscriptionID').val().replace("S#", ""));
         formData.append("IsNewSubscription", $('.isnewsubscription').text());
 
-        // Ajax call for form submission
+       
         $.ajax({
             url: '/Subscription/AddUpdateSubscription',
             type: 'POST',
@@ -112,10 +111,10 @@ function validateAndSubmitForm() {
                 }
             },
             error: function (xhr, status, error) {
-                console.error('AJAX Error Status:', status); // Log the status of the error
-                console.error('AJAX Error:', error); // Log the error details
+                console.error('AJAX Error Status:', status); 
+                console.error('AJAX Error:', error);
                 if (xhr.responseText) {
-                    console.error('Response Text:', xhr.responseText); // Log responseText only if it's present
+                    console.error('Response Text:', xhr.responseText); 
                 } else {
                     console.error('No response text received from server');
                 }
@@ -123,15 +122,13 @@ function validateAndSubmitForm() {
                 $('#subscriptionadd-error-popup').modal('show');
             },
         });
-    } else {
-        // Scroll to the first invalid field if validation fails
+    } else {      
         $('html, body').animate({
             scrollTop: $(".is-invalid").first().offset().top - 20
         }, 1000);
     }
 }
 
-// Date validation: On change, check if Renewal Date is greater than Purchase Date
 $('#SubscriptionPurchasedate, #SubscriptionRenewaldate').on('change', function () {
     var purchaseDate = $('#SubscriptionPurchasedate').val();
     var renewalDate = $('#SubscriptionRenewaldate').val();
@@ -144,11 +141,9 @@ $('#SubscriptionPurchasedate, #SubscriptionRenewaldate').on('change', function (
         }
     }
 });
-function clearForm() {
-    var form = document.getElementById('subscriptionadd-form');
-    form.reset();
-    $(form).find('.is-invalid').removeClass('is-invalid');
-}
+
+
+
 
 
 function exportSubscriptioninfo() {

@@ -170,10 +170,6 @@
                             </div>
                         </div>
                     </div>
-
-
-
-
                 </div>
             </div>
 
@@ -211,6 +207,9 @@
             $('#emp-ticket-raise-Form .emp-raiseticket-file-name').empty();
             $('#emp-ticket-raise-Form .emp-raiseticketing-upload-right').empty();
         });
-
+      
+        $(document).on("click", ".btn-apply-emp-raiseticket-cancel", function () {
+            window.location.href = "/EmpTicketing/Index";
+        });
     });
 </script>

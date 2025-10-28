@@ -505,7 +505,7 @@ namespace HRMS.Controllers
             {
                 model.TicketViewModel = ticket;
               
-                var imagePath = System.Configuration.ConfigurationManager.AppSettings["TicketingFolderPath"];
+                var imagePath = System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"];
                 var uploadedImages = new List<string>();
 
                 if (!string.IsNullOrEmpty(ticket.TicketcloseImage))
