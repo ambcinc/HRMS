@@ -2999,6 +2999,13 @@ box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);*/
     padding: 20px 0;
 }
 
+#adminitticketlisttable .itticketing-userinfo {
+    width: 170px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 /* admin it ticket end */
 
 /* admin it ticket form start */
@@ -8745,12 +8752,51 @@ width: 100%;*/
     text-overflow: ellipsis;
 }
 
+#adminemponboardlisttable {
+    table-layout: fixed;
+}
+
+    #adminemponboardlisttable thead th:nth-child(1) {
+        width: 25px !important;
+    }
+    #adminemponboardlisttable thead th:nth-child(2) {
+        width: 60px !important;
+    }
+    #adminemponboardlisttable thead th:nth-child(3) {
+        width: 120px !important;
+    }
+    #adminemponboardlisttable thead th:nth-child(4) {
+        width: 100px !important;
+    }
+    #adminemponboardlisttable thead th:nth-child(5) {
+        width: 85px !important;
+    }
+    #adminemponboardlisttable thead th:nth-child(6) {
+        width: 85px !important;
+    }
+    #adminemponboardlisttable thead th:nth-child(7) {
+        width: 85px !important;
+    }
+    #adminemponboardlisttable thead th:nth-child(8) {
+        width: 120px !important;
+    }
+    #adminemponboardlisttable thead th:nth-child(9) {
+        width: 85px !important;
+    }
+    #adminemponboardlisttable thead th:nth-child(10) {
+        width: 85px !important;
+    }
+    #adminemponboardlisttable thead th:nth-child(11) {
+        width: 50px !important;
+    }
+
 /* emp onboard list end */
 
 /* emp onboard add start */
 
 .admin-emponboardadd-header-info {
     display: inline-flex;
+    padding: 0;
 }
 
 .admin-emponboardadd-header-info .col-lg-4 {
@@ -9337,6 +9383,53 @@ width: 100%;*/
 #adminempexitlisttable_filter {
     display: none;
 }
+
+#adminempexitlisttable {
+    table-layout: fixed;
+}
+
+    #adminempexitlisttable thead th:nth-child(1) {
+        width: 15px !important;
+    }
+
+    #adminempexitlisttable thead th:nth-child(2) {
+        width: 50px !important;
+    }
+
+    #adminempexitlisttable thead th:nth-child(3) {
+        width: 120px !important;
+    }
+
+    #adminempexitlisttable thead th:nth-child(4) {
+        width: 85px !important;
+    }
+
+    #adminempexitlisttable thead th:nth-child(5) {
+        width: 85px !important;
+    }
+
+    #adminempexitlisttable thead th:nth-child(6) {
+        width: 85px !important;
+    }
+
+    #adminempexitlisttable thead th:nth-child(7) {
+        width: 85px !important;
+    }
+    #adminempexitlisttable thead th:nth-child(8) {
+        width: 110px !important;
+    }
+
+    #adminempexitlisttable thead th:nth-child(9) {
+        width: 75px !important;
+    }
+
+    #adminempexitlisttable thead th:nth-child(10) {
+        width: 85px !important;
+    }
+
+    #adminempexitlisttable thead th:nth-child(11) {
+        width: 65px !important;
+    }
 
 /* it emp exit list end */
 

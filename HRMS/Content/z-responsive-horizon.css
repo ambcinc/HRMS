@@ -1026,6 +1026,11 @@
             margin-bottom: 10px;
         }
 
+    .admin-emponboardview-view .admin-emponboardview-content-info-fields-asset {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
     /* exit view page end */
 
     
@@ -1862,6 +1867,11 @@
 
     .admin-emponboardview-view .emp-ef-emponboardview-content-details .emp-ef-emponboardview-access-permission {
         max-width: 48%;
+    }
+
+    .admin-emponboardview-view .admin-emponboardview-content-info-fields-asset {
+        flex: 0 0 33%;
+        max-width: 33%;
     }
 
 
@@ -2844,6 +2854,10 @@
         max-width: 48%;
     }
 
+    .admin-emponboardview-view .admin-emponboardview-content-info-fields-asset {
+        flex: 0 0 33%;
+        max-width: 33%;
+    }
 
     /* exit view page end */
 
@@ -3594,6 +3608,11 @@
         margin-right: -530px;
         display: inline-block !important;
     }
+
+    .admin-emponboardview-view .admin-emponboardview-content-info-fields-asset {
+        flex: 0 0 33%;
+        max-width: 33%;
+    }
 }
 
 /* iPad Air (Landscape) start */
@@ -3673,6 +3692,10 @@
         max-width: 32%;
     }
 
+    .admin-emponboardview-view .admin-emponboardview-content-info-fields-asset {
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
 
     /* exit view page end */
 
@@ -3874,6 +3897,15 @@
     }
 
     /* emp it ticket view form end */
+
+    /* onboarding view page start */
+
+    .admin-emponboardview-view .admin-emponboardview-content-info-fields-asset {
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+
+    /* onboarding view page end */
 
 }
 
