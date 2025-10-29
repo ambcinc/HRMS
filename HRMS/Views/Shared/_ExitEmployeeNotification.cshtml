@@ -41,12 +41,16 @@
                 <td style='padding:8px; border:1px solid #dddddd;'>@Model.Designation</td>
             </tr>
             <tr>
-                <td style='padding:8px; border:1px solid #dddddd;'>Date of Joining</td>
-                <td style='padding:8px; border:1px solid #dddddd;'>@Model.DOJ?.ToString("dd-MMM-yyyy")</td>
+                <td style="padding:8px; border:1px solid #dddddd;">Date of Joining</td>
+                <td style="padding:8px; border:1px solid #dddddd;">
+                    @(Model.DOJ.HasValue ? Model.DOJ.Value.ToString("dd-MMM-yyyy") : "N/A")
+                </td>
             </tr>
             <tr>
-                <td style='padding:8px; border:1px solid #dddddd;'>Date of Exit</td>
-                <td style='padding:8px; border:1px solid #dddddd;'>@Model.DOE?.ToString("dd-MMM-yyyy")</td>
+                <td style="padding:8px; border:1px solid #dddddd;">Date of Exit</td>
+                <td style="padding:8px; border:1px solid #dddddd;">
+                    @(Model.DOE.HasValue ? Model.DOE.Value.ToString("dd-MMM-yyyy") : "N/A")
+                </td>
             </tr>
             <tr>
                 <td style='padding:8px; border:1px solid #dddddd;'>Location</td>

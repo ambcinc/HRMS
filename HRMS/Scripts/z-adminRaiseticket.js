@@ -23,26 +23,6 @@
 
 });
 
-$("#it-category-wrapper, #hr-category-wrapper").hide();
-
-$("#raisetickettickettype").on("change", function () {
-    var selectedType = $(this).val();
-
-    if (selectedType === "IT") {
-        $("#it-category-wrapper").show();
-        $("#hr-category-wrapper").hide();
-        $("#hr-raiseticketcategory").val("");
-    }
-    else if (selectedType === "HR") {
-        $("#hr-category-wrapper").show();
-        $("#it-category-wrapper").hide();
-        $("#it-raiseticketcategory").val("");
-    }
-    else {
-        $("#it-category-wrapper, #hr-category-wrapper").hide();
-        $("#it-raiseticketcategory, #hr-raiseticketcategory").val("");
-    }
-});
 
 
 $(document).ready(function () {
@@ -51,53 +31,34 @@ $(document).ready(function () {
         e.preventDefault();
 
         let isValid = true;
-      
+
         function validateField(selector) {
             let $field = $(selector);
-            if ($field.val() === null || $field.val() === "" || $field.val() === undefined) {
+            if (!$field.val()) {
                 $field.addClass("is-invalid").removeClass("is-valid");
-                if ($field.hasClass("select2-hidden-accessible")) {
-                    $field.next(".select2").find(".select2-selection").addClass("is-invalid").removeClass("is-valid");
-                }
                 isValid = false;
             } else {
                 $field.addClass("is-valid").removeClass("is-invalid");
-                if ($field.hasClass("select2-hidden-accessible")) {
-                    $field.next(".select2").find(".select2-selection").addClass("is-valid").removeClass("is-invalid");
-                }
             }
         }
 
-       
         validateField("#raiseticketempname");
-        validateField("#raisetickettickettype");
+        validateField("#it-raiseticketcategory");
         validateField("#raiseticketsubject");
         validateField("#raiseticketdescription");
         validateField("#raiseticketpriority");
 
-        let selectedType = $("#raisetickettickettype").val();
-        if (selectedType === "IT") {
-            validateField("#it-raiseticketcategory");
-        } else if (selectedType === "HR") {
-            validateField("#hr-raiseticketcategory");
-        }
+        if (!isValid) return;
 
-        if (!isValid) return; 
-             
         var formData = new FormData();
         formData.append("ticket.EmployeeID", $("#raiseticketempname").val());
         formData.append("ticket.EmployeeName", $("#raiseticketempname option:selected").data("empname"));
         formData.append("ticket.OfficialEmailID", $("#raiseticketempname option:selected").data("empemailid"));
-        formData.append("ticket.TicketType", selectedType);
+        formData.append("ticket.TicketType", "IT"); 
+        formData.append("ticket.Category", $("#it-raiseticketcategory").val());
         formData.append("ticket.Subject", $("#raiseticketsubject").val());
         formData.append("ticket.Description", $("#raiseticketdescription").val());
         formData.append("ticket.Priority", $("#raiseticketpriority").val());
-
-        if (selectedType === "IT") {
-            formData.append("ticket.Category", $("#it-raiseticketcategory").val());
-        } else if (selectedType === "HR") {
-            formData.append("ticket.Category", $("#hr-raiseticketcategory").val());
-        }
 
         var fileInput = $("#itsupport-raiseticket-attach-file-upload")[0];
         if (fileInput.files.length > 0) {

@@ -146,6 +146,17 @@
         color: #fff;
         border: 0px solid #4EA72E;
     }
+
+    .emp-ticket-link {
+        color: #8A2BE2; 
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .emp-ticket-link:hover {
+            text-decoration: underline;
+        }
+
 </style>
 @Html.Partial("_EmployeeNavbar")
 
@@ -216,7 +227,13 @@
                             @foreach (var ticket in Model)
                             {
                             <tr>
-                                <td>#@ticket.TicketNo</td>
+                                <td>
+                                    <a href="javascript:void(0);"
+                                       class="emp-ticket-link"
+                                       data-ticketno="@ticket.TicketNo">
+                                        #@ticket.TicketNo
+                                    </a>
+                                </td>
                                 <td class="empassignedticketslisttable-userinfo">@ticket.Description</td>
                                 <td>
                                     @ticket.EmployeeName
@@ -228,9 +245,9 @@
                            : "res-assigned-ticketlisting-color-low")">
                                         @ticket.Priority
                                     </div>
-                                </td>                             
+                                </td>
                                 <td>@(ticket.Created_date?.ToString("dd MMM yyyy") ?? "N/A")</td>
-                               
+
                                 <td class="res-emp-assignedticketlisting-location-info">
                                     <div class="res-assignedticketlisting-location">@ticket.Location</div>
                                 </td>
@@ -337,4 +354,10 @@
         var ticketNo = $(this).data('ticketnum');
         window.location.href = "/EmpTicketing/ItTicketView?ticketNo=" + ticketNo;
     });
+
+    $(document).on("click", ".emp-ticket-link", function () {
+        var ticketNum = $(this).data("ticketno");
+        window.location.href = "/EmpTicketing/ItTicketView?ticketNo=" + ticketNum;
+    });
+
 </script>

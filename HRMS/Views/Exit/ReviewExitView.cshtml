@@ -524,7 +524,7 @@
                                                 <div class="model"><span>Model</span> @asset.AssetType</div>
                                                 <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
                                                 <div class="assetid"><span>Serial No</span> @asset.AssetSerialNo</div>
-                                                <div class="allocatedby"><span>Allocated By</span> @asset.AllocatedEmployeeName</div>
+                                                <div class="allocatedby"><span>Allocated By</span> @asset.AssignedBy</div>
                                                 <div class="allocateddate">
                                                     <span>Allocated Date</span>
                                                     @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "")
@@ -604,7 +604,7 @@
                                             <div class="model"><span>Model</span> @asset.AssetType</div>
                                             <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
                                             <div class="assetid"><span>Serial No</span> @asset.AssetSerialNo</div>
-                                            <div class="allocatedby"><span>Allocated By</span> @asset.AllocatedEmployeeName</div>
+                                            <div class="allocatedby"><span>Allocated By</span> @asset.AssignedBy</div>
                                             <div class="allocateddate">
                                                 <span>Allocated Date</span>
                                                 @(asset.AssignedDate.HasValue ? asset.AssignedDate.Value.ToString("dd-MM-yyyy") : "")
@@ -1000,13 +1000,18 @@
                                 <input class="form-check-input"
                                        type="checkbox"
                                        id="admin-emponboardview-confirm-checkbox"
-                                         @(Model.ExitDetails.ItAdminAcknowledge == true ? "checked" : "")>
+                                       @(Model.ExitDetails.ItAdminAcknowledge == true ? "checked" : "")>
                                 <label class="form-check-label" for="admin-emponboardview-confirm-checkbox">
                                     I confirm that all IT assets have been returned, and all access and data management tasks
                                     for <strong>@Model.EmployeeName</strong> have been completed as per company policy
                                 </label>
                             </div>
-                            <button type="button" class="btn btn-primary admin-empexitreview-confirm-submit-btn">Submit</button>
+                            <button type="button"
+                                    class="btn btn-primary admin-empexitreview-confirm-submit-btn"
+                                    @(Model.ExitDetails.ReviewStatus == "Completed" ? "disabled" : "")>
+                                Submit
+                            </button>
+
                         </div>
                     </div>
 

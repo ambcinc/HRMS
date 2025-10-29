@@ -18,6 +18,18 @@
     #adminemponboardlisttable_filter {
         display: none;
     }
+
+    .employee-link {
+        color: #8A2BE2;
+        text-decoration: none;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+        .employee-link:hover {
+            text-decoration: underline;
+        }
+
 </style>
 <div class="container-fluid">
     <div class="hiddenadmindashboard" style="display: none"></div>
@@ -97,7 +109,13 @@
                             {
                             <tr>
                                 <td><input type="checkbox" class="emponboardlist-check" data-empcode="@emp.EmployeeCode"></td>
-                                <td>@emp.EmployeeCode</td>
+                                <td>
+                                    <a href="javascript:void(0);"
+                                       class="employee-link"
+                                       data-employeecode="@emp.EmployeeCode">
+                                        @emp.EmployeeCode
+                                    </a>
+                                </td>
                                 <td class="emponboardlist-userinfo">
                                     <div class="emponboardlist-userinfo-name">
                                         <span class="emponboardlist-image-btn">
@@ -356,6 +374,11 @@
 
     $('#adminOnboardDeleteModal').on('hidden.bs.modal', function () {
         location.reload();
+    });
+
+    $(document).on("click", ".employee-link", function () {
+        var empCode = $(this).data("employeecode");
+        window.location.href = "/Onboarding/ViewEmployee?employeeCode=" + empCode;
     });
 
 

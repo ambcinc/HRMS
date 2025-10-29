@@ -13,6 +13,7 @@ using System.Web.Mvc;
 
 namespace HRMS.Controllers
 {
+    using static HRMS.Helpers.PartialViewHelper;
     public class ExitController : Controller
     {
         private readonly HRMS_EntityFramework _dbContext;
@@ -101,7 +102,8 @@ namespace HRMS.Controllers
                             AllocatedEmployeeName = employeeAssets.AllocatedEmployeeName,
                             AllocatedEmployeeID = employeeAssets.AllocatedEmployeeID,
                             AssignedDate = employeeAssets.AssignedDate,
-                          
+                          AssignedBy= employeeAssets.AssignedBy,
+                          AssignedByEmpID = employeeAssets.AssignedByEmpID,
                             DamageCost = returned?.DamageCost,
                             DamageComments = returned?.DamageComments,
                             DamageImagePath = returned?.DamageImagePath
@@ -133,6 +135,8 @@ namespace HRMS.Controllers
                     AllocatedEmployeeName = other.AllocatedEmployeeName,
                     AllocatedEmployeeID = other.AllocatedEmployeeID,
                     AssignedDate = other.AssignedDate,
+                    AssignedBy = other.AssignedBy,
+                    AssignedByEmpID = other.AssignedByEmpID,
                     ConditionStatus = returned?.Condition ?? "",
                     Remarks = returned?.Remarks ?? "",
                     DamageCost = returned?.DamageCost,
@@ -294,7 +298,7 @@ namespace HRMS.Controllers
                     exitDetail.SystemNetworkAccessTerminated = form.SystemNetworkAccessTerminated;
                     exitDetail.SystemNetworkRemarks = form.SystemNetworkRemarks;
                     exitDetail.VPNAccessRevoked = form.VPNAccessRevoked;
-                    exitDetail.VPNRemarks = form.VPNRemarks;
+                    exitDetail.VPNRemarks = form.VPNRemarks;                   
                     exitDetail.MFARemoved = form.MFARemoved;
                     exitDetail.MFARemarks = form.MFARemarks;
                     exitDetail.CommunicationPlatform = form.CommunicationPlatform;
@@ -332,6 +336,31 @@ namespace HRMS.Controllers
 
                     _dbContext.Entry(exitDetail).State = System.Data.Entity.EntityState.Modified;
                     _dbContext.SaveChanges();
+
+
+                    if (exitDetail.ReviewStatus == "Completed")
+                    {
+                        string emailBody = RenderPartialToString(
+                            this,
+                            "~/Views/Shared/_EmployeeExitReviewCompletedEmail.cshtml",
+                            exitDetail,
+                            ViewData,
+                            TempData
+                        );
+
+                        string subject = $"Employee Exit Review Completed by IT - {exitDetail.SubmittedByName} ({exitDetail.SubmittedById})";
+
+                        var emailRequest = new EmailRequest
+                        {
+                            ToEmail = ConfigurationManager.AppSettings["HRAdminEmail"],
+                            CCEmail = ConfigurationManager.AppSettings["ITAdminEmail"],
+                            Subject = subject,
+                            Body = emailBody
+                        };
+
+                        EMailHelper.SendEmail(emailRequest);
+                    }
+
 
                     transaction.Commit();
                     return Json(new { success = true });
@@ -438,7 +467,7 @@ namespace HRMS.Controllers
                 <tr><td><b>Estimated Cost:</b></td><td>₹{Cost}</td></tr>
                 <tr><td><b>Remarks:</b></td><td>{Remarks}</td></tr>
             </table>
-            {(imageAttachment != null ? "<p><b>Attached Image:</b> Damaged photo attached below.</p>" : "")}
+            {(imageAttachment != null ? "<p><b>Attached Image:</b> Damaged Image attached please find.</p>" : "")}
             <p>Regards,<br><b>HRMS Exit Team</b></p>
         </body>
         </html>";
@@ -580,7 +609,7 @@ namespace HRMS.Controllers
                             AssetType = type,
                             AssetSerialNo = serial,
                             AssetImage = image,
-                            AllocatedBy = employeeAssets.AllocatedEmployeeName,
+                            AllocatedBy = employeeAssets.AssignedBy,
                             AssignedDate = employeeAssets.AssignedDate
                         });
                     }

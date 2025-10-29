@@ -1,0 +1,69 @@
+﻿@model HRMS.EmployeeExitITAdminDetail
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Employee Exit Review Completed</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .email-container {
+            padding: 20px;
+        }
+
+        .email-header {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0078D4;
+        }
+
+        .email-section {
+            margin-top: 10px;
+        }
+
+            .email-section p {
+                margin: 5px 0;
+            }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="email-header">Employee Exit Review Completed by IT</div>
+
+        <div class="email-section">
+            <p>Dear HR Admin,</p>
+            <p>The IT Department has completed the exit review for the following employee:</p>
+        </div>
+
+        <div class="email-section">
+            <p><strong>Employee Name:</strong> @Model.EmployeeName</p>
+            <p><strong>Employee ID:</strong> @Model.EmployeeID</p>
+        </div>
+
+        <div class="email-section">
+            <p><strong>Reviewed By (IT Admin):</strong> @Model.SubmittedByName (@Model.SubmittedById)</p>
+            <p><strong>Submission Date:</strong> @Model.SubmissionDate?.ToString("dd-MMM-yyyy hh:mm tt")</p>
+        </div>
+
+        <div class="email-section">
+            <p>Please proceed with the next steps in the exit process.</p>
+        </div>
+
+        <div class="footer">
+            <p>Regards,</p>
+            <p><strong>IT Department</strong></p>
+        </div>
+    </div>
+</body>
+</html>

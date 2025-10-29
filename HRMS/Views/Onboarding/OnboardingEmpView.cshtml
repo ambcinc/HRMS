@@ -602,33 +602,44 @@
                                         }
                                     </div>
                                 </div>
-                                <div class="col-lg-3 emp-ef-emponboardview-access-permission">
-                                    <div class="emp-ef-emponboardview-ap-title">
-                                        <i class="fa-solid fa-circle-check"></i>
-                                        <span>Email Group</span>
+                                @if (!string.IsNullOrEmpty(Model.EmailGroupNames))
+                                {
+                                    <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                        <div class="emp-ef-emponboardview-ap-title">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Email Group</span>
+                                        </div>
+                                        <div class="emp-ef-emponboardview-ap-content">
+                                            <div class="emp-ef-emponboardview-ap-content-list">@Model.EmailGroupNames</div>
+                                        </div>
                                     </div>
-                                    <div class="emp-ef-emponboardview-ap-content">
-                                        <div class="emp-ef-emponboardview-ap-content-list">@Model.EmailGroupNames</div>
+                                }
+
+                                @if (!string.IsNullOrEmpty(Model.DesignToolNames))
+                                {
+                                    <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                        <div class="emp-ef-emponboardview-ap-title">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Design Tools</span>
+                                        </div>
+                                        <div class="emp-ef-emponboardview-ap-content">
+                                            <div class="emp-ef-emponboardview-ap-content-list">@Model.DesignToolNames</div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-lg-3 emp-ef-emponboardview-access-permission">
-                                    <div class="emp-ef-emponboardview-ap-title">
-                                        <i class="fa-solid fa-circle-check"></i>
-                                        <span>Design Tools</span>
+                                }
+
+                                @if (!string.IsNullOrEmpty(Model.DevelopmentToolNames))
+                                {
+                                    <div class="col-lg-3 emp-ef-emponboardview-access-permission">
+                                        <div class="emp-ef-emponboardview-ap-title">
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            <span>Development</span>
+                                        </div>
+                                        <div class="emp-ef-emponboardview-ap-content">
+                                            <div class="emp-ef-emponboardview-ap-content-list">@Model.DevelopmentToolNames</div>
+                                        </div>
                                     </div>
-                                    <div class="emp-ef-emponboardview-ap-content">
-                                        <div class="emp-ef-emponboardview-ap-content-list">@Model.DesignToolNames</div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3 emp-ef-emponboardview-access-permission">
-                                    <div class="emp-ef-emponboardview-ap-title">
-                                        <i class="fa-solid fa-circle-check"></i>
-                                        <span>Development</span>
-                                    </div>
-                                    <div class="emp-ef-emponboardview-ap-content">
-                                        <div class="emp-ef-emponboardview-ap-content-list">@Model.DevelopmentToolNames</div>
-                                    </div>
-                                </div>
+                                }
                             </div>
 
 

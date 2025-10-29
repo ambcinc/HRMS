@@ -445,7 +445,7 @@
                     $(".show-progress").hide();
                     if (res.success) {
                         showExitReviewPopup("success", "Exit review submitted successfully!");
-                        setTimeout(function () { location.reload(); }, 1500);
+                        setTimeout(function () { window.location.href = "/Exit/index"; }, 1500);
                     } else {
                         showExitReviewPopup("warning", "Error: " + res.message);
                     }
