@@ -163,6 +163,10 @@
                                 {
                                     <li><a href="/purchase/index" class=""><span class="menu-bar-design-blue"></span>Purchase Request</a></li>
                                 }
+                                @if (currentContext.IsITAdmin)
+                                {
+                                    <li><a href="/purchase/purchasesuperadmin" class=""><span class="menu-bar-design-blue"></span>Purchase Approval</a></li>
+                                }
                                 @if (currentContext.IsSuperAdmin)
                                 {
                                     <li><a href="/purchase/purchasesuperadmin" class=""><span class="menu-bar-design-blue"></span>Purchase Request</a></li>
@@ -201,9 +205,9 @@
                                 <li><a href="/Maintanance/MaintananceInfo" class=""><span class="menu-bar-design-red"></span>Maintanance</a></li>
 
                                 @*<li><a href="/purchase/purchaseaccountadmin" class=""><span class="menu-bar-design-chocolate"></span>Purchase Account</a></li>
-                        <li><a href="/purchase/PurchaseAccountSubmit" class=""><span class="menu-bar-design-chocolate"></span>PAccountSubmit</a></li>
-                        <li><a href="/purchase/purchasesuperadmin" class=" "><span class="menu-bar-design-darkcyan"></span>PurchaseSuperAdmin</a></li>
-                        <li><a href="/purchase/purchasesuperapproval" class=""><span class="menu-bar-design-red"></span>PurchaseSApproval</a></li>*@
+        <li><a href="/purchase/PurchaseAccountSubmit" class=""><span class="menu-bar-design-chocolate"></span>PAccountSubmit</a></li>
+        <li><a href="/purchase/purchasesuperadmin" class=" "><span class="menu-bar-design-darkcyan"></span>PurchaseSuperAdmin</a></li>
+        <li><a href="/purchase/purchasesuperapproval" class=""><span class="menu-bar-design-red"></span>PurchaseSApproval</a></li>*@
                             </ul>
                         </div>
                     </li>
@@ -357,6 +361,10 @@
                                 @if (currentContext.IsITAdmin)
                                 {
                                     <li><a href="/purchase/index" class=""><span class="menu-bar-design-blue"></span>Purchase Request</a></li>
+                                }
+                                @if (currentContext.IsITAdmin)
+                                {
+                                    <li><a href="/purchase/purchasesuperadmin" class=""><span class="menu-bar-design-blue"></span>Purchase Approval</a></li>
                                 }
                                 @if (currentContext.IsSuperAdmin)
                                 {

@@ -776,6 +776,7 @@
     <Content Include="Views\AdminDashboard\_TicketCategoryTable.cshtml" />
     <Content Include="Views\EmployeeDashboard\ItTicketView.cshtml" />
     <Content Include="Views\Shared\_TicketAssignNotification.cshtml" />
+    <Content Include="Views\Shared\_EmployeeExitReviewCompletedEmail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

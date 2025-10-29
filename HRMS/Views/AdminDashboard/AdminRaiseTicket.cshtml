@@ -53,18 +53,15 @@
                                 <div class="col-lg-9 form-group">
                                     <div class="form-group div-raiseticket-tickettype">
                                         <label for="raisetickettickettype" class="tickettype_label">Ticket Type*</label>
-                                        <select class="form-control" id="raisetickettickettype">
-                                            <option selected disabled>Select IT</option>
-                                            <option value="IT">IT</option>
+                                        <select class="form-control" id="raisetickettickettype" disabled>
+                                            <option value="IT" selected>IT</option>
                                         </select>
-                                        <span class="error-message" id="raisetickettickettype-error"></span>
                                     </div>
                                 </div>
+
                                 <div class="col-lg-9 form-group">
                                     <div class="form-group div-raiseticket-category">
                                         <label for="raiseticketcategory" class="category_label">Category*</label>
-
-                                        <!-- IT Category -->
                                         <div id="it-category-wrapper">
                                             <select class="form-control" id="it-raiseticketcategory">
                                                 <option selected disabled>Select Category</option>
@@ -75,23 +72,8 @@
                                                 <option value="Others">Others</option>
                                             </select>
                                         </div>
-
-                                        <!-- HR Category -->
-                                        <div id="hr-category-wrapper">
-                                            <select class="form-control" id="hr-raiseticketcategory">
-                                                <option selected disabled>Select Category</option>
-                                                <option value="Recruitment">Recruitment</option>
-                                                <option value="Payroll">Payroll</option>
-                                                <option value="Benefits">Benefits</option>
-                                                <option value="PF">PF</option>
-                                                <option value="Leaves">Leaves</option>
-                                                <option value="Others">Others</option>
-                                            </select>
+                                            <span class="error-message" id="raiseticketcategory-error"></span>
                                         </div>
-
-                                        <span class="error-message" id="raiseticketcategory-error"></span>
-                                    </div>
-
                                 </div>
                                 <div class="col-lg-9 form-group">
                                     <label for="raiseticketsubject">Subject*</label>

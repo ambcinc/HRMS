@@ -87,7 +87,7 @@ namespace HRMS.Models
         public string AgreementDocumentPath { get; set; }
     }
 
-    // Example IT/Asset model
+   
     public class EmployeeAssetModel
     {
         public string AssetID { get; set; }
@@ -135,7 +135,8 @@ namespace HRMS.Models
         public string ConditionStatus { get; set; } 
         public DateTime? AssignedDate { get; set; }
         public string Remarks { get; set; }
-
+        public string AssignedBy { get; set; }
+        public string AssignedByEmpID { get; set; }      
         public string DamageCost { get; set; }
         public string DamageComments { get; set; }
         public string DamageImagePath { get; set; }

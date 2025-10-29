@@ -1548,8 +1548,7 @@
     $(document).on('click', '.emp-ss-assetview-acknowledge-btn', function () {
         const isChecked = $('#emp-ss-assetview-acknowledge').is(':checked');
         if (!isChecked) {
-            $('#empitacknowledgement-success-popup .modal-body').html(`
-            <img src="/assets/warning.png" alt="Warning" style="width:120px;padding:20px">
+            $('#empitacknowledgement-success-popup .modal-body').html(`           
             <h6 style="color:red;">Please acknowledge before proceeding.</h6>
         `);
             $('#empitacknowledgement-success-popup').modal('show');
@@ -1566,13 +1565,11 @@
             success: function (response) {
                 $('.show-progress').hide();
                 if (response.success) {
-                    $('#empitacknowledgement-success-popup .modal-body').html(`
-                    <img src="/assets/correct.png" alt="Approved" style="width:120px;color:green;padding:20px">
+                    $('#empitacknowledgement-success-popup .modal-body').html(`                    
                     <h6 style="color:green;">Acknowledgment submitted successfully!</h6>
                 `);
                 } else {
-                    $('#empitacknowledgement-success-popup .modal-body').html(`
-                    <img src="/assets/error.png" alt="Error" style="width:120px;padding:20px">
+                    $('#empitacknowledgement-success-popup .modal-body').html(`                    
                     <h6 style="color:red;">${response.message || 'Failed to submit acknowledgment.'}</h6>
                 `);
                 }
@@ -1585,8 +1582,7 @@
             },
             error: function () {
                 $('.show-progress').hide();
-                $('#empitacknowledgement-success-popup .modal-body').html(`
-                <img src="/assets/error.png" alt="Error" style="width:120px;padding:20px">
+                $('#empitacknowledgement-success-popup .modal-body').html(`                
                 <h6 style="color:red;">Something went wrong!</h6>
             `);
                 $('#empitacknowledgement-success-popup').modal('show');

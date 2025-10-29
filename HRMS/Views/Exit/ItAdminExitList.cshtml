@@ -18,6 +18,18 @@
     #adminemponboardlisttable_filter {
         display: none;
     }
+
+    .emp-exit-link {
+        color: #8A2BE2;
+        text-decoration: none;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+        .emp-exit-link:hover {
+            text-decoration: underline;
+        }
+
 </style>
 <div class="container-fluid">
     <div class="hiddenadmindashboard" style="display: none"></div>
@@ -79,7 +91,14 @@
                             {
                             <tr>
                                 <td><input type="checkbox" class="empexitlist-check" data-empcode="@emp.EmployeeID"></td>
-                                <td>@emp.EmployeeID</td>
+                                <td>
+                                    <a href="javascript:void(0);"
+                                       class="emp-exit-link"
+                                       data-empid="@emp.EmployeeID">
+                                        @emp.EmployeeID
+                                    </a>
+                                </td>
+
                                 <td class="empexitlist-userinfo">
                                     <div class="empexitlist-userinfo-name">
                                         <span class="empexitlist-image-btn">
@@ -239,6 +258,12 @@
         $('.empexitlist-options').not(optionsMenu).hide();
         optionsMenu.toggle();
     }
+
+    $(document).on("click", ".emp-exit-link", function () {
+        var empId = $(this).data("empid");
+        window.location.href = "/Exit/ReviewExit?empId=" + empId;
+    });
+
 </script>
 
 
