@@ -24,7 +24,7 @@
 
                 <tr>
                     <td>@t.TicketNo</td>
-                    <td class="emponboardlist-userinfo">@t.Description</td>
+                    <td class="adminitticketinglist-userinfo" title="@t.Description">@t.Description</td>
                     <td>@t.EmployeeName</td>
                     <td>@t.Category</td>
                     <td>
@@ -64,8 +64,14 @@
                 "ordering": false,
                 "info": false,
                 "autoWidth": false,
-                "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]]
+                "lengthMenu": [[10, 20, 50, -1], [10, 20, 50, "All"]],
+                "scrollY": '300px',    // Height of the scrollable area
+                "scrollCollapse": true
             });
+            // Recalculate column widths after the table is visible
+            setTimeout(function () {
+                table.columns.adjust().draw();
+            }, 200);
         }
     });
 </script>
