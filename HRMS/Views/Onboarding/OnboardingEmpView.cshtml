@@ -1,8 +1,6 @@
 ﻿@model HRMS.Models.OnboardingModel
 
-@{
-    ViewBag.Title = "Sample1View";
-}
+@using HRMS.Helpers
 
 
 <style>
@@ -430,7 +428,21 @@
                                             <div class="family">
                                                 <div class="person child male">
                                                     <div class="name allocate-details tree-child">
-                                                        <img src="@asset.AssetImage" alt="Asset Image">
+                                                        @{
+                                                            string assetImageUrl;
+
+                                                            if (!string.IsNullOrWhiteSpace(asset.AssetImage))
+                                                            {
+                                                                var assetIDParts = asset.AssetID?.Split('#');
+                                                                var assetFolderID = assetIDParts != null && assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty;
+                                                                assetImageUrl = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{asset.AssetImage}";
+                                                            }
+                                                            else
+                                                            {
+                                                                assetImageUrl = ImageHelper.GetDefaultAssetImage(asset.AssetType);
+                                                            }
+                                                        }
+                                                        <img src="@assetImageUrl" alt="Asset Image">
                                                         <div class="allocate-info">
                                                             <div class="assetid"><span>Asset ID</span> @asset.AssetID</div>
                                                             <div class="assettype"><span>Asset Type</span> @asset.AssetType</div>

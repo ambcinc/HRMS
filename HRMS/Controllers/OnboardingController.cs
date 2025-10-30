@@ -504,7 +504,7 @@ namespace HRMS.Controllers
                             AssetType = assetType,
                             AssetID=a.AssetID,
                             AssetSerialNo = assetSerial,
-                            AssetImage = assetImage ?? "/Assets/01_Laptop.png",
+                            AssetImage = assetImage,
                             Model = a.Model,
                             AssignedBy = a.AssignedBy,
                             AssignedDate = a.AssignedDate
@@ -523,7 +523,7 @@ namespace HRMS.Controllers
                 AssetID= o.AssetID,
                 AssetType1 = o.AssetType1,
                 AssetSerialNo1 = o.AssetSerialNo1,
-                AssetType1Image = string.IsNullOrEmpty(o.AssetType1Image) ? "/Assets/01_Laptop.png" : o.AssetType1Image,
+                AssetType1Image = o.AssetType1Image,
                 Model = o.Model,
                 AssignedBy = o.AssignedBy,
                 AssignedDate = o.AssignedDate

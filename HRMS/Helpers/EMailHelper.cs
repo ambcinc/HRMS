@@ -14,10 +14,10 @@ namespace HRMS.Helpers
             var model = request;
             try
             {
-                string fromEmail = ConfigurationManager.AppSettings["SMTPUserName"]; // Replace with your email
-                string fromPassword = ConfigurationManager.AppSettings["SMTPPassword"]; // Replace with your email password
-                string smtpHost = ConfigurationManager.AppSettings["SMTPHost"]; // Replace with your SMTP server
-                string smtpPort = ConfigurationManager.AppSettings["SMTPPort"]; // Replace with your SMTP port
+                string fromEmail = ConfigurationManager.AppSettings["SMTPUserName"]; 
+                string fromPassword = ConfigurationManager.AppSettings["SMTPPassword"]; 
+                string smtpHost = ConfigurationManager.AppSettings["SMTPHost"]; 
+                string smtpPort = ConfigurationManager.AppSettings["SMTPPort"]; 
 
                 MailMessage mail = new MailMessage();
                 mail.From = new MailAddress(fromEmail);

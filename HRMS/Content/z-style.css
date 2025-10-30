@@ -22,6 +22,16 @@ body button.btn.collapsed {
     /* color: white;*/
 }
 
+.purchase-id-high {
+    color: #8A2BE2 !important;
+    text-decoration: none;
+    font-weight: 500;
+    cursor:pointer;
+}
+
+.purchase-id-high:hover {
+    text-decoration: underline;
+}
 .text-success {
     color: green;
 }

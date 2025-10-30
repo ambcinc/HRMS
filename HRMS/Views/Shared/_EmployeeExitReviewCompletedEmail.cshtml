@@ -38,11 +38,10 @@
     </style>
 </head>
 <body>
-    <div class="email-container">
-        <div class="email-header">Employee Exit Review Completed by IT</div>
+    <div class="email-container">     
 
         <div class="email-section">
-            <p>Dear HR Admin,</p>
+            <p>Dear <strong>HR Admin</strong>,</p>
             <p>The IT Department has completed the exit review for the following employee:</p>
         </div>
 
@@ -52,8 +51,8 @@
         </div>
 
         <div class="email-section">
-            <p><strong>Reviewed By (IT Admin):</strong> @Model.SubmittedByName (@Model.SubmittedById)</p>
-            <p><strong>Submission Date:</strong> @Model.SubmissionDate?.ToString("dd-MMM-yyyy hh:mm tt")</p>
+            <p><strong>Reviewed By (IT Admin):</strong> @Model.SubmittedByName - @Model.SubmittedById</p>
+            <p><strong>Submission Date:</strong> @(Model.SubmissionDate.HasValue ? Model.SubmissionDate.Value.ToString("dd-MMM-yyyy") : "N/A")</p>
         </div>
 
         <div class="email-section">
