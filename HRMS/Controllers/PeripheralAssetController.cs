@@ -123,6 +123,20 @@ namespace HRMS.Controllers
                     asset.AssetType1Image = SaveFile(type1Image, asset.AssetID);
                                 
                 _dbContext.OtherAssets.Add(asset);
+
+
+                if (!string.IsNullOrWhiteSpace(asset.AllocatedEmployeeID))
+                {
+                    var existingOnboarding = _dbContext.ITOnboardings
+                        .FirstOrDefault(e => e.EmployeeCode == asset.AllocatedEmployeeID);
+
+                    if (existingOnboarding != null)
+                    {                        
+                        existingOnboarding.CapitalAsset = asset.AssetID;
+                        _dbContext.SaveChanges();
+                    }                   
+                }
+
                 _dbContext.SaveChanges();
 
                 return Json(new { success = true, message = "Asset saved successfully!" });

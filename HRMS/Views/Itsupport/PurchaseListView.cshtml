@@ -4,6 +4,7 @@
 @{
     ViewBag.Title = "PurchaseListView";
 }
+
 <div class="container-fluid">
     <div class="hiddenadmindashboard" style="display: none"></div>
     @Html.Partial("_adminsidemenu")
@@ -30,16 +31,16 @@
                         <div class="col-xl-5 col-lg-12 navbarl1 col-sm-12 col-md-12 res-itadmin-purchase-header-right">
                             <!-- Export -->
                             @*<div class="col-xl-4 col-lg-3 navbarl1 col-sm-4 col-xs-12 col-md-4 res-admin-purchase-status p-0">
-                        <div class="form-group res-purchaselisting">
-                            <select class="form-control form-select" name="purchasestatus" id="purchaselisting-status-dropdown" style="">
-                                <option value="" disabled selected>Status</option>
-                                <option value="Approved">Approved</option>
-                                <option value="Rejected">Rejected</option>
-                                <option value="Pending">Pending</option>
-                                <option value="">All</option>
-                            </select>
-                        </div>
-                    </div>*@
+                                    <div class="form-group res-purchaselisting">
+                                        <select class="form-control form-select" name="purchasestatus" id="purchaselisting-status-dropdown" style="">
+                                            <option value="" disabled selected>Status</option>
+                                            <option value="Approved">Approved</option>
+                                            <option value="Rejected">Rejected</option>
+                                            <option value="Pending">Pending</option>
+                                            <option value="">All</option>
+                                        </select>
+                                    </div>
+                                </div>*@
                             <div class="col-xl-2 col-lg-1  navbarl1 col-sm-2 col-md-2 res-itadmin-purchase-export p-0" style="display:none">
                                 <div class="itadminpurchase-export" style="">
                                     <button type="button" class="btn purchaselist-export-btn pt-0" id="exportPurchase" onclick="exportPurchase()">
@@ -80,7 +81,9 @@
                             {
                                 <tr>
                                     <td><input type="checkbox" class="purchaseitadmin-check"></td>
-                                    <td class="itprequestno" data-purchaseid="@purchserequest.PurchaseRequestID">@purchserequest.PRNumber</td>
+                                    <td class="itprequestno purchase-id-high" data-purchaseid="@purchserequest.PurchaseRequestID">
+                                        @purchserequest.PRNumber
+                                    </td>
                                     <td class="itpassettype">@purchserequest.AssetType</td>
                                     <td>@purchserequest.RequestedBy</td>
 

@@ -65,11 +65,10 @@ namespace HRMS.Controllers
         public JsonResult AddAssetAllocation()
         {
             var response = new JsonResponse();
-            var cuserContext = SiteContext.GetCurrentUserContext(); // Assuming this gets the current user
+            var cuserContext = SiteContext.GetCurrentUserContext(); 
 
             try
-            {
-                // Retrieving form data
+            {               
                 int sno = System.Convert.ToInt32(Request.Form["AssetSNo"]);
                 string assetID = Request.Form["AssetID"];
                 string assetType = Request.Form["AssetType"];
@@ -107,8 +106,7 @@ namespace HRMS.Controllers
                 string assignedDate = Request.Form["AssetAllocate-AssignedDate"];
                 string allocateStatus = Request.Form["AssetAllocate-AllocateStatus"];
                 string remarks = Request.Form["AssetAllocate-Remarks"];
-
-                // Handle file uploads
+                              
                 HttpPostedFileBase assetImage1 = Request.Files["AssetImage"];
                 HttpPostedFileBase assetImage2 = Request.Files["AssetImage-1"];
                 HttpPostedFileBase assetImage3 = Request.Files["AssetImage-2"];
@@ -128,8 +126,7 @@ namespace HRMS.Controllers
                 string assetImage7Path = "";
 
                 string mainImagePath = "";
-
-                // Example of saving the files
+              
                 if (assetImage1 != null)
                 {
                     assetImage1Path = SaveFile(assetImage1, assetID);
@@ -165,8 +162,7 @@ namespace HRMS.Controllers
                 }
 
                 if (sno == 0)
-                {
-                    // Create and populate the model
+                {                  
                     Asset assetModel = new Asset
                     {
                         AssetID = assetID,
@@ -217,9 +213,7 @@ namespace HRMS.Controllers
                         CreatedDate = DateTime.Now
 
                     };
-                    _dbContext.Assets.Add(assetModel);
-
-                    
+                    _dbContext.Assets.Add(assetModel);                    
 
                     if (!string.IsNullOrWhiteSpace(assignedByID))
                     {
@@ -234,10 +228,8 @@ namespace HRMS.Controllers
                         assetTransferModel.CreatedDate = DateTime.Now;
                     }
 
-                    
                     if (Request.Form["sendack"] == "true")
-                    {
-                        // Prepare the email
+                    {                       
                         var emailSubject = $"Asset allocation Confirmation: [" + assetID + "]";
                         var emailBody = RenderPartialToString(this, "AssetCreationEmail", assetModel, ViewData, TempData);
 
@@ -275,8 +267,7 @@ namespace HRMS.Controllers
                     if (existingAsset != null)
                     {
                         existingAsset.AssetID = assetID;
-
-                        // Update Asset Type fields
+                      
                         existingAsset.AssetType1 = assetType == "Select Type" ? null : assetType;
                         existingAsset.AssetType2 = assetType1 == "Select Type" ? null : assetType1;
                         existingAsset.AssetType3 = assetType2 == "Select Type" ? null : assetType2;
@@ -284,8 +275,7 @@ namespace HRMS.Controllers
                         existingAsset.AssetType5 = assetType4 == "Select Type" ? null : assetType4;
                         existingAsset.AssetType6 = assetType5 == "Select Type" ? null : assetType5;
                         existingAsset.AssetType7 = assetType6 == "Select Type" ? null : assetType6;
-
-                        // Update Asset Serial Number fields
+                    
                         existingAsset.AssetSerialNo1 = string.IsNullOrWhiteSpace(assetTypesno1) ? null : assetTypesno1;
                         existingAsset.AssetSerialNo2 = string.IsNullOrWhiteSpace(assetTypesno2) ? null : assetTypesno2;
                         existingAsset.AssetSerialNo3 = string.IsNullOrWhiteSpace(assetTypesno3) ? null : assetTypesno3;
@@ -293,8 +283,7 @@ namespace HRMS.Controllers
                         existingAsset.AssetSerialNo5 = string.IsNullOrWhiteSpace(assetTypesno5) ? null : assetTypesno5;
                         existingAsset.AssetSerialNo6 = string.IsNullOrWhiteSpace(assetTypesno6) ? null : assetTypesno6;
                         existingAsset.AssetSerialNo7 = string.IsNullOrWhiteSpace(assetTypesno7) ? null : assetTypesno7;
-
-                        // Update other fields
+                                              
                         existingAsset.Manufacturer = manufacture;
                         existingAsset.Model = model;
                         existingAsset.BarCode = barcode;
@@ -313,8 +302,7 @@ namespace HRMS.Controllers
                         existingAsset.AssignedDate = string.IsNullOrWhiteSpace(assignedDate) ? (DateTime?)null : System.Convert.ToDateTime(assignedDate);
                         existingAsset.AllocatedStatus = allocateStatus;
                         existingAsset.Remarks = remarks;
-
-                        // Update image paths (if any image is uploaded, update the path, else retain the existing one)
+                                               
                         existingAsset.AssetType1Image = string.IsNullOrWhiteSpace(assetImage1Path) ? existingAsset.AssetType1Image : assetImage1Path;
                         existingAsset.AssetType2Image = string.IsNullOrWhiteSpace(assetImage2Path) ? existingAsset.AssetType2Image : assetImage2Path;
                         existingAsset.AssetType3Image = string.IsNullOrWhiteSpace(assetImage3Path) ? existingAsset.AssetType3Image : assetImage3Path;
@@ -328,6 +316,18 @@ namespace HRMS.Controllers
                         existingAsset.UpdatedBy = cuserContext.EmpInfo.EmployeeName;
                         existingAsset.UpdatedDate = DateTime.Now;
                     }
+                }
+
+                if (!string.IsNullOrWhiteSpace(employeeID))
+                {
+                    var existingOnboarding = _dbContext.ITOnboardings
+                        .FirstOrDefault(e => e.EmployeeCode == employeeID);
+
+                    if (existingOnboarding != null)
+                    {                        
+                        existingOnboarding.CapitalAsset = assetID;
+                        _dbContext.SaveChanges();
+                    }                   
                 }
 
                 var newNotification = new Notification
@@ -358,8 +358,7 @@ namespace HRMS.Controllers
 
             return Json(response);
         }
-
-        // Helper method to save files
+       
         private string SaveFile(HttpPostedFileBase file, string assetID)
         {
             if (file != null && file.ContentLength > 0)

@@ -8,6 +8,7 @@ using System.Configuration;
 using System.IO;
 using System.Linq;
 using System.Net.Mail;
+using System.Text.RegularExpressions;
 using System.Web;
 using System.Web.Mvc;
 
@@ -349,6 +350,7 @@ namespace HRMS.Controllers
                         );
 
                         string subject = $"Employee Exit Review Completed by IT - {exitDetail.SubmittedByName} ({exitDetail.SubmittedById})";
+                        subject = Regex.Replace(subject, @"\s+", " ").Trim();
 
                         var emailRequest = new EmailRequest
                         {
