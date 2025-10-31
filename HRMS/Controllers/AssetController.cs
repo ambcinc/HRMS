@@ -42,7 +42,7 @@ namespace HRMS.Controllers
             model.HydAssets = model.Assets.Where(x => x.AllocatedStatus.Trim() == "Assigned" && x.Location.Trim() == "Hyderabad").ToList().Count();
             model.MaduraiAssets = model.Assets.Where(x => x.AllocatedStatus.Trim() == "Assigned" && x.Location.Trim() == "Madurai").ToList().Count();
             model.AssetModel.Employees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active").ToList();
-            model.AssetModel.allVendors = _dbContext.VendorLists.Where(x => x.Status == "Approved").ToList();
+            model.AssetModel.allVendors = _dbContext.VendorLists.ToList();
             model.AssetModel.ITEmployees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support")).ToList();
             return View("~/Views/Itsupport/AssetInfo.cshtml", model);
         }
@@ -52,7 +52,7 @@ namespace HRMS.Controllers
 
             model.Employees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active").ToList();
             model.ITEmployees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support")).ToList();
-            model.allVendors = _dbContext.VendorLists.Where(x => x.Status == "Approved").ToList();
+            model.allVendors = _dbContext.VendorLists.ToList();
             if (sno != 0)
             {
                 model.EditAssets = _dbContext.Assets.Where(x => x.SNo == sno).FirstOrDefault();
@@ -612,15 +612,13 @@ namespace HRMS.Controllers
                     {
                         ExcelWorksheet worksheet = package.Workbook.Worksheets[1];
                         DataTable dt = new DataTable();
-
-                        // Get column headers from the first row
+                      
                         int colCount = worksheet.Dimension.End.Column;
                         for (int col = 1; col <= colCount; col++)
                         {
                             dt.Columns.Add(worksheet.Cells[1, col].Value.ToString());
                         }
-
-                        // Loop through each row starting from the second row
+                                              
                         int rowCount = worksheet.Dimension.End.Row;
                         for (int row = 2; row <= rowCount; row++)
                         {
@@ -646,8 +644,7 @@ namespace HRMS.Controllers
                             }
 
                             dt.Rows.Add(dataRow);
-
-                            // Map DataRow to Asset object
+                                                     
                             Asset asset = new Asset
                             {
                                 AssetID = dataRow["AssetID"].ToString(),
@@ -718,8 +715,7 @@ namespace HRMS.Controllers
 
         [HttpPost]
         public ActionResult ExportSelectedAssets(List<int> selectedAssetIds)
-        {
-            // Fetch the selected assets from the database
+        {            
             var assets = _dbContext.Assets
                     .Where(a => selectedAssetIds.Contains(a.SNo))
                     .ToList();
@@ -727,8 +723,7 @@ namespace HRMS.Controllers
             using (ExcelPackage excelPackage = new ExcelPackage())
             {
                 var worksheet = excelPackage.Workbook.Worksheets.Add("Assets");
-
-                // Add header row
+                             
                 worksheet.Cells[1, 1].Value = "Asset ID";
                 worksheet.Cells[1, 2].Value = "Allocated Employee Name";
                 worksheet.Cells[1, 3].Value = "Allocated Employee ID";
@@ -762,8 +757,7 @@ namespace HRMS.Controllers
                 worksheet.Cells[1, 31].Value = "PO Number";
                 worksheet.Cells[1, 32].Value = "Purchase Date";
                 worksheet.Cells[1, 33].Value = "Invoice Date";
-
-                // Styling the header row
+                           
                 using (var range = worksheet.Cells[1, 1, 1, 33])
                 {
                     range.Style.Fill.PatternType = ExcelFillStyle.Solid;
@@ -771,8 +765,7 @@ namespace HRMS.Controllers
                     range.Style.Font.Color.SetColor(Color.White);
                     range.Style.Font.Bold = true;
                 }
-
-                // Add data rows
+          
                 for (int i = 0; i < assets.Count; i++)
                 {
                     worksheet.Cells[i + 2, 1].Value = assets[i].AssetID;
@@ -809,12 +802,10 @@ namespace HRMS.Controllers
                     worksheet.Cells[i + 2, 32].Value = assets[i].PurchaseDate.HasValue ? assets[i].PurchaseDate.Value.ToString("yyyy-MM-dd") : string.Empty; // Updated line
                     worksheet.Cells[i + 2, 33].Value = assets[i].InvoiceDate.HasValue ? assets[i].InvoiceDate.Value.ToString("yyyy-MM-dd") : string.Empty;
                 }
-
-
-                // Return the generated Excel file
+                                
                 var stream = new MemoryStream();
                 excelPackage.SaveAs(stream);
-                stream.Position = 0; // Reset the stream position to the beginning
+                stream.Position = 0; 
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "SelectedAssets.xlsx");
             }
@@ -830,9 +821,8 @@ namespace HRMS.Controllers
 
             try
             {
-                using (var db = new HRMS_EntityFramework()) // ✅ your DbContext
-                {
-                    // Assuming AssetID is a string column in your Assets table
+                using (var db = new HRMS_EntityFramework())
+                {                   
                     var assetsToDelete = db.Assets.Where(a => ids.Contains(a.SNo)).ToList();
 
                     if (assetsToDelete.Any())
@@ -847,8 +837,7 @@ namespace HRMS.Controllers
                 }
             }
             catch (Exception ex)
-            {
-                // Log ex if needed
+            {               
                 return Json(new { success = false, message = "Error deleting assets: " + ex.Message });
             }
         }

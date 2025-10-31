@@ -58,5 +58,6 @@ namespace HRMS
         public string AssignedToName { get; set; }
         public string AssignedByID { get; set; }
         public string AssignedByName { get; set; }
+        public Nullable<System.DateTime> AssignedDate { get; set; }
     }
 }
