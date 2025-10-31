@@ -5301,6 +5301,10 @@ input[type=checkbox], input[type=radio] {
 
 .admin-purchasesuperapproval-view .color-blue {
     color: #3E78CF;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 265px;
 }
 
 .admin-purchasesuperapproval-view .requestedname-name {
@@ -6031,6 +6035,10 @@ input[type=checkbox], input[type=radio] {
     display: inline-block;
 }
 
+#assetadd-purchaseinfo-form .select2-container {
+    width: 100% !important;
+}
+
 /* asset add end */
 
 /* asset bulk upload start */
@@ -6410,6 +6418,10 @@ input[type=checkbox], input[type=radio] {
 #otherassetadd-form .container {
     margin-bottom: 20px;
     display: inline-block;
+}
+
+#otherassetadd-purchaseinfo-form .select2-container {
+    width: 100% !important;
 }
 
 /* other asset add end */
