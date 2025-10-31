@@ -239,8 +239,7 @@ namespace HRMS.Controllers
                     ticketingFolderPath = Path.Combine(ticketingFolderPath, ticket.TicketType);
                     if (!Directory.Exists(ticketingFolderPath))
                         Directory.CreateDirectory(ticketingFolderPath);
-
-                    // ✅ Save up to 4 images
+                  
                     if (TicketcloseImage != null && TicketcloseImage.ContentLength > 0)
                     {
                         string fileName = Path.GetFileName(TicketcloseImage.FileName);
@@ -326,7 +325,7 @@ namespace HRMS.Controllers
                         ticket.OnHoldBy = cuserContext.LoginInfo.EmployeeID;
                         ticket.OnHoldByName = cuserContext.LoginInfo.EmployeeName;
                         ticket.OnHoldReason = ticketModel.Comment;
-                        ticket.Comment = ticketModel.Comment;
+                       
 
                         notificationFromID = ticket.OnHoldBy;
                         notificationFromName = ticket.OnHoldByName;
@@ -337,8 +336,7 @@ namespace HRMS.Controllers
                         ticket.CancelledDate = DateTime.Now;
                         ticket.CancelledBy = cuserContext.LoginInfo.EmployeeID;
                         ticket.CancelledByName = cuserContext.LoginInfo.EmployeeName;
-                        ticket.CancelledReason = ticketModel.Comment;
-                        ticket.Comment = ticketModel.Comment;
+                        ticket.CancelledReason = ticketModel.Comment;                      
 
                         notificationFromID = ticket.CancelledBy;
                         notificationFromName = ticket.CancelledByName;

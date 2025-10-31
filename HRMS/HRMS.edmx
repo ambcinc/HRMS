@@ -496,6 +496,7 @@
           <Property Name="AssignedToName" Type="varchar" MaxLength="500" />
           <Property Name="AssignedByID" Type="varchar" MaxLength="500" />
           <Property Name="AssignedByName" Type="varchar" MaxLength="500" />
+          <Property Name="AssignedDate" Type="datetime" />
         </EntityType>
         <EntityType Name="ITOnboarding">
           <Key>
@@ -1887,6 +1888,7 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <Property Name="AssignedToName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="AssignedByID" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
           <Property Name="AssignedByName" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="AssignedDate" Type="DateTime" Precision="3" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -2769,6 +2771,7 @@ warning 6002: The table/view 'HRMS_PortalDev1.dbo.CheckInView' does not have a p
           <EntitySetMapping Name="IT_Ticket">
             <EntityTypeMapping TypeName="HRMS_EntityModel.IT_Ticket">
               <MappingFragment StoreEntitySet="IT_Ticket">
+                <ScalarProperty Name="AssignedDate" ColumnName="AssignedDate" />
                 <ScalarProperty Name="AssignedByName" ColumnName="AssignedByName" />
                 <ScalarProperty Name="AssignedByID" ColumnName="AssignedByID" />
                 <ScalarProperty Name="AssignedToName" ColumnName="AssignedToName" />

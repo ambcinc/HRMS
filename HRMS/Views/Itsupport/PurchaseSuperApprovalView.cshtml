@@ -95,7 +95,7 @@
                                         </div>
                                         <div class="psa-block purchasesuperapproval-requestedname-info">
                                             <div class="psalabel requestedname-label">Requested By</div>
-                                            <div class="requestedname-name color-blue">@Model.RejectedBy</div>
+                                            <div class="requestedname-name color-blue">@Model.RequestedBy</div>
                                         </div>
                                         <div class="psa-block purchasesuperapproval-quoteprice-info">
                                             <div class="psalabel quoteprice-label">Quote Price</div>
@@ -139,7 +139,7 @@
                                         </div>
                                         <div class="psa-block purchasesuperapproval-requestedname-info">
                                             <div class="psalabel requestedname-label">Requested By</div>
-                                            <div class="requestedname-name color-blue">@Model.RejectedBy</div>
+                                            <div class="requestedname-name color-blue">@Model.RequestedBy</div>
                                         </div>
                                         <div class="psa-block purchasesuperapproval-quoteprice-info">
                                             <div class="psalabel quoteprice-label">Quote Price</div>
@@ -237,36 +237,35 @@
 
         function updateButtonStates(status) {
             if (status === 'Approved') {
-                // Hide Reject and Approve buttons
+             
                 $('.psaadd-reject').hide();
                 $('.psaadd-approve').hide();
 
-                // Show Change Status and Approved buttons
+              
                 $('.psaadd-change-status').show().text('Change Status');
                 $('.psaadd-approved').show().text('Approved')
                     .removeClass('btn-danger')
                     .addClass('btn-success');
             }
             else if (status === 'Rejected') {
-                // Hide Reject and Approve buttons
+              
                 $('.psaadd-reject').hide();
                 $('.psaadd-approve').hide();
 
-                // Show Change Status and Approved buttons
+               
                 $('.psaadd-change-status').show().text('Change Status');
                 $('.psaadd-approved').show().text('Rejected')
                     .removeClass('btn-success')
                     .addClass('btn-danger');
             }
-            else { // Assuming status is 'Pending' or other undefined status
-                // Show Reject and Approve buttons
+            else { 
                 $('.psaadd-reject').show();
                 $('.psaadd-approve').show();
 
-                // Hide Change Status and Approved buttons
+                
                 $('.psaadd-change-status').hide();
                 $('.psaadd-approved').hide()
-                    .removeClass('btn-danger btn-success'); // Reset class in case of pending
+                    .removeClass('btn-danger btn-success'); 
             }
         }
 
@@ -288,15 +287,14 @@
             $(this).prop('checked', true);
         });
 
-        // Approve button click event with validation
+     
         $('.psaadd-approve').on('click', function () {
             var selectedVendor = $('.purchasesuperapproval-check:checked').data('selectedvendor');
             var purchaseId = $('.vendor-pr-number').text();
-
-            // Validation: Check if no checkbox is selected
+                      
             if (selectedVendor == undefined) {
                 showMessageModal("Please select at least one vendor before approving.", false, "closepopuponly");
-                return; // Stop further execution if validation fails
+                return; 
             }
 
             var requestData = {
@@ -328,15 +326,15 @@
             });
         });
 
-        // Reject button click event with validation
+      
         $('.psaadd-reject').on('click', function () {
             var selectedVendor = $('.purchasesuperapproval-check:checked').data('selectedvendor');
             var purchaseId = $('.vendor-pr-number').text();
 
-            // Validation: Check if no checkbox is selected
+           
             if (!selectedVendor) {
                 showMessageModal("Please select at least one vendor before rejecting.", false, "closepopuponly");
-                return; // Stop further execution if validation fails
+                return; 
             }
 
             var requestData = {

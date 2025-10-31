@@ -184,6 +184,7 @@ namespace HRMS.Controllers
                 ticket.Status = status;
                 ticket.AssignedToID = assignedToId;
                 ticket.AssignedToName = assignedToName;
+                ticket.AssignedDate = DateTime.Now;
 
                 var emp = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == assignedToId);
                 var currentUser = SiteContext.GetCurrentUserContext();
@@ -242,7 +243,6 @@ namespace HRMS.Controllers
 
             var statusOrder = new List<string> { "Open", "Re-Open", "In Process", "On Hold", "Resolved", "Closed", "Cancelled" };
 
-            // ✅ Get only IT tickets
             var employeeTickets = _dbContext.IT_Ticket
                 .Where(x => x.TicketType == "IT")
                 .ToList()
@@ -251,7 +251,7 @@ namespace HRMS.Controllers
 
             model.empTickets = employeeTickets.ToList();
 
-            // ✅ Count tickets by category, only IT tickets
+          
             model.HardwareCount = model.empTickets.Count(t => t.Category == "Hardware" && t.TicketType == "IT");
             model.SoftwareCount = model.empTickets.Count(t => t.Category == "Software" && t.TicketType == "IT");
             model.AccessCount = model.empTickets.Count(t => t.Category == "Access" && t.TicketType == "IT");

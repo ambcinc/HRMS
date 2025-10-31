@@ -45,8 +45,7 @@ namespace HRMS.Controllers
                 .Where(x => x.EmployeeStatus == "Active")
                 .ToList();
 
-            model.OtherAssetModel.allVendors = _dbContext.VendorLists
-                .Where(x => x.Status == "Approved")
+            model.OtherAssetModel.allVendors = _dbContext.VendorLists               
                 .ToList();
 
             model.OtherAssetModel.ITEmployees = _dbContext.emp_info
@@ -66,7 +65,7 @@ namespace HRMS.Controllers
 
             model.Employees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active").ToList();
             model.ITEmployees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support")).ToList();
-            model.allVendors = _dbContext.VendorLists.Where(x => x.Status == "Approved").ToList();
+            model.allVendors = _dbContext.VendorLists.ToList();
             if (sno != 0)
             {
                 model.EditAssets = _dbContext.OtherAssets.Where(x => x.SNo == sno).FirstOrDefault();
@@ -304,8 +303,7 @@ namespace HRMS.Controllers
                         };
 
                         _dbContext.Notifications.Add(newNotification);
-                        _dbContext.SaveChanges();
-                        // Prepare the email
+                        _dbContext.SaveChanges();                       
                         var emailSubject = $"Asset allocation Confirmation: [" + transerAssetRecord.AssetID + "]";
                         var emailBody = RenderPartialToString(this, "OtherAssetCreationEmail", model.EditAssets, ViewData, TempData);
 
