@@ -31,8 +31,8 @@ namespace HRMS
                 foreach (var emp in employeesToNotify)
                 {
                     var ccEmails = string.Join(",",
-                        ConfigurationManager.AppSettings["ITOnboardingToEmail"],
-                        ConfigurationManager.AppSettings["HRExitCCEmail"]);
+                        ConfigurationManager.AppSettings["ITAdminEmail"],
+                        ConfigurationManager.AppSettings["HRAdminEmail"]);
 
                     var emailBody = $@"
                 Dear {emp.EmployeeName},<br/>

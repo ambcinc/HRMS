@@ -1,6 +1,6 @@
 ﻿@model HRMS.Models.TicketingModel
 
-<table id="adminitticketlisttable"  class="display adminitticketlistingTable" style="width: 100%;">
+<table id="adminitticketlisttable" class="display adminitticketlistingTable" style="width: 100%;">
     <thead style="background-color: #3E78CF; border-radius: 10px;">
         <tr>
             <th><input type="checkbox" id="itticketing-selectAll"></th>
@@ -20,58 +20,60 @@
         @foreach (var ticket in Model.empTickets)
         {
             var responseTime = TimeSpan.Zero;
-            var totalHours = 0;
-            var totalMinutes = 0;
-            var isVisible = "visibility: hidden;";
+            string responseTitle = ""; 
 
             if (ticket.ResponseTime != null && ticket.ResponseTime.HasValue && ticket.ResponseTime.Value > 0)
             {
                 responseTime = TimeSpan.FromSeconds(ticket.ResponseTime.Value);
-                totalHours = (int)responseTime.TotalHours;
-                totalMinutes = responseTime.Minutes;
-                isVisible = "visibility: visible;";
+               
+                var totalMinutes = (int)Math.Round(responseTime.TotalMinutes);
+                
+                if (!string.IsNullOrEmpty(ticket.Status) &&
+                    ticket.Status.Equals("Resolved", StringComparison.OrdinalIgnoreCase))
+                {
+                    responseTitle = $"Response Time: {totalMinutes} minute{(totalMinutes == 1 ? "" : "s")}";
+                }
             }
 
             var priorityColorClass = HRMS.Helpers.TicketingHelper.GetItPriorityColor(ticket.Priority);
             var statusColorClass = HRMS.Helpers.TicketingHelper.GetTicketStatusCssClass(ticket.Status);
-        <tr>
-            <td><input type="checkbox" class="itticketing-check" title="@ticket.Subject" data-ticketnum="@ticket.TicketNo"></td>
-            <td>
-                <a href="javascript:void(0);"
-                   class="ticket-link"
-                   data-ticketno="@ticket.TicketNo">
-                    #@ticket.TicketNo
-                </a>
-            </td>
-            <td class="itticketing-userinfo" title="@ticket.Description">@ticket.Description</td>
-            <td>
-                @ticket.EmployeeName
-            </td>
-            <td>@ticket.Category</td>
-            <td class="res-admin-it-ticketlisting-priority "><div class="res-it-ticketlisting-color @priorityColorClass">@ticket.Priority</div></td>
-            <td>
-                @(ticket.Created_date.HasValue ? ticket.Created_date.Value.ToString("dd MMM yyyy") : "N/A")
-            </td>
-            <td class="res-admin-itticketlisting-location-info">
-                <div class="res-itticketlisting-location">@ticket.Location</div>
-            </td>
-            <td class="res-admin-itticketlisting-assignedto">
-                @ticket.AssignedToName
-            </td>
-            <td class="res-admin-itticketlisting-status">
-                <div class="res-itticketlisting-status-level @statusColorClass ticket-status-@ticket.Status" title="Response Time 23mins">@ticket.Status</div>
-            </td>
-            <td style="text-align:center;">
-                <span class="itticketlisting-list-edit">
-                    <i class="fas fa-ellipsis-v itticketlisting-edit-dropdown" onclick="toggleITTicketinglistActionOptions(this)"></i>
-                    <div class="itticketlisting-options" style="display:none">
-                        <a class="dropdown-item itticketlisting-info-view" data-ticketnum="@ticket.TicketNo">View</a>
+            <tr>
+                <td><input type="checkbox" class="itticketing-check" title="@ticket.Subject" data-ticketnum="@ticket.TicketNo"></td>
+                <td>
+                    <a href="javascript:void(0);" class="ticket-link" data-ticketno="@ticket.TicketNo">
+                        #@ticket.TicketNo
+                    </a>
+                </td>
+                <td class="itticketing-userinfo" title="@ticket.Description">@ticket.Description</td>
+                <td>@ticket.EmployeeName</td>
+                <td>@ticket.Category</td>
+                <td class="res-admin-it-ticketlisting-priority">
+                    <div class="res-it-ticketlisting-color @priorityColorClass">@ticket.Priority</div>
+                </td>
+                <td>
+                    @(ticket.Created_date.HasValue ? ticket.Created_date.Value.ToString("dd MMM yyyy") : "N/A")
+                </td>
+                <td class="res-admin-itticketlisting-location-info">
+                    <div class="res-itticketlisting-location">@ticket.Location</div>
+                </td>
+                <td class="res-admin-itticketlisting-assignedto">@ticket.AssignedToName</td>
+                <td class="res-admin-itticketlisting-status">
+                    <div class="res-itticketlisting-status-level @statusColorClass ticket-status-@ticket.Status"
+                         title="@responseTitle">
+                        @ticket.Status
                     </div>
-                </span>
-            </td>
-        </tr>
+                </td>
+                <td style="text-align:center;">
+                    <span class="itticketlisting-list-edit">
+                        <i class="fas fa-ellipsis-v itticketlisting-edit-dropdown" onclick="toggleITTicketinglistActionOptions(this)"></i>
+                        <div class="itticketlisting-options" style="display:none">
+                            <a class="dropdown-item itticketlisting-info-view" data-ticketnum="@ticket.TicketNo">View</a>
+                        </div>
+                    </span>
+                </td>
+            </tr>
         }
-        </tbody>
+    </tbody>
 
 </table>
 

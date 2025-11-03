@@ -19,11 +19,10 @@ namespace HRMS.Controllers
     public class MaintananceController : Controller
     {
         private readonly HRMS_EntityFramework _dbContext;
-
-        // Constructor to initialize database context
+     
         public MaintananceController()
         {
-            _dbContext = new HRMS_EntityFramework(); // Replace YourDbContext with your actual DbContext class
+            _dbContext = new HRMS_EntityFramework();
         }
 
 
@@ -91,9 +90,7 @@ namespace HRMS.Controllers
                     .Where(s => s.Location == location)
                     .ToList();
             }
-
-
-            // Generate Excel file using EPPlus
+       
             using (var package = new ExcelPackage())
             {
                 var worksheet = package.Workbook.Worksheets.Add("Maintenance Data");
@@ -105,12 +102,12 @@ namespace HRMS.Controllers
                 worksheet.Cells[1, 5].Value = "RescheduleDate";
                 worksheet.Cells[1, 6].Value = "AgentName";
                 worksheet.Cells[1, 7].Value = "Status";
-                worksheet.Cells[1, 8].Value = "Admin Notes"; // Changed from Notes
+                worksheet.Cells[1, 8].Value = "Admin Notes";
                 worksheet.Cells[1, 9].Value = "Acknowledge";
                 worksheet.Cells[1, 10].Value = "Location";
                 worksheet.Cells[1, 11].Value = "IssueDate";
                 worksheet.Cells[1, 12].Value = "ProblemCategory";
-                worksheet.Cells[1, 13].Value = "Emp Comments"; // Changed from IssueFacing
+                worksheet.Cells[1, 13].Value = "Emp Comments"; 
                 worksheet.Cells[1, 14].Value = "NewAssetRequirement";
 
 
@@ -119,17 +116,15 @@ namespace HRMS.Controllers
                     headerRange.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
                     headerRange.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.SkyBlue);
                     headerRange.Style.Font.Color.SetColor(System.Drawing.Color.White);
-                    headerRange.Style.Font.Bold = true; // Optional: make the header bold
+                    headerRange.Style.Font.Bold = true;
                 }
-
-                // Populate data starting from the second row
+                               
                 for (int i = 0; i < data.Count; i++)
                 {
-                    worksheet.Cells[i + 2, 1].Value = data[i].EmployeeID ?? ""; // EmployeeID
-                    worksheet.Cells[i + 2, 2].Value = data[i].EmployeeName ?? ""; // EmployeeName
-                    worksheet.Cells[i + 2, 3].Value = data[i].EmailId ?? ""; // EmailId
-
-                    // MaintenanceDate
+                    worksheet.Cells[i + 2, 1].Value = data[i].EmployeeID ?? "";
+                    worksheet.Cells[i + 2, 2].Value = data[i].EmployeeName ?? ""; 
+                    worksheet.Cells[i + 2, 3].Value = data[i].EmailId ?? ""; 
+                  
                     worksheet.Cells[i + 2, 4].Value = data[i].MaintenanceDate.HasValue
                                                        ? data[i].MaintenanceDate.Value.ToString("yyyy-MM-dd")
                                                        : "";
@@ -139,32 +134,28 @@ namespace HRMS.Controllers
                                                        ? data[i].RescheduleDate.Value.ToString("yyyy-MM-dd")
                                                        : "";
 
-                    worksheet.Cells[i + 2, 6].Value = data[i].AgentName ?? ""; // AgentName
-                    worksheet.Cells[i + 2, 7].Value = data[i].Status ?? ""; // Status
-                    worksheet.Cells[i + 2, 8].Value = data[i].Notes ?? ""; // Notes
-                    worksheet.Cells[i + 2, 9].Value = data[i].Acknowledge ?? ""; // Acknowledge
-                    worksheet.Cells[i + 2, 10].Value = data[i].Location ?? ""; // Location
+                    worksheet.Cells[i + 2, 6].Value = data[i].AgentName ?? ""; 
+                    worksheet.Cells[i + 2, 7].Value = data[i].Status ?? ""; 
+                    worksheet.Cells[i + 2, 8].Value = data[i].Notes ?? ""; 
+                    worksheet.Cells[i + 2, 9].Value = data[i].Acknowledge ?? ""; 
+                    worksheet.Cells[i + 2, 10].Value = data[i].Location ?? ""; 
 
                     // IssueDate
                     worksheet.Cells[i + 2, 11].Value = data[i].AcknowledgeDate.HasValue
                                                         ? data[i].AcknowledgeDate.Value.ToString("yyyy-MM-dd")
                                                         : "";
 
-                    worksheet.Cells[i + 2, 12].Value = data[i].ProblemCategory ?? ""; // ProblemCategory
-                    worksheet.Cells[i + 2, 13].Value = data[i].IssueFacing ?? ""; // IssueFacing
-                    worksheet.Cells[i + 2, 14].Value = data[i].NewAssetRequirement ?? ""; // NewAssetRequirement
+                    worksheet.Cells[i + 2, 12].Value = data[i].ProblemCategory ?? ""; 
+                    worksheet.Cells[i + 2, 13].Value = data[i].IssueFacing ?? ""; 
+                    worksheet.Cells[i + 2, 14].Value = data[i].NewAssetRequirement ?? ""; 
                 }
-
-
-                // Set column widths (optional)
+                             
                 worksheet.Cells.AutoFitColumns();
-
-                // Save the Excel package to a memory stream
+              
                 var stream = new MemoryStream();
                 package.SaveAs(stream);
                 stream.Position = 0;
-
-                // Return the file for download
+            
                 string excelFileName = "MaintenanceData.xlsx";
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", excelFileName);
             }
@@ -273,10 +264,9 @@ namespace HRMS.Controllers
             return Json(response, JsonRequestBehavior.AllowGet);
         }
 
-        // Method to fetch the email address of an employee by their ID
         private string GetEmployeeEmailById(string employeeId)
         {
-            // Assuming you have an `emp_info` table with EmployeeID and Email fields
+            
             var employee = _dbContext.emp_info.FirstOrDefault(x => x.EmployeeID == employeeId);
             return employee != null ? employee.OfficalEmailid : string.Empty;
         }
@@ -285,10 +275,9 @@ namespace HRMS.Controllers
         {
             var model = new MaintananceModel();
 
-            // ✅ Default to current year
+           
             int selectedYear = year ?? DateTime.Now.Year;
-
-            // Date range for the selected year
+       
             DateTime startDate = new DateTime(selectedYear, 1, 1);
             DateTime endDate = new DateTime(selectedYear, 12, 31);
 
@@ -296,8 +285,7 @@ namespace HRMS.Controllers
             model.Employees = _dbContext.emp_info
                 .Where(x => x.EmployeeStatus == "Active")
                 .ToList();
-
-            // Schedules for employee in selected year
+           
             model.monthlyschedules = _dbContext.IT_Maintenance
                 .Where(r => r.MaintenanceDate >= startDate &&
                             r.MaintenanceDate <= endDate &&
@@ -306,20 +294,16 @@ namespace HRMS.Controllers
                 .ToList();
            
             model.SelectedEmp = _dbContext.emp_info.FirstOrDefault(x => x.EmployeeID == empid);
-
-            // Years list (for dropdown) → last 10 years + 2 future years
+          
             model.Years = Enumerable.Range(DateTime.Now.Year - 10, 13).ToList();
-
-            // Track current selected year
+                      
             model.SelectedYear = selectedYear;
-
-            // ✅ If AJAX request (like year change), return partial only
+                      
             if (Request.IsAjaxRequest())
             {
                 return PartialView("~/Views/Itsupport/_EmpMaintananceHistoryPartial.cshtml", model);
             }
-
-            // ✅ Otherwise return full page
+            
             return View("~/Views/Itsupport/EmpMaintananceHistory.cshtml", model);
         }
 
@@ -361,8 +345,7 @@ namespace HRMS.Controllers
                 return Json(new { success = true, message = "Maintenance deleted successfully." });
             }
             catch (Exception ex)
-            {
-                // Log the exception here
+            {               
                 return Json(new { success = false, message = "Error: " + ex.Message });
             }
         }
@@ -382,8 +365,7 @@ namespace HRMS.Controllers
                     maintenanceItem.Notes = maintenanceData.Notes;
                     maintenanceItem.RescheduleDate = maintenanceData.RescheduleDate;
                     _dbContext.SaveChanges();
-
-                    // Create a notification
+                
                     var newNotification = new Notification
                     {
                         NotificationDate = DateTime.Now,
@@ -506,12 +488,12 @@ namespace HRMS.Controllers
                     worksheet.Cells[i + 2, 2].Value = data[i].EmployeeName ?? ""; 
                     worksheet.Cells[i + 2, 3].Value = data[i].EmailId ?? ""; 
 
-                    // MaintenanceDate
+                  
                     worksheet.Cells[i + 2, 4].Value = data[i].MaintenanceDate.HasValue
                                                        ? data[i].MaintenanceDate.Value.ToString("yyyy-MM-dd")
                                                        : "";
 
-                    // RescheduleDate
+                 
                     worksheet.Cells[i + 2, 5].Value = data[i].RescheduleDate.HasValue
                                                        ? data[i].RescheduleDate.Value.ToString("yyyy-MM-dd")
                                                        : "";
@@ -522,7 +504,7 @@ namespace HRMS.Controllers
                     worksheet.Cells[i + 2, 9].Value = data[i].Acknowledge ?? ""; 
                     worksheet.Cells[i + 2, 10].Value = data[i].Location ?? "";
 
-                    // IssueDate
+                   
                     worksheet.Cells[i + 2, 11].Value = data[i].AcknowledgeDate.HasValue
                                                         ? data[i].AcknowledgeDate.Value.ToString("yyyy-MM-dd")
                                                         : "";

@@ -98,10 +98,15 @@ namespace HRMS.Controllers
                         TempData
                     );
 
+                    var toEmails = string.Join(",",
+                       ConfigurationManager.AppSettings["ITAdminEmail"],
+                       ConfigurationManager.AppSettings["HRAdminEmail"]);
+
                     var emailRequest = new EmailRequest
                     {
                         Body = emailBody,
-                        ToEmail = ConfigurationManager.AppSettings["ITOnboardingCCEmail"], 
+                        ToEmail = toEmails,
+                        CCEmail= employee.EmployeeEmailID,
                         Subject = $"Onboarding Acknowledgment Completed – {employee.EmployeeName}"
                     };
 
@@ -118,12 +123,10 @@ namespace HRMS.Controllers
 
         public SelfServiceViewModel GetMaintenanceDataForYear(int year, string empID)
         {
-            var model = new SelfServiceViewModel();
-            // Assuming you have a DbContext (e.g., HRMS_EntityFramework)
+            var model = new SelfServiceViewModel();           
             using (var context = new HRMS_EntityFramework())
             {
-                // Query the database to get maintenance records for the given year
-
+                
                 if (string.IsNullOrWhiteSpace(empID))
                 {
                     model.empMaintanance = context.IT_Maintenance

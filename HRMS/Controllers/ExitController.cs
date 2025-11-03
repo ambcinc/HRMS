@@ -476,8 +476,8 @@ namespace HRMS.Controllers
 
                 var emailRequest = new EmailRequest
                 {
-                    ToEmail = ConfigurationManager.AppSettings["AssetDamageToEmail"],
-                    CCEmail = ConfigurationManager.AppSettings["AssetDamageCCEmail"],
+                    ToEmail = ConfigurationManager.AppSettings["HRAdminEmail"],
+                    CCEmail = ConfigurationManager.AppSettings["ITAdminEmail"],
                     Subject = $"Asset Damage Notification - {AssetType} ({AssetID})",
                     Body = body,
                     InMemoryAttachments = imageAttachment != null ? new List<Attachment> { imageAttachment } : null
@@ -526,8 +526,7 @@ namespace HRMS.Controllers
 
                     var emailRequest = new EmailRequest
                     {
-                        ToEmail = ConfigurationManager.AppSettings["HRExitToEmail"],
-                        CCEmail = ConfigurationManager.AppSettings["HRExitCCEmail"],
+                        ToEmail = ConfigurationManager.AppSettings["HRAdminEmail"],                        
                         Subject = $"Employee Exit Completion - {exitDetail.EmployeeName}",
                         Body = emailBody,
                         InMemoryAttachments = attachments.Any() ? attachments : null
@@ -559,12 +558,11 @@ namespace HRMS.Controllers
             if (string.IsNullOrEmpty(empId))
                 return Json(new { success = false, message = "Employee ID missing" });
 
-            // 🔹 Get employee info first
             var empInfo = _dbContext.emp_info.FirstOrDefault(e => e.EmployeeID == empId);
             if (empInfo == null)
                 return Json(new { success = false, message = "Employee not found" });
 
-            // 🔹 Check if exit record exists; create one if not
+           
             var exitDetail = _dbContext.EmployeeExitDetails.FirstOrDefault(e => e.EmployeeID == empId);
             if (exitDetail == null)
             {
@@ -589,8 +587,7 @@ namespace HRMS.Controllers
             }
 
             _dbContext.SaveChanges();
-
-            // 🔹 Fetch related data
+          
             var empOnboardDetails = _dbContext.ITOnboardings.FirstOrDefault(e => e.EmployeeCode == empId);
             var employeeAssets = _dbContext.Assets.FirstOrDefault(a => a.AllocatedEmployeeID == empId);
             var mainAssets = new List<EmployeeAssetModel>();
@@ -636,8 +633,7 @@ namespace HRMS.Controllers
                 empOnboardingDetails = empOnboardDetails,
                 IT_Acknowledge = itAcknowledge
             };
-
-            // 🔹 Generate and save PDF
+                       
             var pdfResult = new Rotativa.ViewAsPdf("~/Views/Exit/ITClearancePDF.cshtml", model)
             {
                 FileName = $"IT_Clearance_{empId}.pdf"
@@ -653,16 +649,16 @@ namespace HRMS.Controllers
             var pdfFullPath = Path.Combine(pdfFolder, pdfFileName);
             System.IO.File.WriteAllBytes(pdfFullPath, pdfBytes);
 
-            // 🔹 Update PDF path
+         
             exitDetail.ITClearancePDFPath = pdfFullPath;
             _dbContext.SaveChanges();
 
-            // 🔹 Send email
+          
             using (var ms = new MemoryStream(pdfBytes))
             {
                 var pdfAttachment = new Attachment(ms, $"IT_Clearance_{empId}.pdf", "application/pdf");
 
-                var toEmail = ConfigurationManager.AppSettings["ITOnboardingToEmail"];
+                var toEmail = ConfigurationManager.AppSettings["ITAdminEmail"];
                 var subject = $"IT Clearance Completed - {empId}";
                 var acknowledgeText = itAcknowledge
                     ? $"Employee <b>{empOnboardDetails?.EmployeeName}</b> has acknowledged IT Clearance."

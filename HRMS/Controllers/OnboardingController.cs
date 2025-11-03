@@ -390,11 +390,15 @@ namespace HRMS.Controllers
                             TempData
                         );
 
+                        var ccEmails = string.Join(",",
+                       ConfigurationManager.AppSettings["ITAdminEmail"],
+                       ConfigurationManager.AppSettings["HRAdminEmail"]);
+
                         var emailRequest = new EmailRequest
                         {
                             Body = emailBody,
                             ToEmail = existingOnboarding.EmployeeEmailID,
-                            CCEmail = ConfigurationManager.AppSettings["ITOnboardingCCEmail"],
+                            CCEmail = ccEmails,
                             Subject = $"Acknowledge Your Onboarding Details - {existingOnboarding.EmployeeName}"
                         };
 
