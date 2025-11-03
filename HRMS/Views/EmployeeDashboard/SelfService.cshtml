@@ -6,11 +6,11 @@
 <style>
 
     .person {
-        border: 1px solid #ccc;
+        @*border: 1px solid #ccc;
         padding: 10px;
         min-width: 150px;
         background-color: #FFFFFF;
-        display: inline-block;
+        display: inline-block;*@
     }
 
     .person.female {
@@ -206,10 +206,13 @@
         padding: 20px 10px;
     }
 
-    .emp-ss-assetview-info-block .parent .family {
-        max-width: 20%;
-        flex: 0 0 20%;
-    }
+        .emp-ss-assetview-info-block .parent .family {
+            max-width: 18%;
+            flex: 0 0 18%;
+            border: 1px solid #ccc;
+            margin-right: 20px;
+            padding: 10px;
+        }
 
     .family .allocate-info span {
         color: gray;
@@ -295,6 +298,13 @@
         display: inline-block;
         max-width: 24%;
         vertical-align: text-top;
+        margin-bottom: 10px;
+    }
+
+    .emp-ss-assetview-info-block .parent .family .person .name img {
+        width: 90px;
+        height: 90px;
+        object-fit: cover;
         margin-bottom: 10px;
     }
 
