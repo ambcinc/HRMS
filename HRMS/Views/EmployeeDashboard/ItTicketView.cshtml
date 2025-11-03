@@ -146,13 +146,13 @@
                 </div>
 
                 @{
-                    // Helper to safely format nullable dates
+                  
                     Func<DateTime?, string> formatDate = d =>
                         d.HasValue ? d.Value.ToString("dd MMM yyyy, h:mmtt") : "—";
 
                     var timeline = new List<dynamic>();
 
-                    // 1️⃣ Ticket Raised
+                 
                     if (Model.TicketViewModel.Created_date.HasValue)
                     {
                         timeline.Add(new
@@ -164,7 +164,7 @@
                         });
                     }
 
-                    // 2️⃣ Ticket Assigned
+                  
                     if (Model.TicketViewModel.AssignedDate.HasValue)
                     {
                         timeline.Add(new
@@ -176,7 +176,7 @@
                         });
                     }
 
-                    // 3️⃣ Ticket In Progress
+                  
                     if (Model.TicketViewModel.InProcessDate.HasValue)
                     {
                         timeline.Add(new
@@ -188,7 +188,6 @@
                         });
                     }
 
-                    // 4️⃣ Ticket On Hold
                     if (Model.TicketViewModel.OnHoldDate.HasValue)
                     {
                         timeline.Add(new
@@ -200,7 +199,7 @@
                         });
                     }
 
-                    // 5️⃣ Ticket Resolved
+                  
                     if (Model.TicketViewModel.ResolvedDate.HasValue)
                     {
                         timeline.Add(new
@@ -224,7 +223,7 @@
                         });
                     }
 
-                    // 7️⃣ Ticket Acknowledged / Closed
+                  
                     if (!string.IsNullOrEmpty(Model.TicketViewModel.isacknowledge) &&
                         Model.TicketViewModel.isacknowledge.Equals("true", StringComparison.OrdinalIgnoreCase) &&
                         Model.TicketViewModel.Closed_date.HasValue)
@@ -238,7 +237,7 @@
                         });
                     }
 
-                    // 8️⃣ Ticket Reopened
+                   
                     if (Model.TicketViewModel.ReopenedDate.HasValue)
                     {
                         timeline.Add(new
@@ -276,8 +275,7 @@
                                         }
                                     </div>
                                 </div>
-
-                                @* Show vertical line except for the last item *@
+                               
                                 if (i < timeline.Count - 1)
                                 {
                                     <div class="vertical-line"></div>

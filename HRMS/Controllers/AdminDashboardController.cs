@@ -22,15 +22,14 @@ namespace HRMS.Controllers
     using static HRMS.Helpers.PartialViewHelper;
     public class AdminDashboardController : BaseController
     {
-        // Database context
+       
         private readonly HRMS_EntityFramework _dbContext;
 
         public AdminDashboardController()
         {
             _dbContext = new HRMS_EntityFramework();
         }
-
-        // GET: AdminDashboard
+       
         [CustomAuthorize(Roles = "HR Admin, Super Admin, IT Admin")]
         public ActionResult Dashboard()
         {
@@ -40,8 +39,7 @@ namespace HRMS.Controllers
             model.LoginInfo = cuserContext.LoginInfo;
             return View("~/Views/AdminDashboard/Dashboard.cshtml", model);
         }
-
-        //[CustomAuthorize(Roles = "HR Admin")]
+               
         [CustomAuthorize(Roles = "HR Admin, Super Admin")]
         public ActionResult EmployeeManagement()
         {
@@ -87,7 +85,7 @@ namespace HRMS.Controllers
 
             return View("~/Views/AdminDashboard/AdminJobDetail.cshtml", model);
         }
-        // GET: AdminPostJobs
+      
         public ActionResult AdminPostJobs(int jobid = 0)
         {
             var model = new AdminJobModel();
@@ -119,21 +117,19 @@ namespace HRMS.Controllers
             {
 
                 if (jobDetail.JobID == 0)
-                {
-                    // Adding a new job
+                {                   
                     jobDetail.PostedDate = jobDetail.PostedDate ?? DateTime.Now;
                     jobDetail.UpdatedDate = DateTime.Now;
-                    _dbContext.JobDetails.Add(jobDetail); // Add new job
+                    _dbContext.JobDetails.Add(jobDetail); 
                 }
                 else
                 {
-                    // Editing an existing job
+                   
                     var existingJob = _dbContext.JobDetails
                         .FirstOrDefault(x => x.JobID == jobDetail.JobID);
 
                     if (existingJob != null)
-                    {
-                        // Update the job details
+                    {                        
                         existingJob.JobTitle = jobDetail.JobTitle;
                         existingJob.Experience = jobDetail.Experience;
                         existingJob.Location = jobDetail.Location;
@@ -144,15 +140,14 @@ namespace HRMS.Controllers
                         existingJob.UpdatedDate = DateTime.Now;
                         existingJob.JobStatus = jobDetail.JobStatus;
                         existingJob.Priority = jobDetail.Priority;
-
-                        // Mark the entity as modified
+                        
                         _dbContext.Entry(existingJob).State = EntityState.Modified;
                     }
                     else
                     {
                         jobDetail.PostedDate = jobDetail.PostedDate ?? DateTime.Now;
                         jobDetail.UpdatedDate = DateTime.Now;
-                        _dbContext.JobDetails.Add(jobDetail); // Add new job
+                        _dbContext.JobDetails.Add(jobDetail);
                     }
                 }
                 _dbContext.SaveChanges();
@@ -169,8 +164,7 @@ namespace HRMS.Controllers
         public JsonResult DeleteJob(int jobId)
         {
             try
-            {
-                // Example code to delete the job post, assuming you have a repository or database context
+            {               
                 var jobToDelete = _dbContext.JobDetails.Find(jobId);
 
                 if (jobToDelete == null)
@@ -185,7 +179,7 @@ namespace HRMS.Controllers
             }
             catch (Exception ex)
             {
-                // Log the exception
+               
                 return Json(new { success = false, message = "An error occurred while deleting the job." });
             }
         }
@@ -357,12 +351,11 @@ namespace HRMS.Controllers
                 var emailRequest = new EmailRequest
                 {
                     Body = emailBody,
-                    ToEmail = ConfigurationManager.AppSettings["ITOnboardingToEmail"],
-                    CCEmail = ConfigurationManager.AppSettings["ITOnboardingCCEmail"],
+                    ToEmail = ConfigurationManager.AppSettings["ITAdminEmail"],
+                    CCEmail = ConfigurationManager.AppSettings["HRAdminEmail"],
                     Subject = $"New Employee Added for Onboarding - {emponboarding.EmployeeName}"
                 };
-
-                // Send the email
+                                
                 EMailHelper.SendEmail(emailRequest);
 
 
@@ -450,10 +443,10 @@ namespace HRMS.Controllers
                     empLeaveBalance.UpdatedBy = cuserContext.EmpInfo.EmployeeName;
                     empLeaveBalance.UpdatedDate = DateTime.Now;
 
-                    //Add new entry
+                   
                     _dbContext.LeaveBalances.Add(empLeaveBalance);
 
-                    //Delete old entry in case
+                   
                     if (empLeaveBalanceInfo != null)
                     {
                         _dbContext.LeaveBalances.Remove(empLeaveBalanceInfo);
@@ -619,8 +612,8 @@ namespace HRMS.Controllers
                             var emailRequest = new EmailRequest
                             {
                                 Body = emailBody,
-                                ToEmail = ConfigurationManager.AppSettings["ITOnboardingToEmail"], 
-                                CCEmail = ConfigurationManager.AppSettings["HRExitCCEmail"], 
+                                ToEmail = ConfigurationManager.AppSettings["ITAdminEmail"], 
+                                CCEmail = ConfigurationManager.AppSettings["HRAdminEmail"], 
                                 Subject = $"Employee Exit formalities - {feedback.EmployeeName}"
                             
                             };
