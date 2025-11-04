@@ -3325,6 +3325,34 @@ table#adminitticketcategorylisttable thead th {
     visibility: hidden;
 }
 
+.admin-ticket-it-view-block-desc .admin-itticket-info:before {
+    content: "";
+    width: 0.2rem;
+    height: 16%;
+    background-color: rgb(169 169 169);
+    position: absolute;
+    left: 60px;
+    z-index: -1;
+}
+
+.admin-ticket-it-view-block-desc .admin-itticket-info:first-child:before {
+    top: 32.25rem;
+    height: 16%;
+}
+
+.admin-ticket-it-view-block-desc .admin-itticket-info:last-child:before {
+    top: 0;
+    height: 0;
+}
+
+.admin-itticket-info.single::before {
+    display: none !important;
+}
+
+
+
+
+
 /* admin it ticket form end */
 
 /* admin it ticket comment popup start */
