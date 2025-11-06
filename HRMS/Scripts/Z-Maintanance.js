@@ -24,10 +24,10 @@ $(document).on('click', '.maintenance-updatestatus', function (event) {
         RescheduleDate: $('#MaintenanceApproved-Reschedule').val(),
         AgentID: $('#MaintenanceApproved-AgentName').val(),
         Status: $('#MaintenanceApproved-Status').val(),
-        Notes: $('#MaintenanceApproved-Notes').val()
+        Notes: $('#AdminMaintenanceApproved-Notes').val()
     };
 
-    // Show spinner
+   
     $('.show-progress').show();
 
     $.ajax({
@@ -49,8 +49,7 @@ $(document).on('click', '.maintenance-updatestatus', function (event) {
             $('#MaintenancemodalMessage').css('color', 'red');
             $('#MaintenancemessageModal').modal('show');
         },
-        complete: function () {
-            // Hide spinner after request completes (success or error)
+        complete: function () {            
             $('.show-progress').hide();
         }
     });
@@ -62,7 +61,7 @@ $(document).on('click', '.maintenance-info-delete', function () {
     $('#deleteMaintenance .delete-Maintenance').data('sno', sno); 
 });
 
-// When modal delete button is clicked
+
 $(document).on('click', '.delete-Maintenance', function () {
     var sno = $(this).data('sno');
 
@@ -74,7 +73,7 @@ $(document).on('click', '.delete-Maintenance', function () {
         return;
     }
 
-    // Show popup spinner before making AJAX call
+    
     $('.popup-spinner-container').show();
 
     $.ajax({
@@ -82,7 +81,7 @@ $(document).on('click', '.delete-Maintenance', function () {
         type: 'POST',
         data: { sno: sno },
         success: function (response) {
-            // Hide spinner after request finishes
+         
             $('.popup-spinner-container').hide();
 
             if (response.success) {
@@ -105,7 +104,7 @@ $(document).on('click', '.delete-Maintenance', function () {
             }
         },
         error: function () {
-            // Hide spinner on error
+         
             $('.popup-spinner-container').hide();
 
             $('.delete-message')
@@ -139,12 +138,11 @@ $(document).on('click', '.maintenance-info-reschedule', function (event) {
                 $('#RescheduleMaintenance-Date').val(response.EditableRecord.MaintenanceDate ? response.EditableRecord.MaintenanceDate.split('T')[0] : '');
                 $('#RescheduleMaintenance-AgentName').val(response.EditableRecord.AgentID);
                 $('#RescheduleMaintenance-Reschedule').val(response.EditableRecord.RescheduleDate ? response.EditableRecord.RescheduleDate.split('T')[0] : '');
-                $('#RescheduleMaintenance-Notes').val(response.EditableRecord.Notes);
+                $('#RescheduleMaintenance-Notes').val(response.EditableRecord.RescheduleReason);
                 $('.reschedulemaintenance-id-select').text(response.EditableRecord.EmployeeName);
                 $('.reschedulemaintenance-image-btn img').attr('src', '/assets/empimages/' + response.EditableRecord.EmployeeID + '.jpeg' + "?" + new Date);
                 $('.reschedulemaintenance-Update').attr("data-maintenancesno", sno);
-
-                // Show the modal
+                                
                 $('#RescheduleMaintenancePopup').modal('show');
             }
         },
@@ -156,6 +154,7 @@ $(document).on('click', '.maintenance-info-reschedule', function (event) {
 
 $(document).on('click', '.reschedulemaintenance-Update', function (event) {
     event.preventDefault();
+
     var maintenancesno = $(this).attr("data-maintenancesno");
     var rescheduleDate = $('#RescheduleMaintenance-Reschedule').val();
     var agentID = $('#RescheduleMaintenance-AgentName').val();
@@ -168,7 +167,6 @@ $(document).on('click', '.reschedulemaintenance-Update', function (event) {
 
     if (!rescheduleDate) {
         isValid = false;
-
         $('#RescheduleMaintenance-Reschedule').addClass('is-invalid');
         $('#RescheduleMaintenance-Reschedule').after('<span id="rescheduleDateError" class="text-danger">Reschedule Date is required</span>');
     }
@@ -179,8 +177,10 @@ $(document).on('click', '.reschedulemaintenance-Update', function (event) {
             RescheduleDate: rescheduleDate,
             AgentID: agentID,
             AgentName: agentName,
-            Notes: notes
+            RescheduleReason: notes
         };
+
+        $('.popup-spinner-container').show();
 
         $.ajax({
             url: '/maintanance/reschedulemaintenance',
@@ -190,11 +190,17 @@ $(document).on('click', '.reschedulemaintenance-Update', function (event) {
             success: function (response) {
                 var messageDiv = $('#MaintenancemodalMessage');
                 messageDiv.text(response.Message);
+
                 if (response.StatusCode === 200) {
                     messageDiv.css('color', 'green');
+                    setTimeout(function () {
+                        $('#RescheduleMaintenanceModal').modal('hide');
+                        location.reload();
+                    }, 2000);
                 } else {
                     messageDiv.css('color', 'red');
                 }
+
                 messageDiv.show();
             },
             error: function (xhr, status, error) {
@@ -202,23 +208,27 @@ $(document).on('click', '.reschedulemaintenance-Update', function (event) {
                 messageDiv.text('An unexpected error occurred!');
                 messageDiv.css('color', 'red');
                 messageDiv.show();
+            },
+            complete: function () {               
+                $('.popup-spinner-container').hide();
             }
         });
     }
 });
 
 
+
 $(document).ready(function () {
-    populateYearDropdown(); // Populate the year dropdown dynamically
+    populateYearDropdown(); 
 });
 
 function populateYearDropdown() {
-    let startYear = 2024;  // Always start from 2024
-    let endYear = new Date().getFullYear() + 5; // Show next 5 years dynamically
+    let startYear = 2024;  
+    let endYear = new Date().getFullYear() + 5; 
     let dropdown = $("#maintenance-filter-year-dropdown");
 
-    dropdown.empty(); // Clear existing options
-    dropdown.append('<option value="" disabled selected>Select Year</option>'); // Default option
+    dropdown.empty(); 
+    dropdown.append('<option value="" disabled selected>Select Year</option>'); 
 
     for (let year = startYear; year <= endYear; year++) {
         dropdown.append(`<option value="${year}">${year}</option>`);
@@ -236,7 +246,7 @@ $(document).ready(function () {
         $('.error-message').remove();
         $('.form-control, .form-check-input').removeClass('is-invalid');
 
-        // Validate Location
+    
         var location = $('input[name="schedulemaintenance-location"]:checked').val();
         if (!location) {
             isValid = false;
@@ -246,7 +256,7 @@ $(document).ready(function () {
             formData.append('Location', location);
         }
 
-        // Validate Employees
+  
         if ($('#multiSelectDropdown option:selected').length === 0) {
             isValid = false;
             $('#multiSelectDropdown').after('<span class="error-message text-danger">Please select at least one employee.</span>');
@@ -259,7 +269,7 @@ $(document).ready(function () {
             });
         }
 
-        // Validate Agent
+       
         var agentID = $('#ScheduleMaintenance-Agent').val();
         if (!agentID) {
             isValid = false;
@@ -271,7 +281,7 @@ $(document).ready(function () {
             formData.append('AgentName', AgentName);
         }
 
-        // Validate Date
+        
         var date = $('#ScheduleMaintenance-Date').val();
         if (!date) {
             isValid = false;
@@ -281,7 +291,7 @@ $(document).ready(function () {
             formData.append('Date', date);
         }
 
-        // Validate Time In and Time Out
+       
         var timeIn = $('#datetimepicker1').val();
         var timeOut = $('#datetimepicker2').val();
 
@@ -303,10 +313,10 @@ $(document).ready(function () {
             formData.append('TimeOut', timeOut);
         }
 
-        // Stop if form is invalid
+      
         if (!isValid) return false;
 
-        // If form is valid, proceed with AJAX request
+        
         if (isValid) {
             $.ajax({
                 url: '/Maintanance/AddMaintenanceSchedule',
@@ -315,7 +325,7 @@ $(document).ready(function () {
                 contentType: false,
                 data: formData,
                 beforeSend: function () {
-                    // Show the spinner
+                   
                     $(".custom-spinner-overlay").show();
                 },
                 success: function (response) {
@@ -329,13 +339,13 @@ $(document).ready(function () {
 
                         $('#addmaintenanceinfo-popup').find('input, select').val('');
 
-                        // Clear Bootstrap Multiselect dropdown
+                       
                         $('#multiSelectDropdown').multiselect('deselectAll', false).multiselect('updateButtonText');
 
-                        // Clear the "Selected Employees" text
+                        
                         $('#selectedNames').text('Selected Employees:');
 
-                        // If your Agent dropdown is Select2
+                       
                         $('#ScheduleMaintenance-Agent').val(null).trigger('change');
                     } else {
                         messageSpan.text(response.Message).removeClass('text-success').addClass('text-danger').show();
@@ -345,14 +355,14 @@ $(document).ready(function () {
                         }, 5000);
                     }
 
-                    // Hide the spinner
+                    
                     $('.custom-spinner-overlay').hide();
                 },
                 error: function (error) {
                     var messageSpan = $('#maintenanceMessage');
                     messageSpan.text("An error occurred while scheduling maintenance.").removeClass('text-success').addClass('text-danger').show();
 
-                    // Hide the spinner
+                
                     $('.custom-spinner-overlay').hide();
                 }
             });
