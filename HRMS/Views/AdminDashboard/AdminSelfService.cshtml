@@ -283,28 +283,21 @@
                                 }
                                 else
                                 {
-                                    <img src="" alt="Image" class="emp-profileimage" style="display: none">
-                                    // Split the full name into first name and last name
+                                    <img src="" alt="Image" class="emp-profileimage" style="display: none">                                   
                                     string[] names = Model.employeeData.EmployeeName.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-
-                                    // Ensure we have at least one name
+                                                                     
                                     if (names.Length > 0)
-                                    {
-                                        // Get the first name
+                                    {                                        
                                         string firstName = names[0];
-
-                                        // Get the last name if available
+                                      
                                         string lastName = names.Length > 1 ? names[names.Length - 1] : string.Empty;
-
-                                        // Extract the first letters
+                                                                                
                                         char firstLetterOfFirstName = firstName[0];
                                         char firstLetterOfLastName = !string.IsNullOrEmpty(lastName) ? lastName[0] : '\0';
-
-                                        // Convert to uppercase if needed
+                                                                                
                                         firstLetterOfFirstName = char.ToUpper(firstLetterOfFirstName);
                                         firstLetterOfLastName = char.ToUpper(firstLetterOfLastName);
-
-                                        // Output the first letters
+                                        
                                         Console.WriteLine($"First letter of first name: {firstLetterOfFirstName}");
                                         Console.WriteLine($"First letter of last name: {firstLetterOfLastName}");
 
@@ -622,7 +615,11 @@
                             <div class="col-lg-7 admin-project-details-left">
                                 <div class="col-lg-12 admin-project-details-header">
                                     <div class="admin-project-details-title">Roles & Responsibility</div>
-                                    <div class="admin-project-details-edit"><span data-toggle="modal" data-target="#adminProjectRoleResModal"><img src="~/Assets/edit-icon.png"></span></div>
+                                    <div class="admin-project-details-edit" data-employeeid="@Model.employeeData.EmployeeID">
+                                        <span data-toggle="modal" data-target="#adminProjectRoleResModal">
+                                            <img src="~/Assets/edit-icon.png" alt="Edit">
+                                        </span>
+                                    </div>
                                 </div>
                                 <div class="col-lg-12 emp-project-details-body">
                                     @Html.Raw(Model.employeeData.Roles_Responsibilities)
@@ -681,17 +678,16 @@
                                                                                     @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType1Image))
                                                                                     {
 
-                                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                                        
                                                                                         var assetIDParts = Model.empAsset.AssetID.Split('#');
                                                                                         var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
-
-                                                                                        // Construct the asset image URL
+                                                                                                                                                                              
                                                                                         var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType1Image}";
 
 
                                                                                         <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage">
                                                                                     }
-                                                                                    else // Fallback image if asset image is not available
+                                                                                    else 
                                                                                     {
                                                                                         var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType1);
                                                                                         <img src="@defaultImagePath" alt="Default Asset Image" />
@@ -725,13 +721,10 @@
                                                                                 <div class="name allocate-details tree-child">
                                                                                     @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType2Image))
                                                                                     {
-
-
-                                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                                      
                                                                                         var assetIDParts = Model.empAsset.AssetID.Split('#');
                                                                                         var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
-
-                                                                                        // Construct the asset image URL
+                                                                                                                                                                                
                                                                                         var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType2Image}";
 
                                                                                         <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage"> }
@@ -769,12 +762,10 @@
                                                                                 <div class="name allocate-details tree-child">
                                                                                     @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType3Image))
                                                                                     {
-
-                                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                                                                                                                                
                                                                                         var assetIDParts = Model.empAsset.AssetID.Split('#');
                                                                                         var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
-
-                                                                                        // Construct the asset image URL
+                                                                                                                                                                                
                                                                                         var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType3Image}";
 
                                                                                         <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage" width="80"> }
@@ -812,11 +803,11 @@
                                                                                     @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType4Image))
                                                                                     {
 
-                                                                                        // Split the AssetID by '#' and check if there are enough parts
+                                                                                        
                                                                                         var assetIDParts = Model.empAsset.AssetID.Split('#');
                                                                                         var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
 
-                                                                                        // Construct the asset image URL
+                                                                                        
                                                                                         var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType4Image}";
 
                                                                                         <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage"> }
@@ -1005,18 +996,98 @@
     </div>
 </div>
 
-<script>
-    $(document).ready(function () {
+<div id="adminProjectRoleResModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="adminProjectRoleResModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document" style="max-width: 65%; height: auto;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="adminProjectRoleResModalLabel">Add / Edit Roles & Responsibilities (Admin)</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="far fa-times-circle"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="adminProjectRoleRes-field">
+                    <textarea rows="3"
+                              class="form-control"
+                              id="adminProjectRoleRes-field"
+                              name="adminProjectRoleRes-field"
+                              style="height:300px;"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary"
+                        data-ticketname=""
+                        id="adminProjectRoleResSubmitButton">
+                    Submit
+                </button>
+                <div id="adminRoleUpdateMessage" class="mt-2" style="width: 100%; text-align: center;"></div>
+            </div>
+        </div>
+    </div>
+</div>
 
+
+
+<script>
+    
+    let selectedEmployeeId = null;  
+
+    $(document).on('click', '.admin-project-details-edit span', function () {
+        selectedEmployeeId = $(this).closest('.admin-project-details-edit').data('employeeid');
+
+      
+        var currentRoles = $('.emp-project-details-body').html();
+       
+        tinymce.get('adminProjectRoleRes-field').setContent(currentRoles);
+
+        $('#adminRoleUpdateMessage').html('');
     });
 
+
     tinymce.init({
-        selector: '#empProjectRoleRes-field',
+        selector: '#adminProjectRoleRes-field',
         plugins: 'bold italic underline',
         toolbar: 'bold italic underline | alignleft aligncenter alignright',
     });
-</script>
-<script>
+
+    $(document).on('click', '#adminProjectRoleResSubmitButton', function () {
+        var roles = tinymce.get('adminProjectRoleRes-field').getContent();
+
+        if (!selectedEmployeeId) {
+            $('#adminRoleUpdateMessage').html('<span class="text-danger">No employee selected.</span>');
+            return;
+        }
+
+        $.ajax({
+            url: '/admindash/updateroles',
+            type: 'POST',
+            data: {
+                employeeId: selectedEmployeeId,
+                roles: roles
+            },
+            success: function (response) {
+                if (response.success) {
+                    $('.admin-project-details-body').html(roles);
+                    $('#adminRoleUpdateMessage').html('<span class="text-success">' + response.message + '</span>');
+                                        
+                    setTimeout(function () {
+                        $('#adminProjectRoleResModal').modal('hide');
+                        location.reload();
+                    }, 2000);
+
+
+                } else {
+                    $('#adminRoleUpdateMessage').html('<span class="text-danger">' + response.message + '</span>');
+                }
+            },
+            error: function (xhr, status, error) {
+                $('#adminRoleUpdateMessage').html('<span class="text-danger">Error: ' + error + '</span>');
+            }
+        });
+    });
+
+
 
     function getQueryStringParameter(param) {
         var urlParams = new URLSearchParams(window.location.search);
@@ -1034,14 +1105,12 @@
             alert("Employee ID is missing.");
             return;
         }
-
-        // Perform the AJAX call
+       
         $.ajax({
             url: '/admindash/getmaintenancebyyear',
             type: 'GET',
             data: { year: selectedYear, empID: employeeId },
-            success: function (data) {
-                // Update the maintenance records section with the new data
+            success: function (data) {              
                 $('.AdminMaintenanceTableRows-div').html(data);
             },
             error: function (xhr, status, error) {
