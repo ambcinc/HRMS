@@ -38,5 +38,6 @@ namespace HRMS
         public string ImagePath2 { get; set; }
         public string ImagePath3 { get; set; }
         public string ImagePath4 { get; set; }
+        public string RescheduleReason { get; set; }
     }
 }

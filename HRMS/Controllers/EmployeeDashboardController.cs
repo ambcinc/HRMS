@@ -9,6 +9,7 @@ using System.Web;
 using System.Web.Mvc;
 using System.Configuration;
 using System.Data.Entity;
+using System.Net.Mail;
 
 namespace HRMS.Controllers
 {    
@@ -247,16 +248,16 @@ namespace HRMS.Controllers
 
         [HttpPost]
         public ActionResult AcknowledgeMaintenance(
-     string AcknowledgeDate,
-     string ProblemCategory,
-     string IssueFacing,
-     string NewAssetRequirement,
-     string Acknowledge,
-     int Sno,
-     HttpPostedFileBase Image1,
-     HttpPostedFileBase Image2,
-     HttpPostedFileBase Image3,
-     HttpPostedFileBase Image4)
+    string AcknowledgeDate,
+    string ProblemCategory,
+    string IssueFacing,
+    string NewAssetRequirement,
+    string Acknowledge,
+    int Sno,
+    HttpPostedFileBase Image1,
+    HttpPostedFileBase Image2,
+    HttpPostedFileBase Image3,
+    HttpPostedFileBase Image4)
         {
             using (var context = new HRMS_EntityFramework())
             {
@@ -266,10 +267,8 @@ namespace HRMS.Controllers
                     return Json(new { success = false, message = "No record found." });
 
                 if (maintenanceRecord.AcknowledgeDate != null && maintenanceRecord.AcknowledgeDate != DateTime.MinValue)
-                {
                     return Json(new { success = true, message = "You've already acknowledged!" });
-                }
-              
+                
                 maintenanceRecord.AcknowledgeDate = string.IsNullOrEmpty(AcknowledgeDate)
                     ? (DateTime?)null
                     : DateTime.Parse(AcknowledgeDate);
@@ -278,48 +277,68 @@ namespace HRMS.Controllers
                 maintenanceRecord.NewAssetRequirement = NewAssetRequirement;
                 maintenanceRecord.Acknowledge = Acknowledge.Equals("Yes", StringComparison.OrdinalIgnoreCase) ? "Yes" : "No";
 
+               
                 string ticketingRoot = ConfigurationManager.AppSettings["TicketingFolderPath"];
                 string uploadFolder = Path.Combine(ticketingRoot, "Maintenance");
 
                 if (!Directory.Exists(uploadFolder))
                     Directory.CreateDirectory(uploadFolder);
-               
+                
                 Func<HttpPostedFileBase, string> saveImage = (file) =>
                 {
                     if (file == null || file.ContentLength <= 0)
                         return null;
 
-                    var rnd = new Random();
                     string ext = Path.GetExtension(file.FileName);
                     string fileName;
                     string filePath;
-                   
+                    var rnd = new Random();
+
                     do
                     {
                         string randomId = rnd.Next(10000, 99999).ToString();
                         fileName = $"{Sno}_{randomId}{ext}";
                         filePath = Path.Combine(uploadFolder, fileName);
                     } while (System.IO.File.Exists(filePath));
-                 
+
                     file.SaveAs(filePath);
-                 
-                    return fileName;
+                    return filePath;
                 };
 
+                
+                List<string> savedImagePaths = new List<string>();
+
                 var f1 = saveImage(Image1);
-                if (!string.IsNullOrEmpty(f1)) maintenanceRecord.ImagePath1 = f1;
+                if (!string.IsNullOrEmpty(f1))
+                {
+                    maintenanceRecord.ImagePath1 = Path.GetFileName(f1);
+                    savedImagePaths.Add(f1);
+                }
 
                 var f2 = saveImage(Image2);
-                if (!string.IsNullOrEmpty(f2)) maintenanceRecord.ImagePath2 = f2;
+                if (!string.IsNullOrEmpty(f2))
+                {
+                    maintenanceRecord.ImagePath2 = Path.GetFileName(f2);
+                    savedImagePaths.Add(f2);
+                }
 
                 var f3 = saveImage(Image3);
-                if (!string.IsNullOrEmpty(f3)) maintenanceRecord.ImagePath3 = f3;
+                if (!string.IsNullOrEmpty(f3))
+                {
+                    maintenanceRecord.ImagePath3 = Path.GetFileName(f3);
+                    savedImagePaths.Add(f3);
+                }
 
                 var f4 = saveImage(Image4);
-                if (!string.IsNullOrEmpty(f4)) maintenanceRecord.ImagePath4 = f4;
-            
+                if (!string.IsNullOrEmpty(f4))
+                {
+                    maintenanceRecord.ImagePath4 = Path.GetFileName(f4);
+                    savedImagePaths.Add(f4);
+                }
+
                 context.SaveChanges();
 
+                
                 var newNotification = new Notification
                 {
                     NotificationDate = DateTime.Now,
@@ -336,6 +355,7 @@ namespace HRMS.Controllers
                 context.Notifications.Add(newNotification);
                 context.SaveChanges();
 
+                
                 var emailBody = RenderPartialToString(
                     this,
                     "_EmployeeMaintenanceAcknowledgeEmail",
@@ -343,20 +363,32 @@ namespace HRMS.Controllers
                     ViewData,
                     TempData
                 );
-
+               
+                var attachments = new List<Attachment>();
+                foreach (var path in savedImagePaths)
+                {
+                    if (System.IO.File.Exists(path))
+                    {
+                        attachments.Add(new Attachment(path));
+                    }
+                }
+                                
                 var emailRequest = new EmailRequest
                 {
                     Body = emailBody,
                     ToEmail = ConfigurationManager.AppSettings["MaintenanceEmailCC"],
                     CCEmail = maintenanceRecord.EmailId,
-                    Subject = "Maintenance Acknowledgment Notification"
+                    Subject = "Maintenance Acknowledgment Notification",
+                    InMemoryAttachments = attachments
                 };
 
+                
                 EMailHelper.SendEmail(emailRequest);
 
-                return Json(new { success = true, message = "Maintenance successfully acknowledged!" });
+                return Json(new { success = true, message = "Maintenance successfully acknowledged and email sent!" });
             }
         }
+
 
 
 

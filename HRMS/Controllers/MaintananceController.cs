@@ -424,7 +424,7 @@ namespace HRMS.Controllers
 
                 if (maintenanceItem != null)
                 {
-                    maintenanceItem.Notes = maintenanceData.Notes;
+                    maintenanceItem.RescheduleReason = maintenanceData.RescheduleReason;
                     maintenanceItem.RescheduleDate = maintenanceData.RescheduleDate;
                     maintenanceItem.AgentID = maintenanceData.AgentID;
                     maintenanceItem.AgentName = maintenanceData.AgentName;
