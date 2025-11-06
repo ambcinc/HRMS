@@ -1253,7 +1253,7 @@
                             {
                                 <div class="mb-4 emp-ss-assetview-info-block emp-ss-assetview-info-b2">
 
-                                    <div class="ml-2" style="color: #888; font-size: 14px;">No ccess details available</div>
+                                    <div class="ml-2" style="color: #888; font-size: 14px;">No access details available</div>
 
                                 </div>
                             }
@@ -1532,6 +1532,12 @@
                 if (response.success) {
                     $('.emp-project-details-body').html(roles);
                     $('#roleUpdateMessage').html('<span class="text-success">' + response.message + '</span>');
+
+                    setTimeout(function () {
+                        $('#empProjectRoleResModal').modal('hide');
+                        location.reload();
+                    }, 2000);
+
                 } else {
                     $('#roleUpdateMessage').html('<span class="text-danger">' + response.message + '</span>');
                 }
@@ -1546,6 +1552,13 @@
         $('#empProjectRoleRes-field').val('');
         $('#roleUpdateMessage').html('');
     });
+
+    $(document).on('click', '.emp-project-details-edit span', function () {     
+        $('#roleUpdateMessage').html('');       
+        var currentRoles = $('.emp-project-details-body').html();
+        tinymce.get('empProjectRoleRes-field').setContent(currentRoles);
+    });
+
 
     tinymce.init({
         selector: '#empProjectRoleRes-field',

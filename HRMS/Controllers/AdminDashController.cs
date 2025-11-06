@@ -11,18 +11,19 @@ using System.Web.Mvc;
 using System.IO;
 using System.Data;
 using System.Configuration;
+using HRMS.Models;
 
 namespace HRMS.Controllers
 {
     public class AdminDashController : BaseController
     {
-        // GET: AdminDash
+        
         private readonly HRMS_EntityFramework _dbContext;
 
-        // Constructor to initialize database context
+       
         public AdminDashController()
         {
-            _dbContext = new HRMS_EntityFramework(); // Replace YourDbContext with your actual DbContext class
+            _dbContext = new HRMS_EntityFramework(); 
         }
         public ActionResult Index()
         {
@@ -61,13 +62,13 @@ namespace HRMS.Controllers
 
             var today = DateTime.Today;
 
-            // Fetch employees on leave today
+           
             var onLeaveToday = _dbContext.con_leaveupdate
                 .Where(l => l.leavedate.HasValue &&
                 l.leavedate.Value == today)
                 .ToList();
 
-            // Populate the model
+           
             model.AllEMployeeLeavesToday = onLeaveToday;
 
             model.Employees = _dbContext.emp_info.ToList();
@@ -89,8 +90,7 @@ namespace HRMS.Controllers
             var holidaysList = _dbContext.tblambcholidays
                                 .Where(x => x.holiday_date.HasValue && x.holiday_date.Value.Year >= currentYear)
                                 .OrderBy(x => x.holiday_date) 
-                                .ToList();
-            // Pass the holidays list to the view
+                                .ToList();         
             return View("~/Views/AdminDashboard/AdminHolidayListView.cshtml", holidaysList);
         }
 
@@ -108,7 +108,7 @@ namespace HRMS.Controllers
             var model = new ImportEmployeeViewModel();
             try
             {
-                // Check if a file is uploaded
+               
                 if (file != null && file.ContentLength > 0)
                 {
                     List<tblambcholiday> holidayList = new List<tblambcholiday>();
@@ -206,7 +206,7 @@ namespace HRMS.Controllers
             var cuserContext = SiteContext.GetCurrentUserContext();
             try
             {
-                // Check if a file is uploaded
+               
                 if (file == null || file.ContentLength == 0)
                 {
                     return Json(new { success = false, message = "No file uploaded." });
@@ -216,14 +216,14 @@ namespace HRMS.Controllers
 
                 using (var package = new ExcelPackage(file.InputStream))
                 {
-                    // Access the first worksheet
+                    
                     ExcelWorksheet worksheet = package.Workbook.Worksheets[1];
                     if (worksheet == null)
                     {
                         return Json(new { success = false, message = "Invalid Excel file format." });
                     }
 
-                    // Read headers
+                   
                     int colCount = worksheet.Dimension.End.Column;
                     DataTable dt = new DataTable();
 
@@ -232,7 +232,7 @@ namespace HRMS.Controllers
                         dt.Columns.Add(worksheet.Cells[1, col].Value?.ToString()?.Trim());
                     }
 
-                    // Read rows
+                    
                     int rowCount = worksheet.Dimension.End.Row;
                     for (int row = 2; row <= rowCount; row++)
                     {
@@ -259,7 +259,7 @@ namespace HRMS.Controllers
 
                         dt.Rows.Add(dataRow);
 
-                        // Map data to JobDetails model
+                       
                         var jobDetails = new JobDetail
                         {
                             JobTitle = dataRow["JobTitle"]?.ToString(),
@@ -275,7 +275,7 @@ namespace HRMS.Controllers
                             UpdatedBy = cuserContext.EmpInfo.EmployeeName,
                             UpdatedDate = DateTime.Now
                         };
-                        // Validate data before adding
+                       
                         if (!string.IsNullOrWhiteSpace(jobDetails.JobTitle))
                         {
                             jobList.Add(jobDetails);
@@ -283,7 +283,7 @@ namespace HRMS.Controllers
                     }
                 }
 
-                // Save the job data to the database
+               
                 if (jobList.Count > 0)
                 {
                     _dbContext.JobDetails.AddRange(jobList);
@@ -408,7 +408,7 @@ namespace HRMS.Controllers
                                               .Where(x => x.EmployeeID == employeeId && x.EmployeeStatus == "Active")
                                               .ToList();
 
-            // Pass the model to the view
+           
             return View("/Views/AdminDashboard/AdminSelfService.cshtml", model);
         }
 
@@ -418,7 +418,7 @@ namespace HRMS.Controllers
             
             using (var context = new HRMS_EntityFramework())
             {
-                // Query the database to get maintenance records for the given year
+               
 
                 if (string.IsNullOrWhiteSpace(empID))
                 {
@@ -444,5 +444,29 @@ namespace HRMS.Controllers
             return PartialView("~/Views/AdminDashboard/_AdminEmpMaintananceRows.cshtml", model);
         }
 
+        [ValidateInput(false)]
+        public JsonResult UpdateRoles(string employeeId, string roles)
+        {
+            try
+            {
+                var empInfo = _dbContext.emp_info.Where(x => x.EmployeeID == employeeId).FirstOrDefault();
+                if (empInfo != null)
+                {
+                    empInfo.Roles_Responsibilities = roles;
+                    _dbContext.SaveChanges();
+
+                    var siteContext = Session["SiteContext"] as SiteContextModel;
+
+                    siteContext.EmpInfo = empInfo;
+
+                }
+                return Json(new { success = true, message = "Roles updated successfully!" });
+            }
+            catch (Exception)
+            {
+                return Json(new { success = false, message = "Error when updating roles!" });
+            }
+
+        }
     }
 }

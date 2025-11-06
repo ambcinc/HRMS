@@ -188,7 +188,7 @@
                                     {
                                         if (employeeReport.HoursSpent > 0)
                                         {
-                                            var currentTaskDate = employeeReport.Date?.ToString("dd-MM-yyyy") ?? "N/A";
+                                            var currentTaskDate = employeeReport.Date?.ToString("MM-dd-yyyy") ?? "N/A";
                                             var isAppliedLeavePostSubmission = Model.WeekInfo[0].Leaves.Where(x => x.leavedate == employeeReport.Date).FirstOrDefault();
 
                                             var rowhighlate = "";
