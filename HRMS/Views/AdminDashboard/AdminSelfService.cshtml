@@ -10,8 +10,7 @@
 @Html.Partial("_NavBar")
 @Html.Partial("_adminsidemenu")
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.min.js"></script>
+
 
 <style>
 
@@ -1157,62 +1156,11 @@
     });
 
 
-</script>
 
-<script>
-    $(document).ready(function () {
+    
 
-        var $uploadCrop;
-        var rawImg;
 
-        // Initialize Croppie once
-        $uploadCrop = $('#upload-demo').croppie({
-            viewport: { width: 160, height: 160, type: 'circle' },
-            boundary: { width: 250, height: 250 },
-            enableExif: true
-        });
 
-        // Click on camera icon → trigger file input
-        $('.img-edit-icon').on('click', function () {
-            $('#imageInput').trigger('click');
-        });
-
-        // When image selected → open modal
-        $('#imageInput').on('change', function () {
-            var reader = new FileReader();
-            reader.onload = function (e) {
-                rawImg = e.target.result;
-                $('#cropImageModal').modal('show');
-            }
-            reader.readAsDataURL(this.files[0]);
-        });
-
-        // Bind image to Croppie when modal is shown
-        $('#cropImageModal').on('shown.bs.modal', function () {
-            $uploadCrop.croppie('bind', { url: rawImg });
-        });
-
-        // Crop & preview
-        $('#cropImageBtn').on('click', function () {
-            $uploadCrop.croppie('result', {
-                type: 'base64',
-                format: 'png',
-                size: { width: 160, height: 160 }
-            }).then(function (resp) {
-                $('#empProfilePreview').attr('src', resp);
-                $('#cropImageModal').modal('hide');
-
-                // Optionally: send to server
-                // $.ajax({
-                //   url: '/Profile/UploadProfileImage',
-                //   type: 'POST',
-                //   data: { imageBase64: resp },
-                //   success: function() { alert('Profile image updated!'); }
-                // });
-            });
-        });
-
-    });
 </script>
 
 @{

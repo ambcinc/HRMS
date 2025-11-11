@@ -61,7 +61,7 @@ namespace HRMS.Controllers
                 .FirstOrDefault(e => e.EmployeeID == empId);
          
             var ITemployees = _dbContext.emp_info
-                .Where(x => x.Department.Contains("IT Support"))
+                .Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support"))
                 .ToList();
           
             var employeeAssets = _dbContext.Assets
@@ -153,6 +153,7 @@ namespace HRMS.Controllers
                 EmployeeName = exitDetails?.EmployeeName,
                 Designation = exitDetails?.Designation,
                 Department = exitDetails?.Department,
+                EmployeeImage = _dbContext.emp_info.Where(x => x.EmployeeID == exitDetails.EmployeeID).Select(x => x.imagepath).FirstOrDefault(),
                 Location = exitDetails?.Location,
                 DOJ = exitDetails?.DOJ,
                 DOR = exitDetails?.DOE,

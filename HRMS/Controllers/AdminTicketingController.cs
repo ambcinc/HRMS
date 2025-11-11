@@ -259,7 +259,7 @@ namespace HRMS.Controllers
             model.OthersCount = model.empTickets.Count(t => t.Category == "Others" && t.TicketType == "IT");
 
             model.itEmployees = _dbContext.emp_info
-                .Where(x => x.Department.Contains("IT Support"))
+                .Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support"))
                 .ToList();
 
             return View("~/Views/AdminDashboard/AdminTicketingView.cshtml", model);
@@ -309,7 +309,7 @@ namespace HRMS.Controllers
 
             }
 
-            var itEMployees = _dbContext.emp_info.Where(x => x.Department.Contains("IT Support")).ToList();
+            var itEMployees = _dbContext.emp_info.Where(x => x.EmployeeStatus == "Active" && x.Department.Contains("IT Support")).ToList();
             model.ITEmployees = itEMployees;
 
             return View("~/Views/AdminDashboard/AdminItTicketOpenClose.cshtml", model);

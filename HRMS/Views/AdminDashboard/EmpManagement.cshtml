@@ -168,8 +168,7 @@
     /*  HighlightAdminActiveLink($(this));   */
 
     var json = $.parseJSON($('.emplsthidden').text());
-    var data = json.map(data => {
-        console.log(data);
+    var data = json.map(data => {        
         return ["",
             data.EmployeeID,
             { name: data.EmployeeName, email: data.OfficalEmailid, image: data.imagepath, empid: data.EmployeeID },
