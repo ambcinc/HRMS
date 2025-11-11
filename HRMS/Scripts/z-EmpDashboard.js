@@ -8,8 +8,7 @@
 //Self service link js
 
 $('.emp-selfservice').click(function (event) {
-    event.preventDefault();
-    //HighlightEmpActiveLink($(this));
+    event.preventDefault();    
     $.ajax({
         url: '/employeedashboard/selfservice',
         type: 'GET',
@@ -175,83 +174,6 @@ $('.emp-myrequest').click(function (event) {
 //    $('#imageInput').click();
 //});
 
-/*$(document).ready(function () {*/
-// Add click event to the edit icon inside emp-imgs
-$(document).on('click', '.img-edit-icon1', function (event) {
-    event.stopPropagation();
-    $('#imageInput').click();
-});
-
-// Handle file input change
-$(document).on('change', '#imageInput1', function (event) {
-    var changeImageEmpid = $(this).attr("data-adminside-empid");
-    var loggedinEmpID = $('.loggedinempid').text();
-    event.preventDefault();
-    console.log('Image input changed'); // Debug information
-
-    var file = this.files[0];
-    // Check if a file is selected
-    if (file) {
-        // Check if the file is a JPEG image
-        if (file.type !== 'image/jpeg') {
-            alert('Please upload a JPEG image.');
-            return;
-        }
-
-        // Check if the file size exceeds 2MB (2MB = 2 * 1024 * 1024 bytes)
-        if (file.size > 2 * 1024 * 1024) {
-            alert('The uploaded file exceeds the 2MB size limit. Please upload a smaller file.');
-            return;
-        }
-    }
-
-    var formData = new FormData();
-    formData.append('file', file);
-    if (changeImageEmpid != null && changeImageEmpid != undefined) {
-        formData.append('empID', changeImageEmpid);
-    }
-    else {
-        changeImageEmpid = loggedinEmpID;
-        formData.append('empID', loggedinEmpID);
-    }
-
-    $.ajax({
-        url: '/employeedashboard/uploadimage',
-        type: 'POST',
-        data: formData,
-        processData: false,
-        contentType: false,
-        dataType: 'json',
-        success: function (response) {
-            if (response.JsonResponse.StatusCode == 200) {
-                var newImageUrl = response.ImageURl;
-                var timestamp = new Date().getTime();
-                newImageUrl += '?' + timestamp;
-
-                // Self service page image update
-                $('.emp-profileimage').attr('src', newImageUrl);
-                $('.emp-profileimage').show();
-                $('.default-image').hide();
-
-                // Navbar image update
-                if (changeImageEmpid === loggedinEmpID) {
-                    $('.nav-image-profile').attr('src', newImageUrl);
-                }
-                $('.nav-image-profile').show();
-                $('.default-image-navbar').hide();
-            } else {
-                console.error('Error uploading file:', response.JsonResponse.Message);
-            }
-        },
-        error: function (xhr, status, error) {
-            console.error('Error uploading file:', error);
-        },
-        complete: function () {
-            isSubmitting = false;
-        }
-    });
-});
-/*});*/
 
 
 
@@ -343,7 +265,160 @@ $(document).on('change', '#imageInput1', function (event) {
 //}
 
 
+$(document).ready(function () {
 
+    var $uploadCrop;
+    var rawImg;
+
+
+    $uploadCrop = $('#upload-demo').croppie({
+        viewport: { width: 160, height: 160, type: 'circle' },
+        boundary: { width: 250, height: 250 },
+        enableExif: true
+    });
+
+
+    $('.img-edit-icon').on('click', function () {
+        $('#imageInput').trigger('click');
+    });
+
+
+    $(document).on('change', '#imageInput', function (event) {
+        event.preventDefault();
+        console.log('Image input changed');
+
+        var changeImageEmpid = $(this).attr("data-adminside-empid");
+        var loggedinEmpID = $('.loggedinempid').text();
+
+        var file = this.files[0];
+        if (!file) return;
+
+
+        if (file.type !== 'image/jpeg') {
+            alert('Please upload a JPEG image.');
+            return;
+        }
+        if (file.size > 2 * 1024 * 1024) {
+            alert('The uploaded file exceeds the 2MB size limit. Please upload a smaller file.');
+            return;
+        }
+
+
+        var reader = new FileReader();
+        reader.onload = function (e) {
+            rawImg = e.target.result;
+            $('#cropImageModal').modal('show');
+
+            $('#cropImageModal').data('changeImageEmpid', changeImageEmpid);
+            $('#cropImageModal').data('loggedinEmpID', loggedinEmpID);
+        };
+        reader.readAsDataURL(file);
+    });
+
+
+    $('#cropImageModal').on('shown.bs.modal', function () {
+        $uploadCrop.croppie('bind', { url: rawImg });
+    });
+
+    $('#cropImageBtn').on('click', function () {
+        var changeImageEmpid = $('#cropImageModal').data('changeImageEmpid');
+        var loggedinEmpID = $('#cropImageModal').data('loggedinEmpID');
+
+        $uploadCrop.croppie('result', {
+            type: 'base64',
+            format: 'jpeg',
+            size: { width: 160, height: 160 }
+        }).then(function (croppedBase64) {
+
+            function base64ToBlob(base64) {
+                const byteString = atob(base64.split(',')[1]);
+                const mimeString = base64.split(',')[0].split(':')[1].split(';')[0];
+                const ab = new ArrayBuffer(byteString.length);
+                const ia = new Uint8Array(ab);
+                for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+                return new Blob([ab], { type: mimeString });
+            }
+
+            var blob = base64ToBlob(croppedBase64);
+
+            var formData = new FormData();
+            formData.append('file', blob, 'profile.jpg');
+
+            if (changeImageEmpid != null && changeImageEmpid != undefined) {
+                formData.append('empID', changeImageEmpid);
+            } else {
+                changeImageEmpid = loggedinEmpID;
+                formData.append('empID', loggedinEmpID);
+            }
+
+
+            $('.custom-spinner-overlay').show();
+
+            $('#cropImageBtn').prop('disabled', true).text('Uploading...');
+
+            $.ajax({
+                url: '/employeedashboard/uploadimage',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                dataType: 'json',
+                success: function (response) {
+                    if (response.JsonResponse.StatusCode == 200) {
+                        var newImageUrl = response.ImageURl;
+                        var timestamp = new Date().getTime();
+                        newImageUrl += '?' + timestamp;
+
+                        $('.emp-profileimage').attr('src', newImageUrl).show();
+                        $('.default-image').hide();
+
+                        if (changeImageEmpid === loggedinEmpID) {
+                            $('.nav-image-profile').attr('src', newImageUrl).show();
+                            $('.default-image-navbar').hide();
+                        }
+
+
+                        $('#cropImageModal .modal-body').append(`
+                        <div class="upload-success mt-3 text-success fw-bold">
+                            ✅ ${response.JsonResponse.Message || 'Image uploaded successfully!'}
+                        </div>
+                    `);
+
+                        setTimeout(() => {
+                            $('#cropImageModal').modal('hide');
+                            $('.upload-success').remove();
+                        }, 1500);
+                    } else {
+                        console.error('Error uploading file:', response.JsonResponse.Message);
+                        $('#cropImageModal .modal-body').append(`
+                        <div class="upload-error mt-3 text-danger fw-bold">
+                            ❌ ${response.JsonResponse.Message || 'Upload failed, please try again.'}
+                        </div>
+                    `);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error uploading file:', error);
+                    $('#cropImageModal .modal-body').append(`
+                    <div class="upload-error mt-3 text-danger fw-bold">
+                        ❌ Upload failed, please try again.
+                    </div>
+                `);
+                },
+                complete: function () {
+
+                    $('.custom-spinner-overlay').hide();
+
+                    $('#cropImageBtn').prop('disabled', false).text('Save Photo');
+
+                    setTimeout(() => {
+                        $('.upload-success, .upload-error').fadeOut(400, function () { $(this).remove(); });
+                    }, 2000);
+                }
+            });
+        });
+    });
+});
 
 
 

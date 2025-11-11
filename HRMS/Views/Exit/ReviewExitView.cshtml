@@ -452,13 +452,16 @@
                     <div class="col-lg-12 admin-empexitreview-header-info">
                         <div class="col-lg-4">
                             <div class="admin-empexitreview-img">
-
-                                @*@if (!string.IsNullOrWhiteSpace(Model.employeeData.imagepath))
-                    {
-                        var empImageURl = System.Configuration.ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + Model.employeeData.imagepath + "?" + System.DateTime.Now;
-                        <img src="@empImageURl" alt="Image" class="emp-profileimage">
-                    }*@
-                                <img src="~/Assets/EmpImages/1020.jpeg" alt="Emp" />
+                                @if (!string.IsNullOrEmpty(Model.EmployeeImage))
+                                {
+                                    <img src="~/Assets/EmpImages/@Model.EmployeeImage" alt="Emp" />
+                                }
+                                else
+                                {
+                                    <div class="profile-fallback">
+                                        @( !string.IsNullOrEmpty(Model.EmployeeName) ? Model.EmployeeName.Substring(0, 1).ToUpper() : "?" )
+                                    </div>
+                                }
                             </div>
 
                             <div class="admin-empexitreview-name-designation">
