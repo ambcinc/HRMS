@@ -3,6 +3,10 @@
 @using HRMS.Helpers
 
 @Html.Partial("_EmployeeNavbar")
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.min.js"></script>
+
 <style>
 
     .person {
@@ -308,6 +312,7 @@
         margin-bottom: 10px;
     }
 
+
 </style>
 
 @{
@@ -316,7 +321,7 @@
     bool showExitTab = false;
 
     if (exitDate.HasValue)
-    {      
+    {
         int GetWorkingDays(DateTime start, DateTime end)
         {
             int workingDays = 0;
@@ -332,9 +337,9 @@
             }
             return workingDays;
         }
-        
+
         int workingDaysDifference = GetWorkingDays(today, exitDate.Value);
-        
+
         if (workingDaysDifference <= 3 && workingDaysDifference >= 0)
         {
             showExitTab = true;
@@ -363,11 +368,11 @@
                                 @if (!string.IsNullOrWhiteSpace(Model.EmpInfo.imagepath))
                                 {
                                     var empImageURl = System.Configuration.ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + Model.EmpInfo.imagepath + "?" + System.DateTime.Now;
-                                    <img src="@empImageURl" alt="Image" class="emp-profileimage">
+                                    <img id="empProfilePreview" src="@empImageURl" alt="Image" class="emp-profileimage">
                                 }
                                 else
                                 {
-                                    <img src="" alt="Image" class="emp-profileimage" style="display: none">
+                                    <img id="empProfilePreview" src="" alt="Image" class="emp-profileimage" style="display: none">
                                     string[] names = Model.EmpInfo.EmployeeName.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 
 
@@ -1224,7 +1229,7 @@
                                     @{
                                         bool isCompleted = Model?.empOnboardingDetails?.OnboardingStatus == "Completed";
                                         bool isAcknowledged = Model?.empOnboardingDetails?.EmpAcknowledge == true;
-                                        bool isDisabled = Model?.empOnboardingDetails == null || !isCompleted || isAcknowledged;                                  
+                                        bool isDisabled = Model?.empOnboardingDetails == null || !isCompleted || isAcknowledged;
                                     }
 
                                     <div class="form-check">
@@ -1259,8 +1264,8 @@
                             }
                         </div>
 
-                            </div>
-                      <div class="tab-pane fade emp-ss-monthlymaintenanceview" id="tab4" role="tabpanel" aria-labelledby="tab4-link">
+                    </div>
+                    <div class="tab-pane fade emp-ss-monthlymaintenanceview" id="tab4" role="tabpanel" aria-labelledby="tab4-link">
                         <div class="emp-ss-mm-year">
                             <h5 style="visibility:hidden;">Emp Monthly Maintenance</h5>
                             <div class="mm-year-dropdown">
@@ -1485,6 +1490,28 @@
     </div>
 </div>
 
+<!-- Crop Modal -->
+<div class="modal fade" id="cropImageModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Crop & Update Profile Photo</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                <div id="upload-demo" style="width:100%; height:300px;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="cropImageBtn">Save Photo</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <script>
     $(document).ready(function () {
         //$(".emp-imgs").mouseover(function () {
@@ -1553,8 +1580,8 @@
         $('#roleUpdateMessage').html('');
     });
 
-    $(document).on('click', '.emp-project-details-edit span', function () {     
-        $('#roleUpdateMessage').html('');       
+    $(document).on('click', '.emp-project-details-edit span', function () {
+        $('#roleUpdateMessage').html('');
         var currentRoles = $('.emp-project-details-body').html();
         tinymce.get('empProjectRoleRes-field').setContent(currentRoles);
     });
@@ -1571,7 +1598,7 @@
     $(document).on('click', '.emp-ss-assetview-acknowledge-btn', function () {
         const isChecked = $('#emp-ss-assetview-acknowledge').is(':checked');
         if (!isChecked) {
-            $('#empitacknowledgement-success-popup .modal-body').html(`           
+            $('#empitacknowledgement-success-popup .modal-body').html(`
             <h6 style="color:red;">Please acknowledge before proceeding.</h6>
         `);
             $('#empitacknowledgement-success-popup').modal('show');
@@ -1588,11 +1615,11 @@
             success: function (response) {
                 $('.show-progress').hide();
                 if (response.success) {
-                    $('#empitacknowledgement-success-popup .modal-body').html(`                    
+                    $('#empitacknowledgement-success-popup .modal-body').html(`
                     <h6 style="color:green;">Acknowledgment submitted successfully!</h6>
                 `);
                 } else {
-                    $('#empitacknowledgement-success-popup .modal-body').html(`                    
+                    $('#empitacknowledgement-success-popup .modal-body').html(`
                     <h6 style="color:red;">${response.message || 'Failed to submit acknowledgment.'}</h6>
                 `);
                 }
@@ -1605,7 +1632,7 @@
             },
             error: function () {
                 $('.show-progress').hide();
-                $('#empitacknowledgement-success-popup .modal-body').html(`                
+                $('#empitacknowledgement-success-popup .modal-body').html(`
                 <h6 style="color:red;">Something went wrong!</h6>
             `);
                 $('#empitacknowledgement-success-popup').modal('show');
@@ -1613,6 +1640,62 @@
         });
     });
 
+</script>
+
+<script>
+    $(document).ready(function () {
+
+        var $uploadCrop;
+        var rawImg;
+
+        // Initialize Croppie once
+        $uploadCrop = $('#upload-demo').croppie({
+            viewport: { width: 160, height: 160, type: 'circle' },
+            boundary: { width: 250, height: 250 },
+            enableExif: true
+        });
+
+        // Click on camera icon → trigger file input
+        $('.img-edit-icon').on('click', function () {
+            $('#imageInput').trigger('click');
+        });
+
+        // When image selected → open modal
+        $('#imageInput').on('change', function () {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                rawImg = e.target.result;
+                $('#cropImageModal').modal('show');
+            }
+            reader.readAsDataURL(this.files[0]);
+        });
+
+        // Bind image to Croppie when modal is shown
+        $('#cropImageModal').on('shown.bs.modal', function () {
+            $uploadCrop.croppie('bind', { url: rawImg });
+        });
+
+        // Crop & preview
+        $('#cropImageBtn').on('click', function () {
+            $uploadCrop.croppie('result', {
+                type: 'base64',
+                format: 'png',
+                size: { width: 160, height: 160 }
+            }).then(function (resp) {
+                $('#empProfilePreview').attr('src', resp);
+                $('#cropImageModal').modal('hide');
+
+                // Optionally: send to server
+                // $.ajax({
+                //   url: '/Profile/UploadProfileImage',
+                //   type: 'POST',
+                //   data: { imageBase64: resp },
+                //   success: function() { alert('Profile image updated!'); }
+                // });
+            });
+        });
+
+    });
 </script>
 
 @{
