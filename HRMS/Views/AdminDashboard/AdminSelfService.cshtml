@@ -9,6 +9,10 @@
 }
 @Html.Partial("_NavBar")
 @Html.Partial("_adminsidemenu")
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.min.js"></script>
+
 <style>
 
     .person {
@@ -279,25 +283,25 @@
                                 @if (!string.IsNullOrWhiteSpace(Model.employeeData.imagepath))
                                 {
                                     var empImageURl = System.Configuration.ConfigurationManager.AppSettings["EmpImagesFolder"] + "/" + Model.employeeData.imagepath + "?" + System.DateTime.Now;
-                                    <img src="@empImageURl" alt="Image" class="emp-profileimage">
+                                    <img id="empProfilePreview" src="@empImageURl" alt="Image" class="emp-profileimage">
                                 }
                                 else
                                 {
-                                    <img src="" alt="Image" class="emp-profileimage" style="display: none">                                   
+                                    <img id="empProfilePreview" src="" alt="Image" class="emp-profileimage" style="display: none">
                                     string[] names = Model.employeeData.EmployeeName.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                                                                     
+
                                     if (names.Length > 0)
-                                    {                                        
+                                    {
                                         string firstName = names[0];
-                                      
+
                                         string lastName = names.Length > 1 ? names[names.Length - 1] : string.Empty;
-                                                                                
+
                                         char firstLetterOfFirstName = firstName[0];
                                         char firstLetterOfLastName = !string.IsNullOrEmpty(lastName) ? lastName[0] : '\0';
-                                                                                
+
                                         firstLetterOfFirstName = char.ToUpper(firstLetterOfFirstName);
                                         firstLetterOfLastName = char.ToUpper(firstLetterOfLastName);
-                                        
+
                                         Console.WriteLine($"First letter of first name: {firstLetterOfFirstName}");
                                         Console.WriteLine($"First letter of last name: {firstLetterOfLastName}");
 
@@ -678,16 +682,16 @@
                                                                                     @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType1Image))
                                                                                     {
 
-                                                                                        
+
                                                                                         var assetIDParts = Model.empAsset.AssetID.Split('#');
                                                                                         var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
-                                                                                                                                                                              
+
                                                                                         var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType1Image}";
 
 
                                                                                         <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage">
                                                                                     }
-                                                                                    else 
+                                                                                    else
                                                                                     {
                                                                                         var defaultImagePath = ImageHelper.GetDefaultAssetImage(Model.empAsset.AssetType1);
                                                                                         <img src="@defaultImagePath" alt="Default Asset Image" />
@@ -721,10 +725,10 @@
                                                                                 <div class="name allocate-details tree-child">
                                                                                     @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType2Image))
                                                                                     {
-                                                                                      
+
                                                                                         var assetIDParts = Model.empAsset.AssetID.Split('#');
                                                                                         var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
-                                                                                                                                                                                
+
                                                                                         var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType2Image}";
 
                                                                                         <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage"> }
@@ -762,10 +766,10 @@
                                                                                 <div class="name allocate-details tree-child">
                                                                                     @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType3Image))
                                                                                     {
-                                                                                                                                                                                
+
                                                                                         var assetIDParts = Model.empAsset.AssetID.Split('#');
                                                                                         var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
-                                                                                                                                                                                
+
                                                                                         var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType3Image}";
 
                                                                                         <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage" width="80"> }
@@ -803,11 +807,11 @@
                                                                                     @if (!string.IsNullOrWhiteSpace(Model.empAsset.AssetType4Image))
                                                                                     {
 
-                                                                                        
+
                                                                                         var assetIDParts = Model.empAsset.AssetID.Split('#');
                                                                                         var assetFolderID = assetIDParts.Length > 1 ? assetIDParts[1] : string.Empty; // Extracting assetFolderID
 
-                                                                                        
+
                                                                                         var assetImageURL = $"{System.Configuration.ConfigurationManager.AppSettings["TicketingAbsolutePath"]}/Assets/{assetFolderID}/{Model.empAsset.AssetType4Image}";
 
                                                                                         <img src="@assetImageURL" alt="Asset Image" class="asset-profileimage"> }
@@ -1027,18 +1031,39 @@
     </div>
 </div>
 
+<!-- Crop Modal -->
+<div class="modal fade" id="cropImageModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Crop & Update Profile Photo</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body text-center">
+                <div id="upload-demo" style="width:100%; height:300px;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="cropImageBtn">Save Photo</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 
 <script>
-    
-    let selectedEmployeeId = null;  
+
+    let selectedEmployeeId = null;
 
     $(document).on('click', '.admin-project-details-edit span', function () {
         selectedEmployeeId = $(this).closest('.admin-project-details-edit').data('employeeid');
 
-      
+
         var currentRoles = $('.emp-project-details-body').html();
-       
+
         tinymce.get('adminProjectRoleRes-field').setContent(currentRoles);
 
         $('#adminRoleUpdateMessage').html('');
@@ -1070,7 +1095,7 @@
                 if (response.success) {
                     $('.admin-project-details-body').html(roles);
                     $('#adminRoleUpdateMessage').html('<span class="text-success">' + response.message + '</span>');
-                                        
+
                     setTimeout(function () {
                         $('#adminProjectRoleResModal').modal('hide');
                         location.reload();
@@ -1105,12 +1130,12 @@
             alert("Employee ID is missing.");
             return;
         }
-       
+
         $.ajax({
             url: '/admindash/getmaintenancebyyear',
             type: 'GET',
             data: { year: selectedYear, empID: employeeId },
-            success: function (data) {              
+            success: function (data) {
                 $('.AdminMaintenanceTableRows-div').html(data);
             },
             error: function (xhr, status, error) {
@@ -1132,6 +1157,62 @@
     });
 
 
+</script>
+
+<script>
+    $(document).ready(function () {
+
+        var $uploadCrop;
+        var rawImg;
+
+        // Initialize Croppie once
+        $uploadCrop = $('#upload-demo').croppie({
+            viewport: { width: 160, height: 160, type: 'circle' },
+            boundary: { width: 250, height: 250 },
+            enableExif: true
+        });
+
+        // Click on camera icon → trigger file input
+        $('.img-edit-icon').on('click', function () {
+            $('#imageInput').trigger('click');
+        });
+
+        // When image selected → open modal
+        $('#imageInput').on('change', function () {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                rawImg = e.target.result;
+                $('#cropImageModal').modal('show');
+            }
+            reader.readAsDataURL(this.files[0]);
+        });
+
+        // Bind image to Croppie when modal is shown
+        $('#cropImageModal').on('shown.bs.modal', function () {
+            $uploadCrop.croppie('bind', { url: rawImg });
+        });
+
+        // Crop & preview
+        $('#cropImageBtn').on('click', function () {
+            $uploadCrop.croppie('result', {
+                type: 'base64',
+                format: 'png',
+                size: { width: 160, height: 160 }
+            }).then(function (resp) {
+                $('#empProfilePreview').attr('src', resp);
+                $('#cropImageModal').modal('hide');
+
+                // Optionally: send to server
+                // $.ajax({
+                //   url: '/Profile/UploadProfileImage',
+                //   type: 'POST',
+                //   data: { imageBase64: resp },
+                //   success: function() { alert('Profile image updated!'); }
+                // });
+            });
+        });
+
+    });
 </script>
 
 @{

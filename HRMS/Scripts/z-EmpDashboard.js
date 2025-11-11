@@ -177,13 +177,13 @@ $('.emp-myrequest').click(function (event) {
 
 /*$(document).ready(function () {*/
 // Add click event to the edit icon inside emp-imgs
-$(document).on('click', '.img-edit-icon', function (event) {
+$(document).on('click', '.img-edit-icon1', function (event) {
     event.stopPropagation();
     $('#imageInput').click();
 });
 
 // Handle file input change
-$(document).on('change', '#imageInput', function (event) {
+$(document).on('change', '#imageInput1', function (event) {
     var changeImageEmpid = $(this).attr("data-adminside-empid");
     var loggedinEmpID = $('.loggedinempid').text();
     event.preventDefault();
