@@ -73,8 +73,12 @@
     width: 100px;
 }
 
+.horizon-design #navbarNav .nav-center-block {
+    width: 65%;
+}
+
 .horizon-design #navbarNav .nav-center-block li {
-    margin: 0 3%;
+    margin: 0 2%;
 }
 
 .horizon-design #navbarNav .nav-center-block li a{
@@ -1355,6 +1359,14 @@
 
 .emp-selfservice-list-horizon .color-gray {
     color: gray;
+}
+
+.emp-selfservice-list-horizon .color-green {
+    color: green;
+}
+
+.emp-selfservice-list-horizon .color-blue {
+    color: #267EC4;
 }
 
 .emp-selfservice-list-horizon .emp-selfservice-details .emp-selfservice-details-center {

@@ -157,13 +157,13 @@
                 <a class="nav-link" href="/empDash/index">Dashboard <span class="sr-only">(current)</span></a>
             </li>
             <li class="nav-item @(pageUrlPath.Contains("/employeedashboard") ? "active" : "")">
-                <a class="nav-link" href="/employeedashboard/selfservice">Employee</a>
+                <a class="nav-link" href="/employeedashboard/selfservice">My Profile</a>
             </li>
             <li class="nav-item @(pageUrlPath.Contains("/empattendance") ? "active" : "")">
                 <a class="nav-link" href="/EmpAttendance/Index">Attendance</a>
             </li>
             <li class="nav-item @(pageUrlPath.Contains("/empleave") || pageUrlPath.Contains("/empLeave") ? "active" : "")">
-                <a class="nav-link" href="/empleave/index">Leave</a>
+                <a class="nav-link" href="/empleave/index">My Time Off</a>
             </li>
             @if (currentContext != null)
             {              
